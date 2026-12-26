@@ -1,0 +1,30 @@
+from python_circuit import Circuit
+
+c = Circuit()
+
+c.uno("U1", x=0, y=126)
+c.mcp3304("S1", x=430, y=20, zeroMv=0)
+c.pot("P1", x=418, y=226, ohms=10000, value=25)
+c.pot("P2", x=551, y=226, ohms=10000, value=75)
+c.sg90("M1", x=440, y=426)
+c.supply("V1", x=694, y=425, volts=5)
+
+c.connect("U1.5V", "S1.vcc", color="#ed384d")
+c.connect("U1.5V", "S1.vref", color="#ed384d")
+c.connect("U1.GND", "S1.gnd", color="#333c4e")
+c.connect("U1.D13", "S1.sck", color="#2977eb")
+c.connect("U1.D12", "S1.miso", color="#0aa978")
+c.connect("U1.D11", "S1.mosi", color="#9968ed")
+c.connect("U1.D10", "S1.cs", color="#f1ac16")
+c.connect("U1.5V", "P1.a", color="#ed384d")
+c.connect("U1.GND", "P1.b", color="#333c4e")
+c.connect("P1.w", "S1.ch0", color="#0aa978")
+c.connect("U1.5V", "P2.a", color="#ed384d")
+c.connect("U1.GND", "P2.b", color="#333c4e")
+c.connect("P2.w", "S1.ch1", color="#f1ac16")
+c.connect("V1.pos", "M1.vcc", color="#ed384d")
+c.connect("V1.neg", "M1.gnd", color="#333c4e")
+c.connect("V1.neg", "U1.GND2", color="#333c4e")
+c.connect("U1.D9", "M1.sig", color="#0aa978")
+
+c.show()

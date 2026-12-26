@@ -53,6 +53,8 @@ const demos = [
   'megaLCD',
   'progressOLED',
   'scanI2C',
+  'spiMixer',
+  'bridgeMeter',
   'imuLevel',
   'tiltGuard',
   'imuCompass',

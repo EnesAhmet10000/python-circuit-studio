@@ -853,17 +853,21 @@
       const smart = root.CFSmart.specs[type];
       if (smart) {
         const supply = branch('vcc', 'gnd', 2500);
+        const converter = smart.adc && root.CFSmart.adcReader(smart.adc, p, branch, voltsAt, report);
         const sample = smart.meter && root.CFSmart.meterReader(smart.meter, p, branch, voltsAt, amps, report);
         if (smart.kind === 'spi') branch('cs', 'vcc', 10000);
         branch(smart.signal, smart.triggerUs ? 'gnd' : 'vcc', 10000);
         if (smart.clock) branch(smart.clock, smart.triggerUs ? 'gnd' : 'vcc', 10000);
         measurements.push(() => {
           const powered = drop(supply) >= 2;
-          const channels = powered
-            ? sample
-              ? sample()
-              : smart.channels.map((k) => p[k] ?? root.CFSmart.models[type][3][k])
-            : [];
+          const adc = powered && converter ? converter() : null;
+          const channels = adc
+            ? adc.channels
+            : powered
+              ? sample
+                ? sample()
+                : smart.channels.map((k) => p[k] ?? root.CFSmart.models[type][3][k])
+              : [];
           if (type === 'ina228' && powered) {
             const seconds = transient ? Math.max(0, timeMs - (memory?.timeMs ?? timeMs)) / 1000 : 0;
             const energy = (prev.energy ?? 0) + (prev.mw ?? 0) * seconds;
@@ -875,6 +879,8 @@
           write(channels[0] ?? 0, powered, amps(supply), +powered, {
             powered,
             channels,
+            ...adc,
+            ...(adc && outputs.__sent?.[id] ? { transmitted: outputs.__sent[id] } : {}),
             ...(echoUs ? { echoUs } : {}),
             ...(powered && outputs.__packets?.[id] ? { received: outputs.__packets[id] } : {}),
           });
@@ -2187,6 +2193,7 @@
         value: [...pwm.values()].filter((w) => w.servoUs !== undefined),
       });
       Object.defineProperty(snapshot, '__steps', { value: history });
+      Object.defineProperty(snapshot, '__sent', { value: ports.sent() });
       Object.defineProperty(snapshot, '__packets', { value: ports.snapshot() });
       Object.defineProperty(snapshot, '__pixels', { value: pixels.snapshot() });
       Object.defineProperty(snapshot, '__drivers', {
@@ -2264,7 +2271,7 @@
     }
     const aliases = (pin) => pins.filter((p) => group(uno, p) === group(uno, pin));
     const shorted = (pin) => ['GND', '5V', '3V3'].some((rail) => group(uno, rail) === group(uno, pin));
-    read.peripheral = (kind, [rx, tx], outputs, pullups) => {
+    read.peripheral = (kind, [rx, tx, mosi], outputs, pullups) => {
       read(rx, outputs, pullups);
       const data = group(uno, rx),
         other = group(uno, tx),
@@ -2284,10 +2291,25 @@
             continue;
           const cs = group(q.id, 'cs');
           if (cs === data || cs === other) continue;
+          if (spec.adc) {
+            if (!state.channels.length) continue;
+            const out = group(uno, mosi);
+            if (
+              spec.adc.mosi &&
+              (group(q.id, 'mosi') !== out || shorted(mosi) || [cs, data, other].includes(out))
+            )
+              continue;
+          }
           select = pins.find((p) => group(uno, p) === cs && outputs[p] === 0);
           if (!select || shorted(select)) continue;
         }
-        candidates.push({ id: q.id, type: q.type, channels: state.channels, select });
+        candidates.push({
+          id: q.id,
+          type: q.type,
+          channels: state.channels,
+          differential: state.differential,
+          select,
+        });
       }
       if (candidates.length > 1) throw Error(kind.toUpperCase() + ' conflict. Select one device per input.');
       return candidates[0] ?? null;

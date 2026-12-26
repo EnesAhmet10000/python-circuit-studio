@@ -61,7 +61,13 @@
       new Set(spi).size === 4 &&
       spi.every((n, i) => (i === 1 ? pins[n] && !b.adcOnly.includes(pins[n]) : usable(n)))
     ) {
-      plan('spi', { '3V3': rail, GPIO18: pins[spi[0]], GPIO19: pins[spi[1]], GPIO5: pins[spi[3]] });
+      plan('spi', {
+        '3V3': rail,
+        GPIO18: pins[spi[0]],
+        GPIO19: pins[spi[1]],
+        GPIO23: pins[spi[2]],
+        GPIO5: pins[spi[3]],
+      });
     }
     if (second !== undefined) {
       const mega = b.type.startsWith('mega') || ['due', 'giga_r1'].includes(b.type);
@@ -109,6 +115,44 @@
     return doc;
   }
   window.CFSensorLab = { experiments, kindFor, supports, targets };
+  // The extra leading zeros align the conversion result to the low bits.
+  function adcProgram({ count, bits }, differential = false) {
+    const single = count === 1,
+      dual = count === 2;
+    const command = dual
+      ? bits === 10
+        ? '104 | (ch << 4)'
+        : '160 | (ch << 6)'
+      : bits === 10
+        ? '128 | (ch << 4)'
+        : bits === 12
+          ? '(ch & 3) << 6'
+          : '(ch & 1) << 7';
+    const first = dual
+      ? '1'
+      : bits === 10
+        ? '1'
+        : bits === 12
+          ? '6 | (ch >> 2)'
+          : (differential ? '8' : '12') + ' | (ch >> 1)';
+    const select = single
+      ? ''
+      : (dual && bits === 10 ? '' : `  SPI.transfer(${first});\n`) +
+        `  unsigned int hi = SPI.transfer(${command});\n  unsigned int lo = SPI.transfer(0);\n`;
+    return `  digitalWrite(SS, LOW);
+${select}  unsigned int raw = ${single ? 'SPI.transfer16(0)' : '(hi << 8) | lo'};
+  digitalWrite(SS, HIGH);
+  int code = ${single && bits !== 13 ? '(raw >> ' + (13 - bits) + ')' : 'raw'} & ${2 ** bits - 1};
+${bits === 13 ? '  if (code >= 4096) code -= 8192;\n' : ''}  if (raw == 65535) code = -9999;`;
+  }
+  const adcSetup = `#include <SPI.h>
+void setup() {
+  Serial.begin(9600);
+  pinMode(SS, OUTPUT);
+  digitalWrite(SS, HIGH);
+  SPI.begin();
+}
+`;
   function example(name) {
     const parts = [],
       wires = [];
@@ -468,6 +512,86 @@ void loop() {
   delay(500);
 }`,
       }[name];
+    } else if (name === 'spiMixer' || name === 'bridgeMeter') {
+      const mixer = name === 'spiMixer',
+        board = mixer ? 'esp32' : 'uno',
+        type = mixer ? 'mcp3008' : 'mcp3304';
+      const b = CFControllers.profiles[board],
+        adc = CFSmart.specs[type].adc;
+      add(board, 'U1', 0, 126);
+      add(type, 'S1', 430, 20);
+      const power = 'U1.' + b.rail;
+      link(power, 'S1.vcc', red);
+      link(power, 'S1.vref', red);
+      link('U1.GND', 'S1.gnd', black);
+      for (const [i, k] of ['sck', 'miso', 'mosi', 'cs'].entries())
+        link('U1.' + b.pins[CFPorts.defaults(b)[i]], 'S1.' + k, [blue, green, '#9968ed', yellow][i]);
+      for (const [i, value] of (mixer ? [20, 80, 60, 40] : [25, 75]).entries()) {
+        const id = 'P' + (i + 1);
+        add('pot', id, 418 + i * 133, 226, { value });
+        link(power, id + '.a', red);
+        link('U1.GND', id + '.b', black);
+        link(id + '.w', 'S1.ch' + i, [green, yellow, blue, '#9968ed'][i]);
+      }
+      if (mixer) {
+        add('ssd1306', 'M1', 75, 432);
+        link(power, 'M1.vcc', red);
+        link('U1.GND', 'M1.gnd', black);
+        link('U1.GPIO21', 'M1.sda', green);
+        link('U1.GPIO22', 'M1.scl', blue);
+      } else {
+        add('sg90', 'M1', 440, 426);
+        add('supply', 'V1', 694, 425, { volts: 5 });
+        link('V1.pos', 'M1.vcc', red);
+        link('V1.neg', 'M1.gnd', black);
+        link('V1.neg', 'U1.GND2', black);
+        link('U1.D9', 'M1.sig', green);
+      }
+      const base = adcSetup;
+      sketch = mixer
+        ? `#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+Adafruit_SSD1306 display(128,64,&Wire,-1);
+${base.replace('  SPI.begin();', '  SPI.begin();\n  Wire.begin(21,22);\n  display.begin(SSD1306_SWITCHCAPVCC,0x3C);\n  display.setTextColor(WHITE);')}
+void loop() {
+  display.clearDisplay();
+  for (int ch=0; ch<4; ch++) {
+    int i = ch;
+  ${adcProgram(adc).replaceAll('\n', '\n  ')}
+    display.setCursor(0,16*i+3);
+    display.print(i);
+    if (code < 0) {
+      display.print(" No SPI data");
+    } else {
+      display.drawRect(13,16*i,114,13,WHITE);
+      int width = map(code,0,1023,0,110);
+      if (width > 0) display.fillRect(15,16*i+2,width,9,WHITE);
+      Serial.print("CH");
+      Serial.print(i);
+      Serial.print(" = ");
+      Serial.println(code);
+    }
+  }
+  display.display();
+  delay(150);
+}`
+        : `#include <Servo.h>
+Servo arm;
+${base.replace('  SPI.begin();', '  SPI.begin();\n  arm.attach(9);')}
+void loop() {
+  int ch = 0;
+${adcProgram(adc, true)}
+  int delta = code;
+  if (delta == -9999) Serial.println("No SPI data");
+  else {
+    arm.write(map(delta,-4096,4095,0,180));
+    Serial.print("CH0 - CH1 = ");
+    Serial.println(delta);
+  }
+  delay(150);
+}`;
+      for (const w of wires) w.auto = true;
     } else if (['imuLevel', 'tiltGuard', 'imuCompass', 'balanceArm'].includes(name)) {
       const level = name === 'imuLevel',
         guard = name === 'tiltGuard',
@@ -1040,6 +1164,16 @@ void loop() {
         link('U1.GPIO18', 'S1.sck', blue);
         link('U1.GPIO19', 'S1.miso', green);
         link('U1.GPIO5', 'S1.cs', yellow);
+        const adc = spec.adc;
+        if (adc) {
+          if (adc.mosi) link('U1.GPIO23', 'S1.mosi', '#9968ed');
+          if (adc.reference === 'vref') link('U1.3V3', 'S1.vref', red);
+          add('pot', 'P1', CFControllers.models[board][0] + 171, 250, { value: 50 });
+          link('U1.3V3', 'P1.a', red);
+          link('U1.GND', 'P1.b', black);
+          link('P1.w', 'S1.' + adc.inputs[0], green);
+          for (const k of adc.inputs.slice(1)) link('U1.GND', 'S1.' + k, black);
+        }
       } else {
         link('U1.D19', 'S1.tx', blue);
         if (spec.clock) link('U1.D18', 'S1.rx', green);
@@ -1168,15 +1302,30 @@ void loop() {
   }
   delay(500);`,
       }[type];
-      sketch =
-        (spi ? '#include <SPI.h>\n' : '') +
-        'void setup() {\n  Serial.begin(9600);\n' +
-        (spi
-          ? '  pinMode(SS, OUTPUT);\n  digitalWrite(SS, HIGH);\n  SPI.begin();'
-          : '  Serial1.begin(' + spec.baud + ');') +
-        '\n}\nvoid loop() {\n' +
-        body +
-        '\n}';
+      sketch = spec.adc
+        ? adcSetup +
+          `void loop() {
+  for (int ch=0; ch<${spec.adc.count}; ch++) {
+  ${adcProgram(spec.adc).replaceAll('\n', '\n  ')}
+    if (code == -9999) {
+      Serial.println("No SPI data");
+      delay(500);
+      return;
+    }
+    ${spec.adc.count === 1 ? 'Serial.print("diff");' : 'Serial.print("ch");\n    Serial.print(ch);'}
+    Serial.print(" = ");
+    Serial.println(code);
+  }
+  delay(500);
+}`
+        : (spi ? '#include <SPI.h>\n' : '') +
+          'void setup() {\n  Serial.begin(9600);\n' +
+          (spi
+            ? '  pinMode(SS, OUTPUT);\n  digitalWrite(SS, HIGH);\n  SPI.begin();'
+            : '  Serial1.begin(' + spec.baud + ');') +
+          '\n}\nvoid loop() {\n' +
+          body +
+          '\n}';
       for (const w of wires) w.auto = true;
     } else if (name.startsWith('read_') && CFSmart.specs[name.slice(5)]) {
       const type = name.slice(5),

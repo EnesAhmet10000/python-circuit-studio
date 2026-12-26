@@ -1,0 +1,107 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "esp32",
+      "x": 0,
+      "y": 56,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "mcp3001",
+      "x": 396,
+      "y": 10,
+      "props": {
+        "zeroMv": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "P1",
+      "type": "pot",
+      "x": 469,
+      "y": 250,
+      "props": {
+        "ohms": 10000,
+        "value": 50,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.3V3",
+      "to": "S1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO18",
+      "to": "S1.sck",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO19",
+      "to": "S1.miso",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO5",
+      "to": "S1.cs",
+      "color": "#f1ac16",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.3V3",
+      "to": "S1.vref",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.3V3",
+      "to": "P1.a",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "P1.b",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "P1.w",
+      "to": "S1.inp",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S1.inn",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "#include <SPI.h>\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(SS, OUTPUT);\n  digitalWrite(SS, HIGH);\n  SPI.begin();\n}\nvoid loop() {\n  for (int ch=0; ch<1; ch++) {\n    digitalWrite(SS, LOW);\n    unsigned int raw = SPI.transfer16(0);\n    digitalWrite(SS, HIGH);\n    int code = (raw >> 3) & 1023;\n    if (raw == 65535) code = -9999;\n    if (code == -9999) {\n      Serial.println(\"No SPI data\");\n      delay(500);\n      return;\n    }\n    Serial.print(\"diff\");\n    Serial.print(\" = \");\n    Serial.println(code);\n  }\n  delay(500);\n}"
+}

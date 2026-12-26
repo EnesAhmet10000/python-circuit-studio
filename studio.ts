@@ -245,6 +245,8 @@ const dict = {
   climateLCD: 'مقياس الحرارة والرطوبة|DHT22 climate monitor|DHT22 iklim ekranı',
   megaLCD: 'عداد وقت التشغيل|Mega uptime counter|Mega çalışma süresi',
   progressOLED: 'شريط تقدّم OLED|OLED progress bar|OLED ilerleme çubuğu',
+  spiMixer: 'مستويات أربع قنوات|Four-channel SPI mixer|Dört kanallı SPI mikser',
+  bridgeMeter: 'ذراع فرق الجهد|Differential servo gauge|Diferansiyel servo göstergesi',
   imuLevel: 'ميزان ميل رقمي|Digital spirit level|Dijital su terazisi',
   tiltGuard: 'تنبيه الميل|Tilt warning|Eğim uyarısı',
   imuCompass: 'بوصلة مغناطيسية|Magnetic compass|Manyetik pusula',
@@ -1944,9 +1946,8 @@ function traceTitle(k) {
 }
 function tracePanel(q, spec) {
   const selected = spec.grid ? zoneOf(q) : (sim.traceChoices.get(q.id) ?? (spec.meter?.lanes ? 1 : 0));
-  const inputs = spec.meter
-    ? project.parts.filter((p) => ['pot', 'rheostat', 'slider'].includes(p.type))
-    : [];
+  const inputs =
+    spec.adc || spec.meter ? project.parts.filter((p) => ['pot', 'rheostat', 'slider'].includes(p.type)) : [];
   return (
     '<div class="sensorTrend"><div><select id="traceSelect" aria-label="' +
     local('قناة القياس|Measurement channel|Ölçüm kanalı') +
@@ -2213,10 +2214,32 @@ function inspect() {
         'Serial1';
       html +=
         '<div class="sub">' +
-        t(uart ? 'uartHint' : 'spiHint') +
+        (smart.adc
+          ? local(
+              'حرّك المقاومة وقارن جهد الدخل بالقراءة الرقمية. اخفض CS أثناء النقل.|Move a slider to compare input voltage with the digital code. Hold CS low during a transfer.|Giriş gerilimini dijital kodla karşılaştırmak için sürgüyü kaydır. Aktarım boyunca CS düşük olsun.',
+            )
+          : t(uart ? 'uartHint' : 'spiHint')) +
         '</div><div class="sensor-read" dir="ltr">' +
-        (uart ? portName + '.begin(' + smart.baud + ');' : 'SPI.begin();<br>SPI.transfer16(0);') +
+        (uart
+          ? portName + '.begin(' + smart.baud + ');'
+          : smart.adc
+            ? 'SPI · ' + smart.adc.bits + ' bit · ' + (smart.adc.mosi ? 'MOSI / ' : '') + 'MISO · SCK · CS'
+            : 'SPI.begin();<br>SPI.transfer16(0);') +
         '</div>';
+      if (smart.adc)
+        html +=
+          '<div id="adcLevels" dir="ltr"><output></output>' +
+          smart.channels
+            .map(
+              (k) =>
+                '<div><b>' +
+                k.toUpperCase() +
+                '</b><span></span><meter min="0" max="' +
+                (smart.adc.scale - 1) +
+                '"></meter><output></output></div>',
+            )
+            .join('') +
+          '</div><code dir="ltr" id="adcTx"></code>';
       html += '<div id="lastPacket" hidden>' + t('packetLabel') + '<code dir="ltr"></code></div>';
     } else if (smart?.triggerUs) {
       html +=
@@ -2551,6 +2574,27 @@ function readout() {
     r.textContent = state.powered
       ? 'AO ' + state.analog.toFixed(2) + ' V · DO ' + (state.tripped ? 'LOW' : 'HIGH')
       : local('بلا تغذية|No power|Güç yok');
+  if ($('adcLevels')) {
+    const box = $('adcLevels');
+    box.firstElementChild.textContent = state?.referenceMv
+      ? 'VREF · ' + (state.referenceMv / 1000).toFixed(3) + ' V'
+      : '—';
+    for (const [i, row] of Array.from(box.querySelectorAll('div')).entries()) {
+      const code = state?.channels?.[i];
+      const mv = state?.rawMv
+        ? CFSmart.specs[q.type].adc.count === 1
+          ? state.rawMv[0] - state.rawMv[1]
+          : state.rawMv[i]
+        : null;
+      row.querySelector('span').textContent = mv == null ? '—' : (mv / 1000).toFixed(3) + ' V';
+      row.querySelector('meter').value = Math.abs(code ?? 0);
+      row.querySelector('output').textContent = code ?? '—';
+    }
+    $('adcTx').textContent =
+      state?.transmitted && CFSmart.specs[q.type].adc.mosi
+        ? 'MOSI  ' + state.transmitted.map((x) => x.toString(16).padStart(2, '0').toUpperCase()).join(' ')
+        : '';
+  }
   const packet = $('lastPacket');
   if (packet) {
     packet.hidden = !state?.received?.length;
@@ -3161,7 +3205,14 @@ function instructions() {
         sensor?.kind === 'uart'
           ? ' UART TX to RX, ' + sensor.baud + ' baud'
           : sensor?.kind === 'spi'
-            ? ' SPI read-only, active-low cs, MISO and SCK'
+            ? sensor.adc
+              ? ' SPI ADC, active-low cs, SCK, MISO' +
+                (sensor.adc.mosi ? ', MOSI' : '') +
+                ', inputs ' +
+                sensor.adc.inputs.join(',') +
+                ', reference ' +
+                sensor.adc.reference
+              : ' SPI read-only, active-low cs, MISO and SCK'
             : sensor
               ? ' sensorRead(' +
                 sensor.signal +
@@ -3194,7 +3245,7 @@ function instructions() {
       );
     })
     .join('\n');
-  return `I use Python Circuit 0.19.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Adafruit_NeoPixel (RGB, GRB, begin, show, clear, fill, Color, setPixelColor, getPixelColor, numPixels, setBrightness, getBrightness), Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
+  return `I use Python Circuit 0.20.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Adafruit_NeoPixel (RGB, GRB, begin, show, clear, fill, Color, setPixelColor, getPixelColor, numPixels, setBrightness, getBrightness), Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
 Start with:
 from python_circuit import Circuit
 c = Circuit()
@@ -3366,6 +3417,7 @@ function showLibrary(prompts = false) {
         spi: [
           ['SCK', map.GPIO18],
           ['MISO', map.GPIO19],
+          ['MOSI', map.GPIO23],
           ['CS', map.GPIO5],
         ],
         echo: [
@@ -3471,6 +3523,8 @@ function showLibrary(prompts = false) {
           'megaLCD',
           'progressOLED',
           'scanI2C',
+          'spiMixer',
+          'bridgeMeter',
           'imuLevel',
           'tiltGuard',
           'imuCompass',

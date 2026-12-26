@@ -1,4 +1,4 @@
-# Python Circuit 0.19.0 · Python pin reference
+# Python Circuit 0.20.0 · Python pin reference
 
 Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=30)`. All parts also accept x, y and rotation. Pin names are case sensitive. Default coordinates and parameter ranges are available through `Circuit.catalog()`.
 
@@ -593,6 +593,17 @@ Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=3
 | `c.sds011()` | vcc, gnd, tx | pm25=15, pm10=22 |
 | `c.max6675()` | vcc, gnd, sck, miso, cs | probeC=125 |
 | `c.max31855()` | vcc, gnd, sck, miso, cs | probeC=125, junctionC=25 |
+| `c.mcp3001()` | vcc, gnd, sck, miso, cs, vref, inp, inn | zeroMv=0 |
+| `c.mcp3002()` | vcc, gnd, sck, miso, mosi, cs, ch0, ch1 | zeroMv=0 |
+| `c.mcp3004()` | vcc, gnd, sck, miso, mosi, cs, vref, ch0, ch1, ch2, ch3 | zeroMv=0 |
+| `c.mcp3008()` | vcc, gnd, sck, miso, mosi, cs, vref, ch0, ch1, ch2, ch3, ch4, ch5, ch6, ch7 | zeroMv=0 |
+| `c.mcp3201()` | vcc, gnd, sck, miso, cs, vref, inp, inn | zeroMv=0 |
+| `c.mcp3202()` | vcc, gnd, sck, miso, mosi, cs, ch0, ch1 | zeroMv=0 |
+| `c.mcp3204()` | vcc, gnd, sck, miso, mosi, cs, vref, ch0, ch1, ch2, ch3 | zeroMv=0 |
+| `c.mcp3208()` | vcc, gnd, sck, miso, mosi, cs, vref, ch0, ch1, ch2, ch3, ch4, ch5, ch6, ch7 | zeroMv=0 |
+| `c.mcp3301()` | vcc, gnd, sck, miso, cs, vref, inp, inn | zeroMv=0 |
+| `c.mcp3302()` | vcc, gnd, sck, miso, mosi, cs, vref, ch0, ch1, ch2, ch3 | zeroMv=0 |
+| `c.mcp3304()` | vcc, gnd, sck, miso, mosi, cs, vref, ch0, ch1, ch2, ch3, ch4, ch5, ch6, ch7 | zeroMv=0 |
 | `c.hc_sr04()` | vcc, trig, echo, gnd | rangeMm=450 |
 | `c.jsn_sr04t()` | vcc, trig, echo, gnd | rangeMm=450 |
 | `c.us100()` | vcc, trig, echo, gnd | rangeMm=450 |

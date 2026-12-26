@@ -60,10 +60,20 @@
     rgb = 'redLevel greenLevel blueLevel';
   function add(type, name, keys, kind = 'i2c', limits = {}) {
     const channels = keys.split(' ');
-    const device = CFPorts.devices[type];
+    const device = CFPorts.devices[type],
+      adc = device?.adc;
     const connectors =
       kind === 'spi'
-        ? ['vcc', 'gnd', 'sck', 'miso', 'cs']
+        ? [
+            'vcc',
+            'gnd',
+            'sck',
+            'miso',
+            ...(adc?.mosi ? ['mosi'] : []),
+            'cs',
+            ...(adc?.reference === 'vref' ? ['vref'] : []),
+            ...(adc?.inputs ?? []),
+          ]
         : kind === 'uart'
           ? device.request
             ? ['vcc', 'gnd', 'tx', 'rx']
@@ -73,12 +83,18 @@
             : kind === 'echo'
               ? ['vcc', 'trig', 'echo', 'gnd']
               : ['vcc', 'data', 'gnd'];
-    const w = device ? 140 : kind === 'echo' || kind === 'ping' ? 150 : 106,
+    const w = adc
+        ? connectors.length * 24 + 10
+        : device
+          ? 140
+          : kind === 'echo' || kind === 'ping'
+            ? 150
+            : 106,
       h = 106;
     const pins = Object.fromEntries(
       connectors.map((k, i) => [k, [w / 2 + (i - (connectors.length - 1) / 2) * 21, h - 4]]),
     );
-    const defaults = Object.fromEntries(channels.map((key) => [key, fields[key][4]]));
+    const defaults = adc ? { zeroMv: 0 } : Object.fromEntries(channels.map((key) => [key, fields[key][4]]));
     if (type === 'vl6180x') defaults.rangeMm = 100;
     if (kind === 'i2c') {
       if (!Object.hasOwn(CFBus.addresses, type)) throw Error('Missing device address for ' + type);
@@ -92,6 +108,7 @@
       ...(kind === 'echo' || kind === 'ping'
         ? { triggerUs: type === 'ping' ? 2 : type === 'jsn_sr04t' ? 12 : 10 }
         : {}),
+      ...(adc ? { adc } : {}),
       ...(device?.baud ? { baud: device.baud } : {}),
       signal:
         kind === 'spi'
@@ -431,6 +448,40 @@
       );
     }
   // Stamp the sensing path even if the digital side has no power.
+  function adcReader(adc, p, branch, voltsAt, report) {
+    for (const key of adc.inputs) branch(key, 'gnd', 1e9);
+    if (adc.reference === 'vref') branch('vref', 'gnd', 1e7);
+    if (adc.mosi) branch('mosi', 'gnd', 1e7);
+    return () => {
+      const ground = voltsAt('gnd'),
+        supply = voltsAt('vcc') - ground;
+      const referenceMv = 1000 * (voltsAt(adc.reference) - ground);
+      if (referenceMv < 1 || referenceMv > supply * 1000 + 1) {
+        report('Check the ADC reference voltage.');
+        return { channels: [], referenceMv };
+      }
+      const rawMv = adc.inputs.map((key) => {
+        const v = voltsAt(key) - ground;
+        if (v < -0.001 || v > supply + 0.001) report('ADC input outside supply rails.');
+        return Math.min(supply, Math.max(0, v)) * 1000;
+      });
+      const code = (mv) =>
+        Math.min(
+          adc.scale - 1,
+          Math.max(
+            adc.bits === 13 ? -adc.scale : 0,
+            Math.round(((mv - (p.zeroMv ?? 0)) * adc.scale) / referenceMv),
+          ),
+        );
+      const differential = rawMv.map((mv, i) => code(mv - rawMv[i ^ 1]));
+      return {
+        rawMv,
+        referenceMv,
+        differential,
+        channels: adc.count === 1 ? [differential[0]] : rawMv.map(code),
+      };
+    };
+  }
   function meterReader(m, p, branch, voltsAt, amps, report) {
     if (m.bits) {
       for (const pin of m.inputs) branch(pin, 'gnd', 1e9);
@@ -476,7 +527,7 @@
   for (const [k, [text]] of Object.entries(fields))
     if (!['pressure', 'humidity'].includes(k)) titles[k] = text;
   const range = (type, key) =>
-    specs[type]?.meter
+    specs[type]?.meter || specs[type]?.adc
       ? Object.hasOwn(models[type][3], key) && fields[key]
         ? fields[key].slice(1, 4)
         : null
@@ -496,7 +547,27 @@
         '" cy="10" r="5" fill="#d7b783"/><circle cx="' +
         x +
         '" cy="10" r="3" fill="#1a2937"/>';
-    if (specs[q.type].meter) {
+    if (specs[q.type].adc) {
+      const adc = specs[q.type].adc;
+      body +=
+        '<rect x="24" y="15" width="58" height="39" rx="3" fill="#131b30" stroke="#acbed2" stroke-width="4" stroke-dasharray="5 3"/><circle cx="30" cy="21" r="2" fill="#d1edff"/><text x="53" y="33" font-size="10" text-anchor="middle" fill="#fff">' +
+        adc.bits +
+        ' bit</text><text x="53" y="45" font-size="8" text-anchor="middle" fill="#68f6c3">SPI</text>';
+      for (const [i, key] of adc.inputs.entries()) {
+        const x = pins[key][0] - 5;
+        const level = Math.round((32 * (state.rawMv?.[i] ?? 0)) / (state.referenceMv || 1));
+        body +=
+          '<rect x="' +
+          x +
+          '" y="20" width="10" height="34" rx="2" fill="#112546"/><rect x="' +
+          x +
+          '" y="' +
+          (53 - Math.min(32, level)) +
+          '" width="10" height="' +
+          Math.min(32, level) +
+          '" rx="1" fill="#65f5d1"/>';
+      }
+    } else if (specs[q.type].meter) {
       const adc = specs[q.type].meter.bits;
       const accent = adc ? '#7bd4ff' : '#68f6c3';
       body =
@@ -670,7 +741,7 @@
         '</text>';
     return body;
   }
-  window.CFSmart = { meterReader, specs, fields, models, titles, range, art };
+  window.CFSmart = { adcReader, meterReader, specs, fields, models, titles, range, art };
 })();
 
 // Educational conditioned sensors. The AO transfer curves are defined here,

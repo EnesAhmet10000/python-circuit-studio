@@ -21,6 +21,60 @@
     max6675: { name: 'MAX6675', keys: 'probeC', limits: { probeC: [0, 1023.75, 0.25] } },
     max31855: { name: 'MAX31855K', keys: 'probeC junctionC', limits: { probeC: [-200, 1350, 0.25] } },
   };
+  // MCP3xxx: the suffix is the number of differential pairs for the 13-bit family.
+  for (const bits of [10, 12, 13]) {
+    for (const count of bits === 13 ? [1, 4, 8] : [1, 2, 4, 8]) {
+      const type =
+        'mcp3' + (bits === 10 ? 0 : bits - 10) + '0' + (bits === 13 && count > 1 ? count / 2 : count);
+      const inputs = count === 1 ? ['inp', 'inn'] : Array.from({ length: count }, (_, i) => 'ch' + i);
+      devices[type] = {
+        name: type.toUpperCase(),
+        keys: count === 1 ? 'diff' : inputs.join(' '),
+        adc: {
+          bits,
+          count,
+          inputs,
+          scale: 2 ** Math.min(12, bits),
+          reference: count === 2 ? 'vcc' : 'vref',
+          mosi: count > 1,
+        },
+      };
+    }
+  }
+  // One exchange per falling CS. Start and configuration bits can cross byte boundaries.
+  function conversion(adc, { channels, differential }) {
+    const { count, bits } = adc;
+    let started = count === 1,
+      command = 0,
+      remaining = count === 1 ? 3 : count === 2 ? 4 : 6,
+      offset = 0,
+      word = channels[0],
+      mirror = true;
+    return (sent) => {
+      let result = 0;
+      for (let bit = 7; bit >= 0; bit--) {
+        const din = (sent >> bit) & 1;
+        result <<= 1;
+        if (!started) {
+          started = !!din;
+          continue;
+        }
+        if (remaining) {
+          if (count !== 1 && remaining > (count === 2 ? 1 : 2)) command = command * 2 + din;
+          if (--remaining === 0 && count !== 1) {
+            const single = command & (count === 2 ? 4 : 8);
+            const index = (count === 2 ? command >> 1 : command) & (count - 1);
+            if (count === 2) mirror = !!(command & 1);
+            word = (single ? channels : differential)[index];
+          }
+          continue;
+        }
+        const shift = Math.abs(bits - 1 - offset++);
+        if (shift < bits && (offset <= bits || mirror)) result |= (word >> shift) & 1;
+      }
+      return result;
+    };
+  }
   const uart = { begin: [1, 4], end: [0], available: [0], peek: [0], read: [0], write: [1], flush: [0] };
   const methods = {
     SoftwareSerial: uart,
@@ -136,7 +190,9 @@
   }
   function runtime(board, fail) {
     const ports = new Map();
-    const activity = new Map();
+    const activity = new Map(),
+      commands = new Map();
+    const sent = () => Object.fromEntries([...commands].map(([k, v]) => [k, v.slice()]));
     function snapshot() {
       return Object.fromEntries([...activity].map(([id, bytes]) => [id, bytes.slice()]));
     }
@@ -181,6 +237,7 @@
     function resetSPI() {
       spi.bytes = [];
       spi.target = null;
+      spi.exchange = null;
     }
     function edge(name) {
       if (spi.target?.select === name) resetSPI();
@@ -212,16 +269,21 @@
         }
         if (!spi.target || spi.target.id !== selected.id) {
           spi.target = selected;
-          spi.bytes = packet(selected.type, selected.channels);
+          const adc = devices[selected.type]?.adc;
+          spi.exchange = adc ? conversion(adc, selected) : null;
+          spi.bytes = adc ? [] : packet(selected.type, selected.channels);
+          if (adc) commands.set(selected.id, []);
           activity.set(selected.id, []);
         }
-        const shift = () => {
-          const result = spi.bytes.shift() ?? 255;
+        const shift = (data) => {
+          const tx = commands.get(selected.id);
+          if (tx && tx.length < 32) tx.push(data);
+          const result = spi.exchange ? spi.exchange(data) : (spi.bytes.shift() ?? 255);
           const seen = activity.get(selected.id);
           if (seen.length < 32) seen.push(result);
           return result;
         };
-        return method === 'transfer' ? shift() : shift() * 256 + shift();
+        return method === 'transfer' ? shift(a) : shift(a >> 8) * 256 + shift(a & 255);
       }
       const port = ports.get(name);
       if (method === 'begin') {
@@ -284,7 +346,7 @@
       if (!ready) return -1;
       return method === 'peek' ? port.bytes[0].value : port.bytes.shift().value;
     }
-    return { create, call, edge, snapshot, has: (key) => key === 'SPI' || ports.has(key) };
+    return { create, call, edge, snapshot, sent, has: (key) => key === 'SPI' || ports.has(key) };
   }
   window.CFPorts = { methods, devices, packet, runtime, monitor, defaults };
 })();

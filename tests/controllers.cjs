@@ -75,6 +75,26 @@ function electricalExpected(type) {
   }[type];
 }
 for (const [type, spec] of Object.entries(CFSmart.specs)) {
+  if (spec.adc) {
+    test(type + ' tracks input and checks each SPI line', () => {
+      const { net, step } = demo('read_' + type);
+      const expected = (f) =>
+        spec.channels.map(
+          (k, i) => k + ' = ' + (i ? 0 : Math.min(spec.adc.scale - 1, Math.round(f * spec.adc.scale))),
+        );
+      assert.deepEqual(step(0).serial, expected(0.5));
+      net.parts[2].props.value = 25;
+      assert.deepEqual(step(500).serial, expected(0.25));
+      net.parts[2].props.value = 100;
+      assert.deepEqual(step(1000).serial, expected(1));
+      for (const key of ['vcc', 'gnd', 'sck', 'miso', 'cs', ...(spec.adc.mosi ? ['mosi'] : [])]) {
+        const cut = demo('read_' + type);
+        cut.net.wires = cut.net.wires.filter((w) => w.to !== 'S1.' + key);
+        assert.deepEqual(cut.step(0).serial, ['No SPI data'], key);
+      }
+    });
+    continue;
+  }
   if (spec.meter) {
     test(type + ' senses wired inputs, signed readings, calibration and open connections', () => {
       const { net, step } = demo('read_' + type);
@@ -263,7 +283,7 @@ test('all selectable non-I2C sensor templates run against the target board pins'
         const start = kind === 'uart' ? (spec.clock ? 200 : 50) : 0;
         assert.deepEqual(
           measure(start),
-          spec.channels.map((k) => k + ' = ' + q.props[k]),
+          spec.channels.map((k, i) => k + ' = ' + (spec.adc ? (i ? 0 : spec.adc.scale / 2) : q.props[k])),
           tag,
         );
       } else {
@@ -289,9 +309,9 @@ test('all selectable non-I2C sensor templates run against the target board pins'
       groups[kind] = (groups[kind] || 0) + 1;
     }
   }
-  assert.equal(pairs, 34697);
+  assert.equal(pairs, 40010);
   assert.equal(groups.uart, 3210);
-  assert.equal(groups.spi, 966);
+  assert.equal(groups.spi, 6279);
 });
 test('changing the trip point leaves AO unchanged and cutting power releases both outputs', () => {
   const net = CFGeometry.expanded(CFGeometry.normal(CFExample('read_mq2')));

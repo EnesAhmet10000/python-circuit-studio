@@ -122,6 +122,22 @@ Use `Serial1.begin(9600)` on a Mega with sensor TX wired to D19. For requests, c
 
 ![Reading an MH-Z19B packet](uart.png)
 
+### SPI converters
+
+Open `spiMixer` for an ESP32 with a four-bar OLED or `bridgeMeter` for an Uno and a servo. The eleven `read_mcp…` examples also work with any of the 483 profiles that expose SPI. Start the simulation and open **Sensor controls**. The chart follows your selected channel. The hexadecimal packet is the most recent conversion on the bus, which can be a different channel.
+
+| Microchip reference | Simulated inputs | Example command bytes in hex for input 0 |
+| --- | --- | --- |
+| [MCP3001](https://ww1.microchip.com/downloads/jp/DeviceDoc/21293C.pdf), [MCP3201](https://www.microchip.com/en-us/product/MCP3201), [MCP3301](https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/21700E.pdf) | INP minus INN, no MOSI | Clock 16 bits and shift right by 3, 1 or 0 bits respectively. Mask to 10, 12 or 13 bits. |
+| [MCP3002](https://ww1.microchip.com/downloads/en/devicedoc/21294e.pdf), [MCP3202](https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/21034F.pdf) | CH0, CH1 or their difference, VCC reference | `68 00` or `01 A0 00` |
+| [MCP3004 and MCP3008](https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP3004-MCP3008-Data-Sheet-DS20001295.pdf) | Four or eight inputs, 10 bits | `01 80 00` |
+| [MCP3204 and MCP3208](https://ww1.microchip.com/downloads/en/DeviceDoc/21298E.pdf) | Four or eight inputs, 12 bits | `06 00 00` |
+| [MCP3302 and MCP3304](https://ww1.microchip.com/downloads/en/DeviceDoc/21697f.pdf) | Four or eight inputs, signed 13 bits | `0C 00 00` for CH0 or `08 00 00` for CH0 minus CH1 |
+
+Connect VREF to a positive reference at or below the supply when that pin is present. The ESP32 templates use GPIO18 for SCK, GPIO19 for MISO, GPIO23 for MOSI where present and GPIO5 for CS. Set CS low, send the bytes in order and release CS high. The simulation latches the reading on the first transfer. Missing lines or an invalid reference result in all ones. Two selected devices that drive the same bus raise a conflict.
+
+The model rounds to the nearest code after subtracting `zeroMv`. Negative differences clip to zero on unsigned models. For signed samples, subtract 8192 from codes of 4096 or more. The model merges analog and digital grounds, uses weak pull-downs for unused analog inputs and represents high-impedance leading bits as zeros. Sampling delay, noise, source impedance limits, differential common-mode restrictions and clock rate limits are outside this model. Use the vendor data sheet for hardware design.
+
 ### Read-only SPI
 
 Use `SPI.begin()` or `SPI.begin(sck, miso, mosi, ss)`. The ESP32 demos use GPIO18 for SCK, GPIO19 for MISO and GPIO5 for CS. These read-only models have no MOSI input. Select the device by driving CS LOW, use `SPI.transfer(0)` or `SPI.transfer16(0)`, then drive CS HIGH. Each selection latches one measurement. Unselected inputs return all ones. Multiple active devices on one input cause a conflict.
@@ -724,8 +740,8 @@ In the library, select the signal category to see its board selector. **Sensors*
 | Trigger and echo | 3 | 535 | 1,605 |
 | One-pin sonar | 2 | 536 | 1,072 |
 | UART | 6 | 535 | 3,210 |
-| SPI | 2 | 483 | 966 |
-| Total | 226 | | 114,315 |
+| SPI | 13 | 483 | 6,279 |
+| Total | 237 | | 119,628 |
 
 ESP-01 has no ADC in this profile. SPI targets require a complete set of four distinct default pins. Read-only probes leave MOSI unconnected. UART experiments use Serial1 on supported hardware profiles, explicitly assigned ESP UART pins, or the simulated SoftwareSerial interface. RX on the board connects to TX on the module. Streaming sensors may leave board TX unused.
 

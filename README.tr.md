@@ -2,7 +2,11 @@
 
 İlk açılışta arayüz İngilizcedir. Üst çubuktaki **EN** düğmesine basıp Türkçe seçin. Dil tercihi bu tarayıcıda saklanır.
 
-Kütüphanede 910 bileşen, 536 kart profili ve 817 düzenlenebilir örnek var. **OLED hava istasyonu** örneğinde BME280 sıcaklığını değiştirin. OLED ekranı yarım saniyede bir güncellenir. **I²C cihaz tarayıcı** örneğinde bağlı cihazların adreslerini seri monitörde görebilirsiniz.
+Kütüphanede 921 bileşen, 536 kart profili ve 830 düzenlenebilir örnek var. **OLED hava istasyonu** örneğinde BME280 sıcaklığını değiştirin. OLED ekranı yarım saniyede bir güncellenir. **I²C cihaz tarayıcı** örneğinde bağlı cihazların adreslerini seri monitörde görebilirsiniz.
+
+### Dört kanalı deneyin
+
+Kütüphanede **Dört kanallı SPI mikser** örneğini açın. Simülasyonu başlatıp sensör denetimlerinden P1 değerini %20’den %75’e çıkarın. CH0 değeri 205’ten 768’e yükselir ve OLED ekranındaki ilk çubuk uzar. CH1 değeri 819’da kalır. **Diferansiyel servo göstergesi** örneğinde iki sürgüyü de %75’e getirince kol 90° konumuna döner.
 
 ### Dijital su terazisini deneyin
 
@@ -48,7 +52,7 @@ Dokuz örnek basitleştirilmiş bir eğitim modeli kullanır. Gerçek veri hatt�
 
 Devre kütüphanesinden **AO + DO modülleri** ve **XIAO ESP32-C6** kartını seçin. MQ-2 örneğini açın ve simülasyonu başlatın. Sensör yanıtını %85, eşiği %55 yapın. AO yaklaşık 2,8 V olur ve DO, LOW durumuna geçer. Eşiği %90 yapınca DO tekrar HIGH olur. Bu yüzdelik değer yalnızca simülasyon içindir ve gaz yoğunluğu ölçmez.
 
-226 sensör örneği için toplam 114.315 kart ve sensör birleşimi desteklenir. Aşağıdaki örneği Python sekmesine yapıştırıp uygulayabilirsiniz.
+237 sensör örneği için toplam 119.628 kart ve sensör birleşimi desteklenir. Aşağıdaki örneği Python sekmesine yapıştırıp uygulayabilirsiniz.
 
 ```python
 from python_circuit import Circuit
@@ -74,7 +78,7 @@ AS7262 örneğinde mor ışık değerini değiştirip seri monitörde altı kana
 
 **Seri LED kontrolü** örneğini çalıştırın. Seri monitöre 1 yazıp Enter tuşuna basarak LED’i açın, 0 göndererek kapatın. **Seri servo kontrolü** örneğinde 0 ile 180 arasında bir açı gönderin. **Seri mesaj panosu** örneğinde metni LCD üzerinde görebilirsiniz.
 
-Altı UART ve iki SPI sensör modeli eklendi. MH-Z19B örneğinde CO₂ seviyesini değiştirin. Sensör panelindeki son baytları seri monitördeki ölçümle karşılaştırın.
+Kütüphanede altı UART ve on üç SPI modeli bulunur. SPI modellerinin on biri analog-dijital dönüştürücüdür. MH-Z19B örneğinde CO₂ seviyesini değiştirin. Sensör panelindeki son baytları seri monitördeki ölçümle karşılaştırın.
 
 ## İlk deneme
 

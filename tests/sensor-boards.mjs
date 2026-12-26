@@ -7,6 +7,7 @@ try {
   for (const [group, key, board, lang, width, count, expected, fragment] of [
     ['dualLab', 'mq2', 'xiao_esp32c6', 'en', 1440, 452, 'DO = 1', 'analogRead(GPIO0)'],
     ['uartLab', 'mhz19b', 'uno', 'ar', 390, 535, 'carbon = 420', 'SoftwareSerial probe'],
+    ['spiLab', 'mcp3202', 'uno', 'ar', 390, 483, 'ch0 = 2048', 'SPI.transfer(160'],
     ['spiLab', 'max31855', 'portenta_h7', 'tr', 320, 483, 'probeC = 125', 'SPI.begin()'],
     ['analogLab', 'thermocouple', 'uno', 'en', 1340, 452, 'ADC = 189', 'analogRead(A0)'],
     ['inputLab', 'reed', 'esp8266_esp01', 'en', 1280, 536, 'Digital = 0', 'digitalRead(2)'],
@@ -65,13 +66,11 @@ try {
       await page.click('#run');
       await page.goto(url + '?demo=blink_mega');
       await page.waitForSelector('[data-id=L1]');
-      await page
-        .locator('#importer')
-        .setInputFiles({
-          name: 'experiment.py',
-          mimeType: 'text/plain',
-          buffer: Buffer.from('from python_circuit import Circuit\nc = ' + exampleCall + '\nc.show()'),
-        });
+      await page.locator('#importer').setInputFiles({
+        name: 'experiment.py',
+        mimeType: 'text/plain',
+        buffer: Buffer.from('from python_circuit import Circuit\nc = ' + exampleCall + '\nc.show()'),
+      });
       await page.click('#apply');
       await page.waitForSelector('[data-id=S1]', { timeout: 25000 });
       assert.equal(await page.locator('[data-id=L1]').count(), 0);

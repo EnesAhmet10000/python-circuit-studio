@@ -169,7 +169,7 @@ test('simultaneous rising edges sample previous outputs, including inverted feed
 });
 test('all catalog models render, serialize, expose all contacts and solve without fallbacks', () => {
   const types = Object.keys(CFGeometry.models);
-  assert.equal(types.length, 910);
+  assert.equal(types.length, 921);
   assert.deepEqual(new Set(Object.values(CFCatalog.groups).flat()), new Set(types));
   for (const type of types) {
     const doc = CFGeometry.normal({ parts: [make(type)], wires: [] });

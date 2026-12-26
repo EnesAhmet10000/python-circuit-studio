@@ -28,6 +28,10 @@ export const tasks = {
     'اعرض عدد الثواني منذ تشغيل Mega على شاشة 20×4 موصولة بالمنفذين 20 و21.|Connect a 20×4 LCD to Mega pins 20 and 21. Show elapsed seconds since startup.|20×4 LCD ekranı Mega kartının 20 ve 21 numaralı pinlerine bağla. Geçen saniyeleri göster.',
   progressOLED:
     'ارسم شريط تقدّم متحركًا على شاشة 128×32 باستخدام Nano.|Animate a progress bar on a 128×32 OLED with a Nano.|Nano ile 128×32 OLED üzerinde hareketli bir ilerleme çubuğu çiz.',
+  spiMixer:
+    'اقرأ أربع مقاومات متغيّرة عبر MCP3008 باستخدام SPI.transfer على ESP32 وارسم أربعة أشرطة على OLED.|Read four potentiometers with an ESP32 and MCP3008 using SPI.transfer. Plot four independent bars on an OLED.|ESP32 ve MCP3008 ile dört potansiyometreyi SPI.transfer kullanarak oku. OLED üzerinde dört ayrı çubuk göster.',
+  bridgeMeter:
+    'اقرأ فرق الجهد بين CH0 وCH1 عبر MCP3304 على Uno ووجّه سيرفو إلى المنتصف عندما يتساوى الجهدان.|Read a signed CH0 minus CH1 conversion on the MCP3304 with Uno. Center a servo when the two voltages match.|Uno ile MCP3304 üzerinden işaretli CH0 ve CH1 farkını oku. Gerilimler eşit olduğunda servoyu ortala.',
   imuLevel:
     'اقرأ تسارع MPU6886 عبر Wire على ESP32 وارسم خط الأفق وزاويتي الميل على شاشة OLED.|Read MPU6886 acceleration over Wire with an ESP32. Draw the horizon and show pitch and roll on an OLED.|ESP32 ile Wire üzerinden MPU6886 ivme verilerini oku. OLED ekrana ufuk çizgisi ile yunuslama ve yatış açılarını çiz.',
   tiltGuard:

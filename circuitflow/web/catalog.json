@@ -251,6 +251,7 @@
           "3V3": "5V",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -2542,6 +2543,7 @@
           "3V3": "3V3",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -2891,6 +2893,7 @@
           "3V3": "5V",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -3254,6 +3257,7 @@
           "3V3": "5V",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -3617,6 +3621,7 @@
           "3V3": "5V",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -3993,6 +3998,7 @@
           "3V3": "5V",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -4395,6 +4401,7 @@
           "3V3": "3V3",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -4754,6 +4761,7 @@
           "3V3": "3V3",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -5109,6 +5117,7 @@
           "3V3": "5V",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -5472,6 +5481,7 @@
           "3V3": "5V",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -5825,6 +5835,7 @@
           "3V3": "5V",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -6399,6 +6410,7 @@
           "3V3": "5V",
           "GPIO18": "D52",
           "GPIO19": "D50",
+          "GPIO23": "D51",
           "GPIO5": "D53"
         },
         "changes": []
@@ -7633,6 +7645,7 @@
           "3V3": "3V3",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -8008,6 +8021,7 @@
           "3V3": "3V3",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -8380,6 +8394,7 @@
           "3V3": "3V3",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -8747,6 +8762,7 @@
           "3V3": "5V",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -9096,6 +9112,7 @@
           "3V3": "3V3",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -9472,6 +9489,7 @@
           "3V3": "5V",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -9843,6 +9861,7 @@
           "3V3": "5V",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -10202,6 +10221,7 @@
           "3V3": "3V3",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -10562,6 +10582,7 @@
           "3V3": "5V",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -10926,6 +10947,7 @@
           "3V3": "5V",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -11287,6 +11309,7 @@
           "3V3": "5V",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -11667,6 +11690,7 @@
           "3V3": "5V",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -12048,6 +12072,7 @@
           "3V3": "5V",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -12432,6 +12457,7 @@
           "3V3": "3V3",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -12835,6 +12861,7 @@
           "3V3": "3V3",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -13222,6 +13249,7 @@
           "3V3": "3V3",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -13609,6 +13637,7 @@
           "3V3": "3V3",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -13996,6 +14025,7 @@
           "3V3": "3V3",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -14399,6 +14429,7 @@
           "3V3": "3V3",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -14812,6 +14843,7 @@
           "3V3": "3V3",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -15390,6 +15422,7 @@
           "3V3": "5V",
           "GPIO18": "D52",
           "GPIO19": "D50",
+          "GPIO23": "D51",
           "GPIO5": "D53"
         },
         "changes": []
@@ -16145,6 +16178,7 @@
           "3V3": "5V",
           "GPIO18": "D52",
           "GPIO19": "D50",
+          "GPIO23": "D51",
           "GPIO5": "D53"
         },
         "changes": []
@@ -16877,6 +16911,7 @@
           "3V3": "3V3",
           "GPIO18": "D52",
           "GPIO19": "D50",
+          "GPIO23": "D51",
           "GPIO5": "D53"
         },
         "changes": []
@@ -17591,6 +17626,7 @@
           "3V3": "3V3",
           "GPIO18": "D52",
           "GPIO19": "D50",
+          "GPIO23": "D51",
           "GPIO5": "D53"
         },
         "changes": []
@@ -18819,6 +18855,7 @@
           "3V3": "3V3",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -19524,6 +19561,7 @@
           "3V3": "5V",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -19898,6 +19936,7 @@
           "3V3": "3V3",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -20287,6 +20326,7 @@
           "3V3": "3V3",
           "GPIO18": "D9",
           "GPIO19": "D10",
+          "GPIO23": "D8",
           "GPIO5": "D7"
         },
         "changes": []
@@ -20676,6 +20716,7 @@
           "3V3": "3V3",
           "GPIO18": "D9",
           "GPIO19": "D10",
+          "GPIO23": "D8",
           "GPIO5": "D7"
         },
         "changes": []
@@ -21065,6 +21106,7 @@
           "3V3": "3V3",
           "GPIO18": "D9",
           "GPIO19": "D10",
+          "GPIO23": "D8",
           "GPIO5": "D7"
         },
         "changes": []
@@ -21454,6 +21496,7 @@
           "3V3": "3V3",
           "GPIO18": "D9",
           "GPIO19": "D10",
+          "GPIO23": "D8",
           "GPIO5": "D7"
         },
         "changes": []
@@ -21843,6 +21886,7 @@
           "3V3": "3V3",
           "GPIO18": "D9",
           "GPIO19": "D10",
+          "GPIO23": "D8",
           "GPIO5": "D7"
         },
         "changes": []
@@ -22232,6 +22276,7 @@
           "3V3": "3V3",
           "GPIO18": "D9",
           "GPIO19": "D10",
+          "GPIO23": "D8",
           "GPIO5": "D7"
         },
         "changes": []
@@ -22621,6 +22666,7 @@
           "3V3": "3V3",
           "GPIO18": "D9",
           "GPIO19": "D10",
+          "GPIO23": "D8",
           "GPIO5": "D7"
         },
         "changes": []
@@ -23010,6 +23056,7 @@
           "3V3": "3V3",
           "GPIO18": "D9",
           "GPIO19": "D10",
+          "GPIO23": "D8",
           "GPIO5": "D7"
         },
         "changes": []
@@ -23399,6 +23446,7 @@
           "3V3": "3V3",
           "GPIO18": "D9",
           "GPIO19": "D10",
+          "GPIO23": "D8",
           "GPIO5": "D7"
         },
         "changes": []
@@ -23775,6 +23823,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -24116,6 +24165,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -24591,6 +24641,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -25444,6 +25495,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -26070,6 +26122,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -26501,6 +26554,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO4",
           "GPIO19": "GPIO5",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -26868,6 +26922,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO4",
           "GPIO19": "GPIO5",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -27281,6 +27336,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO21",
           "GPIO19": "GPIO20",
+          "GPIO23": "GPIO19",
           "GPIO5": "GPIO18"
         },
         "changes": []
@@ -27696,6 +27752,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO10",
           "GPIO19": "GPIO11",
+          "GPIO23": "GPIO25",
           "GPIO5": "GPIO0"
         },
         "changes": []
@@ -28321,6 +28378,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -30949,6 +31007,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -31342,6 +31401,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -32141,6 +32201,7 @@
           "3V3": "3V3",
           "GPIO18": "D9",
           "GPIO19": "D10",
+          "GPIO23": "D8",
           "GPIO5": "D7"
         },
         "changes": []
@@ -32517,6 +32578,7 @@
           "3V3": "3V3",
           "GPIO18": "D9",
           "GPIO19": "D10",
+          "GPIO23": "D8",
           "GPIO5": "D7"
         },
         "changes": []
@@ -32893,6 +32955,7 @@
           "3V3": "3V3",
           "GPIO18": "D9",
           "GPIO19": "D10",
+          "GPIO23": "D8",
           "GPIO5": "D7"
         },
         "changes": []
@@ -33291,6 +33354,7 @@
           "3V3": "3V3",
           "GPIO18": "D9",
           "GPIO19": "D10",
+          "GPIO23": "D8",
           "GPIO5": "D7"
         },
         "changes": []
@@ -33646,6 +33710,7 @@
           "3V3": "3V3",
           "GPIO18": "D9",
           "GPIO19": "D10",
+          "GPIO23": "D8",
           "GPIO5": "D7"
         },
         "changes": []
@@ -34329,6 +34394,7 @@
           "3V3": "5V",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -35231,6 +35297,7 @@
           "3V3": "5V",
           "GPIO18": "D15",
           "GPIO19": "D14",
+          "GPIO23": "D16",
           "GPIO5": "D17"
         },
         "changes": []
@@ -35639,6 +35706,7 @@
           "3V3": "5V",
           "GPIO18": "D15",
           "GPIO19": "D14",
+          "GPIO23": "D16",
           "GPIO5": "D17"
         },
         "changes": []
@@ -36047,6 +36115,7 @@
           "3V3": "5V",
           "GPIO18": "D15",
           "GPIO19": "D14",
+          "GPIO23": "D16",
           "GPIO5": "D17"
         },
         "changes": []
@@ -36456,6 +36525,7 @@
           "3V3": "5V",
           "GPIO18": "D15",
           "GPIO19": "D14",
+          "GPIO23": "D16",
           "GPIO5": "D17"
         },
         "changes": []
@@ -36865,6 +36935,7 @@
           "3V3": "5V",
           "GPIO18": "D15",
           "GPIO19": "D14",
+          "GPIO23": "D16",
           "GPIO5": "D17"
         },
         "changes": []
@@ -37270,6 +37341,7 @@
           "3V3": "3V3",
           "GPIO18": "D15",
           "GPIO19": "D14",
+          "GPIO23": "D16",
           "GPIO5": "D17"
         },
         "changes": []
@@ -38652,6 +38724,7 @@
           "3V3": "3V3",
           "GPIO18": "D9",
           "GPIO19": "D7",
+          "GPIO23": "D8",
           "GPIO5": "D6"
         },
         "changes": []
@@ -38955,6 +39028,7 @@
           "3V3": "3V3",
           "GPIO18": "D9",
           "GPIO19": "D7",
+          "GPIO23": "D8",
           "GPIO5": "D6"
         },
         "changes": []
@@ -39315,6 +39389,7 @@
           "3V3": "3V3",
           "GPIO18": "D31",
           "GPIO19": "D33",
+          "GPIO23": "D32",
           "GPIO5": "D30"
         },
         "changes": []
@@ -39701,6 +39776,7 @@
           "3V3": "3V3",
           "GPIO18": "A5",
           "GPIO19": "D0",
+          "GPIO23": "A6",
           "GPIO5": "D1"
         },
         "changes": []
@@ -40074,6 +40150,7 @@
           "3V3": "3V3",
           "GPIO18": "D9",
           "GPIO19": "D10",
+          "GPIO23": "D8",
           "GPIO5": "D7"
         },
         "changes": []
@@ -40510,6 +40587,7 @@
           "3V3": "3V3",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -40876,6 +40954,7 @@
           "3V3": "3V3",
           "GPIO18": "D33",
           "GPIO19": "D31",
+          "GPIO23": "D32",
           "GPIO5": "D34"
         },
         "changes": []
@@ -41620,6 +41699,7 @@
           "3V3": "3V3",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -42056,6 +42136,7 @@
           "3V3": "3V3",
           "GPIO18": "D18",
           "GPIO19": "D16",
+          "GPIO23": "D19",
           "GPIO5": "D17"
         },
         "changes": []
@@ -42450,6 +42531,7 @@
           "3V3": "3V3",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -42876,6 +42958,7 @@
           "3V3": "3V3",
           "GPIO18": "D13",
           "GPIO19": "D12",
+          "GPIO23": "D11",
           "GPIO5": "D10"
         },
         "changes": []
@@ -43285,6 +43368,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -43596,6 +43680,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -43909,6 +43994,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -44252,6 +44338,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -44595,6 +44682,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -44906,6 +44994,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -45217,6 +45306,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -45528,6 +45618,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -45839,6 +45930,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -46150,6 +46242,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -46470,6 +46563,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -46820,6 +46914,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -47986,6 +48081,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -48321,6 +48417,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -48632,6 +48729,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -48943,6 +49041,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -49260,6 +49359,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -49584,6 +49684,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -49928,6 +50029,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -50263,6 +50365,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -50596,6 +50699,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -50907,6 +51011,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -51218,6 +51323,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -51505,6 +51611,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -51794,6 +51901,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -52137,6 +52245,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO8",
           "GPIO19": "GPIO9",
+          "GPIO23": "GPIO10",
           "GPIO5": "GPIO20"
         },
         "changes": []
@@ -52515,6 +52624,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO8",
           "GPIO19": "GPIO9",
+          "GPIO23": "GPIO10",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -52909,6 +53019,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO19",
           "GPIO19": "GPIO20",
+          "GPIO23": "GPIO18",
           "GPIO5": "GPIO21"
         },
         "changes": []
@@ -53283,6 +53394,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO7",
           "GPIO19": "GPIO8",
+          "GPIO23": "GPIO9",
           "GPIO5": "GPIO44"
         },
         "changes": []
@@ -53730,6 +53842,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO7",
           "GPIO19": "GPIO8",
+          "GPIO23": "GPIO9",
           "GPIO5": "GPIO44"
         },
         "changes": []
@@ -54129,6 +54242,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO21",
           "GPIO19": "GPIO23",
+          "GPIO23": "GPIO22",
           "GPIO5": "GPIO0"
         },
         "changes": []
@@ -54505,6 +54619,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO42"
         },
         "changes": []
@@ -54881,6 +54996,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO42"
         },
         "changes": []
@@ -55280,6 +55396,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -55723,6 +55840,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO42"
         },
         "changes": []
@@ -56123,6 +56241,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO42"
         },
         "changes": []
@@ -56522,6 +56641,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -56893,6 +57013,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO27"
         },
         "changes": []
@@ -57223,6 +57344,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO10",
           "GPIO19": "GPIO8",
+          "GPIO23": "GPIO7",
           "GPIO5": "GPIO6"
         },
         "changes": []
@@ -57595,6 +57717,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO42"
         },
         "changes": []
@@ -57971,6 +58094,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO42"
         },
         "changes": []
@@ -58416,6 +58540,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -58939,6 +59064,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -59329,6 +59455,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO10",
           "GPIO19": "GPIO11",
+          "GPIO23": "GPIO25",
           "GPIO5": "GPIO0"
         },
         "changes": []
@@ -59674,6 +59801,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO4",
           "GPIO19": "GPIO5",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -60101,6 +60229,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO5",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO18",
           "GPIO5": "GPIO33"
         },
         "changes": []
@@ -60585,6 +60714,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -61074,6 +61204,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -61450,6 +61581,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO2",
           "GPIO19": "GPIO3",
+          "GPIO23": "GPIO4",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -61770,6 +61902,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO1",
           "GPIO19": "GPIO0",
+          "GPIO23": "GPIO4",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -62231,6 +62364,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO7",
           "GPIO19": "GPIO9",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO12"
         },
         "changes": []
@@ -62760,6 +62894,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -63264,6 +63399,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -63752,6 +63888,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -64252,6 +64389,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO40",
           "GPIO19": "GPIO39",
+          "GPIO23": "GPIO38",
           "GPIO5": "GPIO37"
         },
         "changes": []
@@ -64742,6 +64880,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO0"
         },
         "changes": []
@@ -65258,6 +65397,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -65744,6 +65884,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -66177,6 +66318,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -66640,6 +66782,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -67038,6 +67181,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -67384,6 +67528,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO2",
           "GPIO19": "GPIO10",
+          "GPIO23": "GPIO3",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -67796,6 +67941,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -68673,6 +68819,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO15",
           "GPIO19": "GPIO38",
+          "GPIO23": "GPIO16",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -69041,6 +69188,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO4",
           "GPIO19": "GPIO5",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -69499,6 +69647,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO17",
           "GPIO19": "GPIO16",
+          "GPIO23": "GPIO15",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -69919,6 +70068,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO39",
           "GPIO19": "GPIO38",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -70275,6 +70425,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -70627,6 +70778,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -70979,6 +71131,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -71672,6 +71825,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO13",
           "GPIO19": "GPIO11",
+          "GPIO23": "GPIO12",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -72003,6 +72157,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO4",
           "GPIO19": "GPIO5",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -72444,6 +72599,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO48",
           "GPIO19": "GPIO47",
+          "GPIO23": "GPIO38",
           "GPIO5": "GPIO21"
         },
         "changes": []
@@ -72953,6 +73109,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -73429,6 +73586,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO38",
           "GPIO19": "GPIO39",
+          "GPIO23": "GPIO40",
           "GPIO5": "GPIO41"
         },
         "changes": []
@@ -73826,6 +73984,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO10",
           "GPIO19": "GPIO7",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO3"
         },
         "changes": []
@@ -74251,6 +74410,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO21",
           "GPIO19": "GPIO23",
+          "GPIO23": "GPIO22",
           "GPIO5": "GPIO20"
         },
         "changes": []
@@ -74668,6 +74828,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO11",
           "GPIO19": "GPIO25",
+          "GPIO23": "GPIO22",
           "GPIO5": "GPIO3"
         },
         "changes": []
@@ -75133,6 +75294,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -75528,6 +75690,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO8",
           "GPIO19": "GPIO9",
+          "GPIO23": "GPIO10",
           "GPIO5": "GPIO20"
         },
         "changes": []
@@ -75871,6 +76034,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO8",
           "GPIO19": "GPIO9",
+          "GPIO23": "GPIO10",
           "GPIO5": "GPIO20"
         },
         "changes": []
@@ -76551,6 +76715,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO48"
         },
         "changes": []
@@ -76974,6 +77139,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO42"
         },
         "changes": []
@@ -77371,6 +77537,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO40"
         },
         "changes": []
@@ -77728,6 +77895,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO19",
           "GPIO19": "GPIO22",
+          "GPIO23": "GPIO21",
           "GPIO5": "GPIO32"
         },
         "changes": []
@@ -78223,6 +78391,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO8"
         },
         "changes": []
@@ -79007,6 +79176,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO15",
           "GPIO19": "GPIO17",
+          "GPIO23": "GPIO16",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -79500,6 +79670,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO42"
         },
         "changes": []
@@ -80037,6 +80208,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO39",
           "GPIO19": "GPIO21",
+          "GPIO23": "GPIO42",
           "GPIO5": "GPIO45"
         },
         "changes": []
@@ -80469,6 +80641,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO42"
         },
         "changes": []
@@ -80797,6 +80970,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO5",
           "GPIO19": "GPIO6",
+          "GPIO23": "GPIO7",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -81083,6 +81257,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO10",
+          "GPIO23": "GPIO9",
           "GPIO5": "GPIO23"
         },
         "changes": []
@@ -81388,6 +81563,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO27",
           "GPIO19": "GPIO26",
+          "GPIO23": "GPIO25",
           "GPIO5": "GPIO14"
         },
         "changes": []
@@ -81686,6 +81862,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO22",
           "GPIO19": "GPIO23",
+          "GPIO23": "GPIO21",
           "GPIO5": "GPIO19"
         },
         "changes": []
@@ -82226,6 +82403,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO23",
           "GPIO19": "GPIO22",
+          "GPIO23": "GPIO21",
           "GPIO5": "GPIO19"
         },
         "changes": []
@@ -82552,6 +82730,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -82834,6 +83013,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO20",
           "GPIO19": "GPIO22",
+          "GPIO23": "GPIO21",
           "GPIO5": "GPIO23"
         },
         "changes": []
@@ -83753,6 +83933,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -84250,6 +84431,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -84670,6 +84852,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO38"
         },
         "changes": []
@@ -85568,6 +85751,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO13",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO1"
         },
         "changes": []
@@ -86073,6 +86257,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO12",
           "GPIO5": "GPIO1"
         },
         "changes": []
@@ -86394,6 +86579,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -86834,6 +87020,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -87184,6 +87371,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO10",
           "GPIO19": "GPIO5",
+          "GPIO23": "GPIO4",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -87502,6 +87690,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO24",
           "GPIO19": "GPIO25",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO27"
         },
         "changes": []
@@ -87852,6 +88041,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO21",
           "GPIO19": "GPIO23",
+          "GPIO23": "GPIO22",
           "GPIO5": "GPIO14"
         },
         "changes": []
@@ -88230,6 +88420,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO21",
+          "GPIO23": "GPIO19",
           "GPIO5": "GPIO17"
         },
         "changes": []
@@ -88678,6 +88869,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -89285,6 +89477,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO39"
         },
         "changes": []
@@ -89796,6 +89989,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO4",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO14",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -90172,6 +90366,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO4",
           "GPIO19": "GPIO5",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -90556,6 +90751,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -90865,6 +91061,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO17"
         },
         "changes": []
@@ -91127,6 +91324,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO41",
           "GPIO19": "GPIO42",
+          "GPIO23": "GPIO2",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -91548,6 +91746,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -91989,6 +92188,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO17",
           "GPIO19": "GPIO18",
+          "GPIO23": "GPIO8",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -92398,6 +92598,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -92881,6 +93082,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -93358,6 +93560,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -93843,6 +94046,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -94796,6 +95000,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO19",
           "GPIO19": "GPIO18",
+          "GPIO23": "GPIO5",
           "GPIO5": "GPIO21"
         },
         "changes": []
@@ -95269,6 +95474,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO19",
           "GPIO19": "GPIO18",
+          "GPIO23": "GPIO5",
           "GPIO5": "GPIO21"
         },
         "changes": []
@@ -95807,6 +96013,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO41",
           "GPIO19": "GPIO40",
+          "GPIO23": "GPIO39",
           "GPIO5": "GPIO42"
         },
         "changes": []
@@ -96235,6 +96442,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO4",
           "GPIO19": "GPIO5",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -96800,6 +97008,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO41",
           "GPIO19": "GPIO40",
+          "GPIO23": "GPIO39",
           "GPIO5": "GPIO42"
         },
         "changes": []
@@ -97351,6 +97560,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO38",
           "GPIO19": "GPIO39",
+          "GPIO23": "GPIO40",
           "GPIO5": "GPIO21"
         },
         "changes": []
@@ -97871,6 +98081,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO38",
           "GPIO19": "GPIO39",
+          "GPIO23": "GPIO40",
           "GPIO5": "GPIO21"
         },
         "changes": []
@@ -98279,6 +98490,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO42"
         },
         "changes": []
@@ -98638,6 +98850,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO4",
           "GPIO19": "GPIO5",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -98920,6 +99133,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO23",
           "GPIO19": "GPIO21",
+          "GPIO23": "GPIO22",
           "GPIO5": "GPIO4"
         },
         "changes": []
@@ -99206,6 +99420,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO39",
+          "GPIO23": "GPIO12",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -99577,6 +99792,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO23",
           "GPIO19": "GPIO25",
+          "GPIO23": "GPIO24",
           "GPIO5": "GPIO27"
         },
         "changes": []
@@ -99992,6 +100208,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO23",
           "GPIO19": "GPIO21",
+          "GPIO23": "GPIO22",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -100487,6 +100704,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -100942,6 +101160,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO28",
           "GPIO19": "GPIO30",
+          "GPIO23": "GPIO29",
           "GPIO5": "GPIO31"
         },
         "changes": []
@@ -101401,6 +101620,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO17",
           "GPIO19": "GPIO16",
+          "GPIO23": "GPIO15",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -101746,6 +101966,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO17"
         },
         "changes": []
@@ -102024,6 +102245,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO17",
           "GPIO19": "GPIO16",
+          "GPIO23": "GPIO15",
           "GPIO5": "GPIO18"
         },
         "changes": []
@@ -102429,6 +102651,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -102892,6 +103115,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -103267,6 +103491,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO4",
           "GPIO19": "GPIO5",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -103561,6 +103786,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -103901,6 +104127,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO21",
           "GPIO19": "GPIO20",
+          "GPIO23": "GPIO19",
           "GPIO5": "GPIO18"
         },
         "changes": []
@@ -104197,6 +104424,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -104629,6 +104857,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -104967,6 +105196,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO15",
+          "GPIO23": "GPIO2",
           "GPIO5": "GPIO17"
         },
         "changes": []
@@ -105313,6 +105543,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -105573,6 +105804,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO15",
+          "GPIO23": "GPIO2",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -105813,6 +106045,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO15",
+          "GPIO23": "GPIO2",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -106237,6 +106470,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -106633,6 +106867,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO32",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -106985,6 +107220,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO32",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -107280,6 +107516,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -107839,6 +108076,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO19",
           "GPIO19": "GPIO20",
+          "GPIO23": "GPIO18",
           "GPIO5": "GPIO21"
         },
         "changes": []
@@ -108295,6 +108533,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -108698,6 +108937,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -109116,6 +109356,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO6",
           "GPIO19": "GPIO15",
+          "GPIO23": "GPIO14",
           "GPIO5": "GPIO16"
         },
         "changes": []
@@ -109550,6 +109791,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO6",
           "GPIO19": "GPIO15",
+          "GPIO23": "GPIO14",
           "GPIO5": "GPIO16"
         },
         "changes": []
@@ -110030,6 +110272,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO31",
           "GPIO19": "GPIO32",
+          "GPIO23": "GPIO33",
           "GPIO5": "GPIO30"
         },
         "changes": []
@@ -110550,6 +110793,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -111086,6 +111330,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -111623,6 +111868,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO42"
         },
         "changes": []
@@ -112147,6 +112393,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -113034,6 +113281,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -113316,6 +113564,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -113627,6 +113876,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -114068,6 +114318,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO2"
         },
         "changes": []
@@ -114530,6 +114781,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO5",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO18",
           "GPIO5": "GPIO33"
         },
         "changes": []
@@ -114999,6 +115251,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -115455,6 +115708,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -115842,6 +116096,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO4",
           "GPIO19": "GPIO5",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -116645,6 +116900,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -117138,6 +117394,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -117637,6 +117894,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -118059,6 +118317,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO47"
         },
         "changes": []
@@ -118528,6 +118787,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -119385,6 +119645,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO40",
           "GPIO19": "GPIO41",
+          "GPIO23": "GPIO39",
           "GPIO5": "GPIO45"
         },
         "changes": []
@@ -119921,6 +120182,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -120457,6 +120719,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -120976,6 +121239,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO7",
           "GPIO19": "GPIO8",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO14"
         },
         "changes": []
@@ -121464,6 +121728,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -121863,6 +122128,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO40",
           "GPIO19": "GPIO39",
+          "GPIO23": "GPIO38",
           "GPIO5": "GPIO3"
         },
         "changes": []
@@ -122222,6 +122488,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -122760,6 +123027,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -123290,6 +123558,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO40",
           "GPIO19": "GPIO39",
+          "GPIO23": "GPIO38",
           "GPIO5": "GPIO3"
         },
         "changes": []
@@ -123669,6 +123938,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO40",
           "GPIO19": "GPIO39",
+          "GPIO23": "GPIO38",
           "GPIO5": "GPIO3"
         },
         "changes": []
@@ -124456,6 +124726,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO13",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO22",
           "GPIO5": "GPIO17"
         },
         "changes": []
@@ -124940,6 +125211,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO2"
         },
         "changes": []
@@ -125452,6 +125724,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO9",
           "GPIO19": "GPIO11",
+          "GPIO23": "GPIO10",
           "GPIO5": "GPIO8"
         },
         "changes": []
@@ -125945,6 +126218,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO9",
           "GPIO19": "GPIO11",
+          "GPIO23": "GPIO10",
           "GPIO5": "GPIO8"
         },
         "changes": []
@@ -126461,6 +126735,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO9",
           "GPIO19": "GPIO11",
+          "GPIO23": "GPIO10",
           "GPIO5": "GPIO8"
         },
         "changes": []
@@ -126977,6 +127252,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO9",
           "GPIO19": "GPIO11",
+          "GPIO23": "GPIO10",
           "GPIO5": "GPIO8"
         },
         "changes": []
@@ -127481,6 +127757,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO9",
           "GPIO19": "GPIO11",
+          "GPIO23": "GPIO10",
           "GPIO5": "GPIO8"
         },
         "changes": []
@@ -127986,6 +128263,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -128517,6 +128795,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO9",
           "GPIO19": "GPIO11",
+          "GPIO23": "GPIO10",
           "GPIO5": "GPIO8"
         },
         "changes": []
@@ -129008,6 +129287,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO5",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO27",
           "GPIO5": "GPIO18"
         },
         "changes": []
@@ -129491,6 +129771,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO5",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO27",
           "GPIO5": "GPIO18"
         },
         "changes": []
@@ -130010,6 +130291,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO9",
           "GPIO19": "GPIO11",
+          "GPIO23": "GPIO10",
           "GPIO5": "GPIO8"
         },
         "changes": []
@@ -130525,6 +130807,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO9",
           "GPIO19": "GPIO11",
+          "GPIO23": "GPIO10",
           "GPIO5": "GPIO8"
         },
         "changes": []
@@ -130841,6 +131124,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO5",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO27",
           "GPIO5": "GPIO18"
         },
         "changes": []
@@ -131161,6 +131445,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO4",
           "GPIO19": "GPIO5",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -131606,6 +131891,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO9",
           "GPIO19": "GPIO11",
+          "GPIO23": "GPIO10",
           "GPIO5": "GPIO8"
         },
         "changes": []
@@ -132117,6 +132403,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO9",
           "GPIO19": "GPIO11",
+          "GPIO23": "GPIO10",
           "GPIO5": "GPIO8"
         },
         "changes": []
@@ -132600,6 +132887,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO5",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO27",
           "GPIO5": "GPIO18"
         },
         "changes": []
@@ -133083,6 +133371,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO5",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO27",
           "GPIO5": "GPIO18"
         },
         "changes": []
@@ -133558,6 +133847,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -134062,6 +134352,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO9",
           "GPIO19": "GPIO11",
+          "GPIO23": "GPIO10",
           "GPIO5": "GPIO8"
         },
         "changes": []
@@ -134578,6 +134869,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO9",
           "GPIO19": "GPIO11",
+          "GPIO23": "GPIO10",
           "GPIO5": "GPIO8"
         },
         "changes": []
@@ -135082,6 +135374,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO9",
           "GPIO19": "GPIO11",
+          "GPIO23": "GPIO10",
           "GPIO5": "GPIO8"
         },
         "changes": []
@@ -135567,6 +135860,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -136060,6 +136354,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -136461,6 +136756,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO2"
         },
         "changes": []
@@ -136766,6 +137062,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -137052,6 +137349,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO1",
           "GPIO19": "GPIO46",
+          "GPIO23": "GPIO26",
           "GPIO5": "GPIO48"
         },
         "changes": []
@@ -137416,6 +137714,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -137838,6 +138137,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO17",
+          "GPIO23": "GPIO16",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -138314,6 +138614,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -138715,6 +139016,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO19",
           "GPIO19": "GPIO20",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO18"
         },
         "changes": []
@@ -139073,6 +139375,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -139421,6 +139724,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO30",
           "GPIO19": "GPIO32",
+          "GPIO23": "GPIO31",
           "GPIO5": "GPIO28"
         },
         "changes": []
@@ -139726,6 +140030,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO2",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO13"
         },
         "changes": []
@@ -140011,6 +140316,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO2",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO13"
         },
         "changes": []
@@ -140298,6 +140604,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO2",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO13"
         },
         "changes": []
@@ -140583,6 +140890,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO2",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO13"
         },
         "changes": []
@@ -140868,6 +141176,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO2",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO13"
         },
         "changes": []
@@ -141300,6 +141609,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -141732,6 +142042,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -142060,6 +142371,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO7",
           "GPIO19": "GPIO5",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO4"
         },
         "changes": []
@@ -142342,6 +142654,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO40",
           "GPIO19": "GPIO38",
+          "GPIO23": "GPIO41",
           "GPIO5": "GPIO39"
         },
         "changes": []
@@ -142616,6 +142929,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO35",
           "GPIO19": "GPIO33",
+          "GPIO23": "GPIO34",
           "GPIO5": "GPIO21"
         },
         "changes": []
@@ -142866,6 +143180,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO3",
           "GPIO19": "GPIO4",
+          "GPIO23": "GPIO1",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -143140,6 +143455,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO35",
           "GPIO19": "GPIO33",
+          "GPIO23": "GPIO34",
           "GPIO5": "GPIO21"
         },
         "changes": []
@@ -143525,6 +143841,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -144018,6 +144335,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -144536,6 +144854,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO13",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO22",
           "GPIO5": "GPIO17"
         },
         "changes": []
@@ -145030,6 +145349,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO13",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO22",
           "GPIO5": "GPIO18"
         },
         "changes": []
@@ -145360,6 +145680,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO22",
           "GPIO19": "GPIO23",
+          "GPIO23": "GPIO33",
           "GPIO5": "GPIO19"
         },
         "changes": []
@@ -145876,6 +146197,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO39",
+          "GPIO23": "GPIO12",
           "GPIO5": "GPIO11"
         },
         "changes": []
@@ -146150,6 +146472,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO40",
           "GPIO19": "GPIO39",
+          "GPIO23": "GPIO14",
           "GPIO5": "GPIO12"
         },
         "changes": []
@@ -146415,6 +146738,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -146690,6 +147014,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO38",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -146965,6 +147290,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO34",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO9"
         },
         "changes": []
@@ -147239,6 +147565,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO35",
+          "GPIO23": "GPIO37",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -147513,6 +147840,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO40",
           "GPIO19": "GPIO39",
+          "GPIO23": "GPIO14",
           "GPIO5": "GPIO12"
         },
         "changes": []
@@ -147787,6 +148115,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO40",
           "GPIO19": "GPIO39",
+          "GPIO23": "GPIO14",
           "GPIO5": "GPIO12"
         },
         "changes": []
@@ -148033,6 +148362,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO4"
         },
         "changes": []
@@ -148352,6 +148682,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO8",
           "GPIO19": "GPIO6",
+          "GPIO23": "GPIO5",
           "GPIO5": "GPIO4"
         },
         "changes": []
@@ -148638,6 +148969,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO12",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -149174,6 +149506,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO4",
           "GPIO19": "GPIO5",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -149456,6 +149789,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO36",
+          "GPIO23": "GPIO26",
           "GPIO5": "GPIO19"
         },
         "changes": []
@@ -150185,6 +150519,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO13",
           "GPIO19": "GPIO36",
+          "GPIO23": "GPIO15",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -150460,6 +150795,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO13",
           "GPIO19": "GPIO36",
+          "GPIO23": "GPIO15",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -150735,6 +151071,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO13",
           "GPIO19": "GPIO36",
+          "GPIO23": "GPIO15",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -151167,6 +151504,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO33",
+          "GPIO23": "GPIO32",
           "GPIO5": "GPIO26"
         },
         "changes": []
@@ -151472,6 +151810,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -151751,6 +152090,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO38",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -152008,6 +152348,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -152659,6 +153000,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -153052,6 +153394,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO4",
           "GPIO19": "GPIO5",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -153501,6 +153844,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO7",
           "GPIO19": "GPIO6",
+          "GPIO23": "GPIO5",
           "GPIO5": "GPIO4"
         },
         "changes": []
@@ -153997,6 +154341,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -154418,6 +154763,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -154698,6 +155044,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -155123,6 +155470,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -155616,6 +155964,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -156109,6 +156458,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -156602,6 +156952,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -157137,6 +157488,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -157640,6 +157992,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -158100,6 +158453,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -158504,6 +158858,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO48"
         },
         "changes": []
@@ -158932,6 +159287,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -159407,6 +159763,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -159956,6 +160313,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -160449,6 +160807,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -160942,6 +161301,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -161331,6 +161691,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO4",
           "GPIO19": "GPIO5",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -162112,6 +162473,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -162458,6 +162820,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO22"
         },
         "changes": []
@@ -162891,6 +163254,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -163390,6 +163754,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -163802,6 +164167,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO5",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO18",
           "GPIO5": "GPIO2"
         },
         "changes": []
@@ -164347,6 +164713,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -164880,6 +165247,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -165309,6 +165677,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO4",
           "GPIO19": "GPIO5",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO3"
         },
         "changes": []
@@ -165668,6 +166037,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO10",
           "GPIO19": "GPIO9",
+          "GPIO23": "GPIO8",
           "GPIO5": "GPIO6"
         },
         "changes": []
@@ -166031,6 +166401,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO21",
           "GPIO19": "GPIO20",
+          "GPIO23": "GPIO19",
           "GPIO5": "GPIO18"
         },
         "changes": []
@@ -166500,6 +166871,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -167226,6 +167598,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO23",
           "GPIO19": "GPIO25",
+          "GPIO23": "GPIO24",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -167697,6 +168070,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO35",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO36",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -168172,6 +168546,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO35",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO36",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -168647,6 +169022,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO35",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO36",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -169071,6 +169447,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -169541,6 +169918,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -170037,6 +170415,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -170488,6 +170867,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -170805,6 +171185,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO13",
           "GPIO19": "GPIO10",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO12"
         },
         "changes": []
@@ -171249,6 +171630,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO17",
+          "GPIO23": "GPIO16",
           "GPIO5": "GPIO15"
         },
         "changes": []
@@ -171720,6 +172102,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -172095,6 +172478,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO39",
           "GPIO19": "GPIO40",
+          "GPIO23": "GPIO38",
           "GPIO5": "GPIO41"
         },
         "changes": []
@@ -172447,6 +172831,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO42"
         },
         "changes": []
@@ -172845,6 +173230,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -173247,6 +173633,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -173685,6 +174072,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO6",
           "GPIO19": "GPIO2",
+          "GPIO23": "GPIO7",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -174052,6 +174440,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO5",
           "GPIO19": "GPIO4",
+          "GPIO23": "GPIO3",
           "GPIO5": "GPIO2"
         },
         "changes": []
@@ -174493,6 +174882,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -174893,6 +175283,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO10",
           "GPIO19": "GPIO9",
+          "GPIO23": "GPIO8",
           "GPIO5": "GPIO25"
         },
         "changes": []
@@ -175240,6 +175631,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO5",
           "GPIO19": "GPIO4",
+          "GPIO23": "GPIO3",
           "GPIO5": "GPIO2"
         },
         "changes": []
@@ -175586,6 +175978,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO19",
           "GPIO19": "GPIO21",
+          "GPIO23": "GPIO20",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -176018,6 +176411,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO9",
           "GPIO19": "GPIO10",
+          "GPIO23": "GPIO8",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -176486,6 +176880,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO9",
           "GPIO19": "GPIO10",
+          "GPIO23": "GPIO8",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -176907,6 +177302,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -177353,6 +177749,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO13",
           "GPIO5": "GPIO16"
         },
         "changes": []
@@ -177758,6 +178155,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO0",
           "GPIO19": "GPIO1",
+          "GPIO23": "GPIO3",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -178218,6 +178616,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -178663,6 +179062,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO5",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO27",
           "GPIO5": "GPIO18"
         },
         "changes": []
@@ -179466,6 +179866,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO21",
           "GPIO19": "GPIO20",
+          "GPIO23": "GPIO19",
           "GPIO5": "GPIO18"
         },
         "changes": []
@@ -179937,6 +180338,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO5",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO27",
           "GPIO5": "GPIO18"
         },
         "changes": []
@@ -180448,6 +180850,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO5",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO27",
           "GPIO5": "GPIO18"
         },
         "changes": []
@@ -180959,6 +181362,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO5",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO27",
           "GPIO5": "GPIO18"
         },
         "changes": []
@@ -181328,6 +181732,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO4",
           "GPIO19": "GPIO5",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -181757,6 +182162,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO2",
+          "GPIO23": "GPIO15",
           "GPIO5": "GPIO13"
         },
         "changes": []
@@ -182238,6 +182644,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -182731,6 +183138,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -183060,6 +183468,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO14",
           "GPIO19": "GPIO2",
+          "GPIO23": "GPIO15",
           "GPIO5": "GPIO13"
         },
         "changes": []
@@ -183310,6 +183719,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO4",
           "GPIO19": "GPIO3",
+          "GPIO23": "GPIO2",
           "GPIO5": "GPIO1"
         },
         "changes": []
@@ -183745,6 +184155,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -184234,6 +184645,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -184727,6 +185139,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -185109,6 +185522,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO4",
           "GPIO19": "GPIO5",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -185429,6 +185843,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO4",
           "GPIO19": "GPIO5",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -185878,6 +186293,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -186288,6 +186704,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO21"
         },
         "changes": []
@@ -186670,6 +187087,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -187028,6 +187446,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO4",
           "GPIO19": "GPIO5",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO3"
         },
         "changes": []
@@ -187444,6 +187863,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -188075,6 +188495,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO19",
           "GPIO19": "GPIO20",
+          "GPIO23": "GPIO21",
           "GPIO5": "GPIO18"
         },
         "changes": []
@@ -188531,6 +188952,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -189053,6 +189475,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO14"
         },
         "changes": []
@@ -189475,6 +189898,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -189980,6 +190404,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO38",
           "GPIO19": "GPIO40",
+          "GPIO23": "GPIO39",
           "GPIO5": "GPIO3"
         },
         "changes": []
@@ -190521,6 +190946,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO39",
           "GPIO19": "GPIO41",
+          "GPIO23": "GPIO40",
           "GPIO5": "GPIO13"
         },
         "changes": []
@@ -191022,6 +191448,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -191516,6 +191943,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -191833,6 +192261,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -192189,6 +192618,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO4",
           "GPIO19": "GPIO5",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -192423,6 +192853,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO7",
           "GPIO19": "GPIO5",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO4"
         },
         "changes": []
@@ -192739,6 +193170,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO10",
           "GPIO19": "GPIO9",
+          "GPIO23": "GPIO8",
           "GPIO5": "GPIO6"
         },
         "changes": []
@@ -193187,6 +193619,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO21",
           "GPIO19": "GPIO20",
+          "GPIO23": "GPIO19",
           "GPIO5": "GPIO18"
         },
         "changes": []
@@ -193707,6 +194140,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -194219,6 +194653,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -194679,6 +195114,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -195187,6 +195623,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -195699,6 +196136,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -196217,6 +196655,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -196491,6 +196930,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -196895,6 +197335,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -197213,6 +197654,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -197487,6 +197929,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO33",
           "GPIO19": "GPIO34",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO32"
         },
         "changes": []
@@ -197761,6 +198204,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -198225,6 +198669,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -198701,6 +199146,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -199209,6 +199655,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -199745,6 +200192,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -200281,6 +200729,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -200817,6 +201266,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -201257,6 +201707,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -201697,6 +202148,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -202145,6 +202597,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -202781,6 +203234,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -203229,6 +203683,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -203677,6 +204132,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -204331,6 +204787,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -204681,6 +205138,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO10",
           "GPIO19": "GPIO12",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO9"
         },
         "changes": []
@@ -205079,6 +205537,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO27",
           "GPIO19": "GPIO33",
+          "GPIO23": "GPIO32",
           "GPIO5": "GPIO46"
         },
         "changes": []
@@ -205440,6 +205899,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO4",
           "GPIO19": "GPIO5",
+          "GPIO23": "GPIO6",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -205787,6 +206247,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO32",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -206205,6 +206666,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO17",
+          "GPIO23": "GPIO16",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -206663,6 +207125,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -207144,6 +207607,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -207597,6 +208061,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO2",
           "GPIO19": "GPIO10",
+          "GPIO23": "GPIO3",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -208069,6 +208534,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO13",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO22",
           "GPIO5": "GPIO2"
         },
         "changes": []
@@ -208525,6 +208991,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO37",
+          "GPIO23": "GPIO35",
           "GPIO5": "GPIO34"
         },
         "changes": []
@@ -209085,6 +209552,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO39",
           "GPIO19": "GPIO38",
+          "GPIO23": "GPIO40",
           "GPIO5": "GPIO41"
         },
         "changes": []
@@ -209397,6 +209865,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO2",
           "GPIO19": "GPIO3",
+          "GPIO23": "GPIO10",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -209735,6 +210204,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO10",
           "GPIO19": "GPIO9",
+          "GPIO23": "GPIO8",
           "GPIO5": "GPIO7"
         },
         "changes": []
@@ -210119,6 +210589,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO33",
+          "GPIO23": "GPIO32",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -210507,6 +210978,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO33",
+          "GPIO23": "GPIO32",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -210895,6 +211367,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO36",
           "GPIO19": "GPIO33",
+          "GPIO23": "GPIO32",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -211283,6 +211756,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO40",
           "GPIO19": "GPIO39",
+          "GPIO23": "GPIO38",
           "GPIO5": "GPIO37"
         },
         "changes": []
@@ -211579,6 +212053,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO18",
           "GPIO19": "GPIO19",
+          "GPIO23": "GPIO23",
           "GPIO5": "GPIO5"
         },
         "changes": []
@@ -211873,6 +212348,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO8",
           "GPIO19": "GPIO7",
+          "GPIO23": "GPIO10",
           "GPIO5": "GPIO21"
         },
         "changes": []
@@ -212263,6 +212739,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -212693,6 +213170,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -213123,6 +213601,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -213553,6 +214032,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -214008,6 +214488,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -214471,6 +214952,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -214930,6 +215412,7 @@
           "3V3": "3V3",
           "GPIO18": "GPIO12",
           "GPIO19": "GPIO13",
+          "GPIO23": "GPIO11",
           "GPIO5": "GPIO10"
         },
         "changes": []
@@ -217251,6 +217734,941 @@
       "junctionC": [
         -40,
         125
+      ]
+    }
+  },
+  "mcp3001": {
+    "sensor": {
+      "name": "MCP3001",
+      "kind": "spi",
+      "channels": [
+        "diff"
+      ],
+      "limits": {},
+      "adc": {
+        "bits": 10,
+        "count": 1,
+        "inputs": [
+          "inp",
+          "inn"
+        ],
+        "scale": 1024,
+        "reference": "vref",
+        "mosi": false
+      },
+      "signal": "miso",
+      "clock": "sck"
+    },
+    "experiment": "spi",
+    "width": 202,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        27.5,
+        102
+      ],
+      "gnd": [
+        48.5,
+        102
+      ],
+      "sck": [
+        69.5,
+        102
+      ],
+      "miso": [
+        90.5,
+        102
+      ],
+      "cs": [
+        111.5,
+        102
+      ],
+      "vref": [
+        132.5,
+        102
+      ],
+      "inp": [
+        153.5,
+        102
+      ],
+      "inn": [
+        174.5,
+        102
+      ]
+    },
+    "defaults": {
+      "zeroMv": 0
+    },
+    "ranges": {
+      "zeroMv": [
+        -10,
+        10
+      ]
+    }
+  },
+  "mcp3002": {
+    "sensor": {
+      "name": "MCP3002",
+      "kind": "spi",
+      "channels": [
+        "ch0",
+        "ch1"
+      ],
+      "limits": {},
+      "adc": {
+        "bits": 10,
+        "count": 2,
+        "inputs": [
+          "ch0",
+          "ch1"
+        ],
+        "scale": 1024,
+        "reference": "vcc",
+        "mosi": true
+      },
+      "signal": "miso",
+      "clock": "sck"
+    },
+    "experiment": "spi",
+    "width": 202,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        27.5,
+        102
+      ],
+      "gnd": [
+        48.5,
+        102
+      ],
+      "sck": [
+        69.5,
+        102
+      ],
+      "miso": [
+        90.5,
+        102
+      ],
+      "mosi": [
+        111.5,
+        102
+      ],
+      "cs": [
+        132.5,
+        102
+      ],
+      "ch0": [
+        153.5,
+        102
+      ],
+      "ch1": [
+        174.5,
+        102
+      ]
+    },
+    "defaults": {
+      "zeroMv": 0
+    },
+    "ranges": {
+      "zeroMv": [
+        -10,
+        10
+      ]
+    }
+  },
+  "mcp3004": {
+    "sensor": {
+      "name": "MCP3004",
+      "kind": "spi",
+      "channels": [
+        "ch0",
+        "ch1",
+        "ch2",
+        "ch3"
+      ],
+      "limits": {},
+      "adc": {
+        "bits": 10,
+        "count": 4,
+        "inputs": [
+          "ch0",
+          "ch1",
+          "ch2",
+          "ch3"
+        ],
+        "scale": 1024,
+        "reference": "vref",
+        "mosi": true
+      },
+      "signal": "miso",
+      "clock": "sck"
+    },
+    "experiment": "spi",
+    "width": 274,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        32,
+        102
+      ],
+      "gnd": [
+        53,
+        102
+      ],
+      "sck": [
+        74,
+        102
+      ],
+      "miso": [
+        95,
+        102
+      ],
+      "mosi": [
+        116,
+        102
+      ],
+      "cs": [
+        137,
+        102
+      ],
+      "vref": [
+        158,
+        102
+      ],
+      "ch0": [
+        179,
+        102
+      ],
+      "ch1": [
+        200,
+        102
+      ],
+      "ch2": [
+        221,
+        102
+      ],
+      "ch3": [
+        242,
+        102
+      ]
+    },
+    "defaults": {
+      "zeroMv": 0
+    },
+    "ranges": {
+      "zeroMv": [
+        -10,
+        10
+      ]
+    }
+  },
+  "mcp3008": {
+    "sensor": {
+      "name": "MCP3008",
+      "kind": "spi",
+      "channels": [
+        "ch0",
+        "ch1",
+        "ch2",
+        "ch3",
+        "ch4",
+        "ch5",
+        "ch6",
+        "ch7"
+      ],
+      "limits": {},
+      "adc": {
+        "bits": 10,
+        "count": 8,
+        "inputs": [
+          "ch0",
+          "ch1",
+          "ch2",
+          "ch3",
+          "ch4",
+          "ch5",
+          "ch6",
+          "ch7"
+        ],
+        "scale": 1024,
+        "reference": "vref",
+        "mosi": true
+      },
+      "signal": "miso",
+      "clock": "sck"
+    },
+    "experiment": "spi",
+    "width": 370,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        38,
+        102
+      ],
+      "gnd": [
+        59,
+        102
+      ],
+      "sck": [
+        80,
+        102
+      ],
+      "miso": [
+        101,
+        102
+      ],
+      "mosi": [
+        122,
+        102
+      ],
+      "cs": [
+        143,
+        102
+      ],
+      "vref": [
+        164,
+        102
+      ],
+      "ch0": [
+        185,
+        102
+      ],
+      "ch1": [
+        206,
+        102
+      ],
+      "ch2": [
+        227,
+        102
+      ],
+      "ch3": [
+        248,
+        102
+      ],
+      "ch4": [
+        269,
+        102
+      ],
+      "ch5": [
+        290,
+        102
+      ],
+      "ch6": [
+        311,
+        102
+      ],
+      "ch7": [
+        332,
+        102
+      ]
+    },
+    "defaults": {
+      "zeroMv": 0
+    },
+    "ranges": {
+      "zeroMv": [
+        -10,
+        10
+      ]
+    }
+  },
+  "mcp3201": {
+    "sensor": {
+      "name": "MCP3201",
+      "kind": "spi",
+      "channels": [
+        "diff"
+      ],
+      "limits": {},
+      "adc": {
+        "bits": 12,
+        "count": 1,
+        "inputs": [
+          "inp",
+          "inn"
+        ],
+        "scale": 4096,
+        "reference": "vref",
+        "mosi": false
+      },
+      "signal": "miso",
+      "clock": "sck"
+    },
+    "experiment": "spi",
+    "width": 202,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        27.5,
+        102
+      ],
+      "gnd": [
+        48.5,
+        102
+      ],
+      "sck": [
+        69.5,
+        102
+      ],
+      "miso": [
+        90.5,
+        102
+      ],
+      "cs": [
+        111.5,
+        102
+      ],
+      "vref": [
+        132.5,
+        102
+      ],
+      "inp": [
+        153.5,
+        102
+      ],
+      "inn": [
+        174.5,
+        102
+      ]
+    },
+    "defaults": {
+      "zeroMv": 0
+    },
+    "ranges": {
+      "zeroMv": [
+        -10,
+        10
+      ]
+    }
+  },
+  "mcp3202": {
+    "sensor": {
+      "name": "MCP3202",
+      "kind": "spi",
+      "channels": [
+        "ch0",
+        "ch1"
+      ],
+      "limits": {},
+      "adc": {
+        "bits": 12,
+        "count": 2,
+        "inputs": [
+          "ch0",
+          "ch1"
+        ],
+        "scale": 4096,
+        "reference": "vcc",
+        "mosi": true
+      },
+      "signal": "miso",
+      "clock": "sck"
+    },
+    "experiment": "spi",
+    "width": 202,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        27.5,
+        102
+      ],
+      "gnd": [
+        48.5,
+        102
+      ],
+      "sck": [
+        69.5,
+        102
+      ],
+      "miso": [
+        90.5,
+        102
+      ],
+      "mosi": [
+        111.5,
+        102
+      ],
+      "cs": [
+        132.5,
+        102
+      ],
+      "ch0": [
+        153.5,
+        102
+      ],
+      "ch1": [
+        174.5,
+        102
+      ]
+    },
+    "defaults": {
+      "zeroMv": 0
+    },
+    "ranges": {
+      "zeroMv": [
+        -10,
+        10
+      ]
+    }
+  },
+  "mcp3204": {
+    "sensor": {
+      "name": "MCP3204",
+      "kind": "spi",
+      "channels": [
+        "ch0",
+        "ch1",
+        "ch2",
+        "ch3"
+      ],
+      "limits": {},
+      "adc": {
+        "bits": 12,
+        "count": 4,
+        "inputs": [
+          "ch0",
+          "ch1",
+          "ch2",
+          "ch3"
+        ],
+        "scale": 4096,
+        "reference": "vref",
+        "mosi": true
+      },
+      "signal": "miso",
+      "clock": "sck"
+    },
+    "experiment": "spi",
+    "width": 274,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        32,
+        102
+      ],
+      "gnd": [
+        53,
+        102
+      ],
+      "sck": [
+        74,
+        102
+      ],
+      "miso": [
+        95,
+        102
+      ],
+      "mosi": [
+        116,
+        102
+      ],
+      "cs": [
+        137,
+        102
+      ],
+      "vref": [
+        158,
+        102
+      ],
+      "ch0": [
+        179,
+        102
+      ],
+      "ch1": [
+        200,
+        102
+      ],
+      "ch2": [
+        221,
+        102
+      ],
+      "ch3": [
+        242,
+        102
+      ]
+    },
+    "defaults": {
+      "zeroMv": 0
+    },
+    "ranges": {
+      "zeroMv": [
+        -10,
+        10
+      ]
+    }
+  },
+  "mcp3208": {
+    "sensor": {
+      "name": "MCP3208",
+      "kind": "spi",
+      "channels": [
+        "ch0",
+        "ch1",
+        "ch2",
+        "ch3",
+        "ch4",
+        "ch5",
+        "ch6",
+        "ch7"
+      ],
+      "limits": {},
+      "adc": {
+        "bits": 12,
+        "count": 8,
+        "inputs": [
+          "ch0",
+          "ch1",
+          "ch2",
+          "ch3",
+          "ch4",
+          "ch5",
+          "ch6",
+          "ch7"
+        ],
+        "scale": 4096,
+        "reference": "vref",
+        "mosi": true
+      },
+      "signal": "miso",
+      "clock": "sck"
+    },
+    "experiment": "spi",
+    "width": 370,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        38,
+        102
+      ],
+      "gnd": [
+        59,
+        102
+      ],
+      "sck": [
+        80,
+        102
+      ],
+      "miso": [
+        101,
+        102
+      ],
+      "mosi": [
+        122,
+        102
+      ],
+      "cs": [
+        143,
+        102
+      ],
+      "vref": [
+        164,
+        102
+      ],
+      "ch0": [
+        185,
+        102
+      ],
+      "ch1": [
+        206,
+        102
+      ],
+      "ch2": [
+        227,
+        102
+      ],
+      "ch3": [
+        248,
+        102
+      ],
+      "ch4": [
+        269,
+        102
+      ],
+      "ch5": [
+        290,
+        102
+      ],
+      "ch6": [
+        311,
+        102
+      ],
+      "ch7": [
+        332,
+        102
+      ]
+    },
+    "defaults": {
+      "zeroMv": 0
+    },
+    "ranges": {
+      "zeroMv": [
+        -10,
+        10
+      ]
+    }
+  },
+  "mcp3301": {
+    "sensor": {
+      "name": "MCP3301",
+      "kind": "spi",
+      "channels": [
+        "diff"
+      ],
+      "limits": {},
+      "adc": {
+        "bits": 13,
+        "count": 1,
+        "inputs": [
+          "inp",
+          "inn"
+        ],
+        "scale": 4096,
+        "reference": "vref",
+        "mosi": false
+      },
+      "signal": "miso",
+      "clock": "sck"
+    },
+    "experiment": "spi",
+    "width": 202,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        27.5,
+        102
+      ],
+      "gnd": [
+        48.5,
+        102
+      ],
+      "sck": [
+        69.5,
+        102
+      ],
+      "miso": [
+        90.5,
+        102
+      ],
+      "cs": [
+        111.5,
+        102
+      ],
+      "vref": [
+        132.5,
+        102
+      ],
+      "inp": [
+        153.5,
+        102
+      ],
+      "inn": [
+        174.5,
+        102
+      ]
+    },
+    "defaults": {
+      "zeroMv": 0
+    },
+    "ranges": {
+      "zeroMv": [
+        -10,
+        10
+      ]
+    }
+  },
+  "mcp3302": {
+    "sensor": {
+      "name": "MCP3302",
+      "kind": "spi",
+      "channels": [
+        "ch0",
+        "ch1",
+        "ch2",
+        "ch3"
+      ],
+      "limits": {},
+      "adc": {
+        "bits": 13,
+        "count": 4,
+        "inputs": [
+          "ch0",
+          "ch1",
+          "ch2",
+          "ch3"
+        ],
+        "scale": 4096,
+        "reference": "vref",
+        "mosi": true
+      },
+      "signal": "miso",
+      "clock": "sck"
+    },
+    "experiment": "spi",
+    "width": 274,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        32,
+        102
+      ],
+      "gnd": [
+        53,
+        102
+      ],
+      "sck": [
+        74,
+        102
+      ],
+      "miso": [
+        95,
+        102
+      ],
+      "mosi": [
+        116,
+        102
+      ],
+      "cs": [
+        137,
+        102
+      ],
+      "vref": [
+        158,
+        102
+      ],
+      "ch0": [
+        179,
+        102
+      ],
+      "ch1": [
+        200,
+        102
+      ],
+      "ch2": [
+        221,
+        102
+      ],
+      "ch3": [
+        242,
+        102
+      ]
+    },
+    "defaults": {
+      "zeroMv": 0
+    },
+    "ranges": {
+      "zeroMv": [
+        -10,
+        10
+      ]
+    }
+  },
+  "mcp3304": {
+    "sensor": {
+      "name": "MCP3304",
+      "kind": "spi",
+      "channels": [
+        "ch0",
+        "ch1",
+        "ch2",
+        "ch3",
+        "ch4",
+        "ch5",
+        "ch6",
+        "ch7"
+      ],
+      "limits": {},
+      "adc": {
+        "bits": 13,
+        "count": 8,
+        "inputs": [
+          "ch0",
+          "ch1",
+          "ch2",
+          "ch3",
+          "ch4",
+          "ch5",
+          "ch6",
+          "ch7"
+        ],
+        "scale": 4096,
+        "reference": "vref",
+        "mosi": true
+      },
+      "signal": "miso",
+      "clock": "sck"
+    },
+    "experiment": "spi",
+    "width": 370,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        38,
+        102
+      ],
+      "gnd": [
+        59,
+        102
+      ],
+      "sck": [
+        80,
+        102
+      ],
+      "miso": [
+        101,
+        102
+      ],
+      "mosi": [
+        122,
+        102
+      ],
+      "cs": [
+        143,
+        102
+      ],
+      "vref": [
+        164,
+        102
+      ],
+      "ch0": [
+        185,
+        102
+      ],
+      "ch1": [
+        206,
+        102
+      ],
+      "ch2": [
+        227,
+        102
+      ],
+      "ch3": [
+        248,
+        102
+      ],
+      "ch4": [
+        269,
+        102
+      ],
+      "ch5": [
+        290,
+        102
+      ],
+      "ch6": [
+        311,
+        102
+      ],
+      "ch7": [
+        332,
+        102
+      ]
+    },
+    "defaults": {
+      "zeroMv": 0
+    },
+    "ranges": {
+      "zeroMv": [
+        -10,
+        10
       ]
     }
   },

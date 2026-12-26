@@ -4,6 +4,14 @@ Build circuits with Python, edit their wiring visually and run educational Ardui
 
 [العربية](README.ar.md) · [Türkçe](README.tr.md) · [Python API](PYTHON.md) · [Pin reference](PARTS.md) · [Simulation models](MODELS.md)
 
+## Read four voltages over SPI
+
+Open **Circuit library → Four-channel SPI mixer**. Start the simulation and choose **Sensor controls**. Drag P1 from 20% to 75%. The first OLED bar grows as CH0 goes from 205 to 768. Switch the graph to CH1 and check that P2 still reads 819. **Differential servo gauge** uses two knobs instead. Set both to 75% to center the arm at 90°.
+
+![ESP32 and MCP3008 with interactive voltage readings and four OLED bars](docs/spi-lab.png)
+
+The [SPI converter guide](docs/boards.md#spi-converters) covers the eleven ADC models, reference wiring, signed conversions and packet formats.
+
 ## Try the digital spirit level
 
 Open **Circuit library → Digital spirit level**, press **Start simulation** and choose **Sensor controls**. The MPU-6886 starts at 30° roll. Press **Left** to reverse the slope. Press **Level**, then move **Pitch** to change the horizon height. The sketch reads six signed acceleration bytes from the ESP32 bus and draws the result on the OLED.
@@ -36,7 +44,7 @@ Open **Circuit library → I²C sensors**, choose **Arduino Uno R3** and search 
 
 ![A rising and falling current trace on an Arduino Uno circuit](docs/current-trace.png)
 
-The graph shows the last ten seconds for any of the 170 decoded devices. Try **ADS1115** to compare the voltage at P1 with the signed digital code, or **INA228** to watch energy accumulate. See the [measurement model](docs/boards.md#electrical-measurements).
+The graph shows the last ten seconds for any of the 181 decoded devices. Try **ADS1115** to compare the voltage at P1 with the signed digital code, or **INA228** to watch energy accumulate. See the [measurement model](docs/boards.md#electrical-measurements).
 
 ## Locate a pin
 
@@ -74,7 +82,7 @@ c = Circuit.example("read_mq2", board="xiao_esp32c6")
 c.show()
 ```
 
-All 226 interactive sensor experiments have a board selector under the corresponding signal or bus category. The 114,315 supported combinations reuse those templates. Each template counts once. These are educational readings. MQ response is a simulated percentage with no calibration for gas concentration.
+All 237 interactive sensor experiments have a board selector under the corresponding signal or bus category. The 119,628 supported combinations reuse those templates. Each template counts once. These are educational readings. MQ response is a simulated percentage with no calibration for gas concentration.
 
 ## Choose the board for an I²C sensor
 
@@ -119,14 +127,14 @@ Try **OLED weather station** to see the sensor and a display share the same two 
 
 ![Live ESP32 weather station in Python Circuit](docs/weather.png)
 
-The library contains **817 editable examples** with prompts in three languages. The 55 projects include two hands-on wiring exercises. Another 536 examples blink an external LED using different board profiles, 162 read decoded sensor channels, eight decode UART or SPI data and 56 measure electrical signals. Use `/#library`, `/#prompts`, `/?demo=read_bme280` or `/?demo=blink_mega` on the local editor.
+The library contains **830 editable examples** with prompts in three languages. The 57 projects include two hands-on wiring exercises. Another 536 examples blink an external LED using different board profiles, 162 read decoded sensor channels, 19 decode UART or SPI data and 56 measure electrical signals. Use `/#library`, `/#prompts`, `/?demo=read_bme280` or `/?demo=blink_mega` on the local editor.
 
 ## Install the Python library
 
 Download the wheel from the private release. Use Python 3.10 or newer in a clean virtual environment. The packaged editor works offline. Headless solving and sketch sampling also require Node.js on PATH.
 
 ```sh
-python -m pip install --no-index python_circuit_studio-0.19.0-py3-none-any.whl
+python -m pip install --no-index python_circuit_studio-0.20.0-py3-none-any.whl
 python -m python_circuit
 ```
 
@@ -165,6 +173,6 @@ For the Windows executable, install PyInstaller and run `./build-desktop.ps1` in
 
 ## What the models cover
 
-The catalog includes 910 components and 226 types with interactive environment controls. A project supports one programmable board, up to 200 parts and 500 wires. Board profiles expose a logical subset of pins, voltages, ADC readings and averaged PWM. They share a bounded sketch interpreter. Pin positions are schematic. Timing, radios, CPU instructions, camera hardware, full peripheral protocols, complete vendor libraries and the complete C++ language are outside this model.
+The catalog includes 921 components and 237 types with interactive environment controls. A project supports one programmable board, up to 200 parts and 500 wires. Board profiles expose a logical subset of pins, voltages, ADC readings and averaged PWM. They share a bounded sketch interpreter. Pin positions are schematic. Timing, radios, CPU instructions, camera hardware, full peripheral protocols, complete vendor libraries and the complete C++ language are outside this model.
 
 The 162 decoded sensor modules require power, common ground and their data connections. Their `sensorRead` function is an editor extension. It does not exist in Arduino firmware. Use the manufacturer's documentation and drivers when moving to real hardware. See [board and sensor notes](docs/boards.md) before adapting examples.

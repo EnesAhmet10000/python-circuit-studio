@@ -1960,3 +1960,38 @@ pre {
   background: #1d558d;
   color: white;
 }
+
+#adcLevels {
+  background: #102239;
+  color: #e3eefb;
+  font:
+    12px/1.7 Consolas,
+    monospace;
+  padding: 8px;
+  border-radius: 8px;
+  margin: 6px 0;
+}
+#adcLevels > output {
+  color: #6ae7d0;
+}
+#adcLevels > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 32px 56px minmax(12px, 1fr) 38px;
+  gap: 3px;
+}
+#adcLevels meter {
+  width: 100%;
+  accent-color: #3de6c4;
+}
+#adcLevels meter::-webkit-meter-optimum-value {
+  background: #3de6c4;
+}
+#adcLevels div output {
+  text-align: right;
+}
+#adcTx {
+  color: #0b635c;
+  display: block;
+  text-align: left;
+}

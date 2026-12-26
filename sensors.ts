@@ -19,10 +19,10 @@ export const sensors = {
   ),
   ...Object.fromEntries(
     Object.entries(window.CFSmart.specs).map(([type, spec]) => {
-      const key = spec.meter?.control ?? spec.channels[0];
+      const key = spec.adc ? 'zeroMv' : (spec.meter?.control ?? spec.channels[0]);
       if (key === 'rangeMm' && spec.limits.rangeMm?.[1] < 1500 && type !== 'vl6180x')
         return [type, presets(key, [50, 450, 1100])];
-      if (spec.meter)
+      if (spec.meter || spec.adc)
         return [
           type,
           presets(key, window.CFSmart.fields[key][5], [
