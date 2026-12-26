@@ -2,7 +2,13 @@
 
 İlk açılışta arayüz İngilizcedir. Üst çubuktaki **EN** düğmesine basıp Türkçe seçin. Dil tercihi bu tarayıcıda saklanır.
 
-Kütüphanede 401 bileşen, 118 kart profili ve 309 düzenlenebilir örnek var. **OLED hava istasyonu** örneğinde BME280 sıcaklığını değiştirin. OLED ekranı yarım saniyede bir güncellenir. **I²C cihaz tarayıcı** örneğinde bağlı cihazların adreslerini seri monitörde görebilirsiniz.
+Kütüphanede 409 bileşen, 118 kart profili ve 318 düzenlenebilir örnek var. **OLED hava istasyonu** örneğinde BME280 sıcaklığını değiştirin. OLED ekranı yarım saniyede bir güncellenir. **I²C cihaz tarayıcı** örneğinde bağlı cihazların adreslerini seri monitörde görebilirsiniz.
+
+### Renk çarkını çalıştırın
+
+Devre kütüphanesinden **ESP32 renk çarkı** örneğini açıp simülasyonu başlatın. 24 piksellik halkayı yavaşlatmak için `delay(150)` yerine `delay(600)` yazıp yeniden başlatın. **NeoPixel zinciri** örneğinde iki nokta şeritten halkaya geçer. Simülasyonu durdurun ve OUT ile IN arasındaki mavi kabloyu çıkarıp tekrar başlatın. Yalnızca şerit yanar.
+
+Dokuz örnek basitleştirilmiş bir eğitim modeli kullanır. Gerçek veri hattının zamanlaması ve gerilim uyumluluğu simüle edilmez.
 
 ### Analog ve dijital çıkışları karşılaştırın
 

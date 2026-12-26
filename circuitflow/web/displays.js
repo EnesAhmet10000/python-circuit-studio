@@ -46,6 +46,163 @@
     keypad: [160, 202, row([...bus('r', 4), ...bus('c', 4)], 80, 199), { key: -1 }],
     rotary_encoder: [104, 136, row(['com', 'a', 'b', 'sw'], 52, 133), { position: 0, pressed: false }],
   };
+  const pixels = {
+    ws2812b: [1, 'strip', 122, 68],
+    strip8: [8, 'strip', 260, 68],
+    strip16: [16, 'strip', 420, 68],
+    strip30: [30, 'strip', 600, 68],
+    ring12: [12, 'ring', 252, 200],
+    ring16: [16, 'ring', 276, 224],
+    ring24: [24, 'ring', 312, 260],
+    pixel_matrix8: [64, 'matrix', 248, 232],
+  };
+  for (const [key, [, , w, h]] of Object.entries(pixels))
+    models[key] = [
+      w,
+      h,
+      { vcc: [5, h / 2 - 18], din: [5, h / 2], gnd: [5, h / 2 + 18], dout: [w - 5, h / 2] },
+      {},
+    ];
+
+  const methods = {
+    begin: [0],
+    show: [0],
+    clear: [0],
+    numPixels: [0],
+    setBrightness: [1],
+    getBrightness: [0],
+    Color: [3],
+    setPixelColor: [2, 4],
+    getPixelColor: [1],
+    fill: [0, 1, 2, 3],
+  };
+  function pixelRuntime(board, fail) {
+    const devices = new Map(),
+      frames = new Map();
+    const byte = (x) => Math.trunc(x) & 255;
+    const rgb = (r, g, b) => (byte(r) << 16) | (byte(g) << 8) | byte(b);
+    const scale = (c, f) => rgb((c >> 16) * f, ((c >> 8) & 255) * f, (c & 255) * f);
+    function create(name, [n, p, format = 0x52]) {
+      const pin = board.pins[p];
+      if (!Number.isInteger(n) || n < 1 || n > 1024) fail('NeoPixel length must be 1 to 1024.');
+      if (!Number.isInteger(p) || !pin || board.readonly.includes(pin) || board.adcOnly.includes(pin))
+        fail('NeoPixel needs a writable data pin.');
+      if (![0x52, 0x06].includes(format)) fail('Use NEO_GRB or NEO_RGB with NEO_KHZ800.');
+      devices.set(name, { pin, format, data: new Array(n).fill(0), brightness: 255, ready: false });
+    }
+    function call(name, method, args) {
+      const d = devices.get(name),
+        buf = d.data;
+      const [a = 0, b = 0, c = 0, e = 0] = args;
+      const i = Math.trunc(a);
+      const dim = (color) => scale(color & 0xffffff, (d.brightness + 1) / 256);
+      switch (method) {
+        case 'begin':
+          d.ready = true;
+          break;
+        case 'show':
+          if (!d.ready) fail('Call begin() before NeoPixel show().');
+          frames.set(
+            d.pin,
+            buf.map((x) => (d.format === 0x52 ? x : rgb(x >> 8, x >> 16, x))),
+          );
+          break;
+        case 'numPixels':
+          return buf.length;
+        case 'Color':
+          return rgb(a, b, c);
+        case 'clear':
+          buf.fill(0);
+          break;
+        case 'setPixelColor':
+          if (i >= 0 && i < buf.length) buf[i] = dim(args.length === 2 ? b : rgb(b, c, e));
+          break;
+        case 'getPixelColor':
+          return scale(buf[i] ?? 0, 256 / (d.brightness + 1));
+        case 'fill': {
+          const start = Math.trunc(b),
+            count = Math.trunc(c);
+          if (start >= 0 && start < buf.length && count >= 0)
+            buf.fill(dim(a), start, count ? start + count : buf.length);
+          break;
+        }
+        case 'getBrightness':
+          return d.brightness;
+        case 'setBrightness': {
+          const target = byte(a);
+          if (target !== d.brightness) {
+            const factor =
+              d.brightness === 0
+                ? 0
+                : Math.floor((target === 255 ? 65535 : ((target + 1) << 8) - 1) / d.brightness) / 256;
+            d.data = buf.map((x) => scale(x, factor));
+            d.brightness = target;
+          }
+          break;
+        }
+      }
+      return 0;
+    }
+    return {
+      create,
+      call,
+      has: (key) => devices.has(key),
+      snapshot: () => Array.from(frames, ([pin, colors]) => ({ pin, colors })),
+    };
+  }
+
+  // Resolve a directed data chain on the same electrical nets as the solver.
+  // An upstream package consumes its pixels before forwarding the remainder.
+  function pixelSignals(project, net, controller, frames, values) {
+    const sources = new Map(),
+      links = new Map();
+    const ground = net.find(controller.id + '.GND');
+    const blocked = new Set(['GND', '5V', '3V3'].map((k) => net.find(controller.id + '.' + k)));
+    function source(key, value) {
+      sources.set(key, sources.has(key) ? null : value);
+    }
+    for (const frame of frames) source(net.find(controller.id + '.' + frame.pin), frame);
+    for (const q of project.parts) {
+      if (Object.hasOwn(pixels, q.type)) {
+        source(net.find(q.id + '.dout'), q);
+        blocked.add(net.find(q.id + '.vcc'));
+        blocked.add(net.find(q.id + '.gnd'));
+      } else if (q.type === 'resistor' && q.props?.ohms <= 1000) {
+        const a = net.find(q.id + '.a'),
+          b = net.find(q.id + '.b');
+        for (const [x, y] of [
+          [a, b],
+          [b, a],
+        ])
+          links.set(x, links.has(x) ? null : y);
+      }
+    }
+    return (id, n) => {
+      const chain = new Set(),
+        rails = [];
+      let key = net.find(id + '.din'),
+        offset = 0;
+      while (!blocked.has(key) && !chain.has(key)) {
+        chain.add(key);
+        if (!sources.has(key) && links.get(key)) key = links.get(key);
+        const driver = sources.get(key);
+        if (!driver || blocked.has(key)) break;
+        if (driver.colors) {
+          const data = driver.colors.slice(offset, offset + n);
+          return {
+            data,
+            valid: () =>
+              net.find(id + '.gnd') === ground &&
+              rails.every((v) => values.get(v) - values.get(ground) >= 2.7),
+          };
+        }
+        if (net.find(driver.id + '.gnd') !== ground) break;
+        rails.push(net.find(driver.id + '.vcc'));
+        offset += pixels[driver.type][0];
+        key = net.find(driver.id + '.din');
+      }
+    };
+  }
   const palette = {
     metal: 'x 74808b e6ecf2 ffffff b8c5cd 95a2ac d7e0e6 77858e',
     gold: 'x 916327 fde898 fff2b3 e2ad55 925e1f',
@@ -166,7 +323,72 @@
         '" stop-opacity="0"/></radialGradient>';
       return 'url(#' + id + '_' + key + ')';
     };
-    if (t === 'matrix8') {
+    if (Object.hasOwn(pixels, t)) {
+      const [count, kind] = pixels[t],
+        cx = w / 2,
+        cy = h / 2;
+      const ring = kind === 'ring',
+        matrix = kind === 'matrix',
+        radius = cy - 23;
+      s = ring
+        ? dot(cx, cy, radius, 'none', '#12212a').replace('/>', ' stroke-width="44"/>') +
+          dot(cx, cy, radius + 20, 'none', '#49616a') +
+          dot(cx, cy, radius - 20, 'none', '#49616a')
+        : box(1, 1, w - 2, h - 2, '@black', 8, '#132027') + box(3, 3, w - 6, h - 6, '#162730', 6);
+      if (ring) s += box(1, cy - 26, 36, 52, '#162730', 5) + box(w - 37, cy - 12, 36, 24, '#162730', 5);
+      for (const [key, [x, y]] of Object.entries(pins)) {
+        s +=
+          dot(x, y, 4.3, '@gold', '#a76e2e') +
+          dot(x, y, 2, '#272f32') +
+          txt(
+            key === 'dout' ? x - 14 : x + 13,
+            y + 2.6,
+            { vcc: 'V+', din: 'IN', dout: 'OUT', gnd: 'G' }[key],
+            7,
+            '#edf7ff',
+          );
+      }
+      if (ring) {
+        s += txt(cx, cy - 4, 'WS2812B', 10, '#447482') + txt(cx, cy + 11, count + ' RGB', 9, '#698897');
+      } else {
+        s +=
+          txt(cx, 12, 'WS2812B  ·  ' + count + ' RGB', 8, '#b7c8d5') +
+          txt(cx, h - 6, '0   ▸   DATA   ▸   ' + (count - 1), 7, '#80d6d4');
+      }
+      const pitch = (w - 66) / count;
+      for (let i = 0; i < count; i++) {
+        const theta = (i * 2 * Math.PI) / count,
+          row = Math.floor(i / 8);
+        const x = ring
+          ? cx + radius * Math.sin(theta)
+          : matrix
+            ? cx + 22 * ((i % 8) - 3.5)
+            : 33 + (i + 0.5) * pitch;
+        const y = ring ? cy - radius * Math.cos(theta) : matrix ? cy + 22 * (row - 3.5) : cy;
+        const raw = Number(state.pixels?.[i]) & 0xffffff;
+        // Convert linear channel intensity to perceptual brightness for the screen.
+        const color =
+          '#' +
+          [16, 8, 0]
+            .map((shift) =>
+              Math.round(255 * Math.sqrt(((raw >> shift) & 255) / 255))
+                .toString(16)
+                .padStart(2, '0'),
+            )
+            .join('');
+        const size = ring || matrix ? 15 : Math.min(19, pitch - 4);
+        const light = raw ? dot(0, 0, size * 1.2, glow('p' + i, color)) : '';
+        s += at(
+          x,
+          y,
+          box(-size / 2, -size / 2, size, size, '@light', 2, i ? '#97a8b0' : '#ffbf53') +
+            dot(0, 0, size * 0.39, raw ? color : '#485663') +
+            light +
+            dot(-2, -2, 1.5, '#ffffff60') +
+            (i === 0 ? path('M-7 -7h5l-5 5Z', '#ffb52d') : ''),
+        );
+      }
+    } else if (t === 'matrix8') {
       const halo = glow('air', lamp);
       s =
         housing() +
@@ -320,5 +542,5 @@
     }
     return '<defs>' + defs + Array.from(used, gradient).join('') + '</defs>' + s;
   }
-  window.CFDisplays = { models, art };
+  window.CFDisplays = { models, art, pixels, methods, pixelRuntime, pixelSignals };
 })();

@@ -1,4 +1,4 @@
-# Python Circuit 0.12.0 · Python pin reference
+# Python Circuit 0.13.0 · Python pin reference
 
 Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=30)`. All parts also accept x, y and rotation. Pin names are case sensitive. Default coordinates and parameter ranges are available through `Circuit.catalog()`.
 
@@ -345,6 +345,14 @@ Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=3
 | `c.dual_digit()` | a, b, c, d, e, f, g, dp, k1, k2 | color="red" |
 | `c.keypad()` | r0, r1, r2, r3, c0, c1, c2, c3 | key=-1 |
 | `c.rotary_encoder()` | com, a, b, sw | position=0, pressed=False |
+| `c.ws2812b()` | vcc, din, gnd, dout |  |
+| `c.strip8()` | vcc, din, gnd, dout |  |
+| `c.strip16()` | vcc, din, gnd, dout |  |
+| `c.strip30()` | vcc, din, gnd, dout |  |
+| `c.ring12()` | vcc, din, gnd, dout |  |
+| `c.ring16()` | vcc, din, gnd, dout |  |
+| `c.ring24()` | vcc, din, gnd, dout |  |
+| `c.pixel_matrix8()` | vcc, din, gnd, dout |  |
 | `c.scope()` | a, b, gnd | seconds=4, volts=5 |
 | `c.logic_probe()` | sig, gnd | volts=5 |
 | `c.sine()` | pos, neg | volts=4, hz=1, offset=0 |

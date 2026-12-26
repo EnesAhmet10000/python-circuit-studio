@@ -47140,6 +47140,198 @@
       ]
     }
   },
+  "ws2812b": {
+    "width": 122,
+    "height": 68,
+    "pins": {
+      "vcc": [
+        5,
+        16
+      ],
+      "din": [
+        5,
+        34
+      ],
+      "gnd": [
+        5,
+        52
+      ],
+      "dout": [
+        117,
+        34
+      ]
+    },
+    "defaults": {},
+    "ranges": {}
+  },
+  "strip8": {
+    "width": 260,
+    "height": 68,
+    "pins": {
+      "vcc": [
+        5,
+        16
+      ],
+      "din": [
+        5,
+        34
+      ],
+      "gnd": [
+        5,
+        52
+      ],
+      "dout": [
+        255,
+        34
+      ]
+    },
+    "defaults": {},
+    "ranges": {}
+  },
+  "strip16": {
+    "width": 420,
+    "height": 68,
+    "pins": {
+      "vcc": [
+        5,
+        16
+      ],
+      "din": [
+        5,
+        34
+      ],
+      "gnd": [
+        5,
+        52
+      ],
+      "dout": [
+        415,
+        34
+      ]
+    },
+    "defaults": {},
+    "ranges": {}
+  },
+  "strip30": {
+    "width": 600,
+    "height": 68,
+    "pins": {
+      "vcc": [
+        5,
+        16
+      ],
+      "din": [
+        5,
+        34
+      ],
+      "gnd": [
+        5,
+        52
+      ],
+      "dout": [
+        595,
+        34
+      ]
+    },
+    "defaults": {},
+    "ranges": {}
+  },
+  "ring12": {
+    "width": 252,
+    "height": 200,
+    "pins": {
+      "vcc": [
+        5,
+        82
+      ],
+      "din": [
+        5,
+        100
+      ],
+      "gnd": [
+        5,
+        118
+      ],
+      "dout": [
+        247,
+        100
+      ]
+    },
+    "defaults": {},
+    "ranges": {}
+  },
+  "ring16": {
+    "width": 276,
+    "height": 224,
+    "pins": {
+      "vcc": [
+        5,
+        94
+      ],
+      "din": [
+        5,
+        112
+      ],
+      "gnd": [
+        5,
+        130
+      ],
+      "dout": [
+        271,
+        112
+      ]
+    },
+    "defaults": {},
+    "ranges": {}
+  },
+  "ring24": {
+    "width": 312,
+    "height": 260,
+    "pins": {
+      "vcc": [
+        5,
+        112
+      ],
+      "din": [
+        5,
+        130
+      ],
+      "gnd": [
+        5,
+        148
+      ],
+      "dout": [
+        307,
+        130
+      ]
+    },
+    "defaults": {},
+    "ranges": {}
+  },
+  "pixel_matrix8": {
+    "width": 248,
+    "height": 232,
+    "pins": {
+      "vcc": [
+        5,
+        98
+      ],
+      "din": [
+        5,
+        116
+      ],
+      "gnd": [
+        5,
+        134
+      ],
+      "dout": [
+        243,
+        116
+      ]
+    },
+    "defaults": {},
+    "ranges": {}
+  },
   "scope": {
     "width": 320,
     "height": 202,

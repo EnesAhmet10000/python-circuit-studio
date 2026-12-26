@@ -4,8 +4,8 @@ Set-Location -LiteralPath $PSScriptRoot
 if (Test-Path -LiteralPath 'build/packager/PyInstaller') {
     $env:PYTHONPATH = (Resolve-Path -LiteralPath 'build/packager').Path
 }
-python -B -m PyInstaller --noconfirm --onefile --windowed --name Python-Circuit-0.12.0 --icon CircuitFlow.ico --add-data 'circuitflow/web:circuitflow/web' --add-data 'CircuitFlow.ico:.' --specpath . --workpath build/desktop-0120 desktop.py
+python -B -m PyInstaller --noconfirm --onefile --windowed --name Python-Circuit-0.13.0 --icon CircuitFlow.ico --add-data 'circuitflow/web:circuitflow/web' --add-data 'CircuitFlow.ico:.' --specpath . --workpath build/desktop-0130 desktop.py
 if ($LASTEXITCODE -ne 0) { throw 'Application build failed' }
-$check = Start-Process -FilePath (Resolve-Path -LiteralPath 'dist/Python-Circuit-0.12.0.exe').Path -WindowStyle Hidden -ArgumentList '--verify' -PassThru -Wait
+$check = Start-Process -FilePath (Resolve-Path -LiteralPath 'dist/Python-Circuit-0.13.0.exe').Path -WindowStyle Hidden -ArgumentList '--verify' -PassThru -Wait
 if ($check.ExitCode -ne 0) { throw 'Embedded application self-test failed' }
 Write-Output 'Portable application and local server verified.'

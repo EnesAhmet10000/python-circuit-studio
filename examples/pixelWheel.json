@@ -1,0 +1,80 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "esp32",
+      "x": 0,
+      "y": 92,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "P1",
+      "type": "ring24",
+      "x": 530,
+      "y": 100,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "V1",
+      "type": "supply",
+      "x": 398,
+      "y": 393,
+      "props": {
+        "volts": 5,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "x": 407,
+      "y": 27,
+      "props": {
+        "ohms": 330,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.GPIO18",
+      "to": "R1.a",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "R1.b",
+      "to": "P1.din",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "V1.neg",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "V1.pos",
+      "to": "P1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "V1.neg",
+      "to": "P1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "#include <Adafruit_NeoPixel.h>\nAdafruit_NeoPixel leds(24, 18, NEO_GRB + NEO_KHZ800);\nint phase = 0;\nvoid setup() {\n  leds.begin();\n  leds.setBrightness(128);\n}\nvoid loop() {\n  leds.clear();\n  for (int i=0; i<24; i++) {\n    int v = (phase + i) % 24;\n    if (v < 8) leds.setPixelColor(i, 240 - v * 30, v * 30, 0);\n    else if (v < 16) leds.setPixelColor(i, 0, 480 - v * 30, v * 30 - 240);\n    else leds.setPixelColor(i, v * 30 - 480, 0, 720 - v * 30);\n  }\n  leds.show();\n  phase = (phase + 1) % 24;\n  delay(150);\n}"
+}

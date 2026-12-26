@@ -25,6 +25,15 @@ fs.mkdirSync('examples', { recursive: true });
 for (const name of [
   ...Object.keys(CFControllers.profiles).map((type) => 'blink_' + type),
   ...Object.keys(CFSensorLab.experiments).map((type) => 'read_' + type),
+  'pixelPulse',
+  'pixelMeter',
+  'pixelWave',
+  'pixelChase',
+  'pixelClock',
+  'pixelOrbit',
+  'pixelWheel',
+  'pixelGrid',
+  'pixelChain',
   'weatherOLED',
   'climateLCD',
   'megaLCD',
@@ -74,7 +83,7 @@ for (const name of [
   if (project.sketch) fs.writeFileSync(file + '.ino', project.sketch + '\n');
 }
 const rows = [
-  '# Python Circuit 0.12.0 · Python pin reference',
+  '# Python Circuit 0.13.0 · Python pin reference',
   '',
   'Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=30)`. All parts also accept x, y and rotation. Pin names are case sensitive. Default coordinates and parameter ranges are available through `Circuit.catalog()`.',
   '',

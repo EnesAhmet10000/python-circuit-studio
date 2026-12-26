@@ -232,6 +232,15 @@ const dict = {
   chargeDemo: 'شحن مكثّف|Capacitor charging|Kondansatör şarjı',
   softLed: 'تتابع اللمبات الست|Six LED chase|Altı LED sıralaması',
   allLEDs: 'تطبيق على كل اللمبات|Apply to all LEDs|Tüm LED’lere uygula',
+  pixelPulse: 'تدرّج بكسل واحد|WS2812B fade|WS2812B parlaklık',
+  pixelMeter: 'مؤشّر ضوئي|NeoPixel level bar|NeoPixel seviye çubuğu',
+  pixelWave: 'موجة بنفسجية|NeoPixel violet wave|NeoPixel mor dalga',
+  pixelChase: 'أضواء متتابعة|NeoPixel marquee|NeoPixel kayan ışık',
+  pixelClock: 'مؤقّت دائري|12 second timer|12 saniyelik sayaç',
+  pixelOrbit: 'مذنّب في حلقة|NeoPixel comet|NeoPixel kuyruklu yıldız',
+  pixelWheel: 'حلقة ألوان ESP32|ESP32 color wheel|ESP32 renk çarkı',
+  pixelGrid: 'أقطار متحرّكة|NeoPixel diagonals|NeoPixel köşegenleri',
+  pixelChain: 'شريط وحلقة|NeoPixel chain|NeoPixel zinciri',
   weatherOLED: 'طقس على شاشة OLED|OLED weather station|OLED hava istasyonu',
   climateLCD: 'مقياس الحرارة والرطوبة|DHT22 climate monitor|DHT22 iklim ekranı',
   megaLCD: 'عداد وقت التشغيل|Mega uptime counter|Mega çalışma süresi',
@@ -1696,6 +1705,17 @@ function inspect() {
     if (q.props.address !== undefined)
       html += '<div class="sub" dir="ltr">I²C · 0x' + q.props.address.toString(16).toUpperCase() + '</div>';
     const smart = CFSmart.specs[q.type];
+    if (Object.hasOwn(CFDisplays.pixels, q.type)) {
+      const count = CFDisplays.pixels[q.type][0];
+      html +=
+        '<div class="sub">' +
+        local(
+          'صِل البيانات بمدخل IN، واستخدم OUT للقطعة التالية. وحّد الأرضي مع اللوحة.|Wire the data pin to IN. Use OUT for the next module. Share ground with the controller.|Veriyi IN ucuna bağlayın. Sonraki modül için OUT kullanın. Kart ile ortak toprak kullanın.',
+        ) +
+        '</div><div class="sensor-read" dir="ltr">WS2812B · ' +
+        count +
+        ' RGB · GRB<br>leds.begin();<br>leds.setPixelColor(0, 0, 200, 80);<br>leds.show();</div>';
+    }
     if (['sg90', 'mg996r', 'servo'].includes(q.type))
       html +=
         '<div class="sub">' +
@@ -2311,6 +2331,7 @@ function step() {
     }
     const key = JSON.stringify([
       outputs,
+      outputs.__pixels,
       outputs.__screens,
       outputs.__packets,
       outputs.__servos,
@@ -2541,7 +2562,7 @@ function instructions() {
       );
     })
     .join('\n');
-  return `I use Python Circuit 0.12.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
+  return `I use Python Circuit 0.13.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Adafruit_NeoPixel (RGB, GRB, begin, show, clear, fill, Color, setPixelColor, getPixelColor, numPixels, setBrightness, getBrightness), Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
 Start with:
 from python_circuit import Circuit
 c = Circuit()
@@ -2757,6 +2778,15 @@ function showLibrary(prompts = false) {
           'sonarLCD',
           'onePinSonar',
           'pwmMeter',
+          'pixelPulse',
+          'pixelMeter',
+          'pixelWave',
+          'pixelChase',
+          'pixelClock',
+          'pixelOrbit',
+          'pixelWheel',
+          'pixelGrid',
+          'pixelChain',
           'weatherOLED',
           'climateLCD',
           'megaLCD',

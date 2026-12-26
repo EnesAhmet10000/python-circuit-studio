@@ -114,6 +114,69 @@
     let sketch = '';
     const add = (type, id, x, y, props = {}) => parts.push({ id, type, x, y, props });
     const link = (from, to, color, ...points) => wires.push({ from, to, color, points });
+    const lights = {
+      pixelPulse: ['ws2812b', 1],
+      pixelMeter: ['strip8', 8],
+      pixelWave: ['strip16', 16],
+      pixelChase: ['strip30', 30],
+      pixelClock: ['ring12', 12],
+      pixelOrbit: ['ring16', 16],
+      pixelWheel: ['ring24', 24],
+      pixelGrid: ['pixel_matrix8', 64],
+      pixelChain: ['strip8', 20],
+    };
+    if (Object.hasOwn(lights, name)) {
+      const [type, count] = lights[name];
+      const esp = name === 'pixelWheel';
+      add(esp ? 'esp32' : 'uno', 'U1', 0, 92);
+      add(type, 'P1', 530, 100);
+      add('supply', 'V1', 398, 393, { volts: 5 });
+      add('resistor', 'R1', 407, 27, { ohms: 330 });
+      link(esp ? 'U1.GPIO18' : 'U1.D6', 'R1.a', green);
+      link('R1.b', 'P1.din', green);
+      link('U1.GND', 'V1.neg', black);
+      for (const id of name === 'pixelChain' ? ['P1', 'P2'] : ['P1']) {
+        link('V1.pos', id + '.vcc', red);
+        link('V1.neg', id + '.gnd', black);
+      }
+      if (name === 'pixelChain') {
+        add('ring12', 'P2', 610, 242);
+        link('P1.dout', 'P2.din', blue);
+      }
+      const patterns = {
+        pixelPulse: 'leds.setPixelColor(0, 0, phase * 8, phase * 5);',
+        pixelMeter:
+          'leds.fill(leds.Color(0, 195, 75), 0, 1 + phase % 8);\n  if (phase % 8 == 7) leds.setPixelColor(7, 255, 65, 0);',
+        pixelWave:
+          'for (int i=0; i<16; i++) {\n    int v = (phase + i) % 16;\n    leds.setPixelColor(i, 12 * v, 0, 240 - 14 * v);\n  }',
+        pixelChase: 'for (int i=phase % 3; i<30; i+=3) leds.setPixelColor(i, 255, 100, 5);',
+        pixelClock: 'leds.setPixelColor(phase, 255, 90, 10);',
+        pixelOrbit:
+          'for (int i=0; i<5; i++) {\n    leds.setPixelColor((phase + 16 - i) % 16, 0, 240 - 54 * i, 255 - 52 * i);\n  }',
+        pixelWheel:
+          'for (int i=0; i<24; i++) {\n    int v = (phase + i) % 24;\n    if (v < 8) leds.setPixelColor(i, 240 - v * 30, v * 30, 0);\n    else if (v < 16) leds.setPixelColor(i, 0, 480 - v * 30, v * 30 - 240);\n    else leds.setPixelColor(i, v * 30 - 480, 0, 720 - v * 30);\n  }',
+        pixelGrid:
+          'for (int i=0; i<8; i++) {\n    leds.setPixelColor(i * 8 + (phase + i) % 8, 180, 30, 255);\n    leds.setPixelColor(i * 8 + (phase + i + 4) % 8, 0, 235, 165);\n  }',
+        pixelChain:
+          'leds.setPixelColor(phase, 255, 130, 10);\n  leds.setPixelColor((phase + 10) % 20, 0, 145, 255);',
+      };
+      sketch = `#include <Adafruit_NeoPixel.h>
+Adafruit_NeoPixel leds(${count}, ${esp ? 18 : 6}, NEO_GRB + NEO_KHZ800);
+int phase = 0;
+void setup() {
+  leds.begin();
+  leds.setBrightness(128);
+}
+void loop() {
+  leds.clear();
+  ${patterns[name]}
+  leds.show();
+  phase = (phase + 1) % ${name === 'pixelPulse' ? 32 : count};
+  delay(${name === 'pixelClock' ? 1000 : 150});
+}`;
+      for (const w of wires) w.auto = true;
+      return { parts, wires, sketch };
+    }
     const axes = {
       stepperDrive: ['a4988', 'nema17', 50, 10],
       microstepDrive: ['drv8825', 'nema17_09', 400, 2],

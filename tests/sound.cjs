@@ -7,6 +7,7 @@ for (const file of [
   'steppers',
   'ports',
   'i2c',
+  'displays',
   'smart-sensors',
   'boards',
   'parts',

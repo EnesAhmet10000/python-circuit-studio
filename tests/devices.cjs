@@ -5,6 +5,7 @@ globalThis.window = globalThis;
 require('../circuitflow/web/steppers.js');
 require('../circuitflow/web/ports.js');
 require('../circuitflow/web/i2c.js');
+require('../circuitflow/web/displays.js');
 require('../circuitflow/web/smart-sensors.js');
 require('../circuitflow/web/controllers.js');
 require('../circuitflow/web/engine.js');

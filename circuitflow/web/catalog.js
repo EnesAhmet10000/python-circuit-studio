@@ -28,7 +28,7 @@
     io: 'button switch touch joystick rotary spdt toggle reed tilt limit ncbutton dpdt dip4 slider keypad rotary_encoder',
     power: 'battery supply ground aa coin lipo cell solar generator sine triangle sawtooth',
     output:
-      'led rgb sevensegment motor h_bridge traffic_led solenoid haptic heater fan servo sg90 mg996r relay pump speaker lamp buzzer bar matrix8 bargraph10 dual_led rgb_anode seven_anode dual_digit ' +
+      'led rgb ws2812b strip8 strip16 strip30 ring12 ring16 ring24 pixel_matrix8 sevensegment motor h_bridge traffic_led solenoid haptic heater fan servo sg90 mg996r relay pump speaker lamp buzzer bar matrix8 bargraph10 dual_led rgb_anode seven_anode dual_digit ' +
       Object.keys(CFBus.models).join(' ') +
       ' ' +
       Object.keys(CFSteppers.models).join(' '),
@@ -42,6 +42,14 @@
     ...CFDual.titles,
     boards: 'لوحات التطوير|Boards|Kartlar',
     ...CFControllers.titles,
+    ws2812b: 'بكسل WS2812B|WS2812B pixel|WS2812B piksel',
+    strip8: 'شريط NeoPixel 8|NeoPixel strip 8|NeoPixel şerit 8',
+    strip16: 'شريط NeoPixel 16|NeoPixel strip 16|NeoPixel şerit 16',
+    strip30: 'شريط NeoPixel 30|NeoPixel strip 30|NeoPixel şerit 30',
+    ring12: 'حلقة NeoPixel 12|NeoPixel ring 12|NeoPixel halka 12',
+    ring16: 'حلقة NeoPixel 16|NeoPixel ring 16|NeoPixel halka 16',
+    ring24: 'حلقة NeoPixel 24|NeoPixel ring 24|NeoPixel halka 24',
+    pixel_matrix8: 'مصفوفة NeoPixel 8×8|NeoPixel matrix 8×8|NeoPixel matris 8×8',
     matrix8: 'مصفوفة LED|8×8 LED matrix|8×8 LED matris',
     bargraph10: 'مؤشر 10 شرائح|10-segment bar|10 bölümlü çubuk',
     dual_led: 'لمبة ثنائية|Bicolor LED|İki renkli LED',

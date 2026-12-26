@@ -180,6 +180,10 @@
       brightness = Object.create(null);
     const warnings = new Set();
     const controller = project.parts.find((q) => boards.has(q.type));
+    const pixelInput =
+      controller && outputs.__pixels?.length
+        ? root.CFDisplays.pixelSignals(project, net, controller, outputs.__pixels, values)
+        : null;
     const pulses = new Map();
     if (controller && Array.isArray(outputs.__servos)) {
       for (const wave of outputs.__servos) pulses.set(net.find(controller.id + '.' + wave.pin), wave);
@@ -725,6 +729,29 @@
         }
       }
 
+      if (Object.hasOwn(root.CFDisplays.pixels, type)) {
+        const n = root.CFDisplays.pixels[type][0],
+          signal = pixelInput?.(id, n);
+        const idle = n * 0.001;
+        const power = branch('vcc', 'gnd', 5 / idle);
+        branch('din', 'gnd', 1e9);
+        branch('dout', 'gnd', 1e9);
+        const colors = Array.from({ length: n }, (_, i) => signal?.data[i] ?? 0);
+        const channels = colors.reduce((sum, c) => sum + (c >> 16) + ((c >> 8) & 255) + (c & 255), 0) / 255;
+        if (signal) controls.push(() => drive(power, 5 / (idle + (signal.valid() ? channels * 0.02 : 0))));
+        measurements.push(() => {
+          const powered = drop(power) >= 2.7;
+          const receiving = powered && !!signal?.valid() && signal.data.length > 0;
+          const pixels = receiving ? colors : Array(n).fill(0);
+          const lit = pixels.filter(Boolean).length;
+          write(lit, lit > 0, amps(power), receiving ? channels / (3 * n) : 0, {
+            pixels,
+            powered,
+            receiving,
+          });
+        });
+        return;
+      }
       // Powered breakout with decoded channels, no bit-level bus timing.
       if (Object.hasOwn(root.CFBus.screens, type)) {
         const power = branch('vcc', 'gnd', type.startsWith('lcd') ? 220 : 470);
@@ -997,7 +1024,7 @@
     if (typeof source !== 'string' || source.length > 64000)
       throw new Error('Sketch must be less than 64 kB.');
     source = source.replace(
-      /^[ \t]*#\s*include[ \t]*[<"](?:Stepper|Wire|LiquidCrystal_I2C|Adafruit_GFX|Adafruit_SSD1306|Adafruit_BME280|Adafruit_BMP280|Adafruit_Sensor|DHT|Servo|ESP32Servo|SPI|SoftwareSerial|HardwareSerial)\.h[>"][ \t]*/gm,
+      /^[ \t]*#\s*include[ \t]*[<"](?:Adafruit_NeoPixel|Stepper|Wire|LiquidCrystal_I2C|Adafruit_GFX|Adafruit_SSD1306|Adafruit_BME280|Adafruit_BMP280|Adafruit_Sensor|DHT|Servo|ESP32Servo|SPI|SoftwareSerial|HardwareSerial)\.h[>"][ \t]*/gm,
       '',
     );
     source = source.replace(
@@ -1106,6 +1133,9 @@
               ['SCK', 'MISO', 'MOSI', 'SS'].map((key, i) => [key, root.CFPorts.defaults(board)[i]]),
             )
           : {}),
+        NEO_GRB: 0x52,
+        NEO_RGB: 0x06,
+        NEO_KHZ800: 0,
         SSD1306_SWITCHCAPVCC: 2,
         SSD1306_WHITE: 1,
         SSD1306_BLACK: 0,
@@ -1134,6 +1164,7 @@
     ]);
     const constructors = {
       ...root.CFBus.constructors,
+      Adafruit_NeoPixel: [2, 3],
       Stepper: [5],
       SoftwareSerial: [2],
       HardwareSerial: [1],
@@ -1209,9 +1240,11 @@
           const method = ident();
           if (name !== 'Serial') {
             const api =
-              instances.get(name) === 'Stepper'
-                ? { setSpeed: [1], step: [1] }
-                : (root.CFPorts.methods[instances.get(name)] ?? root.CFBus.methods[instances.get(name)]);
+              instances.get(name) === 'Adafruit_NeoPixel'
+                ? root.CFDisplays.methods
+                : instances.get(name) === 'Stepper'
+                  ? { setSpeed: [1], step: [1] }
+                  : (root.CFPorts.methods[instances.get(name)] ?? root.CFBus.methods[instances.get(name)]);
             if (!Object.hasOwn(api, method)) fail('Unsupported method ' + name + '.' + method + '.');
             signatures = api[method];
           }
@@ -1390,6 +1423,7 @@
       supply = board.volts,
       constants = boardConstants(board);
     const { instructions, functions, loop } = parse(source, constants);
+    const pixels = root.CFDisplays.pixelRuntime(board, fail);
     const bus = root.CFBus.runtime(board, fail);
     const ports = root.CFPorts.runtime(board, fail),
       monitor = root.CFPorts.monitor(fail);
@@ -1597,6 +1631,7 @@
       }
       if (method && ports.has(instance))
         return ports.call(instance, method, args, clock, inputs, outputs, pullups);
+      if (method && pixels.has(instance)) return pixels.call(instance, method, args);
       if (method && servos.has(instance)) return servoCall(servos.get(instance), method, args);
       if (name.includes('.') && !name.startsWith('Serial.'))
         return bus.call(name, args, inputs, outputs, pullups);
@@ -1885,7 +1920,8 @@
         try {
           switch (op.op) {
             case 'construct':
-              if (op.kind === 'Stepper') {
+              if (op.kind === 'Adafruit_NeoPixel') pixels.create(op.name, op.params.map(read));
+              else if (op.kind === 'Stepper') {
                 const [rev, ...axisPins] = op.params.map(read);
                 if (!Number.isSafeInteger(rev) || rev <= 0 || new Set(axisPins).size !== 4)
                   fail('Stepper requires a positive revolution count and four distinct pins.');
@@ -1978,6 +2014,7 @@
       });
       Object.defineProperty(snapshot, '__steps', { value: history });
       Object.defineProperty(snapshot, '__packets', { value: ports.snapshot() });
+      Object.defineProperty(snapshot, '__pixels', { value: pixels.snapshot() });
       Object.defineProperty(snapshot, '__screens', { value: bus.snapshot() });
       Object.defineProperty(snapshot, '__pullups', { value: new Set(pullups) });
       return { outputs: snapshot, serial, partial, signals: [...pwm.values(), ...(tone ? [tone] : [])] };

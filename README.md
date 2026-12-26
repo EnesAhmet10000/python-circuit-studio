@@ -4,6 +4,14 @@ Build circuits with Python, edit their wiring visually and run educational Ardui
 
 [العربية](README.ar.md) · [Türkçe](README.tr.md) · [Python API](PYTHON.md) · [Pin reference](PARTS.md) · [Simulation models](MODELS.md)
 
+## Animate addressable LEDs
+
+Open **ESP32 color wheel** in **Circuit library** and press **Start simulation**. A spectrum moves around 24 pixels. In **Code**, change `delay(150)` to `delay(600)` and restart to slow it down. Open **NeoPixel chain** to see one Uno pin send two dots through a strip and a ring. Stop and disconnect the blue wire from OUT to IN. On restart only the strip receives data.
+
+![ESP32 driving a 24 pixel ring](docs/pixels.png)
+
+Search for `NeoPixel` or `WS2812B` in **Try prompts**. The nine experiments include a single pixel, three strips, three rings, a matrix and a linked pair. Read the [model limits](MODELS.md#addressable-rgb-pixels) before adapting a schematic for hardware.
+
 ## Compare a sensor with its threshold
 
 In **Circuit library**, select **AO + DO modules**, pick **XIAO ESP32-C6** and open **MQ-2**. Start the simulation and open **Sensor controls** and **Serial monitor**. Raise the sensor response to 85% and keep the threshold at 55%. AO rises to about 2.8 V and DO switches to LOW. Increase the threshold to 90% to see DO return to HIGH at the same input.
@@ -63,14 +71,14 @@ Try **OLED weather station** to see the sensor and a display share the same two 
 
 ![Live ESP32 weather station in Python Circuit](docs/weather.png)
 
-The library contains **309 editable examples** with prompts in three languages. The 35 projects include two hands-on wiring exercises. Another 118 examples blink an external LED using different board profiles, 92 read decoded sensor channels, eight decode UART or SPI data and 56 measure electrical signals. Use `/#library`, `/#prompts`, `/?demo=read_bme280` or `/?demo=blink_mega` on the local editor.
+The library contains **318 editable examples** with prompts in three languages. The 44 projects include two hands-on wiring exercises. Another 118 examples blink an external LED using different board profiles, 92 read decoded sensor channels, eight decode UART or SPI data and 56 measure electrical signals. Use `/#library`, `/#prompts`, `/?demo=read_bme280` or `/?demo=blink_mega` on the local editor.
 
 ## Install the Python library
 
 Download the wheel from the private release. Use Python 3.10 or newer in a clean virtual environment. The packaged editor works offline. Headless solving and sketch sampling also require Node.js on PATH.
 
 ```sh
-python -m pip install --no-index python_circuit_studio-0.12.0-py3-none-any.whl
+python -m pip install --no-index python_circuit_studio-0.13.0-py3-none-any.whl
 python -m python_circuit
 ```
 
@@ -109,6 +117,6 @@ For the Windows executable, install PyInstaller and run `./build-desktop.ps1` in
 
 ## What the models cover
 
-The catalog includes 401 components and 156 types with interactive environment controls. A project supports one programmable board, up to 200 parts and 500 wires. Board profiles expose a logical subset of pins, voltages, ADC readings and averaged PWM. They share a bounded sketch interpreter. Pin positions are schematic. Timing, radios, CPU instructions, camera hardware, full peripheral protocols, complete vendor libraries and the complete C++ language are outside this model.
+The catalog includes 409 components and 156 types with interactive environment controls. A project supports one programmable board, up to 200 parts and 500 wires. Board profiles expose a logical subset of pins, voltages, ADC readings and averaged PWM. They share a bounded sketch interpreter. Pin positions are schematic. Timing, radios, CPU instructions, camera hardware, full peripheral protocols, complete vendor libraries and the complete C++ language are outside this model.
 
 The 92 decoded sensor modules require power, common ground and their data connections. Their `sensorRead` function is an editor extension. It does not exist in Arduino firmware. Use the manufacturer's documentation and drivers when moving to real hardware. See [board and sensor notes](docs/boards.md) before adapting examples.

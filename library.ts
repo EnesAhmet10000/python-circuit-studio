@@ -2,6 +2,24 @@
 export const tasks = {
   nightDemo:
     'صمّم مصباحًا يعمل في الظلام ببطارية 9 فولت وحساس ضوء وترانزستور NMOS.|Build a 9 V night light with a photoresistor and an NMOS. Switch the lamp on in darkness.|9 V pil, fotodirenç ve NMOS ile karanlıkta yanan bir lamba yap.',
+  pixelPulse:
+    'ارفع سطوع بكسل في 32 خطوة عبر D6.|Fade one WS2812B up in 32 steps on Uno D6.|Uno D6 üzerinden bir WS2812B pikselini 32 adımda aydınlat.',
+  pixelMeter:
+    'املأ شريطًا من ثماني لمبات تدريجيًا ولوّن الأخيرة بالبرتقالي.|Fill eight pixels in stages and turn the last one orange.|Sekiz pikseli sırayla doldur ve sonuncuyu turuncu yap.',
+  pixelWave:
+    'حرّك تدرّجًا من الأزرق إلى البنفسجي عبر 16 لمبة.|Move a blue to violet gradient along a 16 pixel strip.|16 piksellik bir şeritte mavi ve mor renkleri kaydır.',
+  pixelChase:
+    'أضئ كل ثالث لمبة وحرّك النمط على شريط من 30 لمبة.|Light every third pixel and shift the pattern along a 30 pixel strip.|30 piksellik şeritte her üçüncü ışığı yak ve deseni kaydır.',
+  pixelClock:
+    'حرّك نقطة برتقالية خطوة كل ثانية على حلقة NeoPixel من 12 لمبة.|Advance an orange dot once per second on a 12 pixel NeoPixel ring.|12 piksellik NeoPixel halkasında turuncu noktayı saniyede bir ilerlet.',
+  pixelOrbit:
+    'ارسم مذنّبًا فيروزيًا بذيل متدرّج على حلقة من 16 لمبة.|Animate a teal comet with a fading tail around a 16 pixel ring.|16 piksellik halkada kuyruğu solan turkuaz bir kuyruklu yıldız oluştur.',
+  pixelWheel:
+    'استخدم GPIO18 لتحريك ألوان الطيف حول حلقة من 24 لمبة.|Rotate a spectrum around 24 NeoPixels using ESP32 GPIO18.|ESP32 GPIO18 ile 24 piksellik halkada renk çarkını döndür.',
+  pixelGrid:
+    'حرّك خطين مائلين بلونين على مصفوفة 8×8.|Scroll two colored diagonals across an 8×8 matrix in row order.|8×8 matriste iki renkli köşegeni satır sırasıyla kaydır.',
+  pixelChain:
+    'صِل خرج الشريط بمدخل الحلقة وحرّك نقطتين عبر اللمبات العشرين.|Link an eight pixel strip to a 12 pixel ring and move two dots through all 20 pixels.|Sekiz piksellik şeridin çıkışını 12 piksellik halkaya bağla ve iki noktayı 20 piksel boyunca kaydır.',
   weatherOLED:
     'وصّل BME280 وشاشة OLED على GPIO21 وGPIO22 للوحة ESP32 واعرض الحرارة والرطوبة والضغط كل نصف ثانية.|Share GPIO21 and GPIO22 between a BME280 and an OLED on ESP32. Show temperature, humidity and pressure every 500 ms.|ESP32 üzerinde GPIO21 ve GPIO22 hatlarını BME280 ve OLED arasında paylaş. Sıcaklık, nem ve basıncı 500 ms arayla göster.',
   climateLCD:

@@ -17,7 +17,7 @@ Dragging a segment now moves both bends at right angles. Editing a route by hand
 Install the local wheel from the project folder:
 
 ```sh
-python -m pip install --no-index dist/python_circuit_studio-0.12.0-py3-none-any.whl
+python -m pip install --no-index dist/python_circuit_studio-0.13.0-py3-none-any.whl
 python -m python_circuit
 ```
 
@@ -87,7 +87,7 @@ c.show()
 
 Use `Circuit.example("airDemo").show()` for the CO₂ indicator, `Circuit.example("driveDemo").show()` for the H-bridge or `Circuit.example("wavesDemo").show()` for the oscilloscope. The local API loads the corresponding sketch when present. With Node.js installed, `Circuit.example("wavesDemo").simulate_series([0,125,250,375,500])` exposes both channels in each frame under `frame["states"]["OSC"]["channels"]`.
 
-## Explore all 401 components
+## Explore all 409 components
 
 `Circuit.catalog()` returns a copy of the model definitions. Each entry includes
 dimensions, a mapping of pin names to local coordinates, default properties and
@@ -302,3 +302,19 @@ for board in ("uno", "portenta_h7", "xiao_esp32c6"):
 ```
 
 The local API returns an independent copy of an example on each call. `Circuit.compatible_boards(name)` lists board IDs for a sensor example. Other bundled projects return an empty list. See the [signal categories](docs/boards.md#sensor-example-coverage) for the full breakdown.
+
+## Follow a light through two modules
+
+```python
+from python_circuit import Circuit
+
+c = Circuit.example("pixelChain")
+for frame in c.run_sketch([0, 1200]):
+    for part in ("P1", "P2"):
+        state = frame["states"][part]
+        print(frame["timeMs"], part, [f"#{p:06X}" for p in state["pixels"] if p])
+```
+
+At 0 ms each module has one lit pixel. At 1200 ms both lights are on the ring. Each `pixels` list contains packed RGB integers, including zeros for dark positions. The `value` field counts lit pixels. Use `powered` and `receiving` to distinguish an all-black frame from missing power or missing data.
+
+Try `pixelPulse`, `pixelMeter`, `pixelWave`, `pixelChase`, `pixelClock`, `pixelOrbit`, `pixelWheel` and `pixelGrid` for the other eight examples.
