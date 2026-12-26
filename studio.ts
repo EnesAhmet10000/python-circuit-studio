@@ -1,6 +1,7 @@
 import { tasks } from './library';
 import Wire from './wire-edit.cjs';
 import './circuitflow/web/controllers.js';
+import './circuitflow/web/steppers.js';
 import './circuitflow/web/ports.js';
 import './circuitflow/web/i2c.js';
 import './circuitflow/web/smart-sensors.js';
@@ -232,6 +233,10 @@ const dict = {
   sonarLCD: 'قياس المسافة بشاشة LCD|Waterproof sonar display|Su geçirmez sonar ekranı',
   onePinSonar: 'حساس صدى بسلك إشارة واحد|Single-pin sonar|Tek pinli sonar',
   pwmMeter: 'قياس عرض النبضة|PWM pulse meter|PWM darbe ölçer',
+  stepperDrive: 'ربع دورة مع A4988|A4988 quarter turn|A4988 çeyrek tur',
+  microstepDrive: 'تقسيم الخطوة مع DRV8825|DRV8825 microstepping|DRV8825 mikro adım',
+  quietDrive: 'ثُمن خطوة مع TMC2209|TMC2209 eighth steps|TMC2209 sekizde bir adım',
+  gearedStepper: 'محرك بتروس 28BYJ-48|28BYJ-48 geared motor|28BYJ-48 redüktörlü motor',
   serialLamp: 'مصباح بالأوامر|Serial LED control|Seri LED kontrolü',
   serialArm: 'سيرفو بالأوامر|Serial servo control|Seri servo kontrolü',
   serialLCD: 'رسالة على شاشة LCD|Serial message board|Seri mesaj panosu',
@@ -1791,6 +1796,13 @@ function readout() {
     ps = Object.keys(M[q.type][2]);
   r.textContent = amps == null ? '' : (amps * 1000).toFixed(2) + ' mA';
   const state = frame?.states?.[q.id];
+  if (state && Number.isFinite(state.steps))
+    r.textContent =
+      (state.angle == null ? '1/' + state.divisor : Number(state.angle.toFixed(3)) + '°') +
+      ' · ' +
+      Number(state.steps.toFixed(4)) +
+      ' ' +
+      local('خطوة|steps|adım');
   const unit = {
     ntc: ' Ω',
     ptc: ' Ω',
@@ -2439,7 +2451,7 @@ function instructions() {
       );
     })
     .join('\n');
-  return `I use Python Circuit 0.9.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
+  return `I use Python Circuit 0.10.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
 Start with:
 from python_circuit import Circuit
 c = Circuit()
@@ -2452,6 +2464,7 @@ c.connect("R1.b","L1.a",color="#0aa978")
 c.connect("L1.k","V1.neg",color="#333c4e")
 c.show()
 Omit points for automatic obstacle-aware wiring. Supply points only for a requested manual path. Use unique IDs, both x and y top left or neither for auto layout. Coordinates are pixels. Wires connect pin strings. Use #rrggbb. Supported simple variables, lists, bounded for/range, f-strings. No custom functions. Only one programmable board per project. Use D0 etc. for Arduino wiring and GPIO4 etc. for ESP wiring, numeric GPIO indices for ESP sketches. No networking or external drivers. Provide clear, spaced positions. When the user requests an LED breadboard circuit, declare c.breadboard("B1"), use direct c.connect links to the actual part pins (no board holes), then call c.auto_layout("B1") once before c.show(). Keep physical boards off explicit routes in this mode. Use no more than six LEDs and six resistors. Otherwise connect directly and space the components clearly. Rotation optional multiples of 90 about component center. For breadboard x+37+14*(col-1), y+[82,96,110,124,138,180,194,208,222,236]. Hole groups a-e and f-j connected per column. Each of four rails continuous. Pin coincidence connects automatically on breadboard. LED a is anode and k cathode. Use a series resistor per LED. RGB common cathode. Uno pin notation U1.D13 and U1.GND. LED colors red green blue yellow orange white. Use real True/False for booleans.
+For STEP/DIR connect step, dir and active-low en to digital outputs with shared gnd. Use separate vmot. Tie reset and sleep high on A4988 and DRV8825. Supply vdd on A4988 and TMC2209. Connect a1,a2,b1,b2 in order on both driver and motor. For byj48 with uln2003 connect com to vcc and c1 through c4 to out1 through out4. With in1 through in4 on pins 8 through 11 use Stepper axis(2048,8,10,9,11), axis.setSpeed(12), axis.step(512).
 For sound, connect speaker.pos via 220 ohms to D9, buzzer.pos via 100 ohms to D8, and each neg to GND. Use tone on one pin at a time. Duration is non-blocking. Use delay between notes. Release the previous pin with noTone before switching. A buzzer also sounds with digitalWrite HIGH in OUTPUT mode. Both support volume 0..100.
 Connect vcc and gnd on powered modules and logic ICs. Sensor out goes to an analog or digital input. H bridge has vcc and gnd, enable en, directions a and b, motor terminals out1 and out2. Traffic_led has r y g with internal resistors and gnd. Sine, triangle and sawtooth use peak volts and DC offset. Digital sensors are active high. Logic clock inputs use rising edges, reset is active high, d0/q0 are least significant. SG90 and MG996R require Servo.h, a separate 5 V supply with common ground and servo.attach(pin) followed by servo.write(angle). Generic servo also accepts averaged 0..5 V. Ultrasonic sensors support delayMicroseconds and pulseIn(echo,HIGH,timeoutUs). Sevensegment is common cathode k and needs one resistor per segment. Matrix8 uses anode rows and cathode columns. A scope plots a and b relative to gnd over seconds and ±volts. Keypad uses index row*4+column and -1 for no key. Use only supported parts. The pasted code must end with c.show().
 Models (method names, size, pins, allowed properties):
@@ -2557,6 +2570,10 @@ function showLibrary(prompts = false) {
       const reference =
         Object.hasOwn(CFPorts.devices, key.slice(5)) ||
         [
+          'stepperDrive',
+          'microstepDrive',
+          'quietDrive',
+          'gearedStepper',
           'serialLamp',
           'serialArm',
           'serialLCD',

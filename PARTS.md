@@ -1,4 +1,4 @@
-# Python Circuit 0.9.0 · Python pin reference
+# Python Circuit 0.10.0 · Python pin reference
 
 Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=30)`. All parts also accept x, y and rotation. Pin names are case sensitive. Default coordinates and parameter ranges are available through `Circuit.catalog()`.
 
@@ -93,6 +93,15 @@ Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=3
 | `c.lcd2004()` | vcc, gnd, sda, scl | address=39 |
 | `c.ssd1306()` | vcc, gnd, sda, scl | address=60 |
 | `c.ssd1306_32()` | vcc, gnd, sda, scl | address=60 |
+| `c.nema14()` | a1, a2, b1, b2 |  |
+| `c.nema17()` | a1, a2, b1, b2 |  |
+| `c.nema17_09()` | a1, a2, b1, b2 |  |
+| `c.nema23()` | a1, a2, b1, b2 |  |
+| `c.byj48()` | c1, c2, c3, c4, com |  |
+| `c.a4988()` | step, dir, en, ms1, ms2, ms3, reset, sleep, vdd, vmot, gnd, a1, a2, b1, b2 |  |
+| `c.drv8825()` | step, dir, en, ms1, ms2, ms3, reset, sleep, vmot, gnd, a1, a2, b1, b2 |  |
+| `c.tmc2209()` | step, dir, en, ms1, ms2, vdd, vmot, gnd, a1, a2, b1, b2 |  |
+| `c.uln2003()` | in1, in2, in3, in4, vcc, gnd, out1, out2, out3, out4 |  |
 | `c.dht11()` | vcc, data, gnd | celsius=24, humidity=50 |
 | `c.dht22()` | vcc, data, gnd | celsius=24, humidity=50 |
 | `c.ds18b20()` | vcc, data, gnd | celsius=24 |
@@ -175,6 +184,24 @@ Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=3
 | `c.vl6180x()` | vcc, gnd, sda, scl | rangeMm=100, address=41 |
 | `c.vcnl4010()` | vcc, gnd, sda, scl | proxValue=50, lux=250, address=19 |
 | `c.scd41()` | vcc, gnd, sda, scl | carbon=420, celsius=24, humidity=50, address=98 |
+| `c.mlx90393()` | vcc, gnd, sda, scl | mx=30, my=0, mz=0, address=12 |
+| `c.mag3110()` | vcc, gnd, sda, scl | mx=30, my=0, mz=0, address=14 |
+| `c.veml6075()` | vcc, gnd, sda, scl | uvIndex=3, address=16 |
+| `c.pmsa003i()` | vcc, gnd, sda, scl | pm1=8, pm25=15, pm10=22, address=18 |
+| `c.mprls()` | vcc, gnd, sda, scl | pressure=1013, address=24 |
+| `c.ags02ma()` | vcc, gnd, sda, scl | tvoc=80, address=26 |
+| `c.fxos8700()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, mx=30, my=0, mz=0, address=31 |
+| `c.as7262()` | vcc, gnd, sda, scl | violetLevel=100, blueLevel=150, greenLevel=450, yellowLevel=570, orangeLevel=690, redLevel=800, address=73 |
+| `c.ltr390()` | vcc, gnd, sda, scl | uvCounts=310, ambientCounts=2400, address=83 |
+| `c.sgp40()` | vcc, gnd, sda, scl | vocIndex=100, address=89 |
+| `c.tlv493d()` | vcc, gnd, sda, scl | mx=30, my=0, mz=0, address=94 |
+| `c.mcp9600()` | vcc, gnd, sda, scl | probeC=125, junctionC=25, address=96 |
+| `c.mpl115a2()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=96 |
+| `c.mpl3115a2()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=96 |
+| `c.shtc3()` | vcc, gnd, sda, scl | celsius=24, humidity=50, address=112 |
+| `c.dps310()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=119 |
+| `c.ms5607()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=119 |
+| `c.ms5611()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=119 |
 | `c.rgb()` | r, k, g, b |  |
 | `c.spdt()` | a, com, b | closed=False |
 | `c.coin()` | pos, neg | volts=3 |

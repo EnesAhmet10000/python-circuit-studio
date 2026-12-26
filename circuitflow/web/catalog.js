@@ -3,6 +3,7 @@
   const families = [
     window.CFControllers,
     window.CFBus,
+    window.CFSteppers,
     window.CFSmart,
     window.CFDiscretes,
     window.CFModules,
@@ -25,12 +26,15 @@
     power: 'battery supply ground aa coin lipo cell solar generator sine triangle sawtooth',
     output:
       'led rgb sevensegment motor h_bridge traffic_led solenoid haptic heater fan servo sg90 mg996r relay pump speaker lamp buzzer bar matrix8 bargraph10 dual_led rgb_anode seven_anode dual_digit ' +
-      Object.keys(CFBus.models).join(' '),
+      Object.keys(CFBus.models).join(' ') +
+      ' ' +
+      Object.keys(CFSteppers.models).join(' '),
     measure: 'meter ammeter wattmeter scope logic_probe',
     logic: Object.keys(window.CFLogic?.models || {}).join(' '),
   };
   const titles = {
     ...CFBus.titles,
+    ...CFSteppers.titles,
     ...CFSmart.titles,
     boards: 'لوحات التطوير|Boards|Kartlar',
     ...CFControllers.titles,

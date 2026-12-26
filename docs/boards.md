@@ -276,3 +276,29 @@ These models cover the measurement paths shown above. Register writes, sensor ca
 | `c.vl6180x()` | VL6180X | rangeMm | 0x29 |
 | `c.vcnl4010()` | VCNL4010 | proxValue, lux | 0x13 |
 | `c.scd41()` | SCD41 | carbon, celsius, humidity | 0x62 |
+| `c.mlx90393()` | MLX90393 | mx, my, mz | 0x0C |
+| `c.mag3110()` | MAG3110 | mx, my, mz | 0x0E |
+| `c.veml6075()` | VEML6075 | uvIndex | 0x10 |
+| `c.pmsa003i()` | PMSA003I | pm1, pm25, pm10 | 0x12 |
+| `c.mprls()` | MPRLS | pressure | 0x18 |
+| `c.ags02ma()` | AGS02MA | tvoc | 0x1A |
+| `c.fxos8700()` | FXOS8700 | ax, ay, az, mx, my, mz | 0x1F |
+| `c.as7262()` | AS7262 | violetLevel, blueLevel, greenLevel, yellowLevel, orangeLevel, redLevel | 0x49 |
+| `c.ltr390()` | LTR390 | uvCounts, ambientCounts | 0x53 |
+| `c.sgp40()` | SGP40 | vocIndex | 0x59 |
+| `c.tlv493d()` | TLV493D | mx, my, mz | 0x5E |
+| `c.mcp9600()` | MCP9600 | probeC, junctionC | 0x60 |
+| `c.mpl115a2()` | MPL115A2 | celsius, pressure | 0x60 |
+| `c.mpl3115a2()` | MPL3115A2 | celsius, pressure | 0x60 |
+| `c.shtc3()` | SHTC3 | celsius, humidity | 0x70 |
+| `c.dps310()` | DPS310 | celsius, pressure | 0x77 |
+| `c.ms5607()` | MS5607 | celsius, pressure | 0x77 |
+| `c.ms5611()` | MS5611 | celsius, pressure | 0x77 |
+
+## Stepper sketches
+
+The interpreter implements a subset of [Arduino Stepper](https://docs.arduino.cc/libraries/stepper). In the geared example, the module inputs IN1 through IN4 connect to D8 through D11. The constructor takes IN1, IN3, IN2, IN4 in that order. `Stepper axis(2048, 8, 10, 9, 11)` uses four digital outputs. `axis.setSpeed(12)` sets the speed in revolutions per minute. `axis.step(512)` moves a quarter turn and blocks later instructions during that movement. Negative distances reverse the shaft. STEP/DIR drivers use ordinary digital writes instead.
+
+## Reading the added I²C profiles
+
+Addresses in the table are simulated defaults. See the [I²C address list](https://learn.adafruit.com/i2c-addresses/the-list), [AS7262 spectral sensor](https://learn.adafruit.com/adafruit-as7262-6-channel-visible-light-sensor), [PMSA003I](https://learn.adafruit.com/pmsa003i/wippersnapper-setup), [SGP40](https://learn.adafruit.com/adafruit-sgp40) and [LTR390](https://learn.adafruit.com/adafruit-ltr390-uv-sensor/overview-2). Values are independent experiment inputs. For example, the SGP40 supplies an editable VOC index without running the vendor algorithm, and the AS7262 uses six uncalibrated levels. Preset ranges define classroom exercises. Check the datasheet for the specific hardware.

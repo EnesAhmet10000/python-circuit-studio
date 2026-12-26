@@ -111,3 +111,19 @@ See [the board and sensor reference](docs/boards.md) for the supported virtual c
 ## Byte-oriented peripherals
 
 Six UART and two read-only SPI sensors use virtual data frames. The solver checks connections and power. A separate bounded interpreter models the selected communication operations. [Example frames, limits and wiring](docs/boards.md#serial-monitor-and-peripherals) document the supported paths.
+
+## Stepper motion
+
+The driver samples rising STEP edges and reads DIR, active-low EN and mode inputs at the edge. Direct digital writes on the controller net retain their order within a frame. Indirect signals through other devices are sampled only when the circuit is solved. Shared ground, logical supply where present and the motor rail are required. Tie RESET and SLEEP high on the A4988 and DRV8825. Use the schematic pin names in PARTS.md.
+
+| Carrier | Mode order | Microsteps per full step in binary order from 000 or 00 |
+| --- | --- | --- |
+| [A4988](https://www.pololu.com/file/0J450/A4988.pdf) | MS3 MS2 MS1 | 1, 2, 4, 8, unsupported, unsupported, unsupported, 16 |
+| [DRV8825](https://www.ti.com/lit/ds/symlink/drv8825.pdf) | MS3 MS2 MS1 | 1, 2, 4, 8, 16, 32, 32, 32 |
+| [TMC2209](https://www.analog.com/media/en/technical-documentation/data-sheets/TMC2209_Datasheet_rev1.09.pdf) | MS2 MS1 | 8, 32, 64, 16 |
+
+NEMA 14, 17 and 23 presets assume 200 full steps per revolution. The 0.9° preset assumes 400. The driver stores pulse count and signed displacement. The shaft moves only with two distinct winding pairs correctly connected. Swapping the leads of one winding reverses travel. Disabled and unpowered drivers ignore pulses in this model. The output bridges approximate the last full-step polarity with 32 Ω series resistance per leg and 12 Ω per winding. Fractional positions affect the shaft, without interpolation of winding current.
+
+The ULN2003 module uses four low-side outputs and a nominal 5 V [28BYJ-48](https://www.nznelectronics.co.nz/apps/nzn/doc/28byj-48-stepper-motor-kit/46628889886816) preset with 50 Ω windings. Connect COM to the positive motor supply. The initial reference is coils one and two on. Successive single and paired coils move the model in half steps or full steps. The display assumes 2048 full steps per revolution. Actual gear ratios vary.
+
+These ideal models omit load torque, missed steps, acceleration, current regulation, thermal limits, UART configuration and precise setup and hold times. Do not use simulated currents or pin layouts to select real motor protection or set a current limit.

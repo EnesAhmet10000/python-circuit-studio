@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 global.window = global;
 for (const file of [
   'controllers',
+  'steppers',
   'ports',
   'i2c',
   'smart-sensors',
@@ -168,7 +169,7 @@ test('simultaneous rising edges sample previous outputs, including inverted feed
 });
 test('all catalog models render, serialize, expose all contacts and solve without fallbacks', () => {
   const types = Object.keys(CFGeometry.models);
-  assert.equal(types.length, 310);
+  assert.equal(types.length, 337);
   assert.deepEqual(new Set(Object.values(CFCatalog.groups).flat()), new Set(types));
   for (const type of types) {
     const doc = CFGeometry.normal({ parts: [make(type)], wires: [] });

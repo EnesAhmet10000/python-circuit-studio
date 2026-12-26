@@ -1,6 +1,20 @@
 // Breakout modules with an ideal, decoded data interface. No wire-level bus emulation.
 (() => {
   const fields = {
+    violetLevel: ['بنفسجي|Violet|Mor', 0, 65535, 1, 100, [0, 100, 4000]],
+    yellowLevel: ['أصفر|Yellow|Sarı', 0, 65535, 1, 570, [0, 570, 4000]],
+    orangeLevel: ['برتقالي|Orange|Turuncu', 0, 65535, 1, 690, [0, 690, 4000]],
+    uvIndex: ['مؤشر الأشعة فوق البنفسجية|UV index|UV indeksi', 0, 20, 0.1, 3, [0, 4, 10]],
+    uvCounts: ['قراءة الأشعة فوق البنفسجية|UV counts|UV sayımı', 0, 1048575, 1, 310, [2, 300, 3000]],
+    ambientCounts: [
+      'قراءة الضوء المرئي|Ambient counts|Ortam ışığı sayımı',
+      0,
+      1048575,
+      1,
+      2400,
+      [10, 3000, 40000],
+    ],
+    vocIndex: ['مؤشر المركبات المتطايرة|VOC index|VOC indeksi', 1, 500, 1, 100, [20, 100, 300]],
     probeC: ['حرارة المسبار °C|Probe °C|Prob °C', -200, 1350, 0.25, 125, [25, 250, 800]],
     junctionC: ['حرارة الوصلة °C|Junction °C|Bağlantı °C', -40, 125, 0.0625, 25, [-10, 25, 60]],
     pm1: ['جسيمات PM1 µg/m³|PM1 µg/m³|PM1 µg/m³', 0, 1000, 1, 8, [2, 15, 125]],
@@ -177,6 +191,28 @@
   add('vl6180x', 'VL6180X', 'rangeMm', 'i2c', { rangeMm: [0, 255, 1] });
   add('vcnl4010', 'VCNL4010', 'proxValue lux');
   add('scd41', 'SCD41', 'carbon ' + weather);
+  add('mlx90393', 'MLX90393', 'mx my mz');
+  add('mag3110', 'MAG3110', 'mx my mz');
+  add('veml6075', 'VEML6075', 'uvIndex');
+  add('pmsa003i', 'PMSA003I', 'pm1 pm25 pm10');
+  add('mprls', 'MPRLS', 'pressure', 'i2c', { pressure: [0, 1724, 1] });
+  add('ags02ma', 'AGS02MA', 'tvoc');
+  add('fxos8700', 'FXOS8700', 'ax ay az mx my mz', 'i2c', {
+    ax: [-8, 8, 0.1],
+    ay: [-8, 8, 0.1],
+    az: [-8, 8, 0.1],
+  });
+  add('as7262', 'AS7262', 'violetLevel blueLevel greenLevel yellowLevel orangeLevel redLevel');
+  add('ltr390', 'LTR390', 'uvCounts ambientCounts');
+  add('sgp40', 'SGP40', 'vocIndex');
+  add('tlv493d', 'TLV493D', 'mx my mz');
+  add('mcp9600', 'MCP9600', 'probeC junctionC');
+  add('mpl115a2', 'MPL115A2', 'celsius pressure', 'i2c', { pressure: [500, 1150, 1] });
+  add('mpl3115a2', 'MPL3115A2', 'celsius pressure');
+  add('shtc3', 'SHTC3', 'celsius humidity');
+  add('dps310', 'DPS310', 'celsius pressure');
+  add('ms5607', 'MS5607', 'celsius pressure');
+  add('ms5611', 'MS5611', 'celsius pressure');
   for (const [k, [text]] of Object.entries(fields))
     if (!['pressure', 'humidity'].includes(k)) titles[k] = text;
   const range = (type, key) =>
@@ -267,6 +303,9 @@
           'vcnl4010',
           'vl6180x',
           'isl29125',
+          'veml6075',
+          'as7262',
+          'ltr390',
         ].includes(q.type)
       )
         body +=

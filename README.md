@@ -4,6 +4,14 @@ Build circuits with Python, edit their wiring visually and run educational Ardui
 
 [العربية](README.ar.md) · [Türkçe](README.tr.md) · [Python API](PYTHON.md) · [Pin reference](PARTS.md) · [Simulation models](MODELS.md)
 
+## Try a moving axis
+
+Open **A4988 quarter turn** and start the simulation. The dial shows 90° after 50 pulses and returns to zero. Reverse the leads of one winding to reverse the motion. Open **DRV8825 microstepping** to see the effect of the mode inputs. Two more examples cover the TMC2209 and a geared 28BYJ-48 with a ULN2003.
+
+![Arduino Uno driving a stepper motor through an A4988](docs/axis.png)
+
+For an I²C experiment, open **AS7262**, change the violet level and watch the six channels in the serial monitor. Try **PMSA003I** for three particulate readings. The controls provide simulated readings.
+
 ## Try it
 
 Download the [private release](https://github.com/EnesAhmet10000/python-circuit-studio/releases). On Windows, open the portable executable and leave its small launcher running. The editor opens on your computer. English is the default. Choose Arabic or Turkish from the language control. Arabic uses bundled Amiri fonts.
@@ -31,14 +39,14 @@ Try **OLED weather station** to see the sensor and a display share the same two 
 
 ![Live ESP32 weather station in Python Circuit](docs/weather.png)
 
-The library contains **186 editable examples** with prompts in three languages. The 31 projects include two hands-on wiring exercises. Another 73 examples blink an external LED using different board profiles, 74 read decoded sensor channels and eight decode UART or SPI data. Use `/#library`, `/#prompts`, `/?demo=read_bme280` or `/?demo=blink_mega` on the local editor.
+The library contains **208 editable examples** with prompts in three languages. The 35 projects include two hands-on wiring exercises. Another 73 examples blink an external LED using different board profiles, 92 read decoded sensor channels and eight decode UART or SPI data. Use `/#library`, `/#prompts`, `/?demo=read_bme280` or `/?demo=blink_mega` on the local editor.
 
 ## Install the Python library
 
 Download the wheel from the private release. Use Python 3.10 or newer in a clean virtual environment. The packaged editor works offline. Headless solving and sketch sampling also require Node.js on PATH.
 
 ```sh
-python -m pip install --no-index python_circuit_studio-0.9.0-py3-none-any.whl
+python -m pip install --no-index python_circuit_studio-0.10.0-py3-none-any.whl
 python -m python_circuit
 ```
 
@@ -77,6 +85,6 @@ For the Windows executable, install PyInstaller and run `./build-desktop.ps1` in
 
 ## What the models cover
 
-The catalog includes 310 components and 120 types with interactive environment controls. A project supports one programmable board, up to 200 parts and 500 wires. Board profiles expose a logical subset of pins, voltages, ADC readings and averaged PWM. They share a bounded sketch interpreter. Pin positions are schematic. Timing, radios, CPU instructions, camera hardware, full peripheral protocols, complete vendor libraries and the complete C++ language are outside this model.
+The catalog includes 337 components and 138 types with interactive environment controls. A project supports one programmable board, up to 200 parts and 500 wires. Board profiles expose a logical subset of pins, voltages, ADC readings and averaged PWM. They share a bounded sketch interpreter. Pin positions are schematic. Timing, radios, CPU instructions, camera hardware, full peripheral protocols, complete vendor libraries and the complete C++ language are outside this model.
 
-The 74 decoded sensor modules require power, common ground and their data connections. Their `sensorRead` function is an editor extension. It does not exist in Arduino firmware. Use the manufacturer's documentation and drivers when moving to real hardware. See [board and sensor notes](docs/boards.md) before adapting examples.
+The 92 decoded sensor modules require power, common ground and their data connections. Their `sensorRead` function is an editor extension. It does not exist in Arduino firmware. Use the manufacturer's documentation and drivers when moving to real hardware. See [board and sensor notes](docs/boards.md) before adapting examples.

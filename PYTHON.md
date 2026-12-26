@@ -17,7 +17,7 @@ Dragging a segment now moves both bends at right angles. Editing a route by hand
 Install the local wheel from the project folder:
 
 ```sh
-python -m pip install --no-index dist/python_circuit_studio-0.9.0-py3-none-any.whl
+python -m pip install --no-index dist/python_circuit_studio-0.10.0-py3-none-any.whl
 python -m python_circuit
 ```
 
@@ -87,7 +87,7 @@ c.show()
 
 Use `Circuit.example("airDemo").show()` for the CO₂ indicator, `Circuit.example("driveDemo").show()` for the H-bridge or `Circuit.example("wavesDemo").show()` for the oscilloscope. The local API loads the corresponding sketch when present. With Node.js installed, `Circuit.example("wavesDemo").simulate_series([0,125,250,375,500])` exposes both channels in each frame under `frame["states"]["OSC"]["channels"]`.
 
-## Explore all 310 components
+## Explore all 337 components
 
 `Circuit.catalog()` returns a copy of the model definitions. Each entry includes
 dimensions, a mapping of pin names to local coordinates, default properties and
@@ -265,3 +265,16 @@ print(co2["serial"])  # ['carbon = 420']
 ```
 
 Input keys are nonnegative timestamps in milliseconds. Each value is a string, with explicit line endings if needed. Up to 4096 UTF-8 bytes may be scheduled per run. An entry becomes available when the sketch reaches its timestamp. Each frame has complete output lines in `serial` and the current unfinished line in `partial`. The last received sensor packet is available in the powered sensor's state after a successful read.
+
+## Sample the motor position
+
+```python
+from python_circuit import Circuit
+
+axis = Circuit.example("stepperDrive")
+for frame in axis.run_sketch([0, 550, 1750]):
+    shaft = frame["states"]["M1"]
+    print(frame["timeMs"], shaft["steps"], shaft["angle"])
+```
+
+At 550 ms the motor is at 50 full steps and 90°. At 1750 ms both values are zero. The driver's `pulses` field counts accepted edges in either direction. The three other examples are `microstepDrive`, `quietDrive` and `gearedStepper`. See [model limits](MODELS.md#stepper-motion).

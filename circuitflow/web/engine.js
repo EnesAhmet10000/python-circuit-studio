@@ -228,6 +228,27 @@
         };
       }
 
+      if (Object.hasOwn(root.CFSteppers.models, type))
+        return root.CFSteppers.stamp({
+          id,
+          type,
+          node,
+          branch,
+          measurements,
+          write,
+          drop,
+          amps,
+          voltsAt,
+          drive,
+          clocks,
+          controls,
+          outputs,
+          net,
+          controller,
+          prev,
+          next,
+          report,
+        });
       switch (type) {
         case 'ground':
           measurements.push(() => write(voltsAt('gnd'), true, 0));
@@ -949,6 +970,7 @@
       if (type === 'resistor' && i * dv > 0.25) warn('Power above 0.25 W.');
     }
     for (const measure of measurements) measure();
+    root.CFSteppers.finish(project.parts, states, net, old, next, brightness, currents);
     if (memory) {
       memory.devices = next;
       memory.timeMs = transient ? timeMs : 0;
@@ -962,7 +984,7 @@
     if (typeof source !== 'string' || source.length > 64000)
       throw new Error('Sketch must be less than 64 kB.');
     source = source.replace(
-      /^[ \t]*#\s*include[ \t]*[<"](?:Wire|LiquidCrystal_I2C|Adafruit_GFX|Adafruit_SSD1306|Adafruit_BME280|Adafruit_BMP280|Adafruit_Sensor|DHT|Servo|ESP32Servo|SPI|SoftwareSerial|HardwareSerial)\.h[>"][ \t]*/gm,
+      /^[ \t]*#\s*include[ \t]*[<"](?:Stepper|Wire|LiquidCrystal_I2C|Adafruit_GFX|Adafruit_SSD1306|Adafruit_BME280|Adafruit_BMP280|Adafruit_Sensor|DHT|Servo|ESP32Servo|SPI|SoftwareSerial|HardwareSerial)\.h[>"][ \t]*/gm,
       '',
     );
     source = source.replace(
@@ -1097,7 +1119,12 @@
       ['Serial2', 'HardwareSerial'],
       ['Serial3', 'HardwareSerial'],
     ]);
-    const constructors = { ...root.CFBus.constructors, SoftwareSerial: [2], HardwareSerial: [1] };
+    const constructors = {
+      ...root.CFBus.constructors,
+      Stepper: [5],
+      SoftwareSerial: [2],
+      HardwareSerial: [1],
+    };
     const tokens = tokenize(source),
       instructions = [],
       functions = new Map(),
@@ -1168,7 +1195,10 @@
         if ((name === 'Serial' || instances.has(name)) && take('.')) {
           const method = ident();
           if (name !== 'Serial') {
-            const api = root.CFPorts.methods[instances.get(name)] ?? root.CFBus.methods[instances.get(name)];
+            const api =
+              instances.get(name) === 'Stepper'
+                ? { setSpeed: [1], step: [1] }
+                : (root.CFPorts.methods[instances.get(name)] ?? root.CFBus.methods[instances.get(name)]);
             if (!Object.hasOwn(api, method)) fail('Unsupported method ' + name + '.' + method + '.');
             signatures = api[method];
           }
@@ -1526,9 +1556,32 @@
         partial = (partial + lines[i]).slice(-2048);
       }
     }
+    const motors = new Map();
+    let travel = null,
+      history;
+    function turn() {
+      const { motor, dir } = travel;
+      motor.phase = (motor.phase + dir + 4) % 4;
+      const mask = [5, 6, 10, 9][motor.phase];
+      motor.pins.forEach((pin, i) => builtin('digitalWrite', [pin, mask & (1 << i) ? 1 : 0]));
+      advance(motor.us);
+      if (!--travel.remaining) travel = null;
+    }
     function builtin(name, args) {
       const [a, b, c, d, e] = args;
       const [instance, method] = name.split('.');
+      if (method && motors.has(instance)) {
+        const motor = motors.get(instance);
+        if (method === 'setSpeed') {
+          if (!Number.isFinite(a) || a <= 0) fail('Stepper speed must be positive.');
+          motor.us = Math.max(1, Math.round(60000000 / motor.rev / a));
+          if (!Number.isSafeInteger(motor.us)) fail('Invalid Stepper speed.');
+        } else {
+          if (!Number.isSafeInteger(a) || Math.abs(a) > 1000000) fail('Invalid Stepper distance.');
+          if (a) travel = { motor, dir: Math.sign(a), remaining: Math.abs(a) };
+        }
+        return 0;
+      }
       if (method && ports.has(instance))
         return ports.call(instance, method, args, clock, inputs, outputs, pullups);
       if (method && servos.has(instance)) return servoCall(servos.get(instance), method, args);
@@ -1614,6 +1667,8 @@
           if (b) ports.edge(pin);
           if (modes.get(pin) === 1) {
             outputs[pin] = b ? supply : 0;
+            history.pins.add(pin);
+            history.events.push([pin, !!b, nowUs()]);
             edge(pin, !!b);
           } else if (b) pullups.add(pin);
           else pullups.delete(pin);
@@ -1802,16 +1857,28 @@
       observed = now;
       inputs = voltsByPinName;
       serial = [];
+      history = { start: { ...outputs }, pins: new Set(), events: [] };
       budget = 32000;
       if (pc === loop) clock = now;
       while (clock <= now) {
         tick();
+        if (travel) {
+          turn();
+          if (budget < 1000) return result();
+          continue;
+        }
         const op = instructions[pc++];
         line = op.line;
         try {
           switch (op.op) {
             case 'construct':
-              if (op.kind === 'Servo')
+              if (op.kind === 'Stepper') {
+                const [rev, ...axisPins] = op.params.map(read);
+                if (!Number.isSafeInteger(rev) || rev <= 0 || new Set(axisPins).size !== 4)
+                  fail('Stepper requires a positive revolution count and four distinct pins.');
+                for (const pin of axisPins) builtin('pinMode', [pin, 1]);
+                motors.set(op.name, { rev, pins: axisPins, phase: 0, us: 10000 });
+              } else if (op.kind === 'Servo')
                 servos.set(op.name, { pin: null, index: servos.size, us: 1500, min: 544, max: 2400 });
               else if (['HardwareSerial', 'SoftwareSerial'].includes(op.kind))
                 ports.create(op.name, op.kind, op.params.map(read));
@@ -1896,6 +1963,7 @@
       Object.defineProperty(snapshot, '__servos', {
         value: [...pwm.values()].filter((w) => w.servoUs !== undefined),
       });
+      Object.defineProperty(snapshot, '__steps', { value: history });
       Object.defineProperty(snapshot, '__packets', { value: ports.snapshot() });
       Object.defineProperty(snapshot, '__screens', { value: bus.snapshot() });
       Object.defineProperty(snapshot, '__pullups', { value: new Set(pullups) });
@@ -1911,6 +1979,7 @@
   }
 
   const dynamic = new Set([
+    ...Object.keys(root.CFSteppers.models),
     'capacitor',
     'inductor',
     'electrolytic',

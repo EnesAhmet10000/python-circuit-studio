@@ -4,6 +4,7 @@ const test = require('node:test'),
 global.window = global;
 for (const file of [
   'controllers',
+  'steppers',
   'ports',
   'i2c',
   'smart-sensors',

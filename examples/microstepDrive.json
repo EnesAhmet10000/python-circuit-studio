@@ -1,0 +1,135 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "uno",
+      "x": 0,
+      "y": 90,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "D1",
+      "type": "drv8825",
+      "x": 470,
+      "y": 98,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "M1",
+      "type": "nema17_09",
+      "x": 738,
+      "y": 114,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "V1",
+      "type": "supply",
+      "x": 467,
+      "y": 382,
+      "props": {
+        "volts": 12,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.GND2",
+      "to": "D1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "D1.gnd",
+      "to": "V1.neg",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "V1.pos",
+      "to": "D1.vmot",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "D1.a1",
+      "to": "M1.a1",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "D1.a2",
+      "to": "M1.a2",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "D1.b1",
+      "to": "M1.b1",
+      "color": "#f1ac16",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "D1.b2",
+      "to": "M1.b2",
+      "color": "#af59d0",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.D2",
+      "to": "D1.step",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.D3",
+      "to": "D1.dir",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.D4",
+      "to": "D1.en",
+      "color": "#f1ac16",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.5V",
+      "to": "D1.reset",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "D1.reset",
+      "to": "D1.sleep",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "D1.reset",
+      "to": "D1.ms2",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "// DRV8825 · 400 pulses per quarter turn\nvoid setup() {\n  pinMode(2, OUTPUT);\n  pinMode(3, OUTPUT);\n  pinMode(4, OUTPUT);\n  digitalWrite(4, LOW);\n}\nvoid turn(int direction) {\n  digitalWrite(3, direction);\n  for (int i = 0; i < 400; i++) {\n    digitalWrite(2, HIGH);\n    delayMicroseconds(10);\n    digitalWrite(2, LOW);\n    delayMicroseconds(1990);\n  }\n  delay(600);\n}\nvoid loop() {\n  turn(HIGH);\n  turn(LOW);\n}"
+}

@@ -18126,6 +18126,366 @@
       ]
     }
   },
+  "nema14": {
+    "width": 188,
+    "height": 184,
+    "pins": {
+      "a1": [
+        4,
+        44
+      ],
+      "a2": [
+        4,
+        68
+      ],
+      "b1": [
+        4,
+        92
+      ],
+      "b2": [
+        4,
+        116
+      ]
+    },
+    "defaults": {},
+    "ranges": {}
+  },
+  "nema17": {
+    "width": 188,
+    "height": 184,
+    "pins": {
+      "a1": [
+        4,
+        44
+      ],
+      "a2": [
+        4,
+        68
+      ],
+      "b1": [
+        4,
+        92
+      ],
+      "b2": [
+        4,
+        116
+      ]
+    },
+    "defaults": {},
+    "ranges": {}
+  },
+  "nema17_09": {
+    "width": 188,
+    "height": 184,
+    "pins": {
+      "a1": [
+        4,
+        44
+      ],
+      "a2": [
+        4,
+        68
+      ],
+      "b1": [
+        4,
+        92
+      ],
+      "b2": [
+        4,
+        116
+      ]
+    },
+    "defaults": {},
+    "ranges": {}
+  },
+  "nema23": {
+    "width": 188,
+    "height": 184,
+    "pins": {
+      "a1": [
+        4,
+        44
+      ],
+      "a2": [
+        4,
+        68
+      ],
+      "b1": [
+        4,
+        92
+      ],
+      "b2": [
+        4,
+        116
+      ]
+    },
+    "defaults": {},
+    "ranges": {}
+  },
+  "byj48": {
+    "width": 188,
+    "height": 184,
+    "pins": {
+      "c1": [
+        4,
+        44
+      ],
+      "c2": [
+        4,
+        68
+      ],
+      "c3": [
+        4,
+        92
+      ],
+      "c4": [
+        4,
+        116
+      ],
+      "com": [
+        4,
+        140
+      ]
+    },
+    "defaults": {},
+    "ranges": {}
+  },
+  "a4988": {
+    "width": 180,
+    "height": 220,
+    "pins": {
+      "step": [
+        4,
+        20
+      ],
+      "dir": [
+        4,
+        38
+      ],
+      "en": [
+        4,
+        56
+      ],
+      "ms1": [
+        4,
+        74
+      ],
+      "ms2": [
+        4,
+        92
+      ],
+      "ms3": [
+        4,
+        110
+      ],
+      "reset": [
+        4,
+        128
+      ],
+      "sleep": [
+        4,
+        146
+      ],
+      "vdd": [
+        4,
+        164
+      ],
+      "vmot": [
+        4,
+        182
+      ],
+      "gnd": [
+        4,
+        200
+      ],
+      "a1": [
+        176,
+        60
+      ],
+      "a2": [
+        176,
+        84
+      ],
+      "b1": [
+        176,
+        108
+      ],
+      "b2": [
+        176,
+        132
+      ]
+    },
+    "defaults": {},
+    "ranges": {}
+  },
+  "drv8825": {
+    "width": 180,
+    "height": 220,
+    "pins": {
+      "step": [
+        4,
+        20
+      ],
+      "dir": [
+        4,
+        38
+      ],
+      "en": [
+        4,
+        56
+      ],
+      "ms1": [
+        4,
+        74
+      ],
+      "ms2": [
+        4,
+        92
+      ],
+      "ms3": [
+        4,
+        110
+      ],
+      "reset": [
+        4,
+        128
+      ],
+      "sleep": [
+        4,
+        146
+      ],
+      "vmot": [
+        4,
+        164
+      ],
+      "gnd": [
+        4,
+        182
+      ],
+      "a1": [
+        176,
+        60
+      ],
+      "a2": [
+        176,
+        84
+      ],
+      "b1": [
+        176,
+        108
+      ],
+      "b2": [
+        176,
+        132
+      ]
+    },
+    "defaults": {},
+    "ranges": {}
+  },
+  "tmc2209": {
+    "width": 180,
+    "height": 220,
+    "pins": {
+      "step": [
+        4,
+        20
+      ],
+      "dir": [
+        4,
+        38
+      ],
+      "en": [
+        4,
+        56
+      ],
+      "ms1": [
+        4,
+        74
+      ],
+      "ms2": [
+        4,
+        92
+      ],
+      "vdd": [
+        4,
+        110
+      ],
+      "vmot": [
+        4,
+        128
+      ],
+      "gnd": [
+        4,
+        146
+      ],
+      "a1": [
+        176,
+        60
+      ],
+      "a2": [
+        176,
+        84
+      ],
+      "b1": [
+        176,
+        108
+      ],
+      "b2": [
+        176,
+        132
+      ]
+    },
+    "defaults": {},
+    "ranges": {}
+  },
+  "uln2003": {
+    "width": 180,
+    "height": 220,
+    "pins": {
+      "in1": [
+        4,
+        20
+      ],
+      "in2": [
+        4,
+        53
+      ],
+      "in3": [
+        4,
+        86
+      ],
+      "in4": [
+        4,
+        119
+      ],
+      "vcc": [
+        4,
+        152
+      ],
+      "gnd": [
+        4,
+        185
+      ],
+      "out1": [
+        176,
+        60
+      ],
+      "out2": [
+        176,
+        84
+      ],
+      "out3": [
+        176,
+        108
+      ],
+      "out4": [
+        176,
+        132
+      ]
+    },
+    "defaults": {},
+    "ranges": {}
+  },
   "dht11": {
     "sensor": {
       "name": "DHT11",
@@ -22650,6 +23010,1018 @@
       "humidity": [
         0,
         100
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "mlx90393": {
+    "sensor": {
+      "name": "MLX90393",
+      "kind": "i2c",
+      "channels": [
+        "mx",
+        "my",
+        "mz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl"
+    },
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "mx": 30,
+      "my": 0,
+      "mz": 0,
+      "address": 12
+    },
+    "ranges": {
+      "mx": [
+        -800,
+        800
+      ],
+      "my": [
+        -800,
+        800
+      ],
+      "mz": [
+        -800,
+        800
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "mag3110": {
+    "sensor": {
+      "name": "MAG3110",
+      "kind": "i2c",
+      "channels": [
+        "mx",
+        "my",
+        "mz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl"
+    },
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "mx": 30,
+      "my": 0,
+      "mz": 0,
+      "address": 14
+    },
+    "ranges": {
+      "mx": [
+        -800,
+        800
+      ],
+      "my": [
+        -800,
+        800
+      ],
+      "mz": [
+        -800,
+        800
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "veml6075": {
+    "sensor": {
+      "name": "VEML6075",
+      "kind": "i2c",
+      "channels": [
+        "uvIndex"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl"
+    },
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "uvIndex": 3,
+      "address": 16
+    },
+    "ranges": {
+      "uvIndex": [
+        0,
+        20
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "pmsa003i": {
+    "sensor": {
+      "name": "PMSA003I",
+      "kind": "i2c",
+      "channels": [
+        "pm1",
+        "pm25",
+        "pm10"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl"
+    },
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "pm1": 8,
+      "pm25": 15,
+      "pm10": 22,
+      "address": 18
+    },
+    "ranges": {
+      "pm1": [
+        0,
+        1000
+      ],
+      "pm25": [
+        0,
+        999
+      ],
+      "pm10": [
+        0,
+        999
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "mprls": {
+    "sensor": {
+      "name": "MPRLS",
+      "kind": "i2c",
+      "channels": [
+        "pressure"
+      ],
+      "limits": {
+        "pressure": [
+          0,
+          1724,
+          1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl"
+    },
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "pressure": 1013,
+      "address": 24
+    },
+    "ranges": {
+      "pressure": [
+        0,
+        1724
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "ags02ma": {
+    "sensor": {
+      "name": "AGS02MA",
+      "kind": "i2c",
+      "channels": [
+        "tvoc"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl"
+    },
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "tvoc": 80,
+      "address": 26
+    },
+    "ranges": {
+      "tvoc": [
+        0,
+        60000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "fxos8700": {
+    "sensor": {
+      "name": "FXOS8700",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "mx",
+        "my",
+        "mz"
+      ],
+      "limits": {
+        "ax": [
+          -8,
+          8,
+          0.1
+        ],
+        "ay": [
+          -8,
+          8,
+          0.1
+        ],
+        "az": [
+          -8,
+          8,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl"
+    },
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "mx": 30,
+      "my": 0,
+      "mz": 0,
+      "address": 31
+    },
+    "ranges": {
+      "ax": [
+        -8,
+        8
+      ],
+      "ay": [
+        -8,
+        8
+      ],
+      "az": [
+        -8,
+        8
+      ],
+      "mx": [
+        -800,
+        800
+      ],
+      "my": [
+        -800,
+        800
+      ],
+      "mz": [
+        -800,
+        800
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "as7262": {
+    "sensor": {
+      "name": "AS7262",
+      "kind": "i2c",
+      "channels": [
+        "violetLevel",
+        "blueLevel",
+        "greenLevel",
+        "yellowLevel",
+        "orangeLevel",
+        "redLevel"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl"
+    },
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "violetLevel": 100,
+      "blueLevel": 150,
+      "greenLevel": 450,
+      "yellowLevel": 570,
+      "orangeLevel": 690,
+      "redLevel": 800,
+      "address": 73
+    },
+    "ranges": {
+      "violetLevel": [
+        0,
+        65535
+      ],
+      "blueLevel": [
+        0,
+        65535
+      ],
+      "greenLevel": [
+        0,
+        65535
+      ],
+      "yellowLevel": [
+        0,
+        65535
+      ],
+      "orangeLevel": [
+        0,
+        65535
+      ],
+      "redLevel": [
+        0,
+        65535
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "ltr390": {
+    "sensor": {
+      "name": "LTR390",
+      "kind": "i2c",
+      "channels": [
+        "uvCounts",
+        "ambientCounts"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl"
+    },
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "uvCounts": 310,
+      "ambientCounts": 2400,
+      "address": 83
+    },
+    "ranges": {
+      "uvCounts": [
+        0,
+        1048575
+      ],
+      "ambientCounts": [
+        0,
+        1048575
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sgp40": {
+    "sensor": {
+      "name": "SGP40",
+      "kind": "i2c",
+      "channels": [
+        "vocIndex"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl"
+    },
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "vocIndex": 100,
+      "address": 89
+    },
+    "ranges": {
+      "vocIndex": [
+        1,
+        500
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "tlv493d": {
+    "sensor": {
+      "name": "TLV493D",
+      "kind": "i2c",
+      "channels": [
+        "mx",
+        "my",
+        "mz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl"
+    },
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "mx": 30,
+      "my": 0,
+      "mz": 0,
+      "address": 94
+    },
+    "ranges": {
+      "mx": [
+        -800,
+        800
+      ],
+      "my": [
+        -800,
+        800
+      ],
+      "mz": [
+        -800,
+        800
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "mcp9600": {
+    "sensor": {
+      "name": "MCP9600",
+      "kind": "i2c",
+      "channels": [
+        "probeC",
+        "junctionC"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl"
+    },
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "probeC": 125,
+      "junctionC": 25,
+      "address": 96
+    },
+    "ranges": {
+      "probeC": [
+        -200,
+        1350
+      ],
+      "junctionC": [
+        -40,
+        125
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "mpl115a2": {
+    "sensor": {
+      "name": "MPL115A2",
+      "kind": "i2c",
+      "channels": [
+        "celsius",
+        "pressure"
+      ],
+      "limits": {
+        "pressure": [
+          500,
+          1150,
+          1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl"
+    },
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "pressure": 1013,
+      "address": 96
+    },
+    "ranges": {
+      "celsius": [
+        -55,
+        150
+      ],
+      "pressure": [
+        500,
+        1150
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "mpl3115a2": {
+    "sensor": {
+      "name": "MPL3115A2",
+      "kind": "i2c",
+      "channels": [
+        "celsius",
+        "pressure"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl"
+    },
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "pressure": 1013,
+      "address": 96
+    },
+    "ranges": {
+      "celsius": [
+        -55,
+        150
+      ],
+      "pressure": [
+        300,
+        1100
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "shtc3": {
+    "sensor": {
+      "name": "SHTC3",
+      "kind": "i2c",
+      "channels": [
+        "celsius",
+        "humidity"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl"
+    },
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "humidity": 50,
+      "address": 112
+    },
+    "ranges": {
+      "celsius": [
+        -55,
+        150
+      ],
+      "humidity": [
+        0,
+        100
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "dps310": {
+    "sensor": {
+      "name": "DPS310",
+      "kind": "i2c",
+      "channels": [
+        "celsius",
+        "pressure"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl"
+    },
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "pressure": 1013,
+      "address": 119
+    },
+    "ranges": {
+      "celsius": [
+        -55,
+        150
+      ],
+      "pressure": [
+        300,
+        1100
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "ms5607": {
+    "sensor": {
+      "name": "MS5607",
+      "kind": "i2c",
+      "channels": [
+        "celsius",
+        "pressure"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl"
+    },
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "pressure": 1013,
+      "address": 119
+    },
+    "ranges": {
+      "celsius": [
+        -55,
+        150
+      ],
+      "pressure": [
+        300,
+        1100
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "ms5611": {
+    "sensor": {
+      "name": "MS5611",
+      "kind": "i2c",
+      "channels": [
+        "celsius",
+        "pressure"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl"
+    },
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "pressure": 1013,
+      "address": 119
+    },
+    "ranges": {
+      "celsius": [
+        -55,
+        150
+      ],
+      "pressure": [
+        300,
+        1100
       ],
       "address": [
         8,

@@ -5,6 +5,7 @@ const web = 'circuitflow/web/';
 globalThis.window = globalThis;
 for (const name of [
   'controllers',
+  'steppers',
   'ports',
   'i2c',
   'smart-sensors',
@@ -48,6 +49,10 @@ const demos = [
   'sonarLCD',
   'onePinSonar',
   'pwmMeter',
+  'stepperDrive',
+  'microstepDrive',
+  'quietDrive',
+  'gearedStepper',
   'serialLamp',
   'serialArm',
   'serialLCD',

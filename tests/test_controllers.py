@@ -12,14 +12,21 @@ class ControllerTests(unittest.TestCase):
         self.assertIs(Legacy, Circuit)
         catalog = Circuit.catalog()
         self.assertEqual(len([m for m in catalog.values() if "controller" in m]), 73)
-        self.assertEqual(len([m for m in catalog.values() if "sensor" in m]), 82)
-        self.assertEqual(len(Circuit.examples()), 186)
+        self.assertEqual(len([m for m in catalog.values() if "sensor" in m]), 100)
+        self.assertEqual(len(Circuit.examples()), 208)
         c = Circuit()
         c.esp32("U")
         with self.assertRaises(ValueError):
             c.nano("N")
         with self.assertRaises(ValueError):
             c.run_sketch([0])
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js required")
+    def test_stepper_motion(self):
+        for name, mid, end in [("stepperDrive", 550, 1750), ("gearedStepper", 1300, 3200),
+                               ("microstepDrive", 900, 2400), ("quietDrive", 900, 2400)]:
+            frames = Circuit.example(name).run_sketch([0, mid, end])
+            self.assertEqual([s["states"]["M1"]["angle"] for s in frames[1:]], [90, 0])
 
     @unittest.skipUnless(shutil.which("node"), "Node.js required")
     def test_screens(self):

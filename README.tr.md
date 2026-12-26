@@ -2,7 +2,15 @@
 
 İlk açılışta arayüz İngilizcedir. Üst çubuktaki **EN** düğmesine basıp Türkçe seçin. Dil tercihi bu tarayıcıda saklanır.
 
-Kütüphanede 310 bileşen, 73 kart profili ve 186 düzenlenebilir örnek var. **OLED hava istasyonu** örneğinde BME280 sıcaklığını değiştirin. OLED ekranı yarım saniyede bir güncellenir. **I²C cihaz tarayıcı** örneğinde bağlı cihazların adreslerini seri monitörde görebilirsiniz.
+Kütüphanede 337 bileşen, 73 kart profili ve 208 düzenlenebilir örnek var. **OLED hava istasyonu** örneğinde BME280 sıcaklığını değiştirin. OLED ekranı yarım saniyede bir güncellenir. **I²C cihaz tarayıcı** örneğinde bağlı cihazların adreslerini seri monitörde görebilirsiniz.
+
+### Adım motorunu deneyin
+
+**A4988 çeyrek tur** örneğini açıp simülasyonu başlatın. Gösterge 50 darbeden sonra 90° değerine ulaşır ve sıfıra döner. Simülasyonu durdurun, bir sargının uçlarını ters bağlayın ve yönü kontrol edin. DRV8825, TMC2209 ve ULN2003 ile çalışan 28BYJ-48 örneklerini de deneyin.
+
+![Adım motoru devresi](docs/axis.png)
+
+AS7262 örneğinde mor ışık değerini değiştirip seri monitörde altı kanalı izleyin. Parçacık değerlerini görmek için PMSA003I örneğini açın.
 
 **Ultrasonik otopark kapısı** örneğini çalıştırın. Sensör kontrollerinden mesafeyi 50 mm yaparak kapıyı açın. 1500 mm seçerek kapatın. Servo kolunu ve yankı darbesinin genişliğini izleyin.
 
@@ -24,6 +32,6 @@ Altı UART ve iki SPI sensör modeli eklendi. MH-Z19B örneğinde CO₂ seviyesi
 
 Python bağlantı kodunu Kod → Python sekmesine yapıştırıp devreyi oluşturun. Arduino kodunu ayrı Arduino C++ sekmesine yapıştırın. Çalışmanızı JSON olarak indirin.
 
-Bu sürüm eğitim amaçlıdır. Kartların mantıksal bağlantıları ve belirli Arduino komutları desteklenir. 74 sensör örneğindeki sensorRead simülatöre özeldir. Gerçek kartta ilgili donanım kütüphaneleri gerekir.
+Bu sürüm eğitim amaçlıdır. Kartların mantıksal bağlantıları ve belirli Arduino komutları desteklenir. 92 sensör örneğindeki sensorRead simülatöre özeldir. Gerçek kartta ilgili donanım kütüphaneleri gerekir.
 
 [Python API](PYTHON.md) · [Bileşenler](PARTS.md) · [Model sınırları](docs/boards.md)

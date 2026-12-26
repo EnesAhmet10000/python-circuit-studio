@@ -10,6 +10,77 @@
     let sketch = '';
     const add = (type, id, x, y, props = {}) => parts.push({ id, type, x, y, props });
     const link = (from, to, color, ...points) => wires.push({ from, to, color, points });
+    const axes = {
+      stepperDrive: ['a4988', 'nema17', 50, 10],
+      microstepDrive: ['drv8825', 'nema17_09', 400, 2],
+      quietDrive: ['tmc2209', 'nema14', 400, 2],
+      gearedStepper: ['uln2003', 'byj48', 512, 0],
+    };
+    if (Object.hasOwn(axes, name)) {
+      const [driver, motor, count, period] = axes[name];
+      const uni = driver === 'uln2003';
+      add('uno', 'U1', 0, 90);
+      add(driver, 'D1', 470, 98);
+      add(motor, 'M1', 738, 114);
+      add('supply', 'V1', 467, 382, { volts: uni ? 5 : 12 });
+      link('U1.GND2', 'D1.gnd', black);
+      link('D1.gnd', 'V1.neg', black);
+      link('V1.pos', uni ? 'D1.vcc' : 'D1.vmot', red);
+      const colors = [green, blue, yellow, '#af59d0'];
+      if (uni) {
+        for (let i = 0; i < 4; i++) {
+          link('U1.D' + (i + 8), 'D1.in' + (i + 1), colors[i]);
+          link('D1.out' + (i + 1), 'M1.c' + (i + 1), colors[i]);
+        }
+        link('D1.vcc', 'M1.com', red);
+        sketch = `#include <Stepper.h>
+// IN1, IN3, IN2, IN4 on the ULN2003
+Stepper axis(2048, 8, 10, 9, 11);
+void setup() {
+  axis.setSpeed(12);
+}
+void loop() {
+  axis.step(512);
+  delay(600);
+  axis.step(-512);
+  delay(600);
+}`;
+      } else {
+        ['a1', 'a2', 'b1', 'b2'].forEach((pin, i) => link('D1.' + pin, 'M1.' + pin, colors[i]));
+        link('U1.D2', 'D1.step', green);
+        link('U1.D3', 'D1.dir', blue);
+        link('U1.D4', 'D1.en', yellow);
+        if (driver !== 'drv8825') link('U1.5V', 'D1.vdd', red);
+        if (driver !== 'tmc2209') {
+          link('U1.5V', 'D1.reset', red);
+          link('D1.reset', 'D1.sleep', red);
+        }
+        if (driver === 'drv8825') link('D1.reset', 'D1.ms2', red);
+        sketch = `// ${driver.toUpperCase()} · ${count} pulses per quarter turn
+void setup() {
+  pinMode(2, OUTPUT);
+  pinMode(3, OUTPUT);
+  pinMode(4, OUTPUT);
+  digitalWrite(4, LOW);
+}
+void turn(int direction) {
+  digitalWrite(3, direction);
+  for (int i = 0; i < ${count}; i++) {
+    digitalWrite(2, HIGH);
+    delayMicroseconds(10);
+    digitalWrite(2, LOW);
+    delayMicroseconds(${period * 1000 - 10});
+  }
+  delay(600);
+}
+void loop() {
+  turn(HIGH);
+  turn(LOW);
+}`;
+      }
+      for (const w of wires) w.auto = true;
+      return { parts, wires, sketch };
+    }
     const buses = {
       weatherOLED: ['esp32', 'ssd1306', 'bme280'],
       climateLCD: ['uno', 'lcd1602', 'dht22'],

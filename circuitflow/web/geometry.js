@@ -4,6 +4,7 @@
     CFParts.models,
     CFControllers.models,
     CFBus.models,
+    CFSteppers.models,
     CFSmart.models,
     window.CFExtra?.models,
     window.CFDiscretes?.models,

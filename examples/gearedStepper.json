@@ -1,0 +1,128 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "uno",
+      "x": 0,
+      "y": 90,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "D1",
+      "type": "uln2003",
+      "x": 470,
+      "y": 98,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "M1",
+      "type": "byj48",
+      "x": 738,
+      "y": 114,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "V1",
+      "type": "supply",
+      "x": 467,
+      "y": 382,
+      "props": {
+        "volts": 5,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.GND2",
+      "to": "D1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "D1.gnd",
+      "to": "V1.neg",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "V1.pos",
+      "to": "D1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.D8",
+      "to": "D1.in1",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "D1.out1",
+      "to": "M1.c1",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.D9",
+      "to": "D1.in2",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "D1.out2",
+      "to": "M1.c2",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.D10",
+      "to": "D1.in3",
+      "color": "#f1ac16",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "D1.out3",
+      "to": "M1.c3",
+      "color": "#f1ac16",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.D11",
+      "to": "D1.in4",
+      "color": "#af59d0",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "D1.out4",
+      "to": "M1.c4",
+      "color": "#af59d0",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "D1.vcc",
+      "to": "M1.com",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "#include <Stepper.h>\n// IN1, IN3, IN2, IN4 on the ULN2003\nStepper axis(2048, 8, 10, 9, 11);\nvoid setup() {\n  axis.setSpeed(12);\n}\nvoid loop() {\n  axis.step(512);\n  delay(600);\n  axis.step(-512);\n  delay(600);\n}"
+}

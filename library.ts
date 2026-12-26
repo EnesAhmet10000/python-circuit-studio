@@ -22,6 +22,14 @@ export const tasks = {
     'بدّل D4 بين الإرسال والاستقبال لقياس المسافة بحساس PING))) واطبع المسافة بالسنتيمتر.|Switch D4 between output and input for a PING))) sensor and print the distance in cm.|PING))) sensörü için D4 pinini çıkış ve giriş arasında değiştirip mesafeyi cm olarak yazdır.',
   pwmMeter:
     'صل D9 بـ D2 وقس مدد HIGH وLOW بالميكروثانية ثم اعرضها في المراقب التسلسلي.|Wire D9 to D2 and measure the HIGH and LOW durations of PWM in microseconds. Print both values to Serial.|D9 ile D2 pinlerini bağla. PWM sinyalinin HIGH ve LOW sürelerini mikrosaniye olarak ölç ve seri monitöre yazdır.',
+  stepperDrive:
+    'حرّك NEMA 17 ربع دورة بواسطة A4988 ثم أعده إلى موضع البداية.|Drive a NEMA 17 a quarter turn with an A4988, then reverse back to zero.|A4988 ile NEMA 17 motorunu çeyrek tur döndür ve başlangıca geri getir.',
+  microstepDrive:
+    'جرّب DRV8825 بربع خطوة على محرك بدقة 0.9 درجة. افصل MS2 وقارن الزاوية.|Try quarter steps on a 0.9° motor with a DRV8825. Disconnect MS2 and compare the angle.|DRV8825 ile 0,9° motorda çeyrek adımı dene. MS2 bağlantısını çıkar ve açıyı karşılaştır.',
+  quietDrive:
+    'أرسل 400 نبضة إلى TMC2209 بدقة ثُمن خطوة، ثم اعكس الاتجاه.|Send 400 pulses to a TMC2209 at 1/8 step, then reverse direction.|TMC2209 sürücüsüne 1/8 adımda 400 darbe gönder ve yönü tersine çevir.',
+  gearedStepper:
+    'استخدم Stepper.h لتدوير 28BYJ-48 بمقدار 512 خطوة ثم العودة عبر ULN2003.|Use Stepper.h and a ULN2003 to move a 28BYJ-48 forward 512 steps and back.|Stepper.h ve ULN2003 ile 28BYJ-48 motorunu 512 adım ileri ve geri döndür.',
   serialLamp:
     'شغّل LED على D5 عند إرسال 1 من المراقب التسلسلي وأطفئه عند إرسال 0.|Use an Uno and a 330 Ω resistor. Send 1 or 0 in Serial monitor to turn the LED on D5 on or off.|Uno ve 330 Ω direnç kullan. Seri monitörden 1 veya 0 göndererek D5 üzerindeki LED’i aç veya kapat.',
   serialArm:
