@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class CatalogTests(unittest.TestCase):
     def test_every_model_with_defaults_and_pins(self):
         catalog = Circuit.catalog()
-        self.assertEqual(len(catalog), 858)
+        self.assertEqual(len(catalog), 863)
         embedded = runpy.run_path(str(ROOT / "circuitflow/web/api.py"))["Circuit"]
         self.assertEqual(catalog, embedded.catalog())
         for name, meta in catalog.items():
@@ -54,6 +54,17 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(len(Circuit.compatible_boards("read_mq2")), 450)
         self.assertEqual(len(Circuit.compatible_boards("read_max31855")), 481)
         self.assertEqual(Circuit.compatible_boards("soundDemo"), [])
+
+    def test_shaft_settings(self):
+        for invalid in (1, None, [], "M1<>", "a"*65):
+            with self.assertRaises(ValueError):
+                Circuit().as5600("S", shaftId=invalid)
+        self.assertEqual(Circuit.catalog()["mt6701"]["ranges"]["address"], [6,70])
+        for invalid in (7, 64):
+            with self.assertRaises(ValueError):
+                Circuit().mt6701("S", address=invalid)
+        source = 'from python_circuit import Circuit\nc = Circuit()\nc.as5600("S", shaftId="M1")\nc.show()'
+        self.assertEqual(json.loads(parse_json(source))["project"]["parts"][0]["props"]["shaftId"],"M1")
 
     def test_invalid_parameters(self):
         c = Circuit()

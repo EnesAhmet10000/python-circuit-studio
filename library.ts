@@ -28,6 +28,12 @@ export const tasks = {
     'اعرض عدد الثواني منذ تشغيل Mega على شاشة 20×4 موصولة بالمنفذين 20 و21.|Connect a 20×4 LCD to Mega pins 20 and 21. Show elapsed seconds since startup.|20×4 LCD ekranı Mega kartının 20 ve 21 numaralı pinlerine bağla. Geçen saniyeleri göster.',
   progressOLED:
     'ارسم شريط تقدّم متحركًا على شاشة 128×32 باستخدام Nano.|Animate a progress bar on a 128×32 OLED with a Nano.|Nano ile 128×32 OLED üzerinde hareketli bir ilerleme çubuğu çiz.',
+  servoBank:
+    'حرّك سيرفوين باتجاهين متعاكسين على القناتين 0 و15 من PCA9685 بواسطة ESP32.|Use an ESP32 and PCA9685 to sweep two servos in opposite directions on channels 0 and 15.|ESP32 ve PCA9685 ile 0 ve 15 numaralı kanallarda iki servoyu zıt yönde hareket ettir.',
+  shaftFollow:
+    'اربط حساس AS5600 بمحور السيرفو واقرأ زاويته عبر Wire واعرضها بالدرجات.|Link an AS5600 to the servo shaft. Read its angle with Wire and print degrees.|AS5600 sensörünü servo miline bağla. Açıyı Wire ile oku ve derece olarak yazdır.',
+  pwmFader:
+    'غيّر سطوع LED عبر سجلات القناة الأولى في PCA9685 باستخدام Wire.|Fade a red LED by writing to the PCA9685 channel 0 registers with Wire.|Wire ile PCA9685 kanal 0 yazmaçlarını kullanarak kırmızı LED parlaklığını değiştir.',
   twinWeather:
     'بدّل بين حسّاسي BME280 لهما العنوان نفسه باستخدام TCA9548A على ESP32 واعرض حرارة ورطوبة كل غرفة.|Alternate two BME280 sensors at 0x76 through a TCA9548A on ESP32. Print each room’s temperature and humidity.|ESP32 ve TCA9548A ile 0x76 adresli iki BME280 arasında geçiş yap. Odaların sıcaklık ve nemini yazdır.',
   rangeMux:

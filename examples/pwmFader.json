@@ -1,0 +1,95 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "esp32",
+      "x": 0,
+      "y": 114,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "X1",
+      "type": "pca9685",
+      "x": 409,
+      "y": 72,
+      "props": {
+        "address": 64,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "x": 735,
+      "y": 112,
+      "props": {
+        "ohms": 330,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "L1",
+      "type": "led",
+      "x": 925,
+      "y": 55,
+      "props": {
+        "color": "red",
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.3V3",
+      "to": "X1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "X1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO21",
+      "to": "X1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO22",
+      "to": "X1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "X1.p0",
+      "to": "R1.a",
+      "color": "#f1ac16",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "R1.b",
+      "to": "L1.a",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "L1.k",
+      "to": "U1.GND",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "#include <Wire.h>\nint ticks = 2400;\nint delta = 80;\nvoid setup() {\n  Wire.begin(21,22);\n  Wire.beginTransmission(0x40);\n  Wire.write(0);\n  Wire.write(0x21); // MODE1, auto-increment\n  Wire.endTransmission();\n}\nvoid loop() {\n  Wire.beginTransmission(0x40);\n  Wire.write(6); // LED0_ON_L through LED0_OFF_H\n  Wire.write(0);\n  Wire.write(0);\n  Wire.write(ticks & 255);\n  Wire.write(ticks >> 8);\n  Wire.endTransmission();\n  ticks += delta;\n  if (ticks >= 4000 || ticks <= 2400) delta = -delta;\n  delay(90);\n}"
+}

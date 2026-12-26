@@ -36,6 +36,9 @@ Open a demo by name with `Circuit.example(name)` or append `?demo=weatherOLED` t
 |---|---|---|
 | `depthOLED` | ESP32, VL53L5CX at 0x29 and SSD1306 at 0x3C | Change a zone. Filled cells indicate readings below 1000 mm. |
 | `twinWeather` | ESP32, TCA9548A and two BME280 modules at 0x76 | Select X1 to see ports 0 and 1 alternate. |
+| `servoBank` | ESP32, PCA9685, SG90, MG996R | Watch channels 0 and 15 move in opposite directions. |
+| `shaftFollow` | ESP32, PCA9685, SG90, AS5600 | Compare the shaft reading with the serial monitor. |
+| `pwmFader` | ESP32, PCA9685, LED | Change the LED0 register values. |
 | `rangeMux` | ESP32, PCA9546A and four VL53L4CX modules at 0x29 | Compare the four inputs and the nearest distance. |
 | `dualLCD` | ESP32, PCA9542A and two 16×2 displays at 0x27 | Check each platform number and timer. |
 | `weatherOLED` | ESP32 GPIO21/22, BME280 at 0x76, SSD1306 128×64 at 0x3C | Change pressure. The Adafruit method returns Pa, the screen shows hPa. |
@@ -691,7 +694,7 @@ In the library, select the signal category to see its board selector. **Sensors*
 
 | Category | Templates | Available boards | Combinations |
 | --- | ---: | ---: | ---: |
-| I²C | 105 | 517 | 54,285 |
+| I²C | 109 | 517 | 56,353 |
 | Analog | 27 | 450 | 12,150 |
 | AO + DO | 18 | 450 | 8,100 |
 | Digital inputs | 11 | 534 | 5,874 |
@@ -700,7 +703,7 @@ In the library, select the signal category to see its board selector. **Sensors*
 | One-pin sonar | 2 | 534 | 1,068 |
 | UART | 6 | 533 | 3,198 |
 | SPI | 2 | 481 | 962 |
-| Total | 177 | | 88,838 |
+| Total | 181 | | 90,906 |
 
 ESP-01 has no ADC in this profile. SPI targets require a complete set of four distinct default pins. Read-only probes leave MOSI unconnected. UART experiments use Serial1 on supported hardware profiles, explicitly assigned ESP UART pins, or the simulated SoftwareSerial interface. RX on the board connects to TX on the module. Streaming sensors may leave board TX unused.
 
@@ -813,6 +816,23 @@ ESP-01 has no ADC in this profile. SPI targets require a complete set of four di
 | `c.ads1113()` | ADS1113 | diffMv, code | 0x48 |
 | `c.ads1114()` | ADS1114 | diffMv, code | 0x48 |
 | `c.ads1115()` | ADS1115 | a0Mv, a1Mv, a2Mv, a3Mv, diff01Mv, diff23Mv, code01, code23 | 0x48 |
+
+## Servos and shaft angles
+
+Select X1 in `servoBank` to see all 16 measured pulse widths. The modeled board uses logic power, common ground, SDA, SCL, an active-low OE input and signals p0 through p15. Motor power is separate in these examples. The default address is 0x40. Choose a different virtual address or use a bus switch if another part shares that address.
+
+The [PCA9685](https://www.nxp.com/docs/en/data-sheet/PCA9685.pdf) model uses a nominal 25 MHz clock. The supported [driver methods](https://adafruit.github.io/Adafruit-PWM-Servo-Driver-Library/html/class_adafruit___p_w_m_servo_driver.html) are `begin`, `setPWMFreq`, `setPWM`, `setPin`, `writeMicroseconds`, `getPWM`, `readPrescale`, `sleep`, `wakeup` and `reset`. Wire shares the same registers. The model includes MODE1 sleep and auto-increment, per-channel counts with wraparound and full-on/off flags, ALL_LED writes and PRE_SCALE writes during sleep. It omits oscillator startup, external clocks, group addressing, MODE2 behavior and bus timing.
+
+The solver uses average output voltage for electrical loads. The servo model interprets pulse widths separately at 40–70 Hz. It maps 500–2500 µs to 0–180° and rounds to whole degrees. This teaching convention omits mechanical loads, speed limits, stalls and backlash. It is not a calibration for a physical servo.
+
+| Python helper | Default address | Angle registers | Byte format |
+|---|---|---|---|
+| [`c.as5600()`](https://raw.githubusercontent.com/RobTillaart/AS5600/master/AS5600.cpp) | 0x36 | 0x0C–0x0D or 0x0E–0x0F | 12 bits, high 4 then low 8 |
+| [`c.as5600l()`](https://raw.githubusercontent.com/RobTillaart/AS5600/master/AS5600.h) | 0x40 | 0x0C–0x0D or 0x0E–0x0F | 12 bits, high 4 then low 8 |
+| [`c.as5048b()`](https://raw.githubusercontent.com/sosandroid/AMS_AS5048B/master/ams_as5048b.h) | 0x40 | 0xFE–0xFF | 14 bits, high 8 then low 6 |
+| [`c.mt6701()`](https://www.novosns.com/enfiles/MT6701_Rev.1.8.pdf#page=22) | 0x06 | 0x03–0x04 | 14 bits, high 8 then remaining 6 in bits 7–2 |
+
+Channel 0 of `sensorRead` gives the simulated angle in degrees. The register path truncates to the encoded count. Magnetic field strength, zero offsets, filtering and programmable memory are omitted. MT6701 also accepts 0x46 in the editor. The generic scanner starts at 0x08, so it skips the default MT6701 address.
 
 ## Channel selection
 

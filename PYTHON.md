@@ -4,6 +4,23 @@ Use Python 3.10 or later. The installed package includes the browser editor and
 uses the Python standard library. The optional headless solver also needs Node.js
 on your PATH. No account, API token or cloud runtime is required.
 
+## Servo and shaft readings
+
+```python
+from python_circuit import Circuit
+
+pair = Circuit.example("servoBank")
+for frame in pair.run_sketch([0, 1200]):
+    states = frame["states"]
+    print(states["M1"]["value"], states["M2"]["value"])
+    print(states["X1"]["widths"][0], states["X1"]["widths"][15])
+
+angle = Circuit.example("shaftFollow")
+print(angle.run_sketch([0, 50])[1]["serial"])  # ['AS5600 deg = 45']
+```
+
+On X1, `widths` holds 16 pulse durations in microseconds and `duties` holds fractions between 0 and 1. A powered encoder reports degrees in `value` and an integer in `raw`. Use `c.as5600("S1", shaftId="M1")` for a mechanical link to a servo or stepper in the same project. The link follows the simulated angle. With no link, set `shaftDeg` between 0 and 359.99. Connect power and I²C separately in both cases.
+
 ## Automatic wiring and environment controls
 
 Try `Circuit.example("nightDemo").show()`. Start the simulation and use Night / Day for all light inputs or Sensor controls for individual presets. These change the component properties in the editor. The original Python file stays unchanged.
@@ -17,7 +34,7 @@ Dragging a segment now moves both bends at right angles. Editing a route by hand
 Install the local wheel from the project folder:
 
 ```sh
-python -m pip install --no-index dist/python_circuit_studio-0.17.0-py3-none-any.whl
+python -m pip install --no-index dist/python_circuit_studio-0.18.0-py3-none-any.whl
 python -m python_circuit
 ```
 
@@ -133,7 +150,7 @@ print(Circuit.board_pins("esp8266_thing", "SDA"))
 
 Omit the signal to see all contacts. The filter accepts an exact pin name, alias or role and ignores case. An unavailable function returns an empty dictionary. See the [board reference](docs/boards.md) for profile limits.
 
-## Explore all 858 components
+## Explore all 863 components
 
 `Circuit.catalog()` returns a copy of the model definitions. Each entry includes
 dimensions, a mapping of pin names to local coordinates, default properties and
@@ -335,7 +352,7 @@ c = Circuit.example("read_mq2", board="xiao_esp32c6")
 c.show()
 ```
 
-The editor accepts one `Circuit.example(name, board=...)` or `Circuit()` per project. The name is a bundled example ID. You can append components, connect pins, or assign a new sketch. Omit the optional board to use the original template. Selecting a board is supported for all 177 sensor templates. Unsupported selections raise `ValueError`. Use `/?demo=read_mq2&board=xiao_esp32c6` to share a local editor link with its own saved state.
+The editor accepts one `Circuit.example(name, board=...)` or `Circuit()` per project. The name is a bundled example ID. You can append components, connect pins, or assign a new sketch. Omit the optional board to use the original template. Selecting a board is supported for all 181 sensor templates. Unsupported selections raise `ValueError`. Use `/?demo=read_mq2&board=xiao_esp32c6` to share a local editor link with its own saved state.
 
 ### Explore boards in installed Python
 

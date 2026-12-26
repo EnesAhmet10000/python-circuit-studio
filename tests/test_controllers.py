@@ -103,8 +103,8 @@ class ControllerTests(unittest.TestCase):
         self.assertIs(Legacy, Circuit)
         catalog = Circuit.catalog()
         self.assertEqual(len([m for m in catalog.values() if "controller" in m]), 534)
-        self.assertEqual(len([m for m in catalog.values() if "sensor" in m]), 121)
-        self.assertEqual(len(Circuit.examples()), 759)
+        self.assertEqual(len([m for m in catalog.values() if "sensor" in m]), 125)
+        self.assertEqual(len(Circuit.examples()), 766)
         c = Circuit()
         c.esp32("U")
         with self.assertRaises(ValueError):

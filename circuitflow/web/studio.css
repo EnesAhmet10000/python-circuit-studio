@@ -1872,3 +1872,34 @@ pre {
     margin: 0 auto;
   }
 }
+
+#pwmChannels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  margin: 6px 0;
+}
+#pwmChannels div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  padding: 5px;
+  border-radius: 5px;
+  color: #596980;
+  background: #edf2f7;
+  font: 11px monospace;
+}
+#pwmChannels .live {
+  background: #075a55;
+  color: white;
+}
+#pwmChannels b {
+  font-size: 12px;
+}
+#pwmStatus,
+#shaftCount {
+  font: 600 13px monospace;
+  text-align: center;
+  color: #08746d;
+}

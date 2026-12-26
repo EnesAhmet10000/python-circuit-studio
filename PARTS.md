@@ -1,4 +1,4 @@
-# Python Circuit 0.17.0 · Python pin reference
+# Python Circuit 0.18.0 · Python pin reference
 
 Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=30)`. All parts also accept x, y and rotation. Pin names are case sensitive. Default coordinates and parameter ranges are available through `Circuit.catalog()`.
 
@@ -554,6 +554,7 @@ Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=3
 | `c.lcd2004()` | vcc, gnd, sda, scl | address=39 |
 | `c.ssd1306()` | vcc, gnd, sda, scl | address=60 |
 | `c.ssd1306_32()` | vcc, gnd, sda, scl | address=60 |
+| `c.pca9685()` | vcc, gnd, sda, scl, oe, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15 | address=64 |
 | `c.tca9548a()` | vcc, gnd, sda, scl, sd0, sc0, sd1, sc1, sd2, sc2, sd3, sc3, sd4, sc4, sd5, sc5, sd6, sc6, sd7, sc7 | address=112 |
 | `c.tca9546a()` | vcc, gnd, sda, scl, sd0, sc0, sd1, sc1, sd2, sc2, sd3, sc3 | address=112 |
 | `c.tca9545a()` | vcc, gnd, sda, scl, sd0, sc0, sd1, sc1, sd2, sc2, sd3, sc3 | address=112 |
@@ -575,6 +576,10 @@ Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=3
 | `c.drv8825()` | step, dir, en, ms1, ms2, ms3, reset, sleep, vmot, gnd, a1, a2, b1, b2 |  |
 | `c.tmc2209()` | step, dir, en, ms1, ms2, vdd, vmot, gnd, a1, a2, b1, b2 |  |
 | `c.uln2003()` | in1, in2, in3, in4, vcc, gnd, out1, out2, out3, out4 |  |
+| `c.as5600()` | vcc, gnd, sda, scl | shaftDeg=90, address=54, shaftId="" |
+| `c.as5600l()` | vcc, gnd, sda, scl | shaftDeg=90, address=64, shaftId="" |
+| `c.as5048b()` | vcc, gnd, sda, scl | shaftDeg=90, address=64, shaftId="" |
+| `c.mt6701()` | vcc, gnd, sda, scl | shaftDeg=90, address=6, shaftId="" |
 | `c.dht11()` | vcc, data, gnd | celsius=24, humidity=50 |
 | `c.dht22()` | vcc, data, gnd | celsius=24, humidity=50 |
 | `c.ds18b20()` | vcc, data, gnd | celsius=24 |

@@ -335,5 +335,5 @@
     }
     return s;
   }
-  window.CFSteppers = { models, titles, stamp, finish, art };
+  window.CFSteppers = { isAxis: (type) => Object.hasOwn(axes, type), models, titles, stamp, finish, art };
 })();

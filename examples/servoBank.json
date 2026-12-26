@@ -1,0 +1,131 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "esp32",
+      "x": 0,
+      "y": 114,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "X1",
+      "type": "pca9685",
+      "x": 409,
+      "y": 72,
+      "props": {
+        "address": 64,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "V1",
+      "type": "supply",
+      "x": 738,
+      "y": 421,
+      "props": {
+        "volts": 5,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "M1",
+      "type": "sg90",
+      "x": 774,
+      "y": 12,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "M2",
+      "type": "mg996r",
+      "x": 774,
+      "y": 217,
+      "props": {
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.3V3",
+      "to": "X1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "X1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO21",
+      "to": "X1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO22",
+      "to": "X1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "V1.neg",
+      "to": "U1.GND",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "X1.p0",
+      "to": "M1.sig",
+      "color": "#f1ac16",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "V1.pos",
+      "to": "M1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "V1.neg",
+      "to": "M1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "X1.p15",
+      "to": "M2.sig",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "V1.pos",
+      "to": "M2.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "V1.neg",
+      "to": "M2.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "#include <Wire.h>\n#include <Adafruit_PWMServoDriver.h>\nAdafruit_PWMServoDriver pwm(0x40);\nint us = 1000;\nint stepUs = 50;\nvoid setup() {\n  Wire.begin(21,22);\n  Serial.begin(115200);\n  pwm.begin();\n  pwm.setPWMFreq(50);\n}\nvoid loop() {\n  pwm.writeMicroseconds(0,us);\n  pwm.writeMicroseconds(15,3000-us);\n  Serial.print(\"Pair us = \");\n  Serial.print(us);\n  Serial.print(\" / \");\n  Serial.println(3000-us);\n  us += stepUs;\n  if (us >= 2000 || us <= 1000) stepUs = -stepUs;\n  delay(120);\n}"
+}

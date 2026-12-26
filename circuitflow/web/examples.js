@@ -467,6 +467,103 @@ void loop() {
   delay(500);
 }`,
       }[name];
+    } else if (['servoBank', 'shaftFollow', 'pwmFader'].includes(name)) {
+      const bank = name === 'servoBank',
+        fader = name === 'pwmFader';
+      add('esp32', 'U1', 0, 114);
+      add('pca9685', 'X1', 409, 72);
+      function bus(id) {
+        link('U1.3V3', id + '.vcc', red);
+        link('U1.GND', id + '.gnd', black);
+        link('U1.GPIO21', id + '.sda', green);
+        link('U1.GPIO22', id + '.scl', blue);
+      }
+      bus('X1');
+      if (fader) {
+        add('resistor', 'R1', 735, 112, { ohms: 330 });
+        add('led', 'L1', 925, 55, { color: 'red' });
+        link('X1.p0', 'R1.a', yellow);
+        link('R1.b', 'L1.a', red);
+        link('L1.k', 'U1.GND', black);
+      } else {
+        add('supply', 'V1', 738, 421, { volts: 5 });
+        link('V1.neg', 'U1.GND', black);
+        for (let i = 0; i < (bank ? 2 : 1); i++) {
+          const id = 'M' + (i + 1);
+          add(i ? 'mg996r' : 'sg90', id, 774, 12 + i * 205);
+          link('X1.p' + (i ? 15 : 0), id + '.sig', i ? green : yellow);
+          link('V1.pos', id + '.vcc', red);
+          link('V1.neg', id + '.gnd', black);
+        }
+        if (!bank) {
+          add('as5600', 'S1', 429, 478, { shaftId: 'M1' });
+          bus('S1');
+        }
+      }
+      for (const w of wires) w.auto = true;
+      const start = `#include <Wire.h>
+#include <Adafruit_PWMServoDriver.h>
+Adafruit_PWMServoDriver pwm(0x40);
+int us = 1000;
+int stepUs = 50;
+void setup() {
+  Wire.begin(21,22);
+  Serial.begin(115200);
+  pwm.begin();
+  pwm.setPWMFreq(50);
+}
+void loop() {
+  pwm.writeMicroseconds(0,us);
+`;
+      const next = `  us += stepUs;
+  if (us >= 2000 || us <= 1000) stepUs = -stepUs;
+  delay(120);
+}`;
+      sketch = bank
+        ? start +
+          `  pwm.writeMicroseconds(15,3000-us);
+  Serial.print("Pair us = ");
+  Serial.print(us);
+  Serial.print(" / ");
+  Serial.println(3000-us);
+` +
+          next
+        : fader
+          ? `#include <Wire.h>
+int ticks = 2400;
+int delta = 80;
+void setup() {
+  Wire.begin(21,22);
+  Wire.beginTransmission(0x40);
+  Wire.write(0);
+  Wire.write(0x21); // MODE1, auto-increment
+  Wire.endTransmission();
+}
+void loop() {
+  Wire.beginTransmission(0x40);
+  Wire.write(6); // LED0_ON_L through LED0_OFF_H
+  Wire.write(0);
+  Wire.write(0);
+  Wire.write(ticks & 255);
+  Wire.write(ticks >> 8);
+  Wire.endTransmission();
+  ticks += delta;
+  if (ticks >= 4000 || ticks <= 2400) delta = -delta;
+  delay(90);
+}`
+          : start +
+            `  delay(50);
+  Wire.beginTransmission(0x36);
+  Wire.write(0x0C);
+  Wire.endTransmission(false);
+  if (Wire.requestFrom(0x36,2) == 2) {
+    int raw = Wire.read() * 256;
+    raw += Wire.read();
+    Serial.print("AS5600 deg = ");
+    Serial.println(raw * 360.0 / 4096.0);
+  }
+` +
+            next;
     } else if (['twinWeather', 'rangeMux', 'dualLCD', 'depthOLED'].includes(name)) {
       const depth = name === 'depthOLED',
         lcd = name === 'dualLCD',

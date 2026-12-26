@@ -27,7 +27,7 @@
       Object.keys(CFDual.modules).join(' '),
     io:
       Object.keys(CFBus.switches).join(' ') +
-      ' button switch touch joystick rotary spdt toggle reed tilt limit ncbutton dpdt dip4 slider keypad rotary_encoder',
+      ' pca9685 button switch touch joystick rotary spdt toggle reed tilt limit ncbutton dpdt dip4 slider keypad rotary_encoder',
     power: 'battery supply ground aa coin lipo cell solar generator sine triangle sawtooth',
     output:
       'led rgb ws2812b strip8 strip16 strip30 ring12 ring16 ring24 pixel_matrix8 sevensegment motor h_bridge traffic_led solenoid haptic heater fan servo sg90 mg996r relay pump speaker lamp buzzer bar matrix8 bargraph10 dual_led rgb_anode seven_anode dual_digit ' +
@@ -201,7 +201,7 @@
     value: pct,
   };
   function range(type, key) {
-    if (key === 'address') return [8, 119];
+    if (key === 'address') return type === 'mt6701' ? [6, 70] : [8, 119];
     const sensorRange = CFSmart.range(type, key);
     if (sensorRange) return sensorRange;
     if (key === 'volts' && ['solenoid', 'haptic', 'sine', 'triangle', 'sawtooth'].includes(type))

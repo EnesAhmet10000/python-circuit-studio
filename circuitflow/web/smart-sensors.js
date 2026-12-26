@@ -1,6 +1,7 @@
 // Breakout modules with an ideal, decoded data interface. No wire-level bus emulation.
 (() => {
   const fields = {
+    shaftDeg: ['زاوية المحور °|Shaft angle °|Mil açısı °', 0, 359.99, 0.01, 90, [0, 90, 270]],
     zeroMa: ['تصحيح الصفر mA|Zero offset mA|Sıfır düzeltmesi mA', -5, 5, 0.1, 0, [-1, 0, 1]],
     zeroMv: ['تصحيح الصفر mV|Zero offset mV|Sıfır düzeltmesi mV', -10, 10, 0.1, 0, [-5, 0, 5]],
     gainIndex: ['اختيار المدى|Range index|Aralık indeksi', 0, 5, 1, 2, [0, 2, 5]],
@@ -117,6 +118,16 @@
     };
     models[type] = [w, h, pins, defaults];
     titles[type] = [name, name, name].join('|');
+  }
+  for (const [type, bits, base, shift] of [
+    ['as5600', 12, 12, 0],
+    ['as5600l', 12, 12, 0],
+    ['as5048b', 14, 254, 0],
+    ['mt6701', 14, 3, 2],
+  ]) {
+    add(type, type.toUpperCase(), 'shaftDeg');
+    specs[type].encoder = { bits, base, shift };
+    models[type][3].shaftId = '';
   }
   add('dht11', 'DHT11', weather, 'digital', { celsius: [0, 50, 1] });
   add('dht22', 'DHT22', weather, 'digital', { celsius: [-40, 80, 0.1] });
@@ -458,6 +469,12 @@
             (x - 5) +
             '" cy="28" r="6" fill="#54627f"/>';
       }
+    } else if (specs[q.type].encoder) {
+      const angle = state.channels?.[0] ?? q.props.shaftDeg;
+      body +=
+        '<circle cx="53" cy="29" r="24" fill="#182945" stroke="#8dbedf" stroke-width="3" stroke-dasharray="2 4"/><circle cx="53" cy="29" r="16" fill="#285480" stroke="#6dbbd9"/><path d="M53 29V10" stroke="#76ffd7" stroke-width="4" stroke-linecap="round" transform="rotate(' +
+        angle +
+        ' 53 29)"/><circle cx="53" cy="29" r="4" fill="#fff"/>';
     } else if (q.type.startsWith('vl53')) {
       body +=
         '<path d="M12 24H30V42H18V58H88V44H72V20H94" stroke="#739bcc" stroke-width="2" fill="none"/><rect x="22" y="14" width="62" height="34" rx="5" fill="#101725" stroke="#adc5db" stroke-width="2"/><circle cx="38" cy="31" r="10" fill="#2c3f60" stroke="#777eac"/><circle cx="35" cy="28" r="3" fill="#9ed6fd"/>';

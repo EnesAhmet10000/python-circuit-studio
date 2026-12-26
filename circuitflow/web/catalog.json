@@ -212966,6 +212966,105 @@
       ]
     }
   },
+  "pca9685": {
+    "width": 229,
+    "height": 316,
+    "pins": {
+      "vcc": [
+        4,
+        32
+      ],
+      "gnd": [
+        4,
+        55
+      ],
+      "sda": [
+        4,
+        78
+      ],
+      "scl": [
+        4,
+        101
+      ],
+      "oe": [
+        4,
+        124
+      ],
+      "p0": [
+        225,
+        23
+      ],
+      "p1": [
+        225,
+        41
+      ],
+      "p2": [
+        225,
+        59
+      ],
+      "p3": [
+        225,
+        77
+      ],
+      "p4": [
+        225,
+        95
+      ],
+      "p5": [
+        225,
+        113
+      ],
+      "p6": [
+        225,
+        131
+      ],
+      "p7": [
+        225,
+        149
+      ],
+      "p8": [
+        225,
+        167
+      ],
+      "p9": [
+        225,
+        185
+      ],
+      "p10": [
+        225,
+        203
+      ],
+      "p11": [
+        225,
+        221
+      ],
+      "p12": [
+        225,
+        239
+      ],
+      "p13": [
+        225,
+        257
+      ],
+      "p14": [
+        225,
+        275
+      ],
+      "p15": [
+        225,
+        293
+      ]
+    },
+    "defaults": {
+      "address": 64
+    },
+    "ranges": {
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
   "tca9548a": {
     "i2cSwitch": {
       "count": 8,
@@ -214173,6 +214272,218 @@
     },
     "defaults": {},
     "ranges": {}
+  },
+  "as5600": {
+    "sensor": {
+      "name": "AS5600",
+      "kind": "i2c",
+      "channels": [
+        "shaftDeg"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "encoder": {
+        "bits": 12,
+        "base": 12,
+        "shift": 0
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "shaftDeg": 90,
+      "address": 54,
+      "shaftId": ""
+    },
+    "ranges": {
+      "shaftDeg": [
+        0,
+        359.99
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "as5600l": {
+    "sensor": {
+      "name": "AS5600L",
+      "kind": "i2c",
+      "channels": [
+        "shaftDeg"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "encoder": {
+        "bits": 12,
+        "base": 12,
+        "shift": 0
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "shaftDeg": 90,
+      "address": 64,
+      "shaftId": ""
+    },
+    "ranges": {
+      "shaftDeg": [
+        0,
+        359.99
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "as5048b": {
+    "sensor": {
+      "name": "AS5048B",
+      "kind": "i2c",
+      "channels": [
+        "shaftDeg"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "encoder": {
+        "bits": 14,
+        "base": 254,
+        "shift": 0
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "shaftDeg": 90,
+      "address": 64,
+      "shaftId": ""
+    },
+    "ranges": {
+      "shaftDeg": [
+        0,
+        359.99
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "mt6701": {
+    "sensor": {
+      "name": "MT6701",
+      "kind": "i2c",
+      "channels": [
+        "shaftDeg"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "encoder": {
+        "bits": 14,
+        "base": 3,
+        "shift": 2
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "shaftDeg": 90,
+      "address": 6,
+      "shaftId": ""
+    },
+    "ranges": {
+      "shaftDeg": [
+        0,
+        359.99
+      ],
+      "address": [
+        6,
+        70
+      ]
+    }
   },
   "dht11": {
     "sensor": {

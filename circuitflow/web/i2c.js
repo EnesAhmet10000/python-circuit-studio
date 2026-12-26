@@ -1,6 +1,11 @@
 // High-level I2C transactions and display state. No host APIs or user code execution.
 (() => {
   const addresses = {
+    pca9685: 64,
+    as5600: 54,
+    as5600l: 64,
+    as5048b: 64,
+    mt6701: 6,
     ina219: 0x40,
     ina226: 0x40,
     ina228: 0x40,
@@ -137,6 +142,71 @@
       { address: addresses[type] },
     ];
   }
+  const pcaPins = { vcc: [4, 32], gnd: [4, 55], sda: [4, 78], scl: [4, 101], oe: [4, 124] };
+  for (let n = 0; n < 16; n++) pcaPins['p' + n] = [225, 23 + n * 18];
+  models.pca9685 = [229, 316, pcaPins, { address: 0x40 }];
+  titles.pca9685 = 'PCA9685 · متحكّم 16 قناة|PCA9685 · 16-channel PWM|PCA9685 · 16 kanal PWM';
+  function pwmArt(state) {
+    let svg = `<rect x="14" y="2" width="201" height="312" rx="9" fill="#20335b" stroke="#0d1a36" stroke-width="2"/>
+      <rect x="131" y="11" width="78" height="294" rx="4" fill="#101e3b"/>
+      <path d="M36 152h72v88H36Z" stroke="#cdd0d7" stroke-width="10" stroke-dasharray="3 4" fill="#102030"/>
+      <circle cx="45" cy="162" r="3" fill="#e9c891"/>
+      <g font-family="monospace" font-size="11" fill="#e7f1ff">
+      <text x="72" y="194" text-anchor="middle" font-weight="bold">PCA9685</text>
+      <text x="72" y="211" text-anchor="middle" fill="#80d7ed">16 × PWM</text>
+      <circle cx="103" cy="32" r="5" fill="${state.powered ? '#74ffc8' : '#396384'}"/>
+      <text x="71" y="275" text-anchor="middle" fill="#8ffbd8">${state.enabled ? Number(state.frequency.toFixed(1)) + ' Hz' : '—'}</text>`;
+    for (const [i, k] of ['VCC', 'GND', 'SDA', 'SCL', 'OE'].entries())
+      svg += `<text x="23" y="${36 + 23 * i}">${k}</text>`;
+    for (let n = 0; n < 16; n++) {
+      const y = 23 + n * 18,
+        d = state.duties?.[n] || 0;
+      svg += `<rect x="138" y="${y - 4}" width="39" height="8" rx="2" fill="#2b4063"/><rect x="138" y="${y - 4}" width="${d ? Math.max(2, d * 39) : 0}" height="8" rx="2" fill="#6ff6d0"/><text x="201" y="${y + 4}" text-anchor="end" fill="${d ? '#83ffda' : '#9dacc4'}">${n}</text>`;
+    }
+    return svg + '</g>';
+  }
+  function resetPwm() {
+    const r = Array(256).fill(0);
+    r[0] = 1;
+    r[1] = 4;
+    r[254] = 30;
+    for (let i = 0; i < 16; i++) r[9 + 4 * i] = 16;
+    return r;
+  }
+  function writePwm(r, reg, b) {
+    if (reg === 254) {
+      if (r[0] & 16) r[reg] = Math.max(3, b);
+      return;
+    }
+    if (reg >= 250 && reg <= 253) {
+      for (let i = 0; i < 16; i++) writePwm(r, 6 + 4 * i + reg - 250, b);
+      return;
+    }
+    if (reg < 2 || (reg >= 6 && reg < 70)) r[reg] = reg >= 6 && reg % 2 ? b & 31 : b;
+  }
+  function pwmValue(r, p) {
+    return r[p] + 256 * r[p + 1];
+  }
+  function decodePwm(r = resetPwm()) {
+    const frequency = 25000000 / (4096 * (r[254] + 1));
+    const duties = Array.from({ length: 16 }, (_, i) => {
+      const on = pwmValue(r, 6 + i * 4),
+        off = pwmValue(r, 8 + i * 4);
+      return off & 4096 ? 0 : on & 4096 ? 1 : ((off - on) & 4095) / 4096;
+    });
+    return { frequency, duties, sleeping: !!(r[0] & 16), widths: duties.map((d) => (d * 1e6) / frequency) };
+  }
+  function readAngle(device, spec, p) {
+    const value = device.channels?.[0];
+    if (!Number.isFinite(value)) return;
+    const raw = Math.floor((value * 2 ** spec.bits) / 360);
+    if (spec.bits === 12) {
+      if (p === 12 || p === 14) return raw >> 8;
+      if (p === 13 || p === 15) return raw & 255;
+    }
+    if (p === spec.base) return raw >> 6;
+    if (p === spec.base + 1) return (raw & 63) << spec.shift;
+  }
   // A switch accepts a bit mask. A multiplexer selects one port using the enable bit and index.
   const switches = Object.create(null);
   for (const [type, count, enable = 0, reset = 0] of [
@@ -249,6 +319,7 @@
   }
   const escape = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   function art(q, id, state = {}) {
+    if (q.type === 'pca9685') return pwmArt(state);
     if (switches[q.type]) return switchArt(q, state);
     const [w, h, pins] = models[q.type],
       [cols, rows, oled] = screens[q.type];
@@ -377,6 +448,18 @@
   }
   // Supported headers are parsed as syntax only. No libraries are loaded.
   const methods = {
+    Adafruit_PWMServoDriver: {
+      begin: [0],
+      setPWMFreq: [1],
+      setPWM: [3],
+      setPin: [2, 3],
+      writeMicroseconds: [2],
+      readPrescale: [0],
+      getPWM: [1, 2],
+      sleep: [0],
+      wakeup: [0],
+      reset: [0],
+    },
     Wire: {
       begin: [0, 2],
       beginTransmission: [1],
@@ -426,6 +509,7 @@
     DHT: { begin: [0], readTemperature: [0, 1], readHumidity: [0] },
   };
   const constructors = {
+    Adafruit_PWMServoDriver: [0, 1],
     LiquidCrystal_I2C: [3],
     Adafruit_SSD1306: [4],
     Adafruit_BME280: [0],
@@ -435,6 +519,8 @@
   };
   function runtime(board, fail) {
     const objects = new Map([['Wire', { kind: 'Wire' }]]);
+    const drivers = Object.create(null);
+    const registersFor = (id) => (drivers[id] ??= resetPwm());
     const controls = Object.create(null),
       pending = new Map();
     function stopCondition() {
@@ -457,6 +543,7 @@
     function create(name, kind, args) {
       const [a, b, c, d] = args;
       const obj = { kind, x: 0, y: 0, size: 1, color: 1, light: false, on: true, ops: [], lines: [] };
+      if (kind === 'Adafruit_PWMServoDriver') obj.address = addr(a ?? 64);
       if (kind === 'LiquidCrystal_I2C') {
         obj.address = addr(a);
         obj.type = b === 16 && c === 2 ? 'lcd1602' : b === 20 && c === 4 ? 'lcd2004' : null;
@@ -488,6 +575,55 @@
         if (!pair || !inputs.device) fail('Connect an I2C bus and set its pins with Wire.begin(sda,scl).');
         return inputs.device(pair, addr(address), outputs, pullups, scan);
       };
+      if (obj.kind === 'Adafruit_PWMServoDriver') {
+        const device = find(obj.address, method === 'begin');
+        if (method === 'begin' && device?.type !== 'pca9685') return 0;
+        if (device.type !== 'pca9685') fail('Expected a PCA9685 at this address.');
+        const r = registersFor(device.id);
+        if (method === 'begin') {
+          r[0] = 0x21;
+          r[254] = Math.round(25e6 / 4096 / 1000) - 1;
+          return 1;
+        }
+        if (method === 'reset') {
+          r[0] = 0;
+          return 0;
+        }
+        if (method === 'sleep') {
+          r[0] |= 16;
+          return 0;
+        }
+        if (method === 'wakeup') {
+          r[0] &= ~16;
+          return 0;
+        }
+        if (method === 'readPrescale') return r[254];
+        if (method === 'setPWMFreq') {
+          if (!Number.isFinite(a) || a <= 0) fail('PWM frequency must be positive.');
+          r[254] = Math.max(3, Math.min(255, Math.round(25e6 / 4096 / a) - 1));
+          r[0] = (r[0] | 32) & ~16;
+          return 0;
+        }
+        const p = 6 + 4 * num(a, 0, 15);
+        if (method === 'getPWM') return pwmValue(r, p + (b ? 2 : 0));
+        let on = 0,
+          off = 0;
+        if (method === 'setPWM') {
+          on = num(b, 0, 4096);
+          off = num(c, 0, 4096);
+        }
+        if (method === 'writeMicroseconds')
+          off = Math.min(4095, Math.round((num(b, 0, 65535) * 25) / (r[254] + 1)));
+        if (method === 'setPin') {
+          const level = Math.min(4095, num(b, 0, 65535)),
+            v = c ? 4095 - level : level;
+          if (!v) off = 4096;
+          else if (v === 4095) on = 4096;
+          else off = v;
+        }
+        for (const [i, v] of [on & 255, on >> 8, off & 255, off >> 8].entries()) writePwm(r, p + i, v);
+        return 0;
+      }
       if (key === 'Wire') {
         switch (method) {
           case 'begin':
@@ -521,12 +657,20 @@
             tx = null;
             const device = find(address, true);
             const spec = switches[device?.type];
-            if (spec && bytes.length) {
+            if (device?.type === 'pca9685' && bytes.length) {
+              const r = registersFor(device.id);
+              let p = bytes[0];
+              for (const byte of bytes.slice(1)) {
+                writePwm(r, p, byte);
+                if (r[0] & 32) p = (p + 1) & 255;
+              }
+              pointers.set(device.id, p);
+            } else if (spec && bytes.length) {
               const value = bytes.at(-1);
               pending.set(device.id, spec.enable ? value & (2 * spec.enable - 1) : selectedMask(spec, value));
             } else if (device && bytes.length === 1) pointers.set(device.id, bytes[0]);
             if (a === undefined || a) stopCondition();
-            return !device ? 2 : !spec && bytes.length > 1 ? 3 : 0;
+            return !device ? 2 : !spec && device.type !== 'pca9685' && bytes.length > 1 ? 3 : 0;
           }
           case 'requestFrom': {
             rx = [];
@@ -536,6 +680,19 @@
             if (spec && count) rx = Array(count).fill(controls[device.id] ?? spec.reset);
             if (c === undefined || c) stopCondition();
             if (!device || spec) return rx.length;
+            const encoder = rootSmart(device.type)?.encoder;
+            if (encoder || device.type === 'pca9685') {
+              let p = pointers.get(device.id) ?? 0;
+              const r = encoder ? null : registersFor(device.id);
+              for (let i = 0; i < count; i++) {
+                const value = encoder ? readAngle(device, encoder, p) : r[p];
+                if (value === undefined) break;
+                rx.push(value);
+                if (encoder || r[0] & 32) p = (p + 1) & 255;
+              }
+              pointers.set(device.id, p);
+              return rx.length;
+            }
             const registers = {
               bme280: [0xd0, 0x60],
               bmp280: [0xd0, 0x58],
@@ -711,12 +868,15 @@
     }
     function resetSwitch(id) {
       delete controls[id];
+      delete drivers[id];
+      pointers.delete(id);
       pending.delete(id);
     }
-    return { create, call, snapshot, controls, resetSwitch };
+    return { create, call, snapshot, controls, drivers, resetSwitch };
   }
   const rootSmart = (type) => window.CFSmart.specs[type];
   window.CFBus = {
+    decodePwm,
     switches,
     selectedMask,
     models,

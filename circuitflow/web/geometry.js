@@ -63,6 +63,10 @@
           (typeof v === 'number' && !Number.isFinite(v))
         )
           throw Error(id + ': invalid property ' + k);
+        if (k === 'shaftId' && v !== '' && !/^[A-Za-z_][A-Za-z0-9_-]{0,63}$/.test(v))
+          throw Error(id + ': invalid shaft ID');
+        if (k === 'address' && type === 'mt6701' && v !== 6 && v !== 70)
+          throw Error('MT6701 address must be 6 or 70');
         if (k === 'color' && !Object.hasOwn(CFParts.hues, v)) throw Error('Unknown color: ' + v);
         if (k === 'rotation' && v % 90 !== 0) throw Error('Use 90° rotation steps');
         if (

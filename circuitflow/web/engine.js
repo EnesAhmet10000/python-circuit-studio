@@ -585,7 +585,11 @@
             const wave = pulses.get(node('sig'));
             const powered = drop(power) >= 3;
             const receiving =
-              wave && powered && node('gnd') === net.find(controller.id + '.GND') && drop(signal) > 0.01;
+              wave &&
+              controller &&
+              powered &&
+              node('gnd') === net.find(controller.id + '.GND') &&
+              drop(signal) > 0.01;
             const legacy = type === 'servo' && !wave && powered;
             const degrees = receiving ? wave.angle : legacy ? clamp(drop(signal) / 5, 0, 1) * 180 : 0;
             write(degrees, legacy || !!receiving, amps(power), +(legacy || !!receiving), {
@@ -753,6 +757,60 @@
         return;
       }
       // Powered breakout with decoded channels, no bit-level bus timing.
+      if (type === 'pca9685') {
+        const supply = branch('vcc', 'gnd', 3000),
+          oe = branch('oe', 'gnd', 10000);
+        for (const pin of ['sda', 'scl']) branch(pin, 'vcc', 10000);
+        const { frequency, duties, widths, sleeping } = root.CFBus.decodePwm(outputs.__drivers?.[id]);
+        const enabled = () => drop(supply) >= 2.3 && !sleeping && drop(oe) < 0.3 * drop(supply);
+        const outputs16 = duties.map((_, i) => outputDriver('p' + i, 30));
+        controls.push(() => {
+          const on = enabled(),
+            v = drop(supply);
+          let changed = false;
+          outputs16.forEach((pin, i) => {
+            changed = pin.apply(on ? duties[i] * v : null, v) || changed;
+            const us = widths[i],
+              signal = node(pin.pin);
+            if (
+              on &&
+              frequency >= 40 &&
+              frequency <= 70 &&
+              us >= 490 &&
+              us <= 2510 &&
+              controller &&
+              node('gnd') === net.find(controller.id + '.GND')
+            ) {
+              pulses.set(signal, {
+                source: id,
+                angle: Math.round(clamp((us - 500) * 0.09, 0, 180)),
+                servoUs: Math.round(us),
+              });
+            } else if (pulses.get(signal)?.source === id) pulses.delete(signal);
+          });
+          return changed;
+        });
+        measurements.push(() => {
+          const powered = drop(supply) >= 2.3,
+            on = enabled(),
+            quiet = Array(16).fill(0);
+          write(
+            on ? frequency : 0,
+            on,
+            amps(supply) + outputs16.reduce((sum, p) => sum + p.supply(), 0),
+            +on,
+            {
+              powered,
+              enabled: on,
+              frequency,
+              sleeping,
+              duties: on ? duties : quiet,
+              widths: on ? widths : quiet,
+            },
+          );
+        });
+        return;
+      }
       const hub = root.CFBus.switches[type];
       if (hub) {
         const supply = branch('vcc', 'gnd', 10000);
@@ -1051,6 +1109,29 @@
     }
     for (const measure of measurements) measure();
     root.CFSteppers.finish(project.parts, states, net, old, next, brightness, currents);
+    // Mechanical links are resolved after all electrical measurements, independent of drawing order.
+    for (const { id, type, props } of project.parts) {
+      const spec = root.CFSmart.specs[type]?.encoder,
+        state = states[id];
+      if (!spec || !state?.powered) continue;
+      if (props.shaftId) {
+        const motor = project.parts.find((q) => q.id === props.shaftId),
+          source = states[props.shaftId];
+        const attached =
+          motor &&
+          source &&
+          (root.CFSteppers.isAxis(motor.type) || ['servo', 'sg90', 'mg996r'].includes(motor.type));
+        if (!attached) {
+          warnings.add(id + ': No shaft at ' + props.shaftId + '.');
+          state.active = false;
+          state.channels = [];
+          state.value = 0;
+          continue;
+        }
+        state.value = state.channels[0] = source.value;
+      }
+      state.raw = Math.floor((state.value * 2 ** spec.bits) / 360);
+    }
     if (memory) {
       memory.devices = next;
       memory.timeMs = transient ? timeMs : 0;
@@ -1064,7 +1145,7 @@
     if (typeof source !== 'string' || source.length > 64000)
       throw new Error('Sketch must be less than 64 kB.');
     source = source.replace(
-      /^[ \t]*#\s*include[ \t]*[<"](?:Adafruit_NeoPixel|Stepper|Wire|LiquidCrystal_I2C|Adafruit_GFX|Adafruit_SSD1306|Adafruit_BME280|Adafruit_BMP280|Adafruit_Sensor|DHT|Servo|ESP32Servo|SPI|SoftwareSerial|HardwareSerial)\.h[>"][ \t]*/gm,
+      /^[ \t]*#\s*include[ \t]*[<"](?:Adafruit_NeoPixel|Adafruit_PWMServoDriver|Stepper|Wire|LiquidCrystal_I2C|Adafruit_GFX|Adafruit_SSD1306|Adafruit_BME280|Adafruit_BMP280|Adafruit_Sensor|DHT|Servo|ESP32Servo|SPI|SoftwareSerial|HardwareSerial)\.h[>"][ \t]*/gm,
       '',
     );
     source = source.replace(
@@ -1473,6 +1554,11 @@
       pullups = new Set(),
       pwm = new Map(),
       outputs = {};
+    Object.defineProperty(outputs, '__drivers', { value: bus.drivers });
+    Object.defineProperty(outputs, '__servos', {
+      get: () => [...pwm.values()].filter((w) => w.servoUs !== undefined),
+    });
+    Object.defineProperty(outputs, '__steps', { get: () => history });
     Object.defineProperty(outputs, '__switches', { value: bus.controls });
     let tone = null,
       observed = 0;
@@ -2058,6 +2144,9 @@
       Object.defineProperty(snapshot, '__steps', { value: history });
       Object.defineProperty(snapshot, '__packets', { value: ports.snapshot() });
       Object.defineProperty(snapshot, '__pixels', { value: pixels.snapshot() });
+      Object.defineProperty(snapshot, '__drivers', {
+        value: Object.fromEntries(Object.entries(bus.drivers).map(([id, regs]) => [id, regs.slice()])),
+      });
       Object.defineProperty(snapshot, '__switches', {
         value: Object.assign(Object.create(null), bus.controls),
       });
@@ -2093,13 +2182,27 @@
       frame,
       count = 0;
     const read = (pin, outputs, pullups) => {
-      const key = JSON.stringify([outputs, [...pullups], hubs.length ? outputs.__switches : null]);
+      const key = JSON.stringify([
+        outputs,
+        [...pullups],
+        hubs.length ? outputs.__switches : null,
+        devices.length ? outputs.__drivers : null,
+        linked ? outputs.__servos : null,
+        linked ? outputs.__steps?.events.length : null,
+      ]);
       if (key !== previous) {
         if (++count > 64) throw Error('Too many pin changes in one step. Add delay().');
         previous = key;
         frame = solve(
           net,
-          { ...outputs, __pullups: pullups, __switches: outputs.__switches },
+          {
+            ...outputs,
+            __pullups: pullups,
+            __switches: outputs.__switches,
+            __drivers: outputs.__drivers,
+            __servos: outputs.__servos,
+            __steps: outputs.__steps,
+          },
           { timeMs, memory: { ...memory } },
         );
       }
@@ -2186,10 +2289,12 @@
       return ultrasonic.some((q) => q.id === echo.id && wired(q, echo.triggerPin, pin));
     };
     const hubs = net.parts.filter((q) => root.CFBus.switches[q.type]);
-    if (hubs.length)
+    const devices = [...hubs, ...net.parts.filter((q) => q.type === 'pca9685')];
+    const linked = net.parts.some((q) => q.props?.shaftId);
+    if (devices.length)
       read.checkSwitchPower = (outputs, pullups, reset) => {
         read('GND', outputs, pullups);
-        for (const hub of hubs) if (!frame.states[hub.id]?.powered) reset(hub.id);
+        for (const hub of devices) if (!frame.states[hub.id]?.powered) reset(hub.id);
       };
     // Build a separate logical bus for this transaction. Never merge the physical wiring permanently.
     function liveBus(outputs) {
@@ -2244,7 +2349,7 @@
     };
     read.sensor = (pin, channel, clock, outputs, pullups, expected, address) => {
       if (address !== undefined) {
-        if (!clock || !Number.isInteger(address) || address < 8 || address > 119)
+        if (!clock || !Number.isInteger(address) || (address < 8 && address !== 6) || address > 119)
           throw Error('Invalid I2C sensor address.');
         const device = read.device([pin, clock], address, outputs, pullups);
         if (!device.channels || channel >= device.channels.length) throw Error('Invalid sensor channel.');

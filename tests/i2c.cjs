@@ -284,3 +284,103 @@ test('switch defaults are restored when the module loses power during a delay', 
     assert.deepEqual(sample(600).serial, [type === 'pca9547' ? '0' : '2']);
   }
 });
+
+test('PCA9685 drives independent mirrored servos, preserves old frames and fades an LED over Wire', () => {
+  const { net, step } = demo('servoBank'),
+    a = step(0),
+    b = step(1200);
+  assert.deepEqual([a.states.M1.value, a.states.M2.value], [45, 135]);
+  assert.deepEqual([b.states.M1.value, b.states.M2.value], [90, 90]);
+  assert.equal(solve(net, a.outputs).states.M1.value, 45);
+  assert.equal(a.states.X1.duties.filter(Boolean).length, 2);
+  const fade = demo('pwmFader');
+  const start = fade.step(0),
+    end = fade.step(900);
+  assert.equal(start.states.X1.duties[0], 2400 / 4096);
+  assert.ok(start.brightness.L1 > 0 && start.brightness.L1 < end.brightness.L1);
+});
+test('linked encoder reads the moving shaft and can return to manual input', () => {
+  const { step, net } = demo('shaftFollow');
+  assert.equal(step(0).states.S1.raw, 512);
+  assert.deepEqual(step(50).serial, ['AS5600 deg = 45']);
+  const moved = step(390);
+  assert.equal(moved.states.S1.value, moved.states.M1.value);
+  const props = net.parts.find((q) => q.id === 'S1').props;
+  props.shaftId = '';
+  props.shaftDeg = 270;
+  assert.equal(step(560).serial.at(-1), 'AS5600 deg = 270');
+  props.shaftId = 'Missing';
+  const frame = solve(net, moved.outputs);
+  assert.match(frame.warnings.join(' '), /No shaft/);
+  assert.deepEqual(frame.states.S1.channels, []);
+  props.shaftId = '<b>';
+  assert.throws(() => CFGeometry.normal(net), /shaft ID/);
+});
+test('Wire reads the correct low bits, alignment and register boundaries for each angle format', () => {
+  for (const [type, base, bits, shift] of [
+    ['as5600', 12, 12, 0],
+    ['as5600l', 14, 12, 0],
+    ['as5048b', 254, 14, 0],
+    ['mt6701', 3, 14, 2],
+  ]) {
+    const address = CFBus.addresses[type],
+      doc = CFExample('read_' + type);
+    for (const angle of [0, 31.73, 359.99]) {
+      doc.parts[1].props.shaftDeg = angle;
+      const net = CFGeometry.expanded(CFGeometry.normal(doc));
+      const code =
+        'void setup(){Serial.begin(9600);Wire.begin(21,22);Wire.beginTransmission(' +
+        address +
+        ');Wire.write(' +
+        base +
+        ');Wire.endTransmission(false);Wire.requestFrom(' +
+        address +
+        ',2);Serial.println(Wire.read());Serial.println(Wire.read());}';
+      const got = compile(code, 'esp32').step(0, inputReader(net, 'U1', 0, {}));
+      const raw = Math.floor((angle * 2 ** bits) / 360);
+      assert.deepEqual(
+        got.serial,
+        [String(raw >> (bits === 12 ? 8 : 6)), String(bits === 12 ? raw & 255 : (raw & 63) << shift)],
+        type,
+      );
+    }
+  }
+});
+test('PWM library and Wire share registers across sleep, OE, prescale and full-on overrides', () => {
+  const net = demo('servoBank').net;
+  const chip = compile(
+    `#include <Adafruit_PWMServoDriver.h>
+Adafruit_PWMServoDriver pwm;
+void setup(){
+  Serial.begin(9600);
+  pwm.begin();
+  pwm.setPWMFreq(50);
+  pwm.setPWM(2,4000,104);
+  pwm.setPin(3,0,true);
+  pwm.setPin(4,4095,true);
+  Serial.println(pwm.getPWM(2));
+  Serial.println(pwm.getPWM(2,true));
+  Serial.println(pwm.readPrescale());
+  delay(100);
+  pwm.sleep();
+  delay(100);
+  pwm.wakeup();
+  delay(100);
+  Wire.beginTransmission(64);
+  Wire.write(253);
+  Wire.write(16);
+  Wire.endTransmission();
+}`,
+    'esp32',
+  );
+  const run = (t) => chip.step(t, inputReader(net, 'U1', t, {}));
+  const a = run(0);
+  assert.deepEqual(a.serial, ['4000', '104', '121']);
+  const d = solve(net, a.outputs).states.X1.duties;
+  assert.deepEqual(d.slice(2, 5), [200 / 4096, 1, 0]);
+  assert.equal(solve(net, run(100).outputs).states.X1.enabled, false);
+  assert.deepEqual(solve(net, run(200).outputs).states.X1.duties, d);
+  assert.ok(solve(net, run(300).outputs).states.X1.duties.every((v) => v === 0));
+  net.wires.push({ from: 'U1.3V3', to: 'X1.oe' });
+  assert.equal(solve(net, a.outputs).states.X1.enabled, false);
+});

@@ -245,6 +245,10 @@ const dict = {
   climateLCD: 'مقياس الحرارة والرطوبة|DHT22 climate monitor|DHT22 iklim ekranı',
   megaLCD: 'عداد وقت التشغيل|Mega uptime counter|Mega çalışma süresi',
   progressOLED: 'شريط تقدّم OLED|OLED progress bar|OLED ilerleme çubuğu',
+  servoBank: 'سيرفوان متعاكسان|Mirrored servos|Zıt yönlü servolar',
+  shaftFollow: 'قياس زاوية السيرفو|Servo angle feedback|Servo açısı ölçümü',
+  pwmFader: 'تدرّج إضاءة LED|LED fade with Wire|Wire ile LED parlaklığı',
+  shaftId: 'المحور|Shaft|Mil',
   twinWeather: 'غرفتان بعنوان واحد|Two rooms, one address|İki oda, tek adres',
   rangeMux: 'أقرب جسم بأربعة حساسات|Four-way range finder|Dört yönlü mesafe',
   dualLCD: 'شاشتا محطة القطار|Two platform displays|İki peron ekranı',
@@ -1978,11 +1982,14 @@ function inspect() {
   e.hidden = !q;
   if (e.hidden) return;
   const cx = ox + z * (q.x + M[q.type][0] / 2);
-  e.classList.toggle('sensor-mode', isSensor(q) || !!CFBus.switches[q.type]);
+  e.classList.toggle('sensor-mode', isSensor(q) || !!CFBus.switches[q.type] || q.type === 'pca9685');
   e.classList.toggle('grid-mode', !!CFSmart.specs[q.type]?.grid);
   e.classList.toggle('pin-mode', isBoard(q));
   e.classList.toggle('opposite', cx < 265 && cx < $('work').clientWidth / 2);
-  e.classList.toggle('compact', !!board && !isSensor(q) && !CFBus.switches[q.type] && innerWidth <= 740);
+  e.classList.toggle(
+    'compact',
+    !!board && !isSensor(q) && !CFBus.switches[q.type] && q.type !== 'pca9685' && innerWidth <= 740,
+  );
   let html =
     '<div class="row"><b dir="ltr">' +
     (q ? esc(q.id) : t('wire')) +
@@ -2049,6 +2056,15 @@ function inspect() {
     const smart = CFSmart.specs[q.type];
     const hub = CFBus.switches[q.type];
     if (hub) html += hubControls(q, hub);
+    if (q.type === 'pca9685') {
+      html +=
+        '<div class="sub">' +
+        local('القناة · النبضة|Channel · pulse width|Kanal · darbe süresi') +
+        '</div><div id="pwmChannels" dir="ltr">' +
+        Array.from({ length: 16 }, (_, i) => '<div><b>' + i + '</b><span>—</span></div>').join('') +
+        '</div><div class="sub" dir="ltr" id="pwmStatus"></div>';
+    }
+    if (smart?.encoder) html += '<div class="sub" dir="ltr" id="shaftCount"></div>';
     if (smart?.grid) html += zonePanel(q, smart);
     if (smart && sim && !smart.grid) html += tracePanel(q, smart);
     if (smart?.meter) {
@@ -2132,10 +2148,36 @@ function inspect() {
           ) +
           '</div>';
     }
-    if (isSensor(q)) html += sensorHeader(q) + presetButtons(q);
+    if (isSensor(q)) html += sensorHeader(q) + (q.props.shaftId ? '' : presetButtons(q));
     if (CFAudio.isLoad(q)) html += '<div class="sub">' + t(q.type + 'Hint') + '</div>';
     for (const [k, v] of Object.entries(q.props)) {
-      if (k === 'rotation') continue;
+      if (k === 'rotation' || (k === 'shaftDeg' && q.props.shaftId)) continue;
+      if (k === 'shaftId') {
+        const options = project.parts
+          .filter((p) => CFSteppers.isAxis(p.type) || ['sg90', 'mg996r', 'servo'].includes(p.type))
+          .map((p) => p.id);
+        if (v && !options.includes(v)) options.push(v);
+        html +=
+          '<label data-field="shaftId">' +
+          t(k) +
+          '<select><option value="">' +
+          local('يدوي|Manual|Elle') +
+          '</option>' +
+          options
+            .map(
+              (id) =>
+                '<option value="' +
+                esc(id) +
+                '" ' +
+                (v === id ? 'selected' : '') +
+                '>' +
+                esc(id) +
+                '</option>',
+            )
+            .join('') +
+          '</select></label>';
+        continue;
+      }
       if (smart?.grid && k !== 'address' && k !== smart.channels[zoneOf(q)]) continue;
       const field =
         k === 'color'
@@ -2148,7 +2190,7 @@ function inspect() {
             '</select>'
           : typeof v === 'boolean'
             ? '<input type="checkbox" ' + (v ? 'checked' : '') + '>'
-            : `<input type="number" step="any" min="${C.range(q.type, k)?.[0] ?? 0}" value="${v}">`;
+            : `<input type="number" step="${q.type === 'mt6701' && k === 'address' ? 64 : 'any'}" min="${C.range(q.type, k)?.[0] ?? 0}" max="${C.range(q.type, k)?.[1] ?? ''}" value="${v}">`;
       const label = t(
         ['pressure', 'humidity'].includes(k) ? k + 'Label' : q.type === 'ncbutton' ? 'pressed' : k,
       );
@@ -2283,7 +2325,12 @@ function inspect() {
     if (!q || !k) return;
     const prior = snapshot(),
       value = ev.target;
-    const val = value.type === 'checkbox' ? value.checked : k === 'color' ? value.value : value.valueAsNumber;
+    const val =
+      value.type === 'checkbox'
+        ? value.checked
+        : ['color', 'shaftId'].includes(k)
+          ? value.value
+          : value.valueAsNumber;
     const trial = structuredClone(project);
     trial.parts.find((p) => p.id === q.id).props[k] = val;
     try {
@@ -2304,6 +2351,20 @@ function readout() {
     ps = Object.keys(M[q.type][2]);
   r.textContent = amps == null ? '' : (amps * 1000).toFixed(2) + ' mA';
   const state = frame?.states?.[q.id];
+  if ($('pwmChannels')) {
+    const box = $('pwmChannels');
+    for (const [i, el] of Array.from(box.children).entries()) {
+      const us = state?.widths?.[i] ?? 0;
+      el.classList.toggle('live', us > 0);
+      el.lastElementChild.textContent = us ? Math.round(us) + ' µs' : '—';
+    }
+    $('pwmStatus').textContent = state?.enabled ? state.frequency.toFixed(2) + ' Hz · 12 bit' : '—';
+  }
+  if ($('shaftCount'))
+    $('shaftCount').textContent =
+      state?.raw == null
+        ? '—'
+        : state.value.toFixed(2) + '° · ' + state.raw + ' / ' + (2 ** CFSmart.specs[q.type].encoder.bits - 1);
   if ($('muxLanes'))
     for (const lane of $('muxLanes').children) {
       lane.classList.toggle('laneActive', !!(state?.mask & (1 << Number(lane.dataset.lane))));
@@ -2758,6 +2819,7 @@ function step() {
       outputs.__pixels,
       outputs.__screens,
       outputs.__switches,
+      outputs.__drivers,
       outputs.__packets,
       outputs.__servos,
       outputs.__echoes,
@@ -2989,7 +3051,7 @@ function instructions() {
       );
     })
     .join('\n');
-  return `I use Python Circuit 0.17.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Adafruit_NeoPixel (RGB, GRB, begin, show, clear, fill, Color, setPixelColor, getPixelColor, numPixels, setBrightness, getBrightness), Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
+  return `I use Python Circuit 0.18.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Adafruit_NeoPixel (RGB, GRB, begin, show, clear, fill, Color, setPixelColor, getPixelColor, numPixels, setBrightness, getBrightness), Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
 Start with:
 from python_circuit import Circuit
 c = Circuit()
@@ -3265,6 +3327,9 @@ function showLibrary(prompts = false) {
           'megaLCD',
           'progressOLED',
           'scanI2C',
+          'servoBank',
+          'shaftFollow',
+          'pwmFader',
           'twinWeather',
           'rangeMux',
           'dualLCD',

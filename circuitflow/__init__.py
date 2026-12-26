@@ -95,6 +95,11 @@ class Circuit:
             elif isinstance(defaults[key], bool):
                 if not isinstance(value, bool):
                     raise ValueError(f"{id}: {key} requires a boolean")
+            elif key == "shaftId":
+                if not isinstance(value, str) or (value and not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_-]{0,63}", value)):
+                    raise ValueError(f"{id}: invalid shaft ID")
+            elif key == "address" and type == "mt6701" and value not in (6, 70):
+                raise ValueError("MT6701 address must be 6 or 70")
             elif key == "color":
                 if value not in ("red", "blue", "green", "yellow", "orange", "white"):
                     raise ValueError(f"{id}: invalid LED color")
