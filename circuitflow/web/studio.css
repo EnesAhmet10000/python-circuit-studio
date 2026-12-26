@@ -1445,3 +1445,26 @@ pre {
     overflow: auto;
   }
 }
+#echoMeter {
+  margin: 8px 0;
+  padding: 8px 10px 2px;
+  background: #f4f3ff;
+  color: #4f4b76;
+  border-radius: 8px;
+  font-size: 12px;
+}
+#echoMeter div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+#echoMeter b {
+  font: 600 13px Consolas, monospace;
+  color: #513cbd;
+}
+#echoMeter svg {
+  display: block;
+  width: 100%;
+}

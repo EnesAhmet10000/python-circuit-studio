@@ -393,7 +393,7 @@
           path('M12 -21H36Q42 -21 42 -15V15Q42 21 36 21H12Z', 'none', 'stroke="#efffff" stroke-width="2"') +
           txt(-24, 9, 'UNO', 26, '#027c8e', 900) +
           txt(27, 6, 'R3', 15, ink, 800),
-      ) + txt(212, 131, 'C I R C U I T F L O W', 8, ink, 700);
+      ) + txt(212, 131, 'P Y T H O N   C I R C U I T', 8, ink, 700);
     const parts =
       [
         [90, 65, 'cer', 90],

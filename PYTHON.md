@@ -17,7 +17,7 @@ Dragging a segment now moves both bends at right angles. Editing a route by hand
 Install the local wheel from the project folder:
 
 ```sh
-python -m pip install --no-index dist/python_circuit_studio-0.7.0-py3-none-any.whl
+python -m pip install --no-index dist/python_circuit_studio-0.8.0-py3-none-any.whl
 python -m python_circuit
 ```
 
@@ -60,7 +60,7 @@ c.resistor("R1", ohms=1000)
 c.resistor("R2", ohms=2000)
 c.connect("V1.pos", "R1.a", color="#df3344")
 c.connect("R1.b", "R2.a")
-c.connect("R2.b", "V1.neg", color="#286733")
+c.connect("R2.b", "V1.neg", color="#302733")
 c.save("divider.json")
 c.show()
 ```
@@ -87,7 +87,7 @@ c.show()
 
 Use `Circuit.example("airDemo").show()` for the CO₂ indicator, `Circuit.example("driveDemo").show()` for the H-bridge or `Circuit.example("wavesDemo").show()` for the oscilloscope. The local API loads the corresponding sketch when present. With Node.js installed, `Circuit.example("wavesDemo").simulate_series([0,125,250,375,500])` exposes both channels in each frame under `frame["states"]["OSC"]["channels"]`.
 
-## Explore all 286 components
+## Explore all 302 components
 
 `Circuit.catalog()` returns a copy of the model definitions. Each entry includes
 dimensions, a mapping of pin names to local coordinates, default properties and
@@ -234,3 +234,18 @@ print(lcd.run_sketch([0])[0]["states"]["M1"]["screen"]["lines"])
 ```
 
 A powered display has a screen snapshot after initialization for LCD or after the first flush for OLED. See [shared bus examples](docs/boards.md) for wiring and supported commands.
+
+## Run the ultrasonic gate
+
+```python
+from python_circuit import Circuit
+
+gate = Circuit.example("parkingGate")
+sensor = next(part for part in gate.parts if part["id"] == "S1")
+sensor["props"]["rangeMm"] = 50
+frame = gate.run_sketch([0, 5])[1]
+print(frame["states"]["S1"]["echoUs"])  # 290
+print(frame["states"]["M1"]["value"])   # 90 degrees
+```
+
+This example uses the local Node.js-backed sketch simulator. Sample once after the trigger and echo have completed to obtain the new measurement.

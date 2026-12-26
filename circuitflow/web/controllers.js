@@ -25,6 +25,9 @@
       blink: esp ? (pins[4] ? 4 : 2) : 5,
       i2c: esp
         ? {
+            esp32_feather_v2: ['GPIO22', 'GPIO20'],
+            esp32_wrover: ['GPIO21', 'GPIO22'],
+            esp8285: ['GPIO4', 'GPIO5'],
             esp32_pico: ['GPIO21', 'GPIO22'],
             esp8266: ['GPIO4', 'GPIO5'],
             esp8266_d1_mini: ['GPIO4', 'GPIO5'],
@@ -79,6 +82,11 @@
   arduino('m0', 'M0', 14, 6, 3.3, seq(12, 2));
   arduino('m0_pro', 'M0 Pro', 14, 6, 3.3, seq(12, 2));
   arduino('fio', 'Fio', 14, 8, 3.3, classic, 13, { adcOnly: ['A6', 'A7'] });
+  arduino('pro_5v', 'Pro 5V');
+  arduino('pro_3v3', 'Pro 3.3V', 14, 6, 3.3);
+  arduino('mini_05', 'Mini 05', 14, 8, 5, classic, 13, { adcOnly: ['A6', 'A7'] });
+  arduino('arduino_bt', 'BT');
+  arduino('lilypad_main', 'LilyPad Main', 14, 6, 3.3);
   arduino('uno_r4_minima', 'Uno R4 Minima');
   arduino('uno_r4_wifi', 'Uno R4 WiFi');
   arduino('uno_wifi_rev2', 'Uno WiFi Rev2', 14, 6, 5, [3, 5, 6, 9, 10]);
@@ -116,7 +124,7 @@
   function esp(type, name, io, analog, led, readonly = [], aliases = {}) {
     const pins = Object.fromEntries(io.map((i) => [i, 'GPIO' + i]));
     const adc = analog.filter((i) => pins[i]).map((i) => pins[i]);
-    if (type.startsWith('esp8266') && !type.includes('esp01')) {
+    if ((type === 'esp8285' || type.startsWith('esp8266')) && !type.includes('esp01')) {
       pins[17] = 'A0';
       adc.push('A0');
     }
@@ -129,7 +137,7 @@
       io.filter((i) => !readonly.includes(i)),
       led,
       {
-        bits: type.startsWith('esp8266') ? 10 : 12,
+        bits: type === 'esp8285' || type.startsWith('esp8266') ? 10 : 12,
         esp: true,
         aliases,
         readonly: readonly.map((i) => pins[i]),
@@ -157,6 +165,26 @@
   esp('esp32_c5', 'ESP32-C5', [...seq(10), ...seq(5, 23)], seq(6, 1), 27);
   esp('esp32_c61', 'ESP32-C61', [...seq(10), ...seq(6, 18)], [1, 3, 4, 5], 8);
   esp('esp32_p4', 'ESP32-P4', [...seq(24), ...seq(6, 49)], seq(8, 16), 4);
+  esp('esp32_h4', 'ESP32-H4', [...seq(6), ...seq(25, 15)], seq(5, 28), 2);
+  esp('esp32_s31', 'ESP32-S31', [...seq(20), ...seq(12, 42)], seq(12, 42), 2);
+  esp('esp8285', 'ESP8285', [0, 1, 2, 3, 4, 5, 12, 13, 14, 15, 16], [], 2);
+  esp(
+    'esp32_wrover',
+    'ESP32-WROVER',
+    io32.filter((i) => i !== 16 && i !== 17),
+    adc32,
+    2,
+    [34, 35, 36, 39],
+  );
+  esp(
+    'esp32_feather_v2',
+    'ESP32 Feather V2',
+    [4, 12, 13, 14, 15, 20, 22, 25, 26, 27, 32, 33, 34, 36, 37, 39],
+    [4, 12, 13, 14, 15, 25, 26, 27, 32, 33, 34, 36, 37, 39],
+    13,
+    [34, 36, 37, 39],
+    { A0: 26, A1: 25, A2: 34, A3: 39, A4: 36, A5: 4 },
+  );
   function art(q, id, state = {}) {
     const info = profiles[q.type],
       [w, h, contacts] = models[q.type];

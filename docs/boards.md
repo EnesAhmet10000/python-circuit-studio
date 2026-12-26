@@ -48,6 +48,39 @@ The interpreter recognizes a fixed set of library calls. Header names act as syn
 - DHT11 and DHT22 use `DHT`. BME280 and BMP280 use their Adafruit-style classes. Temperature defaults to Celsius and humidity is a percentage. Measurement inputs are editable.
 - The simulator models high-level transactions. Bus timing, arbitration, radio stacks, camera data, onboard Linux, calibration, physical packaging and manufacturer firmware are outside its scope. All headers are teaching subsets. Verify physical pinouts independently.
 
+
+## Pulse timing and motion
+
+Select **Ultrasonic parking gate** in Circuit library. Press **Start simulation**, open **Sensor controls** and switch between the low and high distance presets. Watch the horn and the echo trace. Open **Serial monitor** for the measured distance in centimetres and angle in degrees. Below 30 cm the gate opens. Above 40 cm it closes. Within that interval it holds its previous position. Disconnect the echo wire, run again, and the monitor reports a timeout.
+
+| Example | Signal path | Experiment |
+|---|---|---|
+| `parkingGate` | D5 → TRIG, ECHO → D4, D9 → SG90 | Compare the 50 mm and 1500 mm presets. |
+| `knobServo` | Potentiometer → A0, D9 → MG996R | Turn the knob and compare the angle with the 1000–2000 µs pulse limits. |
+| `sonarLCD` | D5/D4, 16×2 LCD at 0x27 | Read the JSN-SR04T distance or unplug ECHO to see NO ECHO. |
+| `onePinSonar` | D4 ↔ PING))) | Switch the same pin to INPUT after a 5 µs trigger. |
+| `pwmMeter` | D9 → D2 | Measure both phases of an averaged PWM output using its timing metadata. |
+
+### Timing model
+
+The interpreter tracks microseconds on its virtual clock. `delayMicroseconds(n)` accepts a nonnegative integer. `pulseIn(pin, HIGH, timeout)` and `pulseInLong` wait for the next full pulse. If the wait exceeds the timeout they return zero. The default timeout is one second. The browser samples completed measurements and GPIO states, so short pulses can fall between frames.
+
+For ultrasonic sensors, send a HIGH trigger for at least the specified duration, set it LOW and read the echo. On a shared signal pin, switch to INPUT before reading. The simulated echo starts 200 µs after the falling edge. Its rounded width in µs is 5.8 times the configured range in millimetres. This approximation omits acoustic interference, temperature, signal reflections and sensor dead time. The inspector shows the last completed echo for up to one second, scaled to the selected sensor range.
+
+| Model | Trigger in µs | Simulated range in mm | Header |
+|---|---|---|---|
+| HC-SR04 | 10 | 20–4000 | TRIG, ECHO |
+| US-100 | 10 | 20–3500 | TRIG, ECHO |
+| JSN-SR04T V3 | 12 | 210–6000 | TRIG, ECHO |
+| PING))) | 2 | 30–3000 | DATA |
+| URM09 Trig | 10 | 20–5000 | DATA |
+
+Use `Servo arm;` after `#include <Servo.h>` or the supported ESP32Servo header. In setup, use `arm.attach(pin)` or `arm.attach(pin, minUs, maxUs)`. The default range is 544–2400 µs with a 20 ms period. The supported operations are `write`, `read`, `writeMicroseconds`, `readMicroseconds`, `attached` and `detach`. A servo owns its signal pin until detached. This is an ideal position model with instantaneous movement. Torque, inertia, current spikes, calibration and conflicts between hardware timers are outside its scope.
+
+For PWM and tone measurements, connect one generator directly to the measurement input. HIGH and LOW resolve to the configured duty and period. The pulse reader has no general analog waveform threshold detector. ESP32-S31 ADC pairs are represented as independent teaching inputs. Board layouts, pin exposure, I²C defaults and built-in LED assignments are schematic.
+
+Reference material includes [Arduino pulseIn](https://docs.arduino.cc/language-reference/en/functions/advanced-io/pulseIn/), [Servo API](https://github.com/arduino-libraries/Servo/blob/master/src/Servo.h), [sonar wiring](https://learn.adafruit.com/ultrasonic-sonar-distance-sensors/pinouts), [URM09](https://wiki.dfrobot.com/sen0388/), [Arduino Mini](https://docs.arduino.cc/retired/boards/arduino-mini-05), [Arduino Pro](https://docs.arduino.cc/retired/boards/arduino-pro), [ESP32-H4](https://docs.espressif.com/projects/esp-idf/en/latest/esp32h4/api-reference/peripherals/gpio.html), [ESP32-S31](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s31/schematic-checklist.html) and [Feather V2](https://learn.adafruit.com/adafruit-esp32-feather-v2/pinouts).
+
 ## Controller profiles
 
 | Python helper | Board | Logic | ADC bits | Default virtual SDA / SCL |
@@ -69,6 +102,11 @@ The interpreter recognizes a fixed set of library calls. Header names act as syn
 | `c.m0()` | Arduino M0 | 3.3 V | 10 | A4 / A5 |
 | `c.m0_pro()` | Arduino M0 Pro | 3.3 V | 10 | A4 / A5 |
 | `c.fio()` | Arduino Fio | 3.3 V | 10 | A4 / A5 |
+| `c.pro_5v()` | Arduino Pro 5V | 5 V | 10 | A4 / A5 |
+| `c.pro_3v3()` | Arduino Pro 3.3V | 3.3 V | 10 | A4 / A5 |
+| `c.mini_05()` | Arduino Mini 05 | 5 V | 10 | A4 / A5 |
+| `c.arduino_bt()` | Arduino BT | 5 V | 10 | A4 / A5 |
+| `c.lilypad_main()` | Arduino LilyPad Main | 3.3 V | 10 | A4 / A5 |
 | `c.uno_r4_minima()` | Arduino Uno R4 Minima | 5 V | 10 | A4 / A5 |
 | `c.uno_r4_wifi()` | Arduino Uno R4 WiFi | 5 V | 10 | A4 / A5 |
 | `c.uno_wifi_rev2()` | Arduino Uno WiFi Rev2 | 5 V | 10 | A4 / A5 |
@@ -115,6 +153,11 @@ The interpreter recognizes a fixed set of library calls. Header names act as syn
 | `c.esp32_c5()` | ESP32-C5 | 3.3 V | 12 | choose pins |
 | `c.esp32_c61()` | ESP32-C61 | 3.3 V | 12 | choose pins |
 | `c.esp32_p4()` | ESP32-P4 | 3.3 V | 12 | choose pins |
+| `c.esp32_h4()` | ESP32-H4 | 3.3 V | 12 | choose pins |
+| `c.esp32_s31()` | ESP32-S31 | 3.3 V | 12 | choose pins |
+| `c.esp8285()` | ESP8285 | 3.3 V | 10 | GPIO4 / GPIO5 |
+| `c.esp32_wrover()` | ESP32-WROVER | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.esp32_feather_v2()` | ESP32 Feather V2 | 3.3 V | 12 | GPIO22 / GPIO20 |
 
 ## Decoded sensor modules
 
@@ -124,6 +167,10 @@ The interpreter recognizes a fixed set of library calls. Header names act as syn
 | `c.dht22()` | DHT22 | celsius, humidity | — |
 | `c.ds18b20()` | DS18B20 | celsius | — |
 | `c.hc_sr04()` | HC-SR04 | rangeMm | — |
+| `c.jsn_sr04t()` | JSN-SR04T V3 | rangeMm | — |
+| `c.us100()` | US-100 | rangeMm | — |
+| `c.ping()` | PING))) | rangeMm | — |
+| `c.urm09()` | URM09 Trig | rangeMm | — |
 | `c.vl53l0x()` | VL53L0X | rangeMm | 0x29 |
 | `c.vl53l1x()` | VL53L1X | rangeMm | 0x29 |
 | `c.bmp180()` | BMP180 | celsius, pressure | 0x77 |

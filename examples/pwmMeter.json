@@ -1,0 +1,23 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "uno",
+      "x": 0,
+      "y": 135,
+      "props": {
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.D9",
+      "to": "U1.D2",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "void setup() {\n  Serial.begin(9600);\n  pinMode(2, INPUT);\n  analogWrite(9, 64);\n}\nvoid loop() {\n  unsigned long highTime = pulseIn(2, HIGH, 10000);\n  unsigned long lowTime = pulseIn(2, LOW, 10000);\n  Serial.print(\"High us = \");\n  Serial.println(highTime);\n  Serial.print(\"Low us = \");\n  Serial.println(lowTime);\n  delay(500);\n}"
+}

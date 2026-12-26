@@ -12,6 +12,16 @@ export const tasks = {
     'ارسم شريط تقدّم متحركًا على شاشة 128×32 باستخدام Nano.|Animate a progress bar on a 128×32 OLED with a Nano.|Nano ile 128×32 OLED üzerinde hareketli bir ilerleme çubuğu çiz.',
   scanI2C:
     'افحص عناوين حساسَي BH1750 وBME280 على خط واحد واطبعها بالنظام الست عشري.|Scan one ESP32 bus for a BH1750 and a BME280. Print detected addresses in hexadecimal.|Aynı ESP32 hattında BH1750 ve BME280 adreslerini tara ve onaltılık biçimde yazdır.',
+  parkingGate:
+    'استخدم HC-SR04 وسيرفو SG90 مع Uno لفتح البوابة لأقل من 30 سم وإغلاقها فوق 40 سم. اعرض المسافة في المراقب التسلسلي.|Use an Uno, HC-SR04 and SG90. Open the gate below 30 cm and close it above 40 cm. Print distance to Serial.|Uno, HC-SR04 ve SG90 ile mesafe 30 cm altındayken kapıyı aç, 40 cm üzerindeyken kapat. Mesafeyi seri monitöre yazdır.',
+  knobServo:
+    'حوّل قراءة المقاومة المتغيرة على A0 إلى زاوية بين 0 و180 درجة لمحرك MG996R مع تغذية منفصلة وأرضي مشترك.|Map the A0 potentiometer to 0–180 degrees on a separately powered MG996R with a common ground.|A0 üzerindeki potansiyometreyi ayrı beslemeli ve ortak topraklı MG996R için 0–180 dereceye dönüştür.',
+  sonarLCD:
+    'اعرض مسافة حساس JSN-SR04T على شاشة LCD واستبدلها برسالة عند انقطاع الصدى.|Show the JSN-SR04T distance on an LCD. Display a message if the echo times out.|JSN-SR04T mesafesini LCD ekranda göster. Yankı gelmezse uyarı yazdır.',
+  onePinSonar:
+    'بدّل D4 بين الإرسال والاستقبال لقياس المسافة بحساس PING))) واطبع المسافة بالسنتيمتر.|Switch D4 between output and input for a PING))) sensor and print the distance in cm.|PING))) sensörü için D4 pinini çıkış ve giriş arasında değiştirip mesafeyi cm olarak yazdır.',
+  pwmMeter:
+    'صل D9 بـ D2 وقس مدد HIGH وLOW بالميكروثانية ثم اعرضها في المراقب التسلسلي.|Wire D9 to D2 and measure the HIGH and LOW durations of PWM in microseconds. Print both values to Serial.|D9 ile D2 pinlerini bağla. PWM sinyalinin HIGH ve LOW sürelerini mikrosaniye olarak ölç ve seri monitöre yazdır.',
   cooling:
     'شغّل مروحة عند 30 درجة وأوقفها عند 27 باستخدام Uno وTMP36.|Use an Uno and TMP36 to switch a fan on at 30 °C and off at 27 °C.|Uno ve TMP36 ile fanı 30 °C’de aç, 27 °C’de kapat.',
   airDemo:

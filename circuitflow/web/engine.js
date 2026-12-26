@@ -179,6 +179,11 @@
       volts = Object.create(null),
       brightness = Object.create(null);
     const warnings = new Set();
+    const controller = project.parts.find((q) => boards.has(q.type));
+    const pulses = new Map();
+    if (controller && Array.isArray(outputs.__servos)) {
+      for (const wave of outputs.__servos) pulses.set(net.find(controller.id + '.' + wave.pin), wave);
+    }
     // Auxiliary branches use 10 GΩ for an open contact. Keeping the same
     // matrix topology across control passes prevents artificial node merges.
     function stamp(id, type, p, node, branch, ohms) {
@@ -533,13 +538,22 @@
           });
           return;
         }
+        case 'sg90':
+        case 'mg996r':
         case 'servo': {
           const power = branch('vcc', 'gnd', 100);
           const signal = branch('sig', 'gnd', 100000);
           measurements.push(() => {
-            const enabled = drop(power) >= 3;
-            const degrees = enabled ? clamp(drop(signal) / 5, 0, 1) * 180 : 0;
-            write(degrees, enabled, amps(power));
+            const wave = pulses.get(node('sig'));
+            const powered = drop(power) >= 3;
+            const receiving =
+              wave && powered && node('gnd') === net.find(controller.id + '.GND') && drop(signal) > 0.01;
+            const legacy = type === 'servo' && !wave && powered;
+            const degrees = receiving ? wave.angle : legacy ? clamp(drop(signal) / 5, 0, 1) * 180 : 0;
+            write(degrees, legacy || !!receiving, amps(power), +(legacy || !!receiving), {
+              powered,
+              pulseUs: receiving ? wave.servoUs : 0,
+            });
           });
           return;
         }
@@ -692,12 +706,17 @@
       const smart = root.CFSmart.specs[type];
       if (smart) {
         const supply = branch('vcc', 'gnd', 2500);
-        branch(smart.signal, smart.kind === 'echo' ? 'gnd' : 'vcc', 10000);
-        if (smart.clock) branch(smart.clock, smart.kind === 'echo' ? 'gnd' : 'vcc', 10000);
+        branch(smart.signal, smart.triggerUs ? 'gnd' : 'vcc', 10000);
+        if (smart.clock) branch(smart.clock, smart.triggerUs ? 'gnd' : 'vcc', 10000);
         measurements.push(() => {
           const powered = drop(supply) >= 2;
           const channels = powered ? smart.channels.map((k) => p[k] ?? root.CFSmart.models[type][3][k]) : [];
-          write(channels[0] ?? 0, powered, amps(supply), +powered, { powered, channels });
+          const echoUs = smart.triggerUs && powered ? outputs.__echoes?.[id] : undefined;
+          write(channels[0] ?? 0, powered, amps(supply), +powered, {
+            powered,
+            channels,
+            ...(echoUs ? { echoUs } : {}),
+          });
         });
         return;
       }
@@ -941,7 +960,7 @@
     if (typeof source !== 'string' || source.length > 64000)
       throw new Error('Sketch must be less than 64 kB.');
     source = source.replace(
-      /^[ \t]*#\s*include[ \t]*[<"](?:Wire|LiquidCrystal_I2C|Adafruit_GFX|Adafruit_SSD1306|Adafruit_BME280|Adafruit_BMP280|Adafruit_Sensor|DHT)\.h[>"][ \t]*/gm,
+      /^[ \t]*#\s*include[ \t]*[<"](?:Wire|LiquidCrystal_I2C|Adafruit_GFX|Adafruit_SSD1306|Adafruit_BME280|Adafruit_BMP280|Adafruit_Sensor|DHT|Servo|ESP32Servo)\.h[>"][ \t]*/gm,
       '',
     );
     source = source.replace(
@@ -1007,6 +1026,9 @@
       int: 1,
       float: 1,
       delay: 1,
+      delayMicroseconds: 1,
+      pulseIn: 2,
+      pulseInLong: 2,
     }),
   );
   const types = new Set([
@@ -1130,12 +1152,16 @@
             !(['Serial.print', 'Serial.println'].includes(name) && a.length === 2) &&
             !(name === 'Serial.println' && !a.length) &&
             !(name === 'sensorRead' && a.length === 4) &&
-            !(['tone', 'sensorRead'].includes(name) && a.length === 3)
+            !(['tone', 'pulseIn', 'pulseInLong', 'sensorRead'].includes(name) && a.length === 3)
           )
             fail(
               name +
                 ' expects ' +
-                (name === 'sensorRead' ? '2, 3 or 4' : name === 'tone' ? '2 or 3' : arity.get(name)) +
+                (name === 'sensorRead'
+                  ? '2, 3 or 4'
+                  : ['tone', 'pulseIn', 'pulseInLong'].includes(name)
+                    ? '2 or 3'
+                    : arity.get(name)) +
                 ' argument(s).',
             );
           node = { op: 'call', name, args: a, line: l };
@@ -1335,22 +1361,154 @@
     function voltage(pin) {
       return typeof inputs === 'function' ? inputs(pin, outputs, pullups) : inputs[pin];
     }
+    // Keep microsecond timing on the sketch clock. Frames are sampled independently.
+    const highSince = new Map(),
+      echoes = new Map(),
+      recent = new Map(),
+      servos = new Map(),
+      owners = new Map();
+    const nowUs = () => Math.round(clock * 1000);
+    const advance = (us) => {
+      clock = (nowUs() + us) / 1000;
+    };
+    function servoCall(servo, method, [a, b, c]) {
+      function drive() {
+        if (!servo.pin) return;
+        const pin = servo.pin,
+          us = servo.us;
+        modes.set(pin, 1);
+        pullups.delete(pin);
+        if (tone?.pin === pin) tone = null;
+        outputs[pin] = (supply * us) / 20000;
+        pwm.set(pin, {
+          pin,
+          hz: 50,
+          duty: us / 20000,
+          until: null,
+          startedUs: nowUs(),
+          servoUs: us,
+          angle: Math.round(((us - servo.min) * 180) / (servo.max - servo.min)),
+        });
+      }
+      function detach() {
+        if (!servo.pin) return;
+        owners.delete(servo.pin);
+        pwm.delete(servo.pin);
+        outputs[servo.pin] = 0;
+        servo.pin = null;
+      }
+      switch (method) {
+        case 'attach': {
+          const pin = pins[a];
+          if (!Number.isInteger(a) || !pin || board.readonly.includes(pin) || board.adcOnly.includes(pin))
+            fail('Servo needs a writable digital pin.');
+          if (owners.has(pin) && owners.get(pin) !== servo) fail('Servo pin already in use.');
+          const min = b ?? 544,
+            max = c ?? 2400;
+          if (!Number.isInteger(min) || !Number.isInteger(max) || min < 100 || max > 5000 || max <= min)
+            fail('Invalid servo pulse range.');
+          detach();
+          owners.set(pin, servo);
+          Object.assign(servo, { pin, min, max, us: clamp(servo.us, min, max) });
+          drive();
+          return servo.index;
+        }
+        case 'detach':
+          detach();
+          return 0;
+        case 'attached':
+          return +!!servo.pin;
+        case 'read':
+          return Math.round(((servo.us - servo.min) * 180) / (servo.max - servo.min));
+        case 'readMicroseconds':
+          return servo.us;
+        case 'write':
+        case 'writeMicroseconds':
+          if (!Number.isFinite(a)) fail('Expected a servo angle or pulse width.');
+          servo.us =
+            method === 'write' && a < 544
+              ? servo.min + Math.round(((servo.max - servo.min) * clamp(Math.trunc(a), 0, 180)) / 180)
+              : clamp(Math.trunc(a), servo.min, servo.max);
+          drive();
+          return 0;
+      }
+    }
+    function edge(pin, high) {
+      if (high) {
+        if (!highSince.has(pin)) highSince.set(pin, nowUs());
+        return;
+      }
+      if (!highSince.has(pin)) return;
+      const duration = nowUs() - highSince.get(pin);
+      highSince.delete(pin);
+      if (duration < 2 || !inputs.trigger) return;
+      for (const { echoPin, width, id, triggerPin } of inputs.trigger(pin, duration, outputs, pullups)) {
+        const start = nowUs() + 200;
+        const previous = echoes.get(echoPin);
+        if (previous && nowUs() >= previous.start + previous.width) recent.set(previous.id, previous);
+        echoes.set(echoPin, { start, width, id, triggerPin });
+      }
+    }
+    function pulse(pin, level, timeout = 1000000) {
+      if (![0, 1].includes(level) || !Number.isInteger(timeout) || timeout < 0 || timeout > 4294967295)
+        fail('Invalid pulse level or timeout.');
+      const start = nowUs();
+      let elapsed = Infinity,
+        result = 0;
+      const echo = echoes.get(pin);
+      if (
+        level &&
+        echo &&
+        echo.start >= start &&
+        modes.get(pin) !== 1 &&
+        inputs.echoConnected?.(pin, echo, outputs, pullups)
+      ) {
+        elapsed = echo.start - start + echo.width;
+        result = echo.width;
+      } else if (inputs.sourcePin) {
+        const source = inputs.sourcePin(pin);
+        const wave = pwm.get(source) ?? (tone?.pin === source ? tone : null);
+        if (wave) {
+          const period = 1e6 / wave.hz;
+          const high = period * wave.duty;
+          const offset = (start - (wave.startedUs ?? 0)) % period;
+          const untilEdge = level ? period - offset : offset < high ? high - offset : period - offset + high;
+          result = Math.round(level ? high : period - high);
+          elapsed = Math.round(untilEdge) + result;
+          if (wave.until !== null && start + elapsed > wave.until * 1000) elapsed = Infinity;
+        }
+      }
+      advance(Math.min(timeout, elapsed));
+      return elapsed <= timeout ? result : 0;
+    }
     function builtin(name, args) {
       const [a, b, c, d, e] = args;
+      const [instance, method] = name.split('.');
+      if (method && servos.has(instance)) return servoCall(servos.get(instance), method, args);
       if (name.includes('.') && !name.startsWith('Serial.'))
         return bus.call(name, args, inputs, outputs, pullups);
       const pin = pins[a];
       if (
-        ['pinMode', 'digitalWrite', 'analogWrite', 'digitalRead', 'analogRead', 'tone', 'noTone'].includes(
-          name,
-        ) &&
+        [
+          'pinMode',
+          'digitalWrite',
+          'analogWrite',
+          'digitalRead',
+          'analogRead',
+          'tone',
+          'noTone',
+          'pulseIn',
+          'pulseInLong',
+        ].includes(name) &&
         (!pin || !Number.isInteger(a))
       )
         fail('Invalid pin number ' + a + '.');
       if (
         pin &&
         board.adcOnly.includes(pin) &&
-        ['digitalRead', 'digitalWrite', 'pinMode', 'analogWrite', 'tone'].includes(name)
+        ['digitalRead', 'digitalWrite', 'pinMode', 'analogWrite', 'tone', 'pulseIn', 'pulseInLong'].includes(
+          name,
+        )
       )
         fail(pin + ' is analog input only.');
       if (
@@ -1360,6 +1518,9 @@
       )
         fail(pin + ' is input only.');
       expire(clock);
+      if (owners.has(pin) && ['pinMode', 'digitalWrite', 'analogWrite', 'tone', 'noTone'].includes(name))
+        fail('Detach the servo before changing its pin.');
+      if (['analogWrite', 'tone', 'noTone', 'pinMode'].includes(name)) highSince.delete(pin);
       if (['pinMode', 'digitalWrite', 'analogWrite'].includes(name)) {
         pwm.delete(pin);
         if (tone?.pin === pin) {
@@ -1380,7 +1541,13 @@
           pullups.delete(pin);
           outputs[pin] = supply / 2;
           const duration = Math.trunc(c || 0);
-          tone = { pin, hz: Math.trunc(b), duty: 0.5, until: duration ? clock + duration : null };
+          tone = {
+            pin,
+            startedUs: nowUs(),
+            hz: Math.trunc(b),
+            duty: 0.5,
+            until: duration ? clock + duration : null,
+          };
           return 0;
         }
         case 'noTone':
@@ -1397,8 +1564,10 @@
           else delete outputs[pin];
           return 0;
         case 'digitalWrite':
-          if (modes.get(pin) === 1) outputs[pin] = b ? supply : 0;
-          else if (b) pullups.add(pin);
+          if (modes.get(pin) === 1) {
+            outputs[pin] = b ? supply : 0;
+            edge(pin, !!b);
+          } else if (b) pullups.add(pin);
           else pullups.delete(pin);
           return 0;
         case 'analogWrite':
@@ -1410,10 +1579,33 @@
           }
           outputs[pin] = (supply * clamp(b, 0, 255)) / 255;
           if (b > 0 && b < 255)
-            pwm.set(pin, { pin, hz: a === 5 || a === 6 ? 980 : 490, duty: b / 255, until: null });
+            pwm.set(pin, {
+              pin,
+              startedUs: nowUs(),
+              hz: a === 5 || a === 6 ? 980 : 490,
+              duty: b / 255,
+              until: null,
+            });
           return 0;
-        case 'digitalRead':
+        case 'pulseIn':
+        case 'pulseInLong':
+          return pulse(pin, b, c);
+        case 'delayMicroseconds':
+          if (!Number.isInteger(a) || a < 0 || a > 4294967295) fail('Invalid microsecond delay.');
+          advance(a);
+          return 0;
+        case 'digitalRead': {
+          const echo = echoes.get(pin);
+          if (
+            echo &&
+            nowUs() >= echo.start &&
+            nowUs() < echo.start + echo.width &&
+            modes.get(pin) !== 1 &&
+            inputs.echoConnected?.(pin, echo, outputs, pullups)
+          )
+            return 1;
           return +((outputs[pin] ?? voltage(pin) ?? (pullups.has(pin) ? supply : 0)) >= supply / 2);
+        }
         case 'sensorRead': {
           if (
             !pin ||
@@ -1434,10 +1626,10 @@
         case 'millis':
           return Math.trunc(clock);
         case 'micros':
-          return Math.trunc(clock * 1000);
+          return nowUs();
         case 'delay':
           if (!Number.isFinite(a) || a < 0) fail('Invalid delay duration.');
-          clock += a;
+          advance(Math.round(a * 1000));
           return 0;
         case 'Serial.begin':
           return 0;
@@ -1509,6 +1701,10 @@
           fail('Unsupported operator.');
       }
     }
+    // Pause nested pulseIn expressions until the echo ends. Reuse completed calls
+    // on resume so side effects (e.g. a Wire.read) cannot be replayed.
+    const suspended = Symbol('waiting'),
+      completed = new Map();
     function read(q) {
       tick();
       if (q.line) line = q.line;
@@ -1518,7 +1714,11 @@
         case 'var':
           return constants.get(q.name) ?? variable(q.name).value;
         case 'call':
-          return builtin(q.name, q.args.map(read));
+          if (completed.has(q)) return completed.get(q);
+          const value = builtin(q.name, q.args.map(read));
+          completed.set(q, value);
+          if ((q.name === 'pulseIn' || q.name === 'pulseInLong') && clock > observed) throw suspended;
+          return value;
         case 'u!':
           return +!read(q.r);
         case 'u-':
@@ -1548,64 +1748,73 @@
         tick();
         const op = instructions[pc++];
         line = op.line;
-        switch (op.op) {
-          case 'construct':
-            bus.create(op.name, op.kind, op.params.map(read));
-            break;
-          case 'declare':
-            locals.set(op.name, {
-              type: op.type,
-              fixed: op.fixed,
-              value: valueOfType(op.type, read(op.value)),
-            });
-            break;
-          case 'assign': {
-            const obj = variable(op.name);
-            if (obj.fixed) fail('Cannot assign to constant ' + op.name + '.');
-            const x = read(op.value);
-            obj.value = valueOfType(obj.type, op.mode === '=' ? x : binary(op.mode[0], obj.value, x));
-            break;
-          }
-          case 'expr':
-            read(op.value);
-            break;
-          case 'unless':
-            if (!read(op.value)) pc = op.to;
-            break;
-          case 'jump':
-            pc = op.to;
-            break;
-          case 'invoke': {
-            if (stack.length >= 16) fail('Too many nested function calls.');
-            if (op.name === 'loop' && !stack.length) pass = clock;
-            const fn = functions.get(op.name),
-              vals = op.args.map(read);
-            stack.push({ pc, locals });
-            pc = fn.at;
-            locals = new Map(
-              fn.params.map((p, i) => [p.name, { ...p, value: valueOfType(p.type, vals[i]) }]),
-            );
-            break;
-          }
-          case 'return': {
-            const caller = stack.pop();
-            if (!caller) fail('Return outside a function.');
-            pc = caller.pc;
-            locals = caller.locals;
-            break;
-          }
-          case 'end':
-            pc = loop;
-            if (clock === pass || !functions.has('loop')) {
-              clock = now;
-              return result();
+        try {
+          switch (op.op) {
+            case 'construct':
+              if (op.kind === 'Servo')
+                servos.set(op.name, { pin: null, index: servos.size, us: 1500, min: 544, max: 2400 });
+              else bus.create(op.name, op.kind, op.params.map(read));
+              break;
+            case 'declare':
+              locals.set(op.name, {
+                type: op.type,
+                fixed: op.fixed,
+                value: valueOfType(op.type, read(op.value)),
+              });
+              break;
+            case 'assign': {
+              const obj = variable(op.name);
+              if (obj.fixed) fail('Cannot assign to constant ' + op.name + '.');
+              const x = read(op.value);
+              obj.value = valueOfType(obj.type, op.mode === '=' ? x : binary(op.mode[0], obj.value, x));
+              break;
             }
-            // Limit catch-up work after a background tab is resumed.
-            if (budget < 16000) {
-              clock = now;
-              return result();
+            case 'expr':
+              read(op.value);
+              break;
+            case 'unless':
+              if (!read(op.value)) pc = op.to;
+              break;
+            case 'jump':
+              pc = op.to;
+              break;
+            case 'invoke': {
+              if (stack.length >= 16) fail('Too many nested function calls.');
+              if (op.name === 'loop' && !stack.length) pass = clock;
+              const fn = functions.get(op.name),
+                vals = op.args.map(read);
+              stack.push({ pc, locals });
+              pc = fn.at;
+              locals = new Map(
+                fn.params.map((p, i) => [p.name, { ...p, value: valueOfType(p.type, vals[i]) }]),
+              );
+              break;
             }
-            break;
+            case 'return': {
+              const caller = stack.pop();
+              if (!caller) fail('Return outside a function.');
+              pc = caller.pc;
+              locals = caller.locals;
+              break;
+            }
+            case 'end':
+              pc = loop;
+              if (clock === pass || !functions.has('loop')) {
+                clock = now;
+                return result();
+              }
+              // Limit catch-up work after a background tab is resumed.
+              if (budget < 16000) {
+                clock = now;
+                return result();
+              }
+              break;
+          }
+          completed.clear();
+        } catch (error) {
+          if (error !== suspended) throw error;
+          pc--;
+          return result();
         }
       }
       return result();
@@ -1613,6 +1822,18 @@
     function result() {
       expire(observed);
       const snapshot = { ...outputs };
+      for (const echo of echoes.values())
+        if (observed * 1000 >= echo.start + echo.width) recent.set(echo.id, echo);
+      Object.defineProperty(snapshot, '__echoes', {
+        value: Object.fromEntries(
+          [...recent.values()]
+            .filter((e) => observed * 1000 >= e.start + e.width && observed * 1000 - e.start <= 1000000)
+            .map((e) => [e.id, e.width]),
+        ),
+      });
+      Object.defineProperty(snapshot, '__servos', {
+        value: [...pwm.values()].filter((w) => w.servoUs !== undefined),
+      });
       Object.defineProperty(snapshot, '__screens', { value: bus.snapshot() });
       Object.defineProperty(snapshot, '__pullups', { value: new Set(pullups) });
       return { outputs: snapshot, serial, signals: [...pwm.values(), ...(tone ? [tone] : [])] };
@@ -1646,6 +1867,57 @@
       return frame.volts[uno + '.' + pin];
     };
     let connections;
+    // Resolve real wire groups, including breadboard strips, at each trigger.
+    const boardType = net.parts.find((q) => q.id === uno)?.type;
+    const pins = Object.values(boards.profiles[boardType]?.pins ?? {});
+    const ultrasonic = net.parts.filter((q) => root.CFSmart.specs[q.type]?.triggerUs);
+    function group(id, pin) {
+      connections ??= connectivity(net).net;
+      return connections.find(id + '.' + pin);
+    }
+    const aliases = (pin) => pins.filter((p) => group(uno, p) === group(uno, pin));
+    const shorted = (pin) => ['GND', '5V', '3V3'].some((rail) => group(uno, rail) === group(uno, pin));
+    read.sourcePin = (pin) => {
+      if (shorted(pin)) return undefined;
+      const sources = aliases(pin).filter((p) => p !== pin);
+      return sources.length === 1 ? sources[0] : pin;
+    };
+    function wired(q, triggerPin, echoPin) {
+      const spec = root.CFSmart.specs[q.type];
+      const trigger = group(q.id, spec.clock || spec.signal),
+        echo = group(q.id, spec.signal);
+      return (
+        trigger === group(uno, triggerPin) &&
+        echo === group(uno, echoPin) &&
+        (!spec.clock || trigger !== echo) &&
+        group(q.id, 'gnd') === group(uno, 'GND') &&
+        !shorted(triggerPin) &&
+        !shorted(echoPin) &&
+        frame.states[q.id]?.powered
+      );
+    }
+    read.trigger = (triggerPin, duration, outputs, pullups) => {
+      if (!ultrasonic.length) return [];
+      const matches = [];
+      for (const q of ultrasonic) {
+        const spec = root.CFSmart.specs[q.type];
+        if (group(q.id, spec.clock || spec.signal) !== group(uno, triggerPin) || duration < spec.triggerUs)
+          continue;
+        read(triggerPin, outputs, pullups);
+        for (const echoPin of pins) {
+          if (!wired(q, triggerPin, echoPin)) continue;
+          if (matches.some((m) => m.echoPin === echoPin))
+            throw Error('Multiple ultrasonic sensors share the echo line.');
+          const distance = frame.states[q.id].channels[0];
+          matches.push({ id: q.id, echoPin, triggerPin, width: Math.round(distance * 5.8) });
+        }
+      }
+      return matches;
+    };
+    read.echoConnected = (pin, echo, outputs, pullups) => {
+      read(pin, outputs, pullups);
+      return ultrasonic.some((q) => q.id === echo.id && wired(q, echo.triggerPin, pin));
+    };
     read.device = ([data, clk], address, outputs, pullups, scan = false) => {
       read(data, outputs, pullups);
       connections ??= connectivity(net).net;

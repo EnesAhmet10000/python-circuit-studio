@@ -11,9 +11,9 @@ class ControllerTests(unittest.TestCase):
     def test_catalog(self):
         self.assertIs(Legacy, Circuit)
         catalog = Circuit.catalog()
-        self.assertEqual(len([m for m in catalog.values() if "controller" in m]), 63)
-        self.assertEqual(len([m for m in catalog.values() if "sensor" in m]), 70)
-        self.assertEqual(len(Circuit.examples()), 155)
+        self.assertEqual(len([m for m in catalog.values() if "controller" in m]), 73)
+        self.assertEqual(len([m for m in catalog.values() if "sensor" in m]), 74)
+        self.assertEqual(len(Circuit.examples()), 174)
         c = Circuit()
         c.esp32("U")
         with self.assertRaises(ValueError):
@@ -30,6 +30,16 @@ class ControllerTests(unittest.TestCase):
         for value in (7, 120, 32.5):
             with self.assertRaises(ValueError):
                 Circuit().lcd1602("M", address=value)
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js required")
+    def test_ultrasonic_gate(self):
+        gate = Circuit.example("parkingGate")
+        next(q for q in gate.parts if q["id"] == "S1")["props"]["rangeMm"] = 50
+        before, after = gate.run_sketch([0, 5])
+        self.assertFalse(before["serial"])
+        self.assertEqual(after["serial"], ["5 cm / 90"])
+        self.assertEqual(after["states"]["S1"]["echoUs"], 290)
+        self.assertEqual(after["states"]["M1"]["value"], 90)
 
     def test_every_export(self):
         root = Path(__file__).resolve().parents[1] / "examples"

@@ -1,4 +1,4 @@
-# Python Circuit 0.7.0 · Python pin reference
+# Python Circuit 0.8.0 · Python pin reference
 
 Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=30)`. All parts also accept x, y and rotation. Pin names are case sensitive. Default coordinates and parameter ranges are available through `Circuit.catalog()`.
 
@@ -33,6 +33,11 @@ Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=3
 | `c.m0()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 3V3, GND, GND2, RESET |  |
 | `c.m0_pro()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 3V3, GND, GND2, RESET |  |
 | `c.fio()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, A6, A7, 3V3, GND, GND2, RESET |  |
+| `c.pro_5v()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 5V, 3V3, GND, GND2, RESET |  |
+| `c.pro_3v3()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 3V3, GND, GND2, RESET |  |
+| `c.mini_05()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, A6, A7, 5V, 3V3, GND, GND2, RESET |  |
+| `c.arduino_bt()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 5V, 3V3, GND, GND2, RESET |  |
+| `c.lilypad_main()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 3V3, GND, GND2, RESET |  |
 | `c.uno_r4_minima()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 5V, 3V3, GND, GND2, RESET |  |
 | `c.uno_r4_wifi()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 5V, 3V3, GND, GND2, RESET |  |
 | `c.uno_wifi_rev2()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 5V, 3V3, GND, GND2, RESET |  |
@@ -79,6 +84,11 @@ Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=3
 | `c.esp32_c5()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO6, GPIO7, GPIO8, GPIO9, GPIO23, GPIO24, GPIO25, GPIO26, GPIO27, 3V3, GND, GND2, RESET |  |
 | `c.esp32_c61()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO6, GPIO7, GPIO8, GPIO9, GPIO18, GPIO19, GPIO20, GPIO21, GPIO22, GPIO23, 3V3, GND, GND2, RESET |  |
 | `c.esp32_p4()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO6, GPIO7, GPIO8, GPIO9, GPIO10, GPIO11, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, GPIO17, GPIO18, GPIO19, GPIO20, GPIO21, GPIO22, GPIO23, GPIO49, GPIO50, GPIO51, GPIO52, GPIO53, GPIO54, 3V3, GND, GND2, RESET |  |
+| `c.esp32_h4()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO15, GPIO16, GPIO17, GPIO18, GPIO19, GPIO20, GPIO21, GPIO22, GPIO23, GPIO24, GPIO25, GPIO26, GPIO27, GPIO28, GPIO29, GPIO30, GPIO31, GPIO32, GPIO33, GPIO34, GPIO35, GPIO36, GPIO37, GPIO38, GPIO39, 3V3, GND, GND2, RESET |  |
+| `c.esp32_s31()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO6, GPIO7, GPIO8, GPIO9, GPIO10, GPIO11, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, GPIO17, GPIO18, GPIO19, GPIO42, GPIO43, GPIO44, GPIO45, GPIO46, GPIO47, GPIO48, GPIO49, GPIO50, GPIO51, GPIO52, GPIO53, 3V3, GND, GND2, RESET |  |
+| `c.esp8285()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
+| `c.esp32_wrover()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO18, GPIO19, GPIO21, GPIO22, GPIO23, GPIO25, GPIO26, GPIO27, GPIO32, GPIO33, GPIO34, GPIO35, GPIO36, GPIO39, 3V3, GND, GND2, RESET |  |
+| `c.esp32_feather_v2()` | GPIO4, GPIO12, GPIO13, GPIO14, GPIO15, GPIO20, GPIO22, GPIO25, GPIO26, GPIO27, GPIO32, GPIO33, GPIO34, GPIO36, GPIO37, GPIO39, 3V3, GND, GND2, RESET |  |
 | `c.lcd1602()` | vcc, gnd, sda, scl | address=39 |
 | `c.lcd2004()` | vcc, gnd, sda, scl | address=39 |
 | `c.ssd1306()` | vcc, gnd, sda, scl | address=60 |
@@ -87,6 +97,10 @@ Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=3
 | `c.dht22()` | vcc, data, gnd | celsius=24, humidity=50 |
 | `c.ds18b20()` | vcc, data, gnd | celsius=24 |
 | `c.hc_sr04()` | vcc, trig, echo, gnd | rangeMm=450 |
+| `c.jsn_sr04t()` | vcc, trig, echo, gnd | rangeMm=450 |
+| `c.us100()` | vcc, trig, echo, gnd | rangeMm=450 |
+| `c.ping()` | vcc, data, gnd | rangeMm=450 |
+| `c.urm09()` | vcc, data, gnd | rangeMm=450 |
 | `c.vl53l0x()` | vcc, gnd, sda, scl | rangeMm=450, address=41 |
 | `c.vl53l1x()` | vcc, gnd, sda, scl | rangeMm=450, address=41 |
 | `c.bmp180()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=119 |
@@ -194,6 +208,8 @@ Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=3
 | `c.motor()` | pos, neg | volts=6 |
 | `c.fan()` | pos, neg | volts=5 |
 | `c.pump()` | pos, neg | volts=12 |
+| `c.sg90()` | vcc, gnd, sig |  |
+| `c.mg996r()` | vcc, gnd, sig |  |
 | `c.servo()` | vcc, gnd, sig |  |
 | `c.relay()` | coil1, coil2, com, no, nc | volts=5 |
 | `c.speaker()` | pos, neg | ohms=8, volume=70 |

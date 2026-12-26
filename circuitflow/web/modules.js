@@ -7,9 +7,7 @@
     return [
       w,
       h,
-      Object.fromEntries(
-        fields.map((key, i) => [key, [w / 2 + 14 * (i - (fields.length - 1) / 2), h - 3]]),
-      ),
+      Object.fromEntries(fields.map((key, i) => [key, [w / 2 + 14 * (i - (fields.length - 1) / 2), h - 3]])),
       props,
     ];
   };
@@ -19,6 +17,8 @@
     motor: [126, 78, { pos: [4, 18], neg: [4, 60] }, { volts: 6 }],
     fan: [112, 132, { pos: [42, 129], neg: [70, 129] }, { volts: 5 }],
     pump: [110, 144, { pos: [41, 141], neg: [69, 141] }, { volts: 12 }],
+    sg90: [154, 130, { vcc: [77, 127], gnd: [63, 127], sig: [91, 127] }, {}],
+    mg996r: [154, 130, { vcc: [77, 127], gnd: [63, 127], sig: [91, 127] }, {}],
     servo: [154, 130, { vcc: [77, 127], gnd: [63, 127], sig: [91, 127] }, {}],
     relay: [
       172,
@@ -146,9 +146,7 @@
       at(
         x,
         y,
-        dot(0, 0, 5, '#182233') +
-          dot(0, -0.5, 4.3, '@metal') +
-          line('M-3 -.5H3M0 -3.5V2.5', '#45515a', 1.4),
+        dot(0, 0, 5, '#182233') + dot(0, -0.5, 4.3, '@metal') + line('M-3 -.5H3M0 -3.5V2.5', '#45515a', 1.4),
         r,
       );
     const smd = (x, y, r = 0, fill = '@black') =>
@@ -307,21 +305,22 @@
         dot(49, 49, 11, '@metal') +
         dot(49, 49, 7, '#002d3a') +
         line('M26 47Q27 34 40 29', '#ffffff69', 2);
-    } else if (t === 'servo') {
+    } else if (['servo', 'sg90', 'mg996r'].includes(t)) {
+      const casing = t === 'mg996r' ? '@black' : '@blue';
       const horn =
         path('M-9 0L-6 -43Q0 -51 6 -43L9 0Z', '@plastic', '#b9c9dd') +
         repeat(5, (i) => dot(0, -17 - i * 6, 1.8, '#657289'));
       s =
         leads(wires) +
-        box(3, 30, 148, 39, '@blue', 4, '#113f77') +
+        box(3, 30, 148, 39, casing, 4, '#113f77') +
         pair(12, 49, dot(0, 0, 4, '#142f60', '#89cfff')) +
         box(20, 13, 114, 86, '#14377d', 5) +
-        box(20, 10, 114, 86, '@blue', 5, '#143d7f') +
-        box(24, 14, 106, 78, '#224fa789', 3, '#9bdbff') +
+        box(20, 10, 114, 86, casing, 5, '#143d7f') +
+        box(24, 14, 106, 78, t === 'mg996r' ? '#151c29' : '#224fa789', 3, '#9bdbff') +
         pair(30, 20, screw(0, 0)) +
         pair(30, 86, screw(0, 0)) +
-        at(120, 52, txt(0, -1, 'MICRO', 7) + txt(0, 7, 'SERVO', 7), -90) +
-        dot(63, 51, 31, '@blue', '#1559a7') +
+        at(120, 52, txt(0, -1, t === 'servo' ? 'MICRO' : t.toUpperCase(), 7) + txt(0, 7, 'SERVO', 7), -90) +
+        dot(63, 51, 31, casing, '#1559a7') +
         dot(63, 51, 23, '#1951a2') +
         at(
           63,
@@ -381,9 +380,7 @@
         txt(33, 88, '+', 9) +
         txt(61, 88, '−', 9) +
         (state.active
-          ? repeat(2, (i) =>
-              at(47, 47, line('M25 -16Q35 0 25 16M31 -20Q42 0 31 20', '#a9ffe8', 2), i * 180),
-            )
+          ? repeat(2, (i) => at(47, 47, line('M25 -16Q35 0 25 16M31 -20Q42 0 31 20', '#a9ffe8', 2), i * 180))
           : '');
     } else if (t === 'ammeter' || t === 'wattmeter') {
       const amp = t === 'ammeter';
@@ -497,11 +494,7 @@
           box(14, 15, 44, 44, 'none', 2, '#00a3c4') +
           repeat(6, (i) =>
             repeat(5, (j) =>
-              at(
-                19 + 8.4 * j,
-                20 + 7 * i,
-                box(-3, -2, 6, 5, '#8ae2f8', 1) + box(-3, -3, 6, 5, '#064563', 1),
-              ),
+              at(19 + 8.4 * j, 20 + 7 * i, box(-3, -2, 6, 5, '#8ae2f8', 1) + box(-3, -3, 6, 5, '#064563', 1)),
             ),
           ) +
           txt(36, 69, 'RH %', 8, '#005e7c') +
@@ -657,9 +650,7 @@
         s =
           board('@navy') +
           pair(12, 12, hole(0, 0)) +
-          repeat(21, (i) =>
-            at(48, 48, box(-0.85, -42, 1.7, i % 5 ? 4 : 7, '#f6faff', 0.5), i * 13.5 - 135),
-          ) +
+          repeat(21, (i) => at(48, 48, box(-0.85, -42, 1.7, i % 5 ? 4 : 7, '#f6faff', 0.5), i * 13.5 - 135)) +
           dot(48, 50, 34, '#0e182f') +
           dot(48, 48, 33, '@rubber') +
           repeat(38, (i) => at(48, 48, box(-1, -33, 2, 5, '#151b22', 0.7), (i * 360) / 38)) +
@@ -747,9 +738,7 @@
           board(dual ? '@navy' : '@crimson', top) +
           (dual ? detector(24, true) + detector(62, false) : detector(37, false)) +
           txt(w / 2, top + 25, dual ? 'IR PROX' : 'FLAME', 8) +
-          (dual
-            ? trim(43, 85) + soic(43, 118) + pair(13, 84, smd(0, 0, 90))
-            : trim(21, 74) + soic(54, 74)) +
+          (dual ? trim(43, 85) + soic(43, 118) + pair(13, 84, smd(0, 0, 90)) : trim(21, 74) + soic(54, 74)) +
           status(w - 12, h - 31) +
           smd(12, h - 31, 0, '@gold');
       }

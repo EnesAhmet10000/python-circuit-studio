@@ -24,7 +24,7 @@
     io: 'button switch touch joystick rotary spdt toggle reed tilt limit ncbutton dpdt dip4 slider keypad rotary_encoder',
     power: 'battery supply ground aa coin lipo cell solar generator sine triangle sawtooth',
     output:
-      'led rgb sevensegment motor h_bridge traffic_led solenoid haptic heater fan servo relay pump speaker lamp buzzer bar matrix8 bargraph10 dual_led rgb_anode seven_anode dual_digit ' +
+      'led rgb sevensegment motor h_bridge traffic_led solenoid haptic heater fan servo sg90 mg996r relay pump speaker lamp buzzer bar matrix8 bargraph10 dual_led rgb_anode seven_anode dual_digit ' +
       Object.keys(CFBus.models).join(' '),
     measure: 'meter ammeter wattmeter scope logic_probe',
     logic: Object.keys(window.CFLogic?.models || {}).join(' '),
@@ -86,6 +86,8 @@
     motor: 'محرك DC|DC motor|DC motor',
     fan: 'مروحة|Fan|Fan',
     pump: 'مضخّة|Pump|Pompa',
+    sg90: 'سيرفو SG90|SG90 micro servo|SG90 mikro servo',
+    mg996r: 'سيرفو MG996R|MG996R servo|MG996R servo',
     servo: 'محرك سيرفو|Servo motor|Servo motor',
     relay: 'ريليه|Relay|Röle',
     speaker: 'مكبّر صوت|Speaker|Hoparlör',

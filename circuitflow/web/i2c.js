@@ -264,6 +264,15 @@
     },
     Adafruit_BME280: { begin: [0, 1], readHumidity: [0], readTemperature: [0], readPressure: [0] },
     Adafruit_BMP280: { begin: [0, 1], readTemperature: [0], readPressure: [0] },
+    Servo: {
+      attach: [1, 3],
+      detach: [0],
+      attached: [0],
+      write: [1],
+      writeMicroseconds: [1],
+      read: [0],
+      readMicroseconds: [0],
+    },
     DHT: { begin: [0], readTemperature: [0, 1], readHumidity: [0] },
   };
   const constructors = {
@@ -272,6 +281,7 @@
     Adafruit_BME280: [0],
     Adafruit_BMP280: [0],
     DHT: [2],
+    Servo: [0],
   };
   function runtime(board, fail) {
     const objects = new Map([['Wire', { kind: 'Wire' }]]);

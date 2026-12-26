@@ -43,7 +43,7 @@
         : kind === 'echo'
           ? ['vcc', 'trig', 'echo', 'gnd']
           : ['vcc', 'data', 'gnd'];
-    const w = kind === 'echo' ? 150 : 106,
+    const w = kind === 'echo' || kind === 'ping' ? 150 : 106,
       h = 106;
     const pins = Object.fromEntries(
       connectors.map((k, i) => [k, [w / 2 + (i - (connectors.length - 1) / 2) * 21, h - 4]]),
@@ -59,6 +59,9 @@
       kind,
       channels,
       limits,
+      ...(kind === 'echo' || kind === 'ping'
+        ? { triggerUs: type === 'ping' ? 2 : type === 'jsn_sr04t' ? 12 : 10 }
+        : {}),
       signal: kind === 'i2c' ? 'sda' : kind === 'echo' ? 'echo' : 'data',
       clock: kind === 'i2c' ? 'scl' : kind === 'echo' ? 'trig' : null,
     };
@@ -69,6 +72,10 @@
   add('dht22', 'DHT22', weather, 'digital', { celsius: [-40, 80, 0.1] });
   add('ds18b20', 'DS18B20', temp, 'digital', { celsius: [-55, 125, 0.1] });
   add('hc_sr04', 'HC-SR04', 'rangeMm', 'echo', { rangeMm: [20, 4000, 1] });
+  add('jsn_sr04t', 'JSN-SR04T V3', 'rangeMm', 'echo', { rangeMm: [210, 6000, 1] });
+  add('us100', 'US-100', 'rangeMm', 'echo', { rangeMm: [20, 3500, 1] });
+  add('ping', 'PING)))', 'rangeMm', 'ping', { rangeMm: [30, 3000, 1] });
+  add('urm09', 'URM09 Trig', 'rangeMm', 'ping', { rangeMm: [20, 5000, 1] });
   add('vl53l0x', 'VL53L0X', 'rangeMm', 'i2c', { rangeMm: [0, 2000, 1] });
   add('vl53l1x', 'VL53L1X', 'rangeMm');
   add('bmp180', 'BMP180', baro);
@@ -152,7 +159,10 @@
         '" cy="10" r="5" fill="#d7b783"/><circle cx="' +
         x +
         '" cy="10" r="3" fill="#1a2937"/>';
-    if (kind === 'echo') {
+    if (q.type === 'jsn_sr04t') {
+      body +=
+        '<rect x="15" y="17" width="39" height="32" rx="3" fill="#1e283e" stroke="#a2aec4" stroke-dasharray="3 2" stroke-width="4"/><path d="M49 34H82" stroke="#131928" stroke-width="5"/><circle cx="108" cy="35" r="28" fill="#687487" stroke="#c6ced8" stroke-width="2"/><circle cx="108" cy="35" r="23" fill="#222e40" stroke="#aebed4"/><circle cx="108" cy="35" r="20" fill="#344057" stroke="#465772"/>';
+    } else if (kind === 'echo' || kind === 'ping') {
       for (const x of [39, 111])
         body +=
           '<circle cx="' +

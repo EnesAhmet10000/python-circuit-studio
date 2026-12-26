@@ -1,0 +1,54 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "mega",
+      "x": 0,
+      "y": 60,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "jsn_sr04t",
+      "x": 824,
+      "y": 20,
+      "props": {
+        "rangeMm": 450,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.5V",
+      "to": "S1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.D4",
+      "to": "S1.echo",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.D5",
+      "to": "S1.trig",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "// sensorRead is a simulator extension for decoded readings.\nvoid setup() { Serial.begin(9600); }\nvoid loop() {\n  Serial.print(\"rangeMm = \");\n  Serial.println(sensorRead(4, 0, 5));\n  delay(500);\n}"
+}

@@ -17,7 +17,140 @@
       progressOLED: ['nano', 'ssd1306_32'],
       scanI2C: ['esp32', 'bh1750', 'bme280'],
     };
-    if (Object.hasOwn(buses, name)) {
+    if (['parkingGate', 'knobServo', 'sonarLCD', 'onePinSonar', 'pwmMeter'].includes(name)) {
+      add('uno', 'U1', 0, 135);
+      if (name === 'pwmMeter') link('U1.D9', 'U1.D2', blue);
+      else {
+        if (['parkingGate', 'knobServo'].includes(name)) {
+          add(name === 'parkingGate' ? 'sg90' : 'mg996r', 'M1', -245, 0);
+          add('supply', 'V1', -255, 238);
+          link('V1.pos', 'M1.vcc', red);
+          link('V1.neg', 'M1.gnd', black);
+          link('V1.neg', 'U1.GND2', black);
+          link('U1.D9', 'M1.sig', yellow);
+        }
+        if (name === 'knobServo') {
+          add('pot', 'P1', 458, 223);
+          link('U1.5V', 'P1.b', red);
+          link('U1.GND3', 'P1.a', black);
+          link('U1.A0', 'P1.w', green);
+        } else {
+          const single = name === 'onePinSonar';
+          add(single ? 'ping' : name === 'sonarLCD' ? 'jsn_sr04t' : 'hc_sr04', 'S1', 435, 28);
+          link('U1.5V', 'S1.vcc', red);
+          link('U1.GND3', 'S1.gnd', black);
+          link('U1.D4', single ? 'S1.data' : 'S1.echo', blue);
+          if (!single) link('U1.D5', 'S1.trig', green);
+          if (name === 'sonarLCD') {
+            add('lcd1602', 'M1', 444, 235);
+            link('U1.5V', 'M1.vcc', red);
+            link('U1.GND2', 'M1.gnd', black);
+            link('U1.A4', 'M1.sda', green);
+            link('U1.A5', 'M1.scl', yellow);
+          }
+        }
+      }
+      for (const w of wires) w.auto = true;
+      sketch = {
+        parkingGate: `#include <Servo.h>
+Servo gate;
+void setup() {
+  Serial.begin(9600);
+  pinMode(5, OUTPUT);
+  pinMode(4, INPUT);
+  gate.attach(9);
+  gate.write(0);
+}
+void loop() {
+  digitalWrite(5, LOW);
+  delayMicroseconds(2);
+  digitalWrite(5, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(5, LOW);
+  unsigned long echo = pulseIn(4, HIGH, 30000);
+  if (echo == 0) {
+    Serial.println("No echo");
+  } else {
+    float cm = echo / 58.0;
+    if (cm < 30) gate.write(90);
+    if (cm > 40) gate.write(0);
+    Serial.print(cm);
+    Serial.print(" cm / ");
+    Serial.println(gate.read());
+  }
+  delay(100);
+}`,
+        knobServo: `#include <Servo.h>
+Servo arm;
+void setup() {
+  Serial.begin(9600);
+  arm.attach(9, 1000, 2000);
+}
+void loop() {
+  int angle = map(analogRead(A0), 0, 1023, 0, 180);
+  arm.write(angle);
+  Serial.println(arm.read());
+  delay(100);
+}`,
+        sonarLCD: `#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+void setup() {
+  pinMode(5, OUTPUT);
+  pinMode(4, INPUT);
+  Wire.begin();
+  lcd.init();
+  lcd.backlight();
+}
+void loop() {
+  digitalWrite(5, LOW);
+  delayMicroseconds(3);
+  digitalWrite(5, HIGH);
+  delayMicroseconds(20);
+  digitalWrite(5, LOW);
+  unsigned long width = pulseIn(4, HIGH, 40000);
+  lcd.clear();
+  lcd.print("DISTANCE");
+  lcd.setCursor(0, 1);
+  if (width == 0) lcd.print("NO ECHO");
+  else {
+    lcd.print(width / 58.0, 1);
+    lcd.print(" cm");
+  }
+  delay(200);
+}`,
+        onePinSonar: `void setup() {
+  Serial.begin(9600);
+}
+void loop() {
+  pinMode(4, OUTPUT);
+  digitalWrite(4, LOW);
+  delayMicroseconds(2);
+  digitalWrite(4, HIGH);
+  delayMicroseconds(5);
+  digitalWrite(4, LOW);
+  pinMode(4, INPUT);
+  unsigned long width = pulseIn(4, HIGH, 25000);
+  if (width) Serial.println(width / 58.0);
+  else Serial.println("No echo");
+  delay(100);
+}`,
+        pwmMeter: `void setup() {
+  Serial.begin(9600);
+  pinMode(2, INPUT);
+  analogWrite(9, 64);
+}
+void loop() {
+  unsigned long highTime = pulseIn(2, HIGH, 10000);
+  unsigned long lowTime = pulseIn(2, LOW, 10000);
+  Serial.print("High us = ");
+  Serial.println(highTime);
+  Serial.print("Low us = ");
+  Serial.println(lowTime);
+  delay(500);
+}`,
+      }[name];
+    } else if (Object.hasOwn(buses, name)) {
       const [type, device, sensor] = buses[name],
         board = CFControllers.profiles[type];
       const width = CFControllers.models[type]?.[0] || 356;

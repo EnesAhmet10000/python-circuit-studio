@@ -1,0 +1,95 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "uno",
+      "x": 0,
+      "y": 135,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "M1",
+      "type": "mg996r",
+      "x": -245,
+      "y": 0,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "V1",
+      "type": "supply",
+      "x": -255,
+      "y": 238,
+      "props": {
+        "volts": 5,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "P1",
+      "type": "pot",
+      "x": 458,
+      "y": 223,
+      "props": {
+        "ohms": 10000,
+        "value": 50,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "V1.pos",
+      "to": "M1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "V1.neg",
+      "to": "M1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "V1.neg",
+      "to": "U1.GND2",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.D9",
+      "to": "M1.sig",
+      "color": "#f1ac16",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.5V",
+      "to": "P1.b",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND3",
+      "to": "P1.a",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.A0",
+      "to": "P1.w",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "#include <Servo.h>\nServo arm;\nvoid setup() {\n  Serial.begin(9600);\n  arm.attach(9, 1000, 2000);\n}\nvoid loop() {\n  int angle = map(analogRead(A0), 0, 1023, 0, 180);\n  arm.write(angle);\n  Serial.println(arm.read());\n  delay(100);\n}"
+}

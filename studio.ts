@@ -157,6 +157,13 @@ const C = window.CFCatalog;
 const isBoard = (q) => CFControllers.has(q.type);
 const dict = {
   ...C.titles,
+  sonarTrigger:
+    'أرسل نبضة HIGH على TRIG ثم قِس الصدى على ECHO.|Send a HIGH pulse on TRIG and measure the pulse on ECHO.|TRIG pinine HIGH darbesi gönderip ECHO süresini ölçün.',
+  sonarSingle:
+    'أرسل نبضة HIGH على DATA ثم بدّل الطرف إلى INPUT لقراءة الصدى.|Pulse DATA high, then switch the pin to INPUT to read the echo.|DATA pinine HIGH darbesi gönderin, sonra yankı için INPUT moduna geçin.',
+  servoHint:
+    'وصّل التغذية والأرضي المشترك وسلك الإشارة، ثم حدّد الزاوية.|Connect power, common ground and signal, then set the angle.|Beslemeyi, ortak toprağı ve sinyali bağlayın, ardından açıyı ayarlayın.',
+  echoWidth: 'عرض نبضة الصدى|Echo pulse width|Yankı darbe genişliği',
   virtualRead:
     'قراءة افتراضية للمحاكي فقط. استخدم أرقام الأطراف ورقم القناة.|Simulator-only decoded reading. Use pin numbers and a channel index.|Simülatöre özel okuma. Pin numaralarını ve kanal sırasını kullanın.',
   library: 'مكتبة الدوائر|Circuit library|Devre kütüphanesi',
@@ -214,6 +221,11 @@ const dict = {
   megaLCD: 'عداد وقت التشغيل|Mega uptime counter|Mega çalışma süresi',
   progressOLED: 'شريط تقدّم OLED|OLED progress bar|OLED ilerleme çubuğu',
   scanI2C: 'استكشاف عناوين I²C|I²C device scanner|I²C cihaz tarayıcı',
+  parkingGate: 'بوابة بحساس مسافة|Ultrasonic parking gate|Ultrasonik otopark kapısı',
+  knobServo: 'تحريك السيرفو بمقاومة متغيرة|Servo position knob|Potansiyometre ile servo',
+  sonarLCD: 'قياس المسافة بشاشة LCD|Waterproof sonar display|Su geçirmez sonar ekranı',
+  onePinSonar: 'حساس صدى بسلك إشارة واحد|Single-pin sonar|Tek pinli sonar',
+  pwmMeter: 'قياس عرض النبضة|PWM pulse meter|PWM darbe ölçer',
   traffic: 'إشارة المرور|Traffic lights|Trafik ışıkları',
   divider: 'مقسّم الجهد|Voltage divider|Gerilim bölücü',
   switchDemo: 'دائرة مفتاح ولمبة|Switch & LED|Anahtar ve LED',
@@ -1557,15 +1569,32 @@ function inspect() {
         '<div class="sub" dir="ltr">' +
         b.volts +
         ' V · ' +
-        b.bits +
-        '-bit ADC · ' +
+        (b.adc.length ? b.bits + '-bit ADC · ' : '') +
         Object.keys(b.pins).length +
         ' I/O</div>';
     }
     if (q.props.address !== undefined)
       html += '<div class="sub" dir="ltr">I²C · 0x' + q.props.address.toString(16).toUpperCase() + '</div>';
     const smart = CFSmart.specs[q.type];
-    if (smart)
+    if (['sg90', 'mg996r', 'servo'].includes(q.type))
+      html +=
+        '<div class="sub">' +
+        t('servoHint') +
+        '</div><div class="sensor-read" dir="ltr">#include &lt;Servo.h&gt;<br>Servo arm;<br>arm.attach(pin);<br>arm.write(90);</div>';
+    if (smart?.triggerUs) {
+      html +=
+        '<div class="sub">' +
+        t(smart.clock ? 'sonarTrigger' : 'sonarSingle') +
+        '</div><div class="sensor-read" dir="ltr">delayMicroseconds(' +
+        smart.triggerUs +
+        ');<br>pulseIn(' +
+        (smart.clock ? 'echo' : 'data') +
+        ', HIGH, 40000);</div>';
+      html +=
+        '<div id="echoMeter" hidden><div>' +
+        t('echoWidth') +
+        ' <b dir="ltr"></b></div><svg viewBox="0 0 200 32" aria-hidden="true"><path stroke="#c5c8e1" stroke-dasharray="2 4" d="M0 26H200M0 5H200"/><path class="echoWave" fill="none" stroke="#5745d5" stroke-linejoin="round" stroke-width="2.3"/></svg></div>';
+    } else if (smart)
       html +=
         '<div class="sub">' +
         t('virtualRead') +
@@ -1715,6 +1744,8 @@ function readout() {
     pump: ' RPM',
     motor: ' RPM',
     servo: '°',
+    sg90: '°',
+    mg996r: '°',
     wattmeter: ' W',
     heater: ' W',
     haptic: ' RPM',
@@ -1727,6 +1758,16 @@ function readout() {
   if (unit && state) r.textContent += ' · ' + Number(state.value.toFixed(3)) + unit;
   const hz = sim?.notes?.find((v) => v.id === q.id && v.source !== 'edge')?.hz;
   if (hz) r.textContent += ' · ' + hz + ' Hz';
+  if (state?.pulseUs) r.textContent += ' · ' + state.pulseUs + ' µs';
+  const meter = $('echoMeter');
+  if (meter) {
+    meter.hidden = !state?.echoUs;
+    if (!meter.hidden) {
+      meter.querySelector('b').textContent = state.echoUs + ' µs';
+      const edge = 10 + Math.max(2, (180 * state.echoUs) / (CFSmart.range(q.type, 'rangeMm')[1] * 5.8));
+      meter.querySelector('.echoWave').setAttribute('d', 'M0 26H10V5H' + edge + 'V26H200');
+    }
+  }
   if (state?.blown) r.textContent = t('blown');
   const pinlist = $('pinlist');
   if (pinlist)
@@ -2103,6 +2144,8 @@ function step() {
     const key = JSON.stringify([
       outputs,
       outputs.__screens,
+      outputs.__servos,
+      outputs.__echoes,
       signals,
       version,
       Array.from(outputs.__pullups || []),
@@ -2246,7 +2289,10 @@ function instructions() {
           ') channels 0.. ' +
           sensor.channels.join(',')
         : board
-          ? ' ' + board.volts + 'V ' + board.bits + 'bit ADC ' + board.adc.join(',')
+          ? ' ' +
+            board.volts +
+            'V ' +
+            (board.adc.length ? board.bits + 'bit ADC ' + board.adc.join(',') : 'digital I/O')
           : '';
       return (
         k +
@@ -2267,7 +2313,7 @@ function instructions() {
       );
     })
     .join('\n');
-  return `I use Python Circuit 0.7.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. Use the examples for exact syntax.
+  return `I use Python Circuit 0.8.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. Use the examples for exact syntax.
 Start with:
 from python_circuit import Circuit
 c = Circuit()
@@ -2281,7 +2327,7 @@ c.connect("L1.k","V1.neg",color="#333c4e")
 c.show()
 Omit points for automatic obstacle-aware wiring. Supply points only for a requested manual path. Use unique IDs, both x and y top left or neither for auto layout. Coordinates are pixels. Wires connect pin strings. Use #rrggbb. Supported simple variables, lists, bounded for/range, f-strings. No custom functions. Only one programmable board per project. Use D0 etc. for Arduino wiring and GPIO4 etc. for ESP wiring, numeric GPIO indices for ESP sketches. No networking or external drivers. Provide clear, spaced positions. When the user requests an LED breadboard circuit, declare c.breadboard("B1"), use direct c.connect links to the actual part pins (no board holes), then call c.auto_layout("B1") once before c.show(). Keep physical boards off explicit routes in this mode. Use no more than six LEDs and six resistors. Otherwise connect directly and space the components clearly. Rotation optional multiples of 90 about component center. For breadboard x+37+14*(col-1), y+[82,96,110,124,138,180,194,208,222,236]. Hole groups a-e and f-j connected per column. Each of four rails continuous. Pin coincidence connects automatically on breadboard. LED a is anode and k cathode. Use a series resistor per LED. RGB common cathode. Uno pin notation U1.D13 and U1.GND. LED colors red green blue yellow orange white. Use real True/False for booleans.
 For sound, connect speaker.pos via 220 ohms to D9, buzzer.pos via 100 ohms to D8, and each neg to GND. Use tone on one pin at a time. Duration is non-blocking. Use delay between notes. Release the previous pin with noTone before switching. A buzzer also sounds with digitalWrite HIGH in OUTPUT mode. Both support volume 0..100.
-Connect vcc and gnd on powered modules and logic ICs. Sensor out goes to an analog or digital input. H bridge has vcc and gnd, enable en, directions a and b, motor terminals out1 and out2. Traffic_led has r y g with internal resistors and gnd. Sine, triangle and sawtooth use peak volts and DC offset. Digital sensors are active high. Logic clock inputs use rising edges, reset is active high, d0/q0 are least significant. Servo sig uses average PWM (0..5 V for 0..180 degrees). Sevensegment is common cathode k and needs one resistor per segment. Matrix8 uses anode rows and cathode columns. A scope plots a and b relative to gnd over seconds and ±volts. Keypad uses index row*4+column and -1 for no key. Use only supported parts. The pasted code must end with c.show().
+Connect vcc and gnd on powered modules and logic ICs. Sensor out goes to an analog or digital input. H bridge has vcc and gnd, enable en, directions a and b, motor terminals out1 and out2. Traffic_led has r y g with internal resistors and gnd. Sine, triangle and sawtooth use peak volts and DC offset. Digital sensors are active high. Logic clock inputs use rising edges, reset is active high, d0/q0 are least significant. SG90 and MG996R require Servo.h, a separate 5 V supply with common ground and servo.attach(pin) followed by servo.write(angle). Generic servo also accepts averaged 0..5 V. Ultrasonic sensors support delayMicroseconds and pulseIn(echo,HIGH,timeoutUs). Sevensegment is common cathode k and needs one resistor per segment. Matrix8 uses anode rows and cathode columns. A scope plots a and b relative to gnd over seconds and ±volts. Keypad uses index row*4+column and -1 for no key. Use only supported parts. The pasted code must end with c.show().
 Models (method names, size, pins, allowed properties):
 ${specs}
 My request: `;
@@ -2382,7 +2428,18 @@ function showLibrary(prompts = false) {
     if (!demos.includes(key)) return;
     if (op === 'open' && replace(CFExample(key), key)) box.close();
     if (op === 'prompt') {
-      const reference = ['weatherOLED', 'climateLCD', 'megaLCD', 'progressOLED', 'scanI2C'].includes(key)
+      const reference = [
+        'parkingGate',
+        'knobServo',
+        'sonarLCD',
+        'onePinSonar',
+        'pwmMeter',
+        'weatherOLED',
+        'climateLCD',
+        'megaLCD',
+        'progressOLED',
+        'scanI2C',
+      ].includes(key)
         ? '\n\nSupported sketch syntax for this example\n' + CFExample(key).sketch
         : '';
       const request = instructions() + t(tasks[key]) + reference;
