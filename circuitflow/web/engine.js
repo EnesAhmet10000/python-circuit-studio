@@ -1086,7 +1086,7 @@
         LOW: 0,
         true: 1,
         false: 0,
-        LED_BUILTIN: board.led,
+        ...(board.led == null ? {} : { LED_BUILTIN: board.led }),
         SERIAL_8N1: 0x800001c,
         ...(root.CFPorts.defaults(board)
           ? Object.fromEntries(
@@ -1600,7 +1600,7 @@
           'pulseIn',
           'pulseInLong',
         ].includes(name) &&
-        (!pin || !Number.isInteger(a))
+        (!Number.isInteger(a) || (!pin && !(name === 'analogRead' && !board.esp && board.adc[a])))
       )
         fail('Invalid pin number ' + a + '.');
       if (

@@ -183,20 +183,73 @@ These models cover the measurement paths shown above. Register writes, sensor ca
 | `c.esp32_cam()` | ESP32-CAM | 3.3 V | 12 | choose pins |
 | `c.esp32_s2()` | ESP32-S2 | 3.3 V | 12 | GPIO8 / GPIO9 |
 | `c.esp32_s3()` | ESP32-S3 | 3.3 V | 12 | GPIO8 / GPIO9 |
-| `c.esp32_c2()` | ESP32-C2 | 3.3 V | 12 | choose pins |
+| `c.esp32_c2()` | ESP32-C2 | 3.3 V | 12 | GPIO8 / GPIO9 |
 | `c.esp32_c3()` | ESP32-C3 | 3.3 V | 12 | GPIO8 / GPIO9 |
-| `c.esp32_c6()` | ESP32-C6 | 3.3 V | 12 | choose pins |
-| `c.esp32_h2()` | ESP32-H2 | 3.3 V | 12 | choose pins |
+| `c.esp32_c6()` | ESP32-C6 | 3.3 V | 12 | GPIO23 / GPIO22 |
+| `c.esp32_h2()` | ESP32-H2 | 3.3 V | 12 | GPIO12 / GPIO22 |
 | `c.esp8266_esp01()` | ESP8266 ESP-01 | 3.3 V | — | choose pins |
 | `c.esp32_pico()` | ESP32-PICO-KIT | 3.3 V | 12 | GPIO21 / GPIO22 |
-| `c.esp32_c5()` | ESP32-C5 | 3.3 V | 12 | choose pins |
-| `c.esp32_c61()` | ESP32-C61 | 3.3 V | 12 | choose pins |
-| `c.esp32_p4()` | ESP32-P4 | 3.3 V | 12 | choose pins |
+| `c.esp32_c5()` | ESP32-C5 | 3.3 V | 12 | GPIO0 / GPIO1 |
+| `c.esp32_c61()` | ESP32-C61 | 3.3 V | 12 | GPIO23 / GPIO22 |
+| `c.esp32_p4()` | ESP32-P4 | 3.3 V | 12 | GPIO7 / GPIO8 |
 | `c.esp32_h4()` | ESP32-H4 | 3.3 V | 12 | choose pins |
-| `c.esp32_s31()` | ESP32-S31 | 3.3 V | 12 | choose pins |
+| `c.esp32_s31()` | ESP32-S31 | 3.3 V | 12 | GPIO2 / GPIO3 |
 | `c.esp8285()` | ESP8285 | 3.3 V | 10 | GPIO4 / GPIO5 |
 | `c.esp32_wrover()` | ESP32-WROVER | 3.3 V | 12 | GPIO21 / GPIO22 |
 | `c.esp32_feather_v2()` | ESP32 Feather V2 | 3.3 V | 12 | GPIO22 / GPIO20 |
+| `c.portenta_h7()` | Arduino Portenta H7 | 3.3 V | 10 | D11 / D12 |
+| `c.portenta_h7_lite()` | Arduino Portenta H7 Lite | 3.3 V | 10 | D11 / D12 |
+| `c.portenta_h7_lite_connected()` | Arduino Portenta H7 Lite Connected | 3.3 V | 10 | D11 / D12 |
+| `c.portenta_c33()` | Arduino Portenta C33 | 3.3 V | 10 | D11 / D12 |
+| `c.nicla_vision()` | Arduino Nicla Vision | 3.3 V | 10 | D11 / D12 |
+| `c.yun_mini()` | Arduino Yún Mini | 5 V | 10 | D2 / D3 |
+| `c.ng()` | Arduino NG (ATmega168) | 5 V | 10 | A4 / A5 |
+| `c.lilypad_simple()` | Arduino LilyPad Simple | 3.3 V | 10 | A4 / A5 |
+| `c.gemma()` | Arduino Gemma | 3.3 V | 10 | D0 / D1 |
+| `c.xiao_esp32c3()` | XIAO ESP32-C3 | 3.3 V | 12 | GPIO6 / GPIO7 |
+| `c.xiao_esp32c5()` | XIAO ESP32-C5 | 3.3 V | 12 | GPIO23 / GPIO24 |
+| `c.xiao_esp32c6()` | XIAO ESP32-C6 | 3.3 V | 12 | GPIO22 / GPIO23 |
+| `c.xiao_esp32s3()` | XIAO ESP32-S3 | 3.3 V | 12 | GPIO5 / GPIO6 |
+| `c.xiao_esp32s3_plus()` | XIAO ESP32-S3 Plus | 3.3 V | 12 | GPIO5 / GPIO6 |
+| `c.adafruit_feather_esp32c6()` | Feather ESP32-C6 | 3.3 V | 12 | GPIO19 / GPIO18 |
+| `c.adafruit_feather_esp32s2()` | Feather ESP32-S2 | 3.3 V | 12 | GPIO3 / GPIO4 |
+| `c.adafruit_feather_esp32s2_reversetft()` | Feather S2 Reverse TFT | 3.3 V | 12 | GPIO3 / GPIO4 |
+| `c.adafruit_feather_esp32s2_tft()` | Feather ESP32-S2 TFT | 3.3 V | 12 | GPIO42 / GPIO41 |
+| `c.adafruit_feather_esp32s3()` | Feather ESP32-S3 | 3.3 V | 12 | GPIO3 / GPIO4 |
+| `c.adafruit_feather_esp32s3_reversetft()` | Feather S3 Reverse TFT | 3.3 V | 12 | GPIO3 / GPIO4 |
+| `c.adafruit_feather_esp32s3_tft()` | Feather ESP32-S3 TFT | 3.3 V | 12 | GPIO42 / GPIO41 |
+| `c.adafruit_qtpy_esp32()` | QT Py ESP32 Pico | 3.3 V | 12 | GPIO4 / GPIO33 |
+| `c.adafruit_qtpy_esp32c3()` | QT Py ESP32-C3 | 3.3 V | 12 | GPIO5 / GPIO6 |
+| `c.adafruit_qtpy_esp32s2()` | QT Py ESP32-S2 | 3.3 V | 12 | GPIO7 / GPIO6 |
+| `c.adafruit_qtpy_esp32s3_n4r2()` | QT Py ESP32-S3 | 3.3 V | 12 | GPIO7 / GPIO6 |
+| `c.doitesp32devkitv1()` | DOIT ESP32 DevKit V1 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.esp32s3_devkit_lipo()` | ESP32-S3 DevKit LiPo | 3.3 V | 12 | GPIO48 / GPIO47 |
+| `c.esp32h2_devkit_lipo()` | ESP32-H2 DevKit LiPo | 3.3 V | 12 | GPIO12 / GPIO22 |
+| `c.esp32c3_devkit_lipo()` | ESP32-C3 DevKit LiPo | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.feather_esp32()` | HUZZAH32 Feather | 3.3 V | 12 | GPIO23 / GPIO22 |
+| `c.lolin32_lite()` | LOLIN32 Lite | 3.3 V | 12 | GPIO19 / GPIO23 |
+| `c.lolin32()` | LOLIN32 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.lolin_c3_mini()` | LOLIN C3 Mini | 3.3 V | 12 | GPIO8 / GPIO10 |
+| `c.lolin_c3_pico()` | LOLIN C3 Pico | 3.3 V | 12 | GPIO8 / GPIO10 |
+| `c.lolin_s2_mini()` | LOLIN S2 Mini | 3.3 V | 12 | GPIO33 / GPIO35 |
+| `c.lolin_s2_pico()` | LOLIN S2 Pico | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.lolin_s3()` | LOLIN S3 | 3.3 V | 12 | GPIO42 / GPIO41 |
+| `c.lolin_s3_mini()` | LOLIN S3 Mini | 3.3 V | 12 | GPIO35 / GPIO36 |
+| `c.lolin_s3_mini_pro()` | LOLIN S3 Mini Pro | 3.3 V | 12 | GPIO12 / GPIO11 |
+| `c.lolin_s3_pro()` | LOLIN S3 Pro | 3.3 V | 12 | GPIO9 / GPIO10 |
+| `c.um_feathers2()` | UM FeatherS2 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.um_feathers2neo()` | UM FeatherS2 Neo | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.um_feathers3()` | UM FeatherS3 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.um_feathers3neo()` | UM FeatherS3 Neo | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.um_nanos3()` | UM NanoS3 | 3.3 V | 12 | GPIO8 / GPIO9 |
+
+### Selecting a board
+
+In **Circuit library → I²C sensors**, select one of 115 profiles with a default SDA and SCL pair. The template uses the 3V3 rail, common GND and the two bus wires. The example's numeric indices reflect Arduino sketch constants, so on an Uno the wire names A4 and A5 correspond to 18 and 19. The simulator ignores level shifting, physical pull-ups and bus timing. ESP32-CAM, ESP8266 ESP-01 and ESP32-H4 have no preset pair here and stay out of the selector.
+
+The 36 new ESP variants use named functions from [Espressif Arduino core 4.0.0](https://github.com/espressif/arduino-esp32/tree/4.0.0/variants). For a profile with a `variant` field, its source is the corresponding folder's `pins_arduino.h`. The simulator exposes a logical subset of analog, digital, serial and bus signals. It omits GPIOs outside the model, virtual RGB LED numbers, radio peripherals and integrated displays. I²C and SPI defaults can share pins. Configure one function per pin in a given circuit. Check the [ESP32-P4 ADC mapping](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32p4/schematic-checklist-esp32p4.html) and [ESP32-S31 pin table](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s31/api-reference/peripherals/gpio.html) for hardware details. Paired ADC channels are simplified to independent values.
+
+The Portenta H7 variants use the same logical MKR header. See the [Mbed definitions](https://github.com/arduino/ArduinoCore-mbed/tree/main/variants), [Portenta C33 definitions](https://github.com/arduino/ArduinoCore-renesas/tree/main/variants/PORTENTA_C33), [Arduino AVR boards](https://github.com/arduino/ArduinoCore-avr/blob/master/boards.txt), [Gemma](https://docs.arduino.cc/retired/boards/arduino-gemma/) and [LilyPad Simple](https://docs.arduino.cc/retired/boards/lilypad-arduino-simple). The Gemma model uses D2 as the physical contact for A1 and a virtual serial monitor. The educational models do not run system software, cameras, radios or firmware images.
 
 ## Decoded sensor modules
 

@@ -4,7 +4,14 @@
     yellow = '#f1ac16',
     black = '#333c4e',
     blue = '#2977eb';
-  function example(name) {
+  function example(name, { board: boardOverride } = {}) {
+    if (
+      boardOverride !== undefined &&
+      (!CFControllers.profiles[boardOverride]?.i2c ||
+        !name.startsWith('read_') ||
+        CFSmart.specs[name.slice(5)]?.kind !== 'i2c')
+    )
+      throw Error('Choose an I2C sensor and a board with default SDA and SCL pins.');
     const parts = [],
       wires = [];
     let sketch = '';
@@ -556,14 +563,14 @@ void loop() {
     } else if (name.startsWith('read_') && CFSmart.specs[name.slice(5)]) {
       const type = name.slice(5),
         spec = CFSmart.specs[type];
-      const esp = spec.kind === 'i2c',
-        board = esp ? 'esp32' : spec.kind === 'echo' ? 'mega' : 'nano';
-      const [signal, clock] = esp ? [21, 22] : [4, 5];
+      const bus = spec.kind === 'i2c',
+        board = bus ? (boardOverride ?? 'esp32') : spec.kind === 'echo' ? 'mega' : 'nano';
       const info = CFControllers.profiles[board],
-        x = CFControllers.models[board][0] + 112;
+        x = (CFControllers.models[board]?.[0] ?? 356) + 112;
+      const [signal, clock] = bus ? info.i2c.map((pin) => info.numbers[pin]) : [4, 5];
       add(board, 'U1', 0, 60);
       add(type, 'S1', x, 20);
-      link('U1.' + info.rail, 'S1.vcc', red);
+      link('U1.' + (bus ? '3V3' : info.rail), 'S1.vcc', red);
       link('U1.GND', 'S1.gnd', black);
       link('U1.' + info.pins[signal], 'S1.' + spec.signal, green);
       if (spec.clock) link('U1.' + info.pins[clock], 'S1.' + spec.clock, blue);

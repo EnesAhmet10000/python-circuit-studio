@@ -278,12 +278,30 @@ class Circuit:
         serve(self.to_dict(), port=port, open_browser=open_browser)
 
     @classmethod
-    def example(cls, name="soundDemo"):
-        """Load a bundled editable example including its Arduino sketch."""
+    def example(cls, name="soundDemo", *, board=None):
+        """Load an editable example. For I2C sensors, board selects a controller and its default bus."""
         examples = json.loads((Path(__file__).with_name("web") / "examples.json").read_text(encoding="utf-8"))
         if name not in examples:
             raise ValueError(f"Unknown example. Choose from {', '.join(examples)}")
         doc = examples[name]
+        if board is not None:
+            device = _CATALOG.get(name[5:], {}).get("sensor", {})
+            model = _CATALOG.get(board, {})
+            target = model.get("controller", {})
+            if not name.startswith("read_") or device.get("kind") != "i2c" or not target.get("i2c"):
+                raise ValueError("Choose an I2C sensor and a board with default SDA and SCL pins.")
+            sda, scl = target["i2c"]
+            pins = {"S1.sda": sda, "S1.scl": scl, "S1.vcc": "3V3", "S1.gnd": "GND"}
+            doc["parts"][0]["type"] = board
+            doc["parts"][1]["x"] = model["width"] + 112
+            for wire in doc["wires"]:
+                wire["from"] = "U1." + pins[wire["to"]]
+            numbers = target["numbers"]
+            doc["sketch"] = re.sub(
+                r"sensorRead\(\d+, (\d+), \d+\)",
+                lambda m: f"sensorRead({numbers[sda]}, {m[1]}, {numbers[scl]})",
+                doc["sketch"],
+            )
         circuit = cls()
         circuit.parts, circuit.wires, circuit.sketch = doc["parts"], doc["wires"], doc["sketch"]
         return circuit

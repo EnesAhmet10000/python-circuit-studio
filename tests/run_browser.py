@@ -17,7 +17,7 @@ def run():
         worker.start()
         try:
             env = dict(os.environ, CF_URL=f"http://127.0.0.1:{server.server_port}/")
-            for suite in ("library", "board-ui", "screens", "motion", "ports", "steppers", "browser", "sensors", "wiring", "mount", "segment-drag", "route-one"):
+            for suite in ("library", "board-ui", "board-matrix", "screens", "motion", "ports", "steppers", "browser", "sensors", "wiring", "mount", "segment-drag", "route-one"):
                 print(suite, flush=True)
                 subprocess.run(["node", f"tests/{suite}.mjs"], cwd=ROOT, env=env, check=True)
         finally:

@@ -13,7 +13,7 @@ def verify(server):
     """Check resources and the actual embedded server from a frozen distribution."""
     import http.client
     import json
-    assert len(Circuit.catalog()) == 337
+    assert len(Circuit.catalog()) == 382
     assert "tone(" in Circuit.example().sketch
     assert Circuit.example("driveDemo").parts[1]["type"] == "h_bridge"
     assert tk.Tcl().eval("info patchlevel")
@@ -52,7 +52,7 @@ def run():
         window.option_add("*Font", "{Segoe UI} 10")
         tk.Label(window, text="Python Circuit", font=("Segoe UI", 17, "bold"),
                  bg="#f6f7fc", fg="#31043f").pack(padx=48, pady=(22, 4))
-        tk.Label(window, text="●  Local   ·   v0.10.0", fg="#008367", bg="#f6f7fc").pack()
+        tk.Label(window, text="●  Local   ·   v0.11.0", fg="#008367", bg="#f6f7fc").pack()
         tk.Label(window, text="Keep this window open while using the editor.",
                  bg="#f6f7fc", fg="#505478").pack(padx=28, pady=(14, 10))
         for label, route, primary in [("Open editor", "", True),

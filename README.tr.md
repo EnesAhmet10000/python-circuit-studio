@@ -2,7 +2,13 @@
 
 İlk açılışta arayüz İngilizcedir. Üst çubuktaki **EN** düğmesine basıp Türkçe seçin. Dil tercihi bu tarayıcıda saklanır.
 
-Kütüphanede 337 bileşen, 73 kart profili ve 208 düzenlenebilir örnek var. **OLED hava istasyonu** örneğinde BME280 sıcaklığını değiştirin. OLED ekranı yarım saniyede bir güncellenir. **I²C cihaz tarayıcı** örneğinde bağlı cihazların adreslerini seri monitörde görebilirsiniz.
+Kütüphanede 382 bileşen, 118 kart profili ve 253 düzenlenebilir örnek var. **OLED hava istasyonu** örneğinde BME280 sıcaklığını değiştirin. OLED ekranı yarım saniyede bir güncellenir. **I²C cihaz tarayıcı** örneğinde bağlı cihazların adreslerini seri monitörde görebilirsiniz.
+
+### Sensör için kart seçin
+
+Devre kütüphanesinde **I²C sensörleri** seçeneğini açın. Kartı seçip BME280 arayın. XIAO ESP32-C6 ve Arduino Uno R3 arasında geçiş yaptığınızda SDA ve SCL uçları, bağlantılar, kod ve kopyalanan istek değişir. Bağlantı uçlarını ve tanımlı pin adlarını görmek için devredeki karta tıklayın.
+
+118 kart modelinden 115'i bu listede 84 sensörle kullanılabilir. Her sensör örneği yalnızca bir kez sayılır.
 
 ### Adım motorunu deneyin
 

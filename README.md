@@ -4,6 +4,14 @@ Build circuits with Python, edit their wiring visually and run educational Ardui
 
 [العربية](README.ar.md) · [Türkçe](README.tr.md) · [Python API](PYTHON.md) · [Pin reference](PARTS.md) · [Simulation models](MODELS.md)
 
+## Choose the board for an I²C sensor
+
+Open **Circuit library**, choose **I²C sensors** and select a board. Search for **BME280**. Switch between **XIAO ESP32-C6** and **Arduino Uno R3** to see the SDA and SCL pins change. Open the circuit to load the wiring and sketch, or use **Try prompts** to copy the matching instructions. Select a controller on the canvas to inspect bus pins and available aliases.
+
+![Choosing an I²C board in Try prompts](docs/board-picker.png)
+
+The selector supports 84 I²C templates across 115 of 118 logical board profiles. The 9,660 combinations reuse those templates. The example files count each template once. See the [board table](docs/boards.md#controller-profiles) for available pins and limitations.
+
 ## Try a moving axis
 
 Open **A4988 quarter turn** and start the simulation. The dial shows 90° after 50 pulses and returns to zero. Reverse the leads of one winding to reverse the motion. Open **DRV8825 microstepping** to see the effect of the mode inputs. Two more examples cover the TMC2209 and a geared 28BYJ-48 with a ULN2003.
@@ -39,14 +47,14 @@ Try **OLED weather station** to see the sensor and a display share the same two 
 
 ![Live ESP32 weather station in Python Circuit](docs/weather.png)
 
-The library contains **208 editable examples** with prompts in three languages. The 35 projects include two hands-on wiring exercises. Another 73 examples blink an external LED using different board profiles, 92 read decoded sensor channels and eight decode UART or SPI data. Use `/#library`, `/#prompts`, `/?demo=read_bme280` or `/?demo=blink_mega` on the local editor.
+The library contains **253 editable examples** with prompts in three languages. The 35 projects include two hands-on wiring exercises. Another 118 examples blink an external LED using different board profiles, 92 read decoded sensor channels and eight decode UART or SPI data. Use `/#library`, `/#prompts`, `/?demo=read_bme280` or `/?demo=blink_mega` on the local editor.
 
 ## Install the Python library
 
 Download the wheel from the private release. Use Python 3.10 or newer in a clean virtual environment. The packaged editor works offline. Headless solving and sketch sampling also require Node.js on PATH.
 
 ```sh
-python -m pip install --no-index python_circuit_studio-0.10.0-py3-none-any.whl
+python -m pip install --no-index python_circuit_studio-0.11.0-py3-none-any.whl
 python -m python_circuit
 ```
 
@@ -85,6 +93,6 @@ For the Windows executable, install PyInstaller and run `./build-desktop.ps1` in
 
 ## What the models cover
 
-The catalog includes 337 components and 138 types with interactive environment controls. A project supports one programmable board, up to 200 parts and 500 wires. Board profiles expose a logical subset of pins, voltages, ADC readings and averaged PWM. They share a bounded sketch interpreter. Pin positions are schematic. Timing, radios, CPU instructions, camera hardware, full peripheral protocols, complete vendor libraries and the complete C++ language are outside this model.
+The catalog includes 382 components and 138 types with interactive environment controls. A project supports one programmable board, up to 200 parts and 500 wires. Board profiles expose a logical subset of pins, voltages, ADC readings and averaged PWM. They share a bounded sketch interpreter. Pin positions are schematic. Timing, radios, CPU instructions, camera hardware, full peripheral protocols, complete vendor libraries and the complete C++ language are outside this model.
 
 The 92 decoded sensor modules require power, common ground and their data connections. Their `sensorRead` function is an editor extension. It does not exist in Arduino firmware. Use the manufacturer's documentation and drivers when moving to real hardware. See [board and sensor notes](docs/boards.md) before adapting examples.

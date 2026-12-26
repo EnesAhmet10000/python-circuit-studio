@@ -1527,3 +1527,35 @@ pre {
   text-align: left;
   overflow-wrap: anywhere;
 }
+
+#labTarget:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #4336ab;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 0;
+  max-width: 100%;
+}
+#labBoard {
+  font: inherit;
+  color: #2c2379;
+  background: #f4f2ff;
+  border: 1px solid #cfc8ff;
+  border-radius: 9px;
+  padding: 6px 8px;
+  width: 190px;
+  min-width: 0;
+}
+.pinNames {
+  margin: 10px 0;
+  font-size: 12px;
+  color: #394a69;
+}
+.pinNames summary { color: var(--accent); cursor: pointer; }
+.pinNames div { display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px;font-size:11px; }
+@media (max-width:670px){
+  #labTarget:not([hidden]){width:100%;order:3;}
+  #labBoard{flex:1;}
+}

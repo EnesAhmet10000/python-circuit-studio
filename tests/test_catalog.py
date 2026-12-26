@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class CatalogTests(unittest.TestCase):
     def test_every_model_with_defaults_and_pins(self):
         catalog = Circuit.catalog()
-        self.assertEqual(len(catalog), 337)
+        self.assertEqual(len(catalog), 382)
         embedded = runpy.run_path(str(ROOT / "circuitflow/web/api.py"))["Circuit"]
         self.assertEqual(catalog, embedded.catalog())
         for name, meta in catalog.items():

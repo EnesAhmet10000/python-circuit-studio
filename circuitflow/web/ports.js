@@ -28,6 +28,7 @@
     SPI: { begin: [0, 4], end: [0], transfer: [1], transfer16: [1] },
   };
   const defaults = (board) => {
+    if (Object.hasOwn(board, 'spi')) return board.spi;
     if (board.type.startsWith('mega') || ['due', 'giga_r1'].includes(board.type)) return [52, 50, 51, 53];
     if (['esp32', 'esp32_pico', 'esp32_wrover'].includes(board.type)) return [18, 19, 23, 5];
     if (board.type.startsWith('esp8266') && board.pins[14]) return [14, 12, 13, 15];

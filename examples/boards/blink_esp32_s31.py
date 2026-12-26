@@ -3,8 +3,8 @@ from python_circuit import Circuit
 c = Circuit()
 
 c.esp32_s31("U1", x=0, y=55)
-c.resistor("R1", x=448, y=22, ohms=330)
-c.led("L1", x=553, y=85, color="red")
+c.resistor("R1", x=484, y=22, ohms=330)
+c.led("L1", x=589, y=85, color="red")
 
 c.connect("U1.GPIO4", "R1.a", color="#0aa978")
 c.connect("R1.b", "L1.a", color="#ed384d")

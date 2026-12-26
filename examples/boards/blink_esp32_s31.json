@@ -12,7 +12,7 @@
     {
       "id": "R1",
       "type": "resistor",
-      "x": 448,
+      "x": 484,
       "y": 22,
       "props": {
         "ohms": 330,
@@ -22,7 +22,7 @@
     {
       "id": "L1",
       "type": "led",
-      "x": 553,
+      "x": 589,
       "y": 85,
       "props": {
         "color": "red",

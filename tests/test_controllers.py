@@ -8,12 +8,27 @@ from circuitflow.web.parse import parse_json
 
 
 class ControllerTests(unittest.TestCase):
+    def test_i2c_templates(self):
+        catalog = Circuit.catalog()
+        for name in ("mega","gemma","xiao_esp32c6","portenta_h7","lolin_s3_mini","uno","esp32_c6","nicla_vision"):
+            board = catalog[name]["controller"]
+            c = Circuit.example("read_bme280", board=name)
+            self.assertEqual(c.parts[0]["type"], name)
+            self.assertEqual([w["from"] for w in c.wires[-2:]], ["U1." + p for p in board["i2c"]])
+            self.assertGreater(c.parts[1]["x"], catalog[name]["width"])
+            if shutil.which("node"):
+                self.assertEqual(c.run_sketch([0])[0]["serial"], ["celsius = 24", "humidity = 50", "pressure = 1013"])
+        self.assertEqual(Circuit.example("read_bme280").parts[0]["type"], "esp32")
+        for name, board in [("read_dht11","uno"),("read_bme280","ghost"),("read_bme280","esp32_cam"),("blink_mega","esp32")]:
+            with self.assertRaisesRegex(ValueError,"I2C"):
+                Circuit.example(name,board=board)
+
     def test_catalog(self):
         self.assertIs(Legacy, Circuit)
         catalog = Circuit.catalog()
-        self.assertEqual(len([m for m in catalog.values() if "controller" in m]), 73)
+        self.assertEqual(len([m for m in catalog.values() if "controller" in m]), 118)
         self.assertEqual(len([m for m in catalog.values() if "sensor" in m]), 100)
-        self.assertEqual(len(Circuit.examples()), 208)
+        self.assertEqual(len(Circuit.examples()), 253)
         c = Circuit()
         c.esp32("U")
         with self.assertRaises(ValueError):
