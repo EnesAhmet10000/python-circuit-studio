@@ -228,6 +228,19 @@
         };
       }
 
+      if (Object.hasOwn(root.CFDual.models, type))
+        return root.CFDual.stamp({
+          type,
+          p,
+          branch,
+          outputDriver,
+          controls,
+          measurements,
+          write,
+          drop,
+          amps,
+          clamp,
+        });
       if (Object.hasOwn(root.CFSteppers.models, type))
         return root.CFSteppers.stamp({
           id,

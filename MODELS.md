@@ -127,3 +127,20 @@ NEMA 14, 17 and 23 presets assume 200 full steps per revolution. The 0.9° prese
 The ULN2003 module uses four low-side outputs and a nominal 5 V [28BYJ-48](https://www.nznelectronics.co.nz/apps/nzn/doc/28byj-48-stepper-motor-kit/46628889886816) preset with 50 Ω windings. Connect COM to the positive motor supply. The initial reference is coils one and two on. Successive single and paired coils move the model in half steps or full steps. The display assumes 2048 full steps per revolution. Actual gear ratios vary.
 
 These ideal models omit load torque, missed steps, acceleration, current regulation, thermal limits, UART configuration and precise setup and hold times. Do not use simulated currents or pin layouts to select real motor protection or set a current limit.
+
+## Sensor experiments and comparator outputs
+
+The analog templates measure the simulated signal through the board's ADC. LDR, FSR, flex and thermal resistors form voltage dividers. Reed, tilt and limit switches use pull-down resistors. A solar example uses a 47 kΩ and 10 kΩ divider. The thermocouple example uses a differential amplifier with gain 300, 10 MΩ differential input impedance, 40 Ω output resistance and a single-supply clamp. The default gain of a detached amplifier is 100. Output voltage is gain times the differential voltage, limited to the interval from ground to supply. The thermocouple simulation uses a 25 °C reference. Negative signals clip at ground.
+
+The AO + DO family models a conditioned analog source and a comparator. In these templates, AO scales from ground to the supply and DO goes LOW when the normalized response reaches or exceeds the threshold. The comparator observes the internal response. A load on the 100 Ω analog output can reduce the measured voltage. Supply below 2 V releases both outputs. Actual carrier polarity, input gain and connector order vary.
+
+| Model | Signal used in this simulator |
+| --- | --- |
+| MQ-2, 3, 4, 5, 6, 7, 8, 9 and 135 | Manually selected response from 0% to 100%. The gas names label the teaching presets. No curve fitting, heater cycle, concentration estimate or alarm certification is included. |
+| KY-024 and KY-025 | Signed field mapped around mid-scale for the Hall model, or a contact transition at magnitude 40 mT for the reed model. |
+| KY-026 and KY-036 | Relative infrared intensity or touch input. |
+| KY-028 | Normalized NTC divider with an assumed beta of 3950 K. |
+| KY-037 and KY-038 | Adjustable level with relative gains of two and one. No microphone recording. |
+| FC-28 and YL-83 | Response decreases as moisture or wetness increases. |
+
+Reference modules include [Winsen MQ](https://www.winsen-sensor.com/mq-sensor.html), [SunFounder MQ-2](https://www.sunfounder.com/products/gas-sensor-module), [Joy-IT KY-024](https://www.sensorkit.joy-it.net/en/sensors/ky-024), [KY-025](https://www.sensorkit.joy-it.net/en/sensors/ky-025), [KY-026](https://www.sensorkit.joy-it.net/en/sensors/ky-026), [KY-028](https://sensorkit.joy-it.net/en/sensors/ky-028), [KY-036](https://www.sensorkit.joy-it.net/en/sensors/ky-036), [KY-037](https://www.sensorkit.joy-it.net/en/sensors/ky-037), [KY-038](https://sensorkit.joy-it.net/en/sensors/ky-038), [FC-28](https://easyelecmodule.com/product/fc-28-soil-moisture-detection-module/) and [YL-83](https://behnamrobotic.com/wp-content/uploads/product/datasheet/yl83%20module%20datasheet.pdf). Values in this section define the virtual presets.

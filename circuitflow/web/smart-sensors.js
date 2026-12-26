@@ -334,3 +334,232 @@
   }
   window.CFSmart = { specs, fields, models, titles, range, art };
 })();
+
+// Educational conditioned sensors. The AO transfer curves are defined here,
+// independent of commercial board revisions or factory calibration.
+(() => {
+  const modules = {},
+    models = {},
+    titles = {
+      responsePct: 'استجابة الحساس %|Sensor response %|Sensör yanıtı %',
+      tripPct: 'عتبة المقارنة %|Comparator threshold %|Karşılaştırıcı eşiği %',
+      infraredPct: 'شدة الأشعة %|IR intensity %|Kızılötesi şiddeti %',
+      contactPct: 'شدة التلامس %|Contact level %|Temas seviyesi %',
+      amplifier: 'مضخم قياس تفاضلي|Instrumentation amplifier|Ölçüm yükselteci',
+      voltageGain: 'كسب الجهد|Voltage gain|Gerilim kazancı',
+    };
+  function module(type, code, label, shape, key, values, ratio = (x) => x / 100) {
+    modules[type] = { code, shape, key, values, ratio };
+    titles[type] = label
+      .split('|')
+      .map((s) => code + ' · ' + s)
+      .join('|');
+    models[type] = [
+      138,
+      124,
+      { vcc: [39, 120], gnd: [59, 120], ao: [79, 120], do: [99, 120] },
+      { [key]: values[1], tripPct: 55 },
+    ];
+  }
+  for (const [n, label] of Object.entries({
+    2: 'دخان|Smoke|Duman',
+    3: 'كحول|Alcohol|Alkol',
+    4: 'ميثان|Methane|Metan',
+    5: 'غاز وقود|Fuel gas|Yakıt gazı',
+    6: 'غاز مسال|LPG|LPG',
+    7: 'أول أكسيد الكربون|Carbon monoxide|Karbonmonoksit',
+    8: 'هيدروجين|Hydrogen|Hidrojen',
+    9: 'غاز قابل للاشتعال|Combustible gas|Yanıcı gaz',
+    135: 'جودة الهواء|Air quality|Hava kalitesi',
+  }))
+    module('mq' + n, 'MQ-' + n, label, 'gas', 'responsePct', [5, 30, 85]);
+  module('ky024', 'KY-024', 'هول|Hall|Hall', 'hall', 'field', [-80, 0, 80], (v) => 0.5 + v / 200);
+  module('ky025', 'KY-025', 'مفتاح مغناطيسي|Reed|Manyetik anahtar', 'reed', 'field', [-80, 0, 80], (v) =>
+    Math.abs(v) >= 40 ? 0.95 : 0.05,
+  );
+  module('ky026', 'KY-026', 'لهب|Flame|Alev', 'ir', 'infraredPct', [5, 40, 90]);
+  module(
+    'ky028',
+    'KY-028',
+    'حرارة|Thermistor|Termistör',
+    'ntc',
+    'celsius',
+    [5, 25, 60],
+    (t) => 1 / (1 + Math.exp(3950 * (1 / (t + 273.15) - 1 / 298.15))),
+  );
+  module('ky036', 'KY-036', 'لمس|Metal touch|Metal temas', 'touch', 'contactPct', [0, 30, 95]);
+  module(
+    'ky037',
+    'KY-037',
+    'ميكروفون حساس|High gain mic|Hassas mikrofon',
+    'mic',
+    'level',
+    [5, 25, 90],
+    (v) => v / 50,
+  );
+  module('ky038', 'KY-038', 'ميكروفون|Microphone|Mikrofon', 'mic', 'level', [5, 25, 90]);
+  module(
+    'fc28',
+    'FC-28',
+    'رطوبة التربة|Soil moisture|Toprak nemi',
+    'soil',
+    'moisture',
+    [5, 45, 90],
+    (v) => 1 - v / 100,
+  );
+  module('yl83', 'YL-83', 'المطر|Rain|Yağmur', 'rain', 'wetness', [0, 35, 100], (v) => 1 - v / 100);
+  models.amplifier = [
+    144,
+    110,
+    { vcc: [41, 106], gnd: [61, 106], plus: [4, 28], minus: [4, 70], out: [140, 49] },
+    { voltageGain: 100 },
+  ];
+  function stamp({ type, p, branch, outputDriver, controls, measurements, write, drop, amps, clamp }) {
+    const supply = branch('vcc', 'gnd', 2500);
+    if (type === 'amplifier') {
+      const input = branch('plus', 'minus', 1e7),
+        out = outputDriver('out', 40);
+      branch('minus', 'gnd', 1e8);
+      controls.push(() =>
+        out.apply(clamp(drop(input) * (p.voltageGain ?? 100), 0, Math.max(0, drop(supply))), drop(supply)),
+      );
+      measurements.push(() =>
+        write(out.voltage(), drop(supply) >= 2, amps(supply) + out.supply(), +(drop(supply) >= 2), {
+          powered: drop(supply) >= 2,
+          differential: drop(input),
+        }),
+      );
+      return;
+    }
+    const spec = modules[type],
+      ao = outputDriver('ao', 100),
+      digital = outputDriver('do', 30);
+    const ratio = clamp(spec.ratio(p[spec.key] ?? spec.values[1]), 0, 1);
+    const tripped = ratio >= (p.tripPct ?? 55) / 100;
+    controls.push(() => {
+      const v = drop(supply),
+        a = ao.apply(v * ratio, v);
+      return digital.apply(tripped ? 0 : v, v) || a;
+    });
+    measurements.push(() => {
+      const powered = drop(supply) >= 2;
+      write(
+        powered ? ao.voltage() : 0,
+        powered && tripped,
+        amps(supply) + ao.supply() + digital.supply(),
+        powered ? ratio : 0,
+        {
+          powered,
+          analog: powered ? ao.voltage() : 0,
+          digital: powered ? digital.voltage() : 0,
+          tripped: powered && tripped,
+        },
+      );
+    });
+  }
+  function art(q, id, s = {}) {
+    const type = q.type,
+      amp = type === 'amplifier',
+      spec = modules[type],
+      shape = spec?.shape;
+    const rect = (x, y, w, h, c, r = 2) =>
+      '<rect x="' +
+      x +
+      '" y="' +
+      y +
+      '" width="' +
+      w +
+      '" height="' +
+      h +
+      '" rx="' +
+      r +
+      '" fill="' +
+      c +
+      '"/>';
+    const circle = (x, y, r, c) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '"/>';
+    const label = (x, y, t, size = 9) =>
+      '<text x="' +
+      x +
+      '" y="' +
+      y +
+      '" text-anchor="middle" fill="white" font-family="monospace" font-size="' +
+      size +
+      '" font-weight="700">' +
+      t +
+      '</text>';
+    const metal = 'url(#' + id + 'brushed)';
+    let a =
+      '<defs><linearGradient id="' +
+      id +
+      'brushed"><stop stop-color="#6e8092"/><stop offset=".45" stop-color="#eff5fb"/><stop offset="1" stop-color="#758293"/></linearGradient></defs>';
+    a +=
+      rect(1, 1, amp ? 142 : 136, amp ? 99 : 113, '#112940', 8) +
+      rect(
+        1,
+        0,
+        amp ? 142 : 136,
+        amp ? 98 : 112,
+        amp ? '#17443e' : shape === 'gas' ? '#154db0' : '#184b65',
+        8,
+      );
+    for (const x of [10, 127]) a += circle(x, 9, 6, '#c79f5c') + circle(x, 9, 4, '#112233');
+    if (amp) {
+      a +=
+        '<path d="M34 15L111 49L34 82Z" fill="#112735" stroke="#adcadd" stroke-width="2"/>' +
+        label(20, 32, '+', 15) +
+        label(20, 74, '−', 15) +
+        label(121, 41, 'OUT') +
+        label(63, 54, '×' + (q.props?.voltageGain ?? 100), 12);
+    } else {
+      a +=
+        label(91, 18, spec.code, 11) +
+        rect(74, 26, 35, 31, '#3472dc') +
+        circle(91, 41, 12, '#162841') +
+        circle(91, 41, 10, metal) +
+        '<g transform="rotate(' +
+        ((q.props?.tripPct ?? 55) * 2.7 - 135) +
+        ' 91 41)">' +
+        rect(89, 31, 4, 13, '#36465b') +
+        '</g>';
+      a += rect(70, 69, 46, 17, metal);
+      for (let i = 0; i < 4; i++) a += rect(75 + 10 * i, 65, 5, 25, metal);
+      a += rect(70, 69, 46, 17, '#142033') + label(93, 81, 'LM393');
+      a +=
+        circle(123, 38, 6, s.powered ? '#93ffb9' : '#136657') +
+        circle(123, 55, 6, s.tripped ? '#ffbe5a' : '#65342e');
+      if (shape === 'gas' || shape === 'mic') {
+        a +=
+          circle(36, 51, 30, '#0b2140') +
+          circle(36, 49, 29, metal) +
+          circle(36, 49, 23, shape === 'gas' ? '#495b6b' : '#202736');
+        if (shape === 'gas') {
+          for (let i = -5; i <= 5; i++)
+            for (let j = -5; j <= 5; j++)
+              if (i * i + j * j < 30) a += circle(36 + 4 * i, 49 + 4 * j, 1.26, '#a8b4c0');
+        } else a += circle(36, 49, 6, '#070c15');
+      } else if (shape === 'rain' || shape === 'soil') {
+        a += rect(16, 20, 40, 67, '#142932');
+        for (let i = 0; i < (shape === 'soil' ? 2 : 9); i++)
+          a += rect(
+            20 + (shape === 'soil' ? 19 * i : 4 * i),
+            24 + (i % 2) * 5,
+            shape === 'soil' ? 13 : 2,
+            52,
+            '#e2c17a',
+          );
+      } else {
+        a += rect(29, 38, 3, 45, metal) + rect(44, 38, 3, 45, metal);
+        if (shape === 'reed') a += rect(25, 15, 26, 59, '#86b5ad', 10) + rect(34, 22, 6, 46, metal);
+        else if (shape === 'touch') a += rect(20, 9, 35, 54, metal, 16);
+        else if (shape === 'hall') a += rect(21, 16, 34, 35, '#131a23', 7) + label(38, 36, '49E');
+        else a += circle(38, 33, 18, shape === 'ntc' ? '#d5914d' : '#0e1321') + circle(32, 24, 5, '#acbdcb');
+      }
+    }
+    for (const [key, [x, y]] of Object.entries(models[type][2])) {
+      a += rect(x - 3, y - 7, 6, 10, '#d8ad5d') + circle(x, y, 2, '#152234');
+      if (y > 90) a += label(x, y - 14, key.toUpperCase(), 8);
+    }
+    return a;
+  }
+  window.CFDual = { models, titles, modules, stamp, art };
+})();

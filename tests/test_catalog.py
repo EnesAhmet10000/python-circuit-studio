@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class CatalogTests(unittest.TestCase):
     def test_every_model_with_defaults_and_pins(self):
         catalog = Circuit.catalog()
-        self.assertEqual(len(catalog), 382)
+        self.assertEqual(len(catalog), 401)
         embedded = runpy.run_path(str(ROOT / "circuitflow/web/api.py"))["Circuit"]
         self.assertEqual(catalog, embedded.catalog())
         for name, meta in catalog.items():
@@ -29,6 +29,31 @@ class CatalogTests(unittest.TestCase):
                     for pin in meta["pins"]:
                         c.connect("T." + pin, "G.gnd")
                 self.assertEqual(local.to_dict(), browser.to_dict())
+
+    def test_embedded_examples(self):
+        embedded = runpy.run_path(str(ROOT / "circuitflow/web/api.py"))["Circuit"]
+        self.assertEqual(embedded.examples(), Circuit.examples())
+        for name in Circuit.examples():
+            with self.subTest(name=name):
+                self.assertEqual(embedded.example(name).to_dict(), Circuit.example(name).to_dict())
+        source = 'from python_circuit import Circuit\nc = Circuit.example("read_mq2", board="esp32")\nc.show()'
+        self.assertEqual(json.loads(parse_json(source))["project"], Circuit.example("read_mq2", board="esp32").to_dict())
+        for expr in ['Circuit.example("read_mq2", board="esp8266_esp01")', 'Circuit.example("../x")',
+                     'Circuit.example("read_dht11", mode="x")', 'Circuit.example("read_dht11", board=123)',
+                     'Circuit.example("read_dht11")\nx=Circuit()', 'Circuit.open("read_dht11")']:
+            self.assertIn("error", json.loads(parse_json("c="+expr)))
+
+    def test_cached_templates_are_independent(self):
+        c = Circuit.example("read_mq2", board="esp32")
+        c.parts[1]["props"]["responsePct"] = 95
+        c.wires.clear()
+        other = Circuit.example("read_mq2")
+        self.assertEqual(other.parts[0]["type"], "uno")
+        self.assertEqual(other.parts[1]["props"]["responsePct"], 30)
+        self.assertEqual(len(other.wires), 4)
+        self.assertEqual(len(Circuit.compatible_boards("read_mq2")), 117)
+        self.assertEqual(len(Circuit.compatible_boards("read_max31855")), 101)
+        self.assertEqual(Circuit.compatible_boards("soundDemo"), [])
 
     def test_invalid_parameters(self):
         c = Circuit()

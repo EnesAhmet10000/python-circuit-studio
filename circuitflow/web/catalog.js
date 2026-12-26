@@ -5,6 +5,7 @@
     window.CFBus,
     window.CFSteppers,
     window.CFSmart,
+    window.CFDual,
     window.CFDiscretes,
     window.CFModules,
     window.CFDisplays,
@@ -21,7 +22,9 @@
       'uno breadboard led resistor capacitor electrolytic inductor diode zener schottky bridge fuse pot trim rheostat npn pnp nmos pmos regulator',
     sensors:
       'pir tmp36 lm35 ldr light humidity soil rain gas sound ir_distance uv hall alcohol pressure water obstacle flame vibration line ntc ptc ph_sensor co2 conductivity turbidity wind light_gate proximity photodiode fsr flex thermocouple ' +
-      Object.keys(CFSmart.models).join(' '),
+      Object.keys(CFSmart.models).join(' ') +
+      ' ' +
+      Object.keys(CFDual.modules).join(' '),
     io: 'button switch touch joystick rotary spdt toggle reed tilt limit ncbutton dpdt dip4 slider keypad rotary_encoder',
     power: 'battery supply ground aa coin lipo cell solar generator sine triangle sawtooth',
     output:
@@ -29,13 +32,14 @@
       Object.keys(CFBus.models).join(' ') +
       ' ' +
       Object.keys(CFSteppers.models).join(' '),
-    measure: 'meter ammeter wattmeter scope logic_probe',
+    measure: 'meter ammeter wattmeter scope logic_probe amplifier',
     logic: Object.keys(window.CFLogic?.models || {}).join(' '),
   };
   const titles = {
     ...CFBus.titles,
     ...CFSteppers.titles,
     ...CFSmart.titles,
+    ...CFDual.titles,
     boards: 'لوحات التطوير|Boards|Kartlar',
     ...CFControllers.titles,
     matrix8: 'مصفوفة LED|8×8 LED matrix|8×8 LED matris',
@@ -157,6 +161,11 @@
     key: [-1, 15],
     position: [0, 23, 1],
     volume: pct,
+    tripPct: pct,
+    responsePct: pct,
+    contactPct: pct,
+    infraredPct: pct,
+    voltageGain: [1, 10000, 1],
     seconds: [0.2, 20, 0.2],
     uf: [0.000001, 1e8],
     mh: [0.000001, 1e7],

@@ -1,6 +1,8 @@
 """Build a Python Circuit document, open it in the editor or solve its DC state."""
 
 import json
+from functools import lru_cache
+from copy import deepcopy
 import math
 from pathlib import Path
 import re
@@ -10,6 +12,11 @@ __all__ = ["Circuit"]
 _CATALOG = json.loads((Path(__file__).with_name("web") / "catalog.json").read_text(encoding="utf-8"))
 _PARTS = tuple(_CATALOG)
 _CONTROLLERS = frozenset(k for k, spec in _CATALOG.items() if 'controller' in spec)
+
+
+@lru_cache(maxsize=1)
+def _examples():
+    return json.loads((Path(__file__).with_name("web") / "examples.json").read_text(encoding="utf-8"))
 
 
 def _number(value):
@@ -38,7 +45,6 @@ class Circuit:
     @staticmethod
     def catalog():
         """Return independent copies of all models, including pin positions and defaults."""
-        from copy import deepcopy
         return deepcopy(_CATALOG)
 
     def add(self, id: str, type: str, x=None, y=None, **props) -> str:
@@ -279,29 +285,29 @@ class Circuit:
 
     @classmethod
     def example(cls, name="soundDemo", *, board=None):
-        """Load an editable example. For I2C sensors, board selects a controller and its default bus."""
-        examples = json.loads((Path(__file__).with_name("web") / "examples.json").read_text(encoding="utf-8"))
+        """Load an editable example. For sensor examples, board chooses the controller and compatible pins."""
+        examples = _examples()
         if name not in examples:
             raise ValueError(f"Unknown example. Choose from {', '.join(examples)}")
-        doc = examples[name]
+        doc = deepcopy(examples[name])
         if board is not None:
-            device = _CATALOG.get(name[5:], {}).get("sensor", {})
+            kind = _CATALOG.get(name[5:], {}).get("experiment")
             model = _CATALOG.get(board, {})
-            target = model.get("controller", {})
-            if not name.startswith("read_") or device.get("kind") != "i2c" or not target.get("i2c"):
-                raise ValueError("Choose an I2C sensor and a board with default SDA and SCL pins.")
-            sda, scl = target["i2c"]
-            pins = {"S1.sda": sda, "S1.scl": scl, "S1.vcc": "3V3", "S1.gnd": "GND"}
-            doc["parts"][0]["type"] = board
-            doc["parts"][1]["x"] = model["width"] + 112
+            plan = model.get("routes", {}).get(kind)
+            if not name.startswith("read_") or not plan:
+                raise ValueError("Choose a sensor and a board with compatible pins.")
+            main = doc["parts"][0]
+            shift = model["width"] - _CATALOG[main["type"]]["width"]
+            main["type"] = board
+            for part in doc["parts"][1:]:
+                part["x"] += shift
             for wire in doc["wires"]:
-                wire["from"] = "U1." + pins[wire["to"]]
-            numbers = target["numbers"]
-            doc["sketch"] = re.sub(
-                r"sensorRead\(\d+, (\d+), \d+\)",
-                lambda m: f"sensorRead({numbers[sda]}, {m[1]}, {numbers[scl]})",
-                doc["sketch"],
-            )
+                for end in ("from", "to"):
+                    if wire[end].startswith("U1."):
+                        pin = wire[end][3:]
+                        wire[end] = "U1." + plan["wires"].get(pin, pin)
+            for before, after in plan["changes"]:
+                doc["sketch"] = doc["sketch"].replace(before, after)
         circuit = cls()
         circuit.parts, circuit.wires, circuit.sketch = doc["parts"], doc["wires"], doc["sketch"]
         return circuit
@@ -333,7 +339,15 @@ class Circuit:
     @staticmethod
     def examples() -> list:
         """Return names accepted by Circuit.example()."""
-        return list(json.loads((Path(__file__).with_name("web") / "examples.json").read_text(encoding="utf-8")))
+        return list(_examples())
+
+    @staticmethod
+    def compatible_boards(name):
+        """List controller IDs that can be selected for a bundled sensor experiment."""
+        if not isinstance(name, str) or name not in _examples():
+            raise ValueError("Unknown example")
+        kind = _CATALOG.get(name[5:], {}).get("experiment") if name.startswith("read_") else None
+        return [k for k, part in _CATALOG.items() if kind in part.get("routes", {})]
 
     def run_sketch(self, times_ms, *, serial_input=None) -> list:
         """Run the bounded board interpreter and collect pin levels, serial lines and solver frames."""

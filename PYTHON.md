@@ -17,7 +17,7 @@ Dragging a segment now moves both bends at right angles. Editing a route by hand
 Install the local wheel from the project folder:
 
 ```sh
-python -m pip install --no-index dist/python_circuit_studio-0.11.0-py3-none-any.whl
+python -m pip install --no-index dist/python_circuit_studio-0.12.0-py3-none-any.whl
 python -m python_circuit
 ```
 
@@ -87,7 +87,7 @@ c.show()
 
 Use `Circuit.example("airDemo").show()` for the CO₂ indicator, `Circuit.example("driveDemo").show()` for the H-bridge or `Circuit.example("wavesDemo").show()` for the oscilloscope. The local API loads the corresponding sketch when present. With Node.js installed, `Circuit.example("wavesDemo").simulate_series([0,125,250,375,500])` exposes both channels in each frame under `frame["states"]["OSC"]["channels"]`.
 
-## Explore all 382 components
+## Explore all 401 components
 
 `Circuit.catalog()` returns a copy of the model definitions. Each entry includes
 dimensions, a mapping of pin names to local coordinates, default properties and
@@ -279,14 +279,26 @@ for frame in axis.run_sketch([0, 550, 1750]):
 
 At 550 ms the motor is at 50 full steps and 90°. At 1750 ms both values are zero. The driver's `pulses` field counts accepted edges in either direction. The three other examples are `microstepDrive`, `quietDrive` and `gearedStepper`. See [model limits](MODELS.md#stepper-motion).
 
-## Select a board for an I²C sensor
+## Load a ready-made circuit
+
+Paste this into the editor's Python tab or run it with the installed package. Applying it in the editor opens both the circuit and its sketch.
 
 ```python
 from python_circuit import Circuit
+c = Circuit.example("read_mq2", board="xiao_esp32c6")
+c.show()
+```
 
+The editor accepts one `Circuit.example(name, board=...)` or `Circuit()` per project. The name is a bundled example ID. You can append components, connect pins, or assign a new sketch. Omit the optional board to use the original template. Selecting a board is supported for all 156 sensor templates. Unsupported selections raise `ValueError`. Use `/?demo=read_mq2&board=xiao_esp32c6` to share a local editor link with its own saved state.
+
+### Explore boards in installed Python
+
+```python
+from python_circuit import Circuit
+print(Circuit.compatible_boards("read_max31855"))
 for board in ("uno", "portenta_h7", "xiao_esp32c6"):
     circuit = Circuit.example("read_bme280", board=board)
     print(board, circuit.wires[-2:], circuit.run_sketch([0])[0]["serial"])
 ```
 
-This local Python API loads a fresh circuit on every call. The optional keyword-only `board` applies to the 84 decoded I²C examples. It selects a supported board, positions the module, updates both bus wires and supplies the correct numeric pin indices to `sensorRead`. Invalid selections raise `ValueError`. Omitting the keyword preserves the bundled project. Use `Circuit.catalog()[board]["controller"]["i2c"]` to inspect an eligible board's SDA and SCL wire names. The editor accepts links such as `/?demo=read_bme280&board=xiao_esp32c6`. Board-specific links store edits separately from the original example.
+The local API returns an independent copy of an example on each call. `Circuit.compatible_boards(name)` lists board IDs for a sensor example. Other bundled projects return an empty list. See the [signal categories](docs/boards.md#sensor-example-coverage) for the full breakdown.

@@ -1,0 +1,55 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "uno",
+      "x": 0,
+      "y": 106,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "ky028",
+      "x": 503,
+      "y": 52,
+      "props": {
+        "celsius": 25,
+        "tripPct": 55,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.5V",
+      "to": "S1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "S1.ao",
+      "to": "U1.A0",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "S1.do",
+      "to": "U1.D4",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "void setup() { Serial.begin(9600); }\nvoid loop() {\n  Serial.print(\"ADC = \");\n  Serial.println(analogRead(A0));\n  Serial.print(\"DO = \");\n  Serial.println(digitalRead(4));\n  delay(500);\n}"
+}

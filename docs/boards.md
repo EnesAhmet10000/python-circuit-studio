@@ -251,6 +251,25 @@ The 36 new ESP variants use named functions from [Espressif Arduino core 4.0.0](
 
 The Portenta H7 variants use the same logical MKR header. See the [Mbed definitions](https://github.com/arduino/ArduinoCore-mbed/tree/main/variants), [Portenta C33 definitions](https://github.com/arduino/ArduinoCore-renesas/tree/main/variants/PORTENTA_C33), [Arduino AVR boards](https://github.com/arduino/ArduinoCore-avr/blob/master/boards.txt), [Gemma](https://docs.arduino.cc/retired/boards/arduino-gemma/) and [LilyPad Simple](https://docs.arduino.cc/retired/boards/lilypad-arduino-simple). The Gemma model uses D2 as the physical contact for A1 and a virtual serial monitor. The educational models do not run system software, cameras, radios or firmware images.
 
+### Sensor example coverage
+
+In the library, select the signal category to see its board selector. **Sensors** lists the original templates without changing their boards. Each selector uses the board model to resolve wires and sketch constants. A supported combination means the virtual model runs and produces a reading. The simulator does not establish electrical or driver compatibility on real hardware.
+
+| Category | Templates | Available boards | Combinations |
+| --- | ---: | ---: | ---: |
+| I²C | 84 | 115 | 9,660 |
+| Analog | 27 | 117 | 3,159 |
+| AO + DO | 18 | 117 | 2,106 |
+| Digital inputs | 11 | 118 | 1,298 |
+| Single data line | 3 | 118 | 354 |
+| Trigger and echo | 3 | 118 | 354 |
+| One-pin sonar | 2 | 118 | 236 |
+| UART | 6 | 118 | 708 |
+| SPI | 2 | 101 | 202 |
+| Total | 156 | | 18,077 |
+
+ESP-01 has no ADC in this profile. SPI targets require a complete set of four distinct default pins. Read-only probes leave MOSI unconnected. UART experiments use Serial1 on supported hardware profiles, explicitly assigned ESP UART pins, or the simulated SoftwareSerial interface. RX on the board connects to TX on the module. Streaming sensors may leave board TX unused.
+
 ## Decoded sensor modules
 
 | Python helper | Module | Channel order starting at zero | Virtual address |

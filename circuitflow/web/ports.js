@@ -33,7 +33,10 @@
     if (['esp32', 'esp32_pico', 'esp32_wrover'].includes(board.type)) return [18, 19, 23, 5];
     if (board.type.startsWith('esp8266') && board.pins[14]) return [14, 12, 13, 15];
     if (board.type.startsWith('mkr_')) return [9, 10, 8, 7];
-    if (!board.esp && !['micro', 'leonardo', 'leonardo_eth', 'yun', 'yun_rev2'].includes(board.type))
+    if (
+      !board.esp &&
+      !['micro', 'leonardo', 'leonardo_eth', 'yun', 'yun_rev2', 'yun_mini'].includes(board.type)
+    )
       return [13, 12, 11, 10];
     return null;
   };
@@ -163,7 +166,10 @@
           [17, 16],
           [15, 14],
         ][index - 1];
-      if (index === 1 && ['micro', 'leonardo', 'yun', 'leonardo_eth', 'yun_rev2'].includes(board.type))
+      if (
+        index === 1 &&
+        ['micro', 'leonardo', 'yun', 'leonardo_eth', 'yun_rev2', 'yun_mini'].includes(board.type)
+      )
         return [0, 1];
       if (index === 2 && ['esp32', 'esp32_pico'].includes(board.type)) return [16, 17];
       fail('Use SoftwareSerial(rx, tx) or provide explicit ESP UART pins.');

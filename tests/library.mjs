@@ -32,7 +32,7 @@ try {
       );
     const before = await page.evaluate(() => localStorage.cfProject);
     await page.click('#library');
-    assert.ok((await page.locator('#labGrid article').count()) === 253);
+    assert.ok((await page.locator('#labGrid article').count()) === 309);
     assert.ok(
       await page.evaluate(
         () =>

@@ -1,0 +1,64 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "uno",
+      "x": 0,
+      "y": 106,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "tilt",
+      "x": 503,
+      "y": 52,
+      "props": {
+        "closed": false,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "x": 553,
+      "y": 261,
+      "props": {
+        "ohms": 10000,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.5V",
+      "to": "S1.a",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "S1.b",
+      "to": "U1.D4",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "S1.b",
+      "to": "R1.a",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "R1.b",
+      "to": "U1.GND",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "void setup() { Serial.begin(9600); }\nvoid loop() {\n  Serial.print(\"Digital = \");\n  Serial.println(digitalRead(4));\n  delay(500);\n}"
+}

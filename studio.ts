@@ -178,6 +178,14 @@ const dict = {
   prompts: 'جرّبني|Try prompts|İstemleri dene',
   copyTask: 'نسخ مع تعليمات المكتبة|Copy with API guide|Kılavuzla kopyala',
   openLab: 'فتح الدائرة|Open circuit|Devreyi aç',
+  analogLab: 'حساسات تناظرية|Analog sensors|Analog sensörler',
+  dualLab: 'خرج تناظري ورقمي|AO + DO modules|AO + DO modülleri',
+  inputLab: 'مداخل ومنبهات|Digital inputs|Dijital girişler',
+  digitalLab: 'حساسات خط واحد|Single data line|Tek veri hattı',
+  pingLab: 'مسافة بطرف واحد|One-pin sonar|Tek pinli sonar',
+  echoLab: 'مسافة بطرفين|Trigger and echo|Tetik ve yankı',
+  uartLab: 'حساسات UART|UART sensors|UART sensörleri',
+  spiLab: 'حساسات SPI|SPI sensors|SPI sensörleri',
   i2cLab: 'حساسات I²C|I²C sensors|I²C sensörleri',
   labFind: 'ابحث باسم الدائرة أو القطعة|Search circuits or parts|Devre veya parça ara',
   projects: 'مشاريع|Projects|Projeler',
@@ -398,7 +406,7 @@ const sorts = [
 const colors = ['#ed384d', '#f1ac16', '#39be42', '#2977eb', '#8054ec', '#ef7b28', '#333c4e'];
 const baseDemos = Object.keys(tasks);
 const boardDemos = Object.keys(CFControllers.profiles).map((type) => 'blink_' + type);
-const sensorDemos = Object.keys(CFSmart.specs).map((type) => 'read_' + type);
+const sensorDemos = Object.keys(CFSensorLab.experiments).map((type) => 'read_' + type);
 for (const key of boardDemos) {
   const b = CFControllers.profiles[key.slice(6)],
     pin = b.pins[b.blink];
@@ -419,7 +427,22 @@ for (const key of boardDemos) {
     ' ve 330 Ω direnç ile LED durumunu 500 ms aralıklarla değiştir.';
 }
 for (const key of sensorDemos) {
-  const sensor = CFSmart.specs[key.slice(5)];
+  const type = key.slice(5),
+    sensor = CFSmart.specs[type];
+  if (!sensor) {
+    const labels = (CFCatalog.titles[type] || dict[type] || type).split('|');
+    const kind = CFSensorLab.kindFor(key);
+    const readings =
+      kind === 'input' ? 'digitalRead' : kind === 'dual' ? 'analogRead + digitalRead' : 'analogRead';
+    const names = [0, 1, 2].map((i) => labels[i] || labels[0]);
+    dict[key] = names.map((n) => 'Arduino Uno R3 · ' + n).join('|');
+    tasks[key] = [
+      'وصّل ' + names[0] + ' بلوحة Arduino Uno R3 واطبع قراءة ' + readings + ' كل نصف ثانية.',
+      'Wire ' + names[1] + ' to Arduino Uno R3. Print ' + readings + ' readings every 500 ms.',
+      names[2] + ' ile Arduino Uno R3 bağlantısını kur. ' + readings + ' değerlerini her 500 ms yazdır.',
+    ].join('|');
+    continue;
+  }
   const board = sensor.kind === 'i2c' ? 'ESP32' : sensor.kind === 'echo' ? 'Mega 2560' : 'Nano';
   if (['uart', 'spi'].includes(sensor.kind)) {
     const target = sensor.kind === 'uart' ? 'Mega 2560' : 'ESP32',
@@ -464,12 +487,21 @@ for (const key of sensorDemos) {
     ' kartına bağla. sensorRead ile tüm kanalları 500 ms aralıklarla seri monitöre yazdır.';
 }
 const demos = [...baseDemos, ...boardDemos, ...sensorDemos];
-const isI2CSensor = (key) => key?.startsWith('read_') && CFSmart.specs[key.slice(5)]?.kind === 'i2c';
+const sensorGroups = {
+  i2cLab: 'i2c',
+  analogLab: 'analog',
+  dualLab: 'dual',
+  inputLab: 'input',
+  digitalLab: 'digital',
+  echoLab: 'echo',
+  pingLab: 'ping',
+  uartLab: 'uart',
+  spiLab: 'spi',
+};
 const queryDemo = new URLSearchParams(location.search).get('demo');
 const demo = queryDemo === 'soft-led' ? 'softLed' : demos.includes(queryDemo) ? queryDemo : null;
 const requestedBoard = new URLSearchParams(location.search).get('board');
-const demoBoard =
-  isI2CSensor(demo) && CFControllers.profiles[requestedBoard]?.i2c ? requestedBoard : undefined;
+const demoBoard = CFSensorLab.supports(demo, requestedBoard) ? requestedBoard : undefined;
 const saveKey =
   demo === 'softLed'
     ? 'cfSoftLedDemo'
@@ -598,8 +630,10 @@ function header() {
     '<span dir="auto">' +
     esc(
       custom ||
-        (isI2CSensor(name) && project.parts[0]?.type !== 'esp32' && isBoard(project.parts[0] ?? {})
-          ? CFControllers.profiles[project.parts[0].type].name + ' · ' + CFSmart.specs[name.slice(5)].name
+        (CFSensorLab.kindFor(name) && isBoard(project.parts[0] ?? {})
+          ? CFControllers.profiles[project.parts[0].type].name +
+            ' · ' +
+            t(name).split(' · ').slice(1).join(' · ')
           : t(name)),
     ) +
     '</span>' +
@@ -1705,6 +1739,21 @@ function inspect() {
         ')</div><div class="sub" dir="ltr">' +
         smart.channels.map((k, i) => i + ' · ' + k).join(' / ') +
         '</div>';
+    if (CFDual.modules[q.type]) {
+      html +=
+        '<div class="sub">' +
+        local(
+          'يعرض AO جهد الإشارة. ينخفض DO عند بلوغ العتبة.|AO follows the signal. DO goes low at the threshold.|AO sinyali izler. Eşikte DO düşük olur.',
+        ) +
+        '</div>';
+      if (q.type.startsWith('mq'))
+        html +=
+          '<div class="sub">' +
+          local(
+            'استجابة افتراضية غير معايرة.|Simulated response without calibration.|Kalibre edilmemiş benzetim değeri.',
+          ) +
+          '</div>';
+    }
     if (isSensor(q)) html += sensorHeader(q) + presetButtons(q);
     if (CFAudio.isLoad(q)) html += '<div class="sub">' + t(q.type + 'Hint') + '</div>';
     for (const [k, v] of Object.entries(q.props)) {
@@ -1865,6 +1914,10 @@ function readout() {
   const hz = sim?.notes?.find((v) => v.id === q.id && v.source !== 'edge')?.hz;
   if (hz) r.textContent += ' · ' + hz + ' Hz';
   if (state?.pulseUs) r.textContent += ' · ' + state.pulseUs + ' µs';
+  if (state && CFDual.modules[q.type])
+    r.textContent = state.powered
+      ? 'AO ' + state.analog.toFixed(2) + ' V · DO ' + (state.tripped ? 'LOW' : 'HIGH')
+      : local('بلا تغذية|No power|Güç yok');
   const packet = $('lastPacket');
   if (packet) {
     packet.hidden = !state?.received?.length;
@@ -2488,7 +2541,7 @@ function instructions() {
       );
     })
     .join('\n');
-  return `I use Python Circuit 0.11.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
+  return `I use Python Circuit 0.12.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
 Start with:
 from python_circuit import Circuit
 c = Circuit()
@@ -2528,17 +2581,12 @@ function showLibrary(prompts = false) {
     '<select id="labGroup" aria-label="' +
     t('library') +
     '">' +
-    ['all', 'projects', 'boards', 'sensors', 'i2cLab']
+    ['all', 'projects', 'boards', 'sensors', ...Object.keys(sensorGroups)]
       .map((k) => '<option value="' + k + '">' + t(k) + '</option>')
       .join('') +
     '</select><label id="labTarget" hidden>' +
     local('اللوحة|Board|Kart') +
     ' <select id="labBoard" dir="ltr">' +
-    Object.values(CFControllers.profiles)
-      .filter((b) => b.i2c)
-      .sort((a, b) => a.name.localeCompare(b.name))
-      .map((b) => '<option value="' + b.type + '">' + esc(b.name) + '</option>')
-      .join('') +
     '</select></label>' +
     '<label class="search row">' +
     icon('Search') +
@@ -2549,11 +2597,21 @@ function showLibrary(prompts = false) {
     '"></label></div><p id="labIntro"></p></div><div id="labGrid"></div>';
   document.body.append(box);
   const target = $('labBoard');
-  const boardOf = (key) => (isI2CSensor(key) && $('labGroup').value === 'i2cLab' ? target.value : undefined);
+  const chosenKind = () => sensorGroups[$('labGroup').value];
+  const boardOf = (key) =>
+    chosenKind() && CFSensorLab.supports(key, target.value) ? target.value : undefined;
   const currentExample = (key) => CFExample(key, { board: boardOf(key) });
-  const adapt = (key, str) =>
-    boardOf(key) ? str.replace('ESP32', CFControllers.profiles[target.value].name) : str;
-  target.value = project.parts.find((q) => CFControllers.profiles[q.type]?.i2c)?.type ?? 'esp32';
+  const adapt = (key, str) => {
+    const selected = boardOf(key);
+    if (!selected) return str;
+    const original = t(key).split(' · ')[0];
+    const b = CFControllers.profiles[selected];
+    let text = str.replace(original, b.name);
+    if (CFSensorLab.kindFor(key) === 'uart' && currentExample(key).sketch.includes('SoftwareSerial'))
+      text = text.replace('Serial1', 'SoftwareSerial');
+    return text;
+  };
+  let previousTarget = project.parts.find(isBoard)?.type;
   function card(key, i) {
     const doc = G.normal(currentExample(key));
     const kinds = [...new Set(doc.parts.map((q) => q.type))];
@@ -2573,10 +2631,21 @@ function showLibrary(prompts = false) {
     return { key, terms, hint, visual, group, sketch: !!doc.sketch };
   }
   const cards = demos.map(card);
-  const i2cKeys = sensorDemos.filter(isI2CSensor);
   let filteredCards = [];
   function updateTarget() {
-    filteredCards = i2cKeys.map(card);
+    const kind = chosenKind();
+    if (kind) {
+      const keys = sensorDemos.filter((key) => CFSensorLab.kindFor(key) === kind);
+      const boards = Object.values(CFControllers.profiles)
+        .filter((b) => CFSensorLab.supports(keys[0], b.type))
+        .sort((a, b) => a.name.localeCompare(b.name));
+      target.innerHTML = boards
+        .map((b) => '<option value="' + b.type + '">' + esc(b.name) + '</option>')
+        .join('');
+      const fallback = CFExample(keys[0]).parts[0].type;
+      target.value = boards.some((b) => b.type === previousTarget) ? previousTarget : fallback;
+      filteredCards = keys.map(card);
+    }
     draw();
   }
   const grid = $('labGrid'),
@@ -2585,18 +2654,44 @@ function showLibrary(prompts = false) {
     $('templates').setAttribute('aria-pressed', String(!prompts));
     $('prompts').setAttribute('aria-pressed', String(prompts));
     $('labIntro').textContent = t(prompts ? 'taskIntro' : 'labIntro');
-    const useTarget = $('labGroup').value === 'i2cLab';
+    const useTarget = !!chosenKind();
     $('labTarget').hidden = !useTarget;
     if (useTarget) {
-      const pins = CFControllers.profiles[target.value].i2c;
+      const kind = chosenKind();
+      const map = CFSensorLab.targets[target.value][kind].wires;
+      const pins = {
+        i2c: [
+          ['SDA', map.GPIO21],
+          ['SCL', map.GPIO22],
+        ],
+        analog: [['ADC', map.A0]],
+        dual: [
+          ['AO', map.A0],
+          ['DO', map.D4],
+        ],
+        uart: [
+          ['RX', map.D19],
+          ['TX', map.D18],
+        ],
+        spi: [
+          ['SCK', map.GPIO18],
+          ['MISO', map.GPIO19],
+          ['CS', map.GPIO5],
+        ],
+        echo: [
+          ['TRIG', map.D5],
+          ['ECHO', map.D4],
+        ],
+        ping: [['SIG', map.D4]],
+        input: [['IN', map.D4]],
+        digital: [['DATA', map.D4]],
+      }[kind];
       $('labIntro').textContent =
         local(
           'تتغير التوصيلات والكود مع اللوحة.|Wiring and code follow the selected board.|Bağlantılar ve kod karta göre değişir.',
         ) +
-        '  SDA → ' +
-        pins[0] +
-        ' · SCL → ' +
-        pins[1];
+        '  ' +
+        pins.map(([a, b]) => a + ' → ' + b).join(' · ');
     }
     const filter = normalizeSearch(search.value.trim());
     grid.innerHTML =
@@ -2626,7 +2721,10 @@ function showLibrary(prompts = false) {
   }
   search.oninput = draw;
   $('labGroup').onchange = updateTarget;
-  target.onchange = updateTarget;
+  target.onchange = () => {
+    previousTarget = target.value;
+    updateTarget();
+  };
   box.onclose = () => box.remove();
   box.onclick = async (e) => {
     const b = e.target.closest('button');
@@ -2643,7 +2741,7 @@ function showLibrary(prompts = false) {
     if (op === 'open' && replace(currentExample(key), key)) box.close();
     if (op === 'prompt') {
       const reference =
-        isI2CSensor(key) ||
+        CFSensorLab.kindFor(key) ||
         Object.hasOwn(CFPorts.devices, key.slice(5)) ||
         [
           'stepperDrive',
@@ -2667,7 +2765,20 @@ function showLibrary(prompts = false) {
         ].includes(key)
           ? '\n\nSupported sketch syntax for this example\n' + currentExample(key).sketch
           : '';
-      const request = instructions() + adapt(key, t(tasks[key])) + reference;
+      const param = boardOf(key) ? ', board="' + target.value + '"' : '';
+      const starter =
+        '\n\n' +
+        local('مثال جاهز لمحرر Python|Starter for the Python editor|Python editörü için örnek') +
+        '\nfrom python_circuit import Circuit\nc = Circuit.example("' +
+        key +
+        '"' +
+        param +
+        ')\nc.show()';
+      const request =
+        instructions() +
+        (CFSensorLab.kindFor(key) ? starter + '\n\n' : '') +
+        adapt(key, t(tasks[key])) +
+        reference;
       try {
         await navigator.clipboard.writeText(request);
         b.textContent = t('copied');

@@ -19,16 +19,35 @@ class ControllerTests(unittest.TestCase):
             if shutil.which("node"):
                 self.assertEqual(c.run_sketch([0])[0]["serial"], ["celsius = 24", "humidity = 50", "pressure = 1013"])
         self.assertEqual(Circuit.example("read_bme280").parts[0]["type"], "esp32")
-        for name, board in [("read_dht11","uno"),("read_bme280","ghost"),("read_bme280","esp32_cam"),("blink_mega","esp32")]:
-            with self.assertRaisesRegex(ValueError,"I2C"):
+        for name, board in [("read_max6675","gemma"),("read_bme280","ghost"),("read_bme280","esp32_cam"),("blink_mega","esp32")]:
+            with self.assertRaisesRegex(ValueError,"compatible"):
                 Circuit.example(name,board=board)
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js required")
+    def test_sensor_board_routes(self):
+        for sensor, board, at, expected in [
+            ("mq2", "xiao_esp32c6", 0, "DO = 1"),
+            ("dht22", "gemma", 0, "humidity = 50"),
+            ("thermocouple", "uno", 0, "ADC = 189"),
+            ("us100_uart", "nano", 200, "celsius = 24"),
+            ("mhz19b", "esp32_c3", 100, "carbon = 420"),
+            ("max31855", "portenta_h7", 0, "probeC = 125"),
+            ("ping", "esp32", 0, "rangeMm = 450"),
+            ("hc_sr04", "lilypad_simple", 0, "rangeMm = 450"),
+            ("tilt", "esp8266_esp01", 0, "Digital = 0"),
+        ]:
+            with self.subTest(sensor=sensor, board=board):
+                c = Circuit.example("read_" + sensor, board=board)
+                self.assertIn(expected, c.run_sketch([at])[0]["serial"])
+        with self.assertRaises(ValueError):
+            Circuit.example("read_mq2", board="esp8266_esp01")
 
     def test_catalog(self):
         self.assertIs(Legacy, Circuit)
         catalog = Circuit.catalog()
         self.assertEqual(len([m for m in catalog.values() if "controller" in m]), 118)
         self.assertEqual(len([m for m in catalog.values() if "sensor" in m]), 100)
-        self.assertEqual(len(Circuit.examples()), 253)
+        self.assertEqual(len(Circuit.examples()), 309)
         c = Circuit()
         c.esp32("U")
         with self.assertRaises(ValueError):

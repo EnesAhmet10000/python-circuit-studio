@@ -1,0 +1,78 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "uno",
+      "x": 0,
+      "y": 106,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "thermocouple",
+      "x": 503,
+      "y": 52,
+      "props": {
+        "celsius": 100,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "A1",
+      "type": "amplifier",
+      "x": 479,
+      "y": 224,
+      "props": {
+        "voltageGain": 300,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "S1.pos",
+      "to": "A1.plus",
+      "color": "#f1ac16",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "S1.neg",
+      "to": "A1.minus",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "A1.minus",
+      "to": "U1.GND",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "A1.vcc",
+      "to": "U1.5V",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "A1.gnd",
+      "to": "U1.GND",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "A1.out",
+      "to": "U1.A0",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "void setup() { Serial.begin(9600); }\nvoid loop() {\n  Serial.print(\"ADC = \");\n  Serial.println(analogRead(A0));\n  delay(500);\n}"
+}

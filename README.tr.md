@@ -2,7 +2,19 @@
 
 İlk açılışta arayüz İngilizcedir. Üst çubuktaki **EN** düğmesine basıp Türkçe seçin. Dil tercihi bu tarayıcıda saklanır.
 
-Kütüphanede 382 bileşen, 118 kart profili ve 253 düzenlenebilir örnek var. **OLED hava istasyonu** örneğinde BME280 sıcaklığını değiştirin. OLED ekranı yarım saniyede bir güncellenir. **I²C cihaz tarayıcı** örneğinde bağlı cihazların adreslerini seri monitörde görebilirsiniz.
+Kütüphanede 401 bileşen, 118 kart profili ve 309 düzenlenebilir örnek var. **OLED hava istasyonu** örneğinde BME280 sıcaklığını değiştirin. OLED ekranı yarım saniyede bir güncellenir. **I²C cihaz tarayıcı** örneğinde bağlı cihazların adreslerini seri monitörde görebilirsiniz.
+
+### Analog ve dijital çıkışları karşılaştırın
+
+Devre kütüphanesinden **AO + DO modülleri** ve **XIAO ESP32-C6** kartını seçin. MQ-2 örneğini açın ve simülasyonu başlatın. Sensör yanıtını %85, eşiği %55 yapın. AO yaklaşık 2,8 V olur ve DO, LOW durumuna geçer. Eşiği %90 yapınca DO tekrar HIGH olur. Bu yüzdelik değer yalnızca simülasyon içindir ve gaz yoğunluğu ölçmez.
+
+156 sensör örneği için toplam 18.077 kart ve sensör birleşimi desteklenir. Aşağıdaki örneği Python sekmesine yapıştırıp uygulayabilirsiniz.
+
+```python
+from python_circuit import Circuit
+c = Circuit.example("read_mq2", board="xiao_esp32c6")
+c.show()
+```
 
 ### Sensör için kart seçin
 

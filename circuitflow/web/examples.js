@@ -4,14 +4,111 @@
     yellow = '#f1ac16',
     black = '#333c4e',
     blue = '#2977eb';
-  function example(name, { board: boardOverride } = {}) {
+  // The same small connection plans drive the editor and installed Python API.
+  const experiments = Object.create(null);
+  const group = (kind, keys) => {
+    for (const k of keys.split(' ')) experiments[k] = kind;
+  };
+  group(
+    'analog',
+    'tmp36 lm35 humidity soil rain gas sound ir_distance uv hall alcohol pressure water light ph_sensor co2 conductivity turbidity wind ldr ntc ptc fsr flex photodiode thermocouple solar',
+  );
+  group('input', 'pir touch obstacle flame vibration line light_gate proximity tilt reed limit');
+  for (const key of Object.keys(CFDual.modules)) experiments[key] = 'dual';
+  for (const [type, spec] of Object.entries(CFSmart.specs)) experiments[type] = spec.kind;
+  const kindFor = (key) => (key?.startsWith('read_') ? experiments[key.slice(5)] : undefined);
+  function routes(b) {
+    const { pins, rail, numbers } = b;
+    const usable = (n) => pins[n] && !b.adcOnly.includes(pins[n]) && !b.readonly.includes(pins[n]);
+    const choices = [4, 5, 2, 3, b.blink, ...Object.keys(pins).map(Number)].filter(usable);
+    const [first, second] = [...new Set(choices)];
+    const plans = {};
+    function plan(kind, wires, changes = []) {
+      plans[kind] = { wires, changes: changes.filter(([x, y]) => x !== y) };
+    }
+    if (b.i2c) {
+      const [sda, scl] = b.i2c;
+      plan('i2c', { GPIO21: sda, GPIO22: scl }, [
+        ['sensorRead(21, ', 'sensorRead(' + numbers[sda] + ', '],
+        [', 22));', ', ' + numbers[scl] + '));'],
+      ]);
+    }
+    if (first !== undefined) {
+      plan('input', { '5V': rail, D4: pins[first] }, [['digitalRead(4)', 'digitalRead(' + first + ')']]);
+      for (const kind of ['digital', 'ping', 'echo']) {
+        if (kind === 'echo' && second === undefined) continue;
+        plan(kind, { '5V': rail, D4: pins[first], ...(kind === 'echo' ? { D5: pins[second] } : {}) }, [
+          ['sensorRead(4, ', 'sensorRead(' + first + ', '],
+          ...(kind === 'echo' ? [[', 5));', ', ' + second + '));']] : []),
+        ]);
+      }
+    }
+    if (b.adc.length) {
+      const channel = b.adc[0],
+        n = numbers[channel];
+      const other = choices.find((i) => i !== n);
+      const map = [['analogRead(A0)', 'analogRead(' + channel + ')']];
+      plan('analog', { '5V': rail, A0: channel }, map);
+      if (other !== undefined)
+        plan('dual', { '5V': rail, A0: channel, D4: pins[other] }, [
+          ...map,
+          ['digitalRead(4)', 'digitalRead(' + other + ')'],
+        ]);
+    }
+    const spi = CFPorts.defaults(b);
     if (
-      boardOverride !== undefined &&
-      (!CFControllers.profiles[boardOverride]?.i2c ||
-        !name.startsWith('read_') ||
-        CFSmart.specs[name.slice(5)]?.kind !== 'i2c')
-    )
-      throw Error('Choose an I2C sensor and a board with default SDA and SCL pins.');
+      spi &&
+      new Set(spi).size === 4 &&
+      spi.every((n, i) => (i === 1 ? pins[n] && !b.adcOnly.includes(pins[n]) : usable(n)))
+    ) {
+      plan('spi', { '3V3': rail, GPIO18: pins[spi[0]], GPIO19: pins[spi[1]], GPIO5: pins[spi[3]] });
+    }
+    if (second !== undefined) {
+      const mega = b.type.startsWith('mega') || ['due', 'giga_r1'].includes(b.type);
+      const native = ['micro', 'leonardo', 'leonardo_eth', 'yun', 'yun_rev2', 'yun_mini'].includes(b.type);
+      const [rx, tx] = mega ? [19, 18] : native ? [0, 1] : [first, second];
+      let changes = [];
+      if (!mega && !native) {
+        if (b.esp)
+          changes = [
+            ['Serial1.begin(9600);', 'Serial1.begin(9600, SERIAL_8N1, ' + rx + ', ' + tx + ');'],
+            ['Serial1.begin(115200);', 'Serial1.begin(115200, SERIAL_8N1, ' + rx + ', ' + tx + ');'],
+          ];
+        else
+          changes = [
+            [
+              'void setup()',
+              '#include <SoftwareSerial.h>\nSoftwareSerial probe(' + rx + ', ' + tx + ');\nvoid setup()',
+            ],
+            ['Serial1.', 'probe.'],
+          ];
+      }
+      plan('uart', { '5V': rail, D19: pins[rx], D18: pins[tx] }, changes);
+    }
+    return plans;
+  }
+  const targets = Object.fromEntries(
+    Object.entries(CFControllers.profiles).map(([type, b]) => [type, routes(b)]),
+  );
+  const supports = (key, board) => !!targets[board]?.[kindFor(key)];
+  function assign(doc, key, board) {
+    if (!supports(key, board)) throw Error('Choose a sensor and a board with compatible pins.');
+    const plan = targets[board][kindFor(key)];
+    const width = (type) => CFControllers.models[type]?.[0] ?? 356;
+    const shift = width(board) - width(doc.parts[0].type);
+    doc.parts[0].type = board;
+    for (const p of doc.parts.slice(1)) p.x += shift;
+    const convert = (ref) =>
+      ref.startsWith('U1.') ? 'U1.' + (plan.wires[ref.slice(3)] ?? ref.slice(3)) : ref;
+    for (const w of doc.wires) {
+      w.from = convert(w.from);
+      w.to = convert(w.to);
+    }
+    for (const [before, after] of plan.changes) doc.sketch = doc.sketch.replaceAll(before, after);
+    return doc;
+  }
+  window.CFSensorLab = { experiments, kindFor, supports, targets };
+  function example(name) {
     const parts = [],
       wires = [];
     let sketch = '';
@@ -85,6 +182,58 @@ void loop() {
   turn(LOW);
 }`;
       }
+      for (const w of wires) w.auto = true;
+      return { parts, wires, sketch };
+    }
+    if (['analog', 'input', 'dual'].includes(kindFor(name))) {
+      const kind = kindFor(name),
+        type = name.slice(5);
+      add('uno', 'U1', 0, 106);
+      add(type, 'S1', 503, 52);
+      const contact = ['tilt', 'reed', 'limit'].includes(type);
+      if (contact) {
+        add('resistor', 'R1', 553, 261, { ohms: 10000 });
+        link('U1.5V', 'S1.a', red);
+        link('S1.b', 'U1.D4', green);
+        link('S1.b', 'R1.a', green);
+        link('R1.b', 'U1.GND', black);
+      } else if (['ldr', 'ntc', 'ptc', 'fsr', 'flex', 'photodiode'].includes(type)) {
+        const photo = type === 'photodiode';
+        add('resistor', 'R1', 533, 237, { ohms: type === 'ptc' ? 1000 : 10000 });
+        link('U1.5V', photo ? 'S1.k' : 'S1.a', red);
+        link(photo ? 'S1.a' : 'S1.b', 'U1.A0', green);
+        link('U1.A0', 'R1.a', green);
+        link('R1.b', 'U1.GND', black);
+      } else if (type === 'solar') {
+        add('resistor', 'R1', 510, 240, { ohms: 47000 });
+        add('resistor', 'R2', 510, 329, { ohms: 10000 });
+        link('S1.pos', 'R1.a', red);
+        link('R1.b', 'R2.a', green);
+        link('R1.b', 'U1.A0', green);
+        link('R2.b', 'U1.GND', black);
+        link('S1.neg', 'U1.GND', black);
+      } else if (type === 'thermocouple') {
+        add('amplifier', 'A1', 479, 224, { voltageGain: 300 });
+        link('S1.pos', 'A1.plus', yellow);
+        link('S1.neg', 'A1.minus', blue);
+        link('A1.minus', 'U1.GND', black);
+        link('A1.vcc', 'U1.5V', red);
+        link('A1.gnd', 'U1.GND', black);
+        link('A1.out', 'U1.A0', green);
+      } else {
+        link('U1.5V', 'S1.vcc', red);
+        link('U1.GND', 'S1.gnd', black);
+        if (kind === 'dual') {
+          link('S1.ao', 'U1.A0', green);
+          link('S1.do', 'U1.D4', blue);
+        } else link('S1.out', kind === 'input' ? 'U1.D4' : 'U1.A0', green);
+      }
+      const body =
+        kind === 'input'
+          ? '  Serial.print("Digital = ");\n  Serial.println(digitalRead(4));'
+          : '  Serial.print("ADC = ");\n  Serial.println(analogRead(A0));' +
+            (kind === 'dual' ? '\n  Serial.print("DO = ");\n  Serial.println(digitalRead(4));' : '');
+      sketch = 'void setup() { Serial.begin(9600); }\nvoid loop() {\n' + body + '\n  delay(500);\n}';
       for (const w of wires) w.auto = true;
       return { parts, wires, sketch };
     }
@@ -564,7 +713,7 @@ void loop() {
       const type = name.slice(5),
         spec = CFSmart.specs[type];
       const bus = spec.kind === 'i2c',
-        board = bus ? (boardOverride ?? 'esp32') : spec.kind === 'echo' ? 'mega' : 'nano';
+        board = bus ? 'esp32' : spec.kind === 'echo' ? 'mega' : 'nano';
       const info = CFControllers.profiles[board],
         x = (CFControllers.models[board]?.[0] ?? 356) + 112;
       const [signal, clock] = bus ? info.i2c.map((pin) => info.numbers[pin]) : [4, 5];
@@ -965,5 +1114,8 @@ void loop() {
     }
     return { parts, wires, sketch };
   }
-  window.CFExample = example;
+  window.CFExample = (name, { board } = {}) => {
+    const doc = example(name);
+    return board === undefined ? doc : assign(doc, name, board);
+  };
 })();

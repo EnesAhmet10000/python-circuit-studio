@@ -15,6 +15,9 @@ const heat = presets('celsius', [5, 25, 40], [cold, normal, hot]);
 const lighting = presets('lux', [1, 15, 1000], ['ليل|Night|Gece', 'شفق|Twilight|Loş', 'نهار|Day|Gündüz']);
 export const sensors = {
   ...Object.fromEntries(
+    Object.entries(window.CFDual.modules).map(([type, s]) => [type, presets(s.key, s.values)]),
+  ),
+  ...Object.fromEntries(
     Object.entries(window.CFSmart.specs).map(([type, spec]) => {
       const key = spec.channels[0];
       return [

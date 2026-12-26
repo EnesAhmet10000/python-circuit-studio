@@ -25,7 +25,7 @@ for (const name of [
   await import('./' + web + name + '.js');
 const demos = [
   ...Object.keys(CFControllers.profiles).map((type) => 'blink_' + type),
-  ...Object.keys(CFSmart.specs).map((type) => 'read_' + type),
+  ...Object.keys(CFSensorLab.experiments).map((type) => 'read_' + type),
   'nightDemo',
   'mountDemo',
   'wiringDemo',
@@ -72,7 +72,10 @@ for (const [type, [width, height, pins, defaults]] of Object.entries(CFGeometry.
     throw Error('Uncategorized ' + type);
   catalog[type] = {
     ...(CFSmart.specs[type] ? { sensor: CFSmart.specs[type] } : {}),
-    ...(CFControllers.has(type) ? { controller: CFControllers.profiles[type] } : {}),
+    ...(CFControllers.has(type)
+      ? { controller: CFControllers.profiles[type], routes: CFSensorLab.targets[type] }
+      : {}),
+    ...(CFSensorLab.experiments[type] ? { experiment: CFSensorLab.experiments[type] } : {}),
     width,
     height,
     pins,
@@ -96,10 +99,15 @@ for (const f of [
 // The browser interpreter runs in a virtual filesystem. Embed its pin table.
 const api = readFileSync('circuitflow/__init__.py', 'utf8');
 const assignment = /^_CATALOG = .*$/m;
+const templateSource = /^    return json\.loads\(.*"examples\.json".*$/m;
+if (!templateSource.test(api)) throw Error('Missing example loader');
+const embeddedExamples = JSON.stringify(readFileSync(web + 'examples.json', 'utf8'));
 if (!assignment.test(api)) throw Error('Missing Python catalog binding');
 writeFileSync(
   web + 'api.py',
-  api.replace(assignment, () => "_CATALOG = json.loads(r'''" + JSON.stringify(catalog) + "''')"),
+  api
+    .replace(templateSource, () => '    return json.loads(' + embeddedExamples + ')')
+    .replace(assignment, () => "_CATALOG = json.loads(r'''" + JSON.stringify(catalog) + "''')"),
 );
 for (const [font, set] of [['inter', 'latin']])
   copy(

@@ -89,6 +89,15 @@ class Diagram:
             raise ValueError("Repeated argument name")
         self.line = node.lineno
         f = node.func
+        if (isinstance(f, ast.Attribute) and isinstance(f.value, ast.Name)
+                and f.value.id == "Circuit" and f.attr == "example"):
+            if self.circuit is not None:
+                raise ValueError("Use one circuit per project")
+            if len(args) != 1 or type(args[0]) is not str or set(kwargs) - {"board"} or (
+                    "board" in kwargs and type(kwargs["board"]) is not str):
+                raise ValueError("Use Circuit.example(name) with an optional board name")
+            self.circuit = Circuit.example(args[0], **kwargs)
+            return self.circuit
         if isinstance(f, ast.Name) and f.id == "Circuit" and not args and not kwargs:
             if self.circuit is not None:
                 raise ValueError("Use one Circuit() per project")

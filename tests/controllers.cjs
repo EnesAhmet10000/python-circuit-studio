@@ -114,7 +114,7 @@ test('every selectable I2C board runs every sensor template on the correct pin p
     for (const [alias, number] of Object.entries(b.numbers)) assert.ok(b.pins[number], type + ' ' + alias);
     for (const n of CFPorts.defaults(b) ?? []) assert.ok(b.pins[n], type + ' SPI ' + n);
     if (!b.i2c) {
-      assert.throws(() => CFExample('read_bme280', { board: type }), /I2C/);
+      assert.throws(() => CFExample('read_bme280', { board: type }), /compatible/);
       continue;
     }
     assert.equal(new Set(b.i2c).size, 2);
@@ -143,8 +143,8 @@ test('every selectable I2C board runs every sensor template on the correct pin p
     );
   }
   assert.equal(pairs, 9660);
-  assert.throws(() => CFExample('read_dht11', { board: 'mega' }), /I2C/);
-  assert.throws(() => CFExample('read_bme280', { board: '__proto__' }), /I2C/);
+  assert.throws(() => CFExample('read_max31855', { board: 'gemma' }), /compatible/);
+  assert.throws(() => CFExample('read_bme280', { board: '__proto__' }), /compatible/);
 });
 test('variant-specific aliases differ between XIAO C6 and C6, and SPI follows board defaults', () => {
   const source =
@@ -168,4 +168,92 @@ test('variant-specific aliases differ between XIAO C6 and C6, and SPI follows bo
     compile('void setup(){Serial.println(analogRead(A1));}', 'gemma').step(0, { D2: 3.3 }).serial,
     ['1023'],
   );
+});
+
+test('all selectable non-I2C sensor templates run against the target board pins', () => {
+  let pairs = 0;
+  const groups = {};
+  for (const [type, kind] of Object.entries(CFSensorLab.experiments)) {
+    if (kind === 'i2c') continue;
+    const name = 'read_' + type,
+      spec = CFSmart.specs[type];
+    for (const [board, b] of Object.entries(CFControllers.profiles)) {
+      const tag = board + ' ' + type;
+      if (!CFSensorLab.supports(name, board)) {
+        assert.throws(() => CFExample(name, { board }), /compatible/);
+        continue;
+      }
+      const doc = CFGeometry.normal(CFExample(name, { board })),
+        net = CFGeometry.expanded(doc);
+      const vm = compile(net.sketch, board),
+        memory = {};
+      const measure = (at) => {
+        const r = vm.step(at, inputReader(net, 'U1', at, memory));
+        const frame = solve(net, r.outputs, { timeMs: at, memory });
+        assert.deepEqual(frame.warnings, [], tag);
+        return r.serial;
+      };
+      const q = net.parts.find((p) => p.id === 'S1');
+      assert.equal(net.parts[0].type, board);
+      if (spec) {
+        const start = kind === 'uart' ? (spec.clock ? 200 : 50) : 0;
+        assert.deepEqual(
+          measure(start),
+          spec.channels.map((k) => k + ' = ' + q.props[k]),
+          tag,
+        );
+      } else {
+        const prop = Object.keys(q.props).find((k) => !['rotation', 'ohms', 'tripPct'].includes(k));
+        const [min, max] = CFCatalog.range(type, prop) ?? [false, true];
+        q.props[prop] = type === 'ky025' ? 0 : min;
+        const low = measure(0);
+        q.props[prop] = max;
+        const high = measure(500);
+        assert.notDeepEqual(high, low, tag);
+        if (kind === 'dual') {
+          assert.notEqual(low[1], high[1], tag);
+          assert.match(high[1], /^DO = [01]$/);
+        }
+        if (kind === 'input') assert.deepEqual(high, ['Digital = 1'], tag);
+        else
+          for (const reading of [low, high]) {
+            assert.match(reading[0], /^ADC = \d+$/, tag);
+            assert.ok(+reading[0].slice(6) < 2 ** b.bits, tag);
+          }
+      }
+      pairs++;
+      groups[kind] = (groups[kind] || 0) + 1;
+    }
+  }
+  assert.equal(pairs, 8417);
+  assert.equal(groups.uart, 708);
+  assert.equal(groups.spi, 202);
+});
+test('changing the trip point leaves AO unchanged and cutting power releases both outputs', () => {
+  const net = CFGeometry.expanded(CFGeometry.normal(CFExample('read_mq2')));
+  const p = net.parts[1].props;
+  p.responsePct = 40;
+  const get = () => solve(net).states.S1;
+  const before = get();
+  p.tripPct = 40;
+  const after = get();
+  assert.ok(Math.abs(before.analog - after.analog) < 1e-9);
+  assert.ok(before.digital > 4.9 && after.digital < 0.01);
+  assert.equal(after.tripped, true);
+  net.wires = net.wires.filter((w) => w.to !== 'S1.vcc');
+  const off = get();
+  assert.deepEqual([off.powered, off.analog, off.digital], [false, 0, 0]);
+});
+test('instrumentation amplifier respects gain, polarity and the supply limit', () => {
+  const doc = CFGeometry.normal(CFExample('read_thermocouple'));
+  const sensor = doc.parts[1].props;
+  const reading = () => solve(CFGeometry.expanded(doc)).states.A1.value;
+  sensor.celsius = 25;
+  assert.ok(Math.abs(reading()) < 0.001);
+  sensor.celsius = 125;
+  assert.ok(Math.abs(reading() - 1.23) < 0.001);
+  doc.parts[2].props.voltageGain = 2000;
+  assert.ok(reading() <= 5 && reading() > 4.9);
+  sensor.celsius = -10;
+  assert.ok(Math.abs(reading()) < 0.001);
 });

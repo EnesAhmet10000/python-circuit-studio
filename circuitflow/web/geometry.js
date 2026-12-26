@@ -6,6 +6,7 @@
     CFBus.models,
     CFSteppers.models,
     CFSmart.models,
+    CFDual.models,
     window.CFExtra?.models,
     window.CFDiscretes?.models,
     window.CFModules?.models,

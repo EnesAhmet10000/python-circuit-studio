@@ -1,4 +1,4 @@
-# Python Circuit 0.11.0 · Python pin reference
+# Python Circuit 0.12.0 · Python pin reference
 
 Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=30)`. All parts also accept x, y and rotation. Pin names are case sensitive. Default coordinates and parameter ranges are available through `Circuit.catalog()`.
 
@@ -247,6 +247,25 @@ Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=3
 | `c.dps310()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=119 |
 | `c.ms5607()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=119 |
 | `c.ms5611()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=119 |
+| `c.mq2()` | vcc, gnd, ao, do | responsePct=30, tripPct=55 |
+| `c.mq3()` | vcc, gnd, ao, do | responsePct=30, tripPct=55 |
+| `c.mq4()` | vcc, gnd, ao, do | responsePct=30, tripPct=55 |
+| `c.mq5()` | vcc, gnd, ao, do | responsePct=30, tripPct=55 |
+| `c.mq6()` | vcc, gnd, ao, do | responsePct=30, tripPct=55 |
+| `c.mq7()` | vcc, gnd, ao, do | responsePct=30, tripPct=55 |
+| `c.mq8()` | vcc, gnd, ao, do | responsePct=30, tripPct=55 |
+| `c.mq9()` | vcc, gnd, ao, do | responsePct=30, tripPct=55 |
+| `c.mq135()` | vcc, gnd, ao, do | responsePct=30, tripPct=55 |
+| `c.ky024()` | vcc, gnd, ao, do | field=0, tripPct=55 |
+| `c.ky025()` | vcc, gnd, ao, do | field=0, tripPct=55 |
+| `c.ky026()` | vcc, gnd, ao, do | infraredPct=40, tripPct=55 |
+| `c.ky028()` | vcc, gnd, ao, do | celsius=25, tripPct=55 |
+| `c.ky036()` | vcc, gnd, ao, do | contactPct=30, tripPct=55 |
+| `c.ky037()` | vcc, gnd, ao, do | level=25, tripPct=55 |
+| `c.ky038()` | vcc, gnd, ao, do | level=25, tripPct=55 |
+| `c.fc28()` | vcc, gnd, ao, do | moisture=45, tripPct=55 |
+| `c.yl83()` | vcc, gnd, ao, do | wetness=35, tripPct=55 |
+| `c.amplifier()` | vcc, gnd, plus, minus, out | voltageGain=100 |
 | `c.rgb()` | r, k, g, b |  |
 | `c.spdt()` | a, com, b | closed=False |
 | `c.coin()` | pos, neg | volts=3 |
