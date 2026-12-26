@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+    <title>Python Circuit</title>
+    <link rel="icon" href="logo.svg" />
+    <link rel="stylesheet" href="studio.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="logo.svg" alt="" />Python<span>&nbsp;Circuit</span></div>
+      <div class="sep"></div>
+      <button id="project"></button><span id="saved"></span>
+      <div class="fill"></div>
+      <div class="actions"></div>
+    </header>
+    <main>
+      <section id="work">
+        <svg xmlns="http://www.w3.org/2000/svg" id="sheet" width="100%" height="100%" tabindex="0">
+          <defs>
+            <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse">
+              <circle cx="1.5" cy="1.5" r="1.05" fill="#dce0e8" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#grid)" />
+          <g id="world">
+            <g id="bases"></g>
+            <g id="strips"></g>
+            <g id="links"></g>
+            <g id="boardPorts"></g>
+            <g id="objects"></g>
+            <g id="ghost"></g>
+            <g id="sockets"></g>
+            <g id="ports"></g>
+            <g id="joints"></g>
+            <g id="draft"></g>
+          </g>
+        </svg>
+        <div class="float bar" id="tools"></div>
+        <div class="float bar" id="zoom"></div>
+        <div class="float bar" id="consoleBtn"></div>
+        <div id="inspector" class="float" hidden></div>
+        <div id="console" class="float" hidden></div>
+        <div id="tip" hidden></div>
+        <div id="mountInfo" hidden></div>
+        <div id="notice" hidden></div>
+      </section>
+      <aside id="side"></aside>
+    </main>
+    <div id="popover" class="float" hidden></div>
+    <input type="file" accept=".json,.py,.ino" hidden id="importer" />
+    <script src="studio.js"></script>
+  </body>
+</html>

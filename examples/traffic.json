@@ -1,0 +1,163 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "uno",
+      "x": 0,
+      "y": 24,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "B1",
+      "type": "breadboard",
+      "x": 432,
+      "y": 0,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "L1",
+      "type": "led",
+      "x": 522,
+      "y": 59,
+      "props": {
+        "color": "red",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "x": 515,
+      "y": 163,
+      "props": {
+        "ohms": 220,
+        "rotation": 90
+      }
+    },
+    {
+      "id": "L2",
+      "type": "led",
+      "x": 648,
+      "y": 59,
+      "props": {
+        "color": "yellow",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R2",
+      "type": "resistor",
+      "x": 641,
+      "y": 163,
+      "props": {
+        "ohms": 220,
+        "rotation": 90
+      }
+    },
+    {
+      "id": "L3",
+      "type": "led",
+      "x": 774,
+      "y": 59,
+      "props": {
+        "color": "green",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R3",
+      "type": "resistor",
+      "x": 767,
+      "y": 163,
+      "props": {
+        "ohms": 220,
+        "rotation": 90
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.D11",
+      "to": "B1.a6",
+      "color": "#ed384d",
+      "points": [
+        [
+          167,
+          -32
+        ],
+        [
+          539,
+          -32
+        ]
+      ]
+    },
+    {
+      "from": "B1.j7",
+      "to": "B1.bn7",
+      "color": "#333c4e",
+      "points": []
+    },
+    {
+      "from": "U1.D12",
+      "to": "B1.a15",
+      "color": "#f1ac16",
+      "points": [
+        [
+          153,
+          -51
+        ],
+        [
+          665,
+          -51
+        ]
+      ]
+    },
+    {
+      "from": "B1.j16",
+      "to": "B1.bn16",
+      "color": "#333c4e",
+      "points": []
+    },
+    {
+      "from": "U1.D13",
+      "to": "B1.a24",
+      "color": "#0aa978",
+      "points": [
+        [
+          139,
+          -70
+        ],
+        [
+          791,
+          -70
+        ]
+      ]
+    },
+    {
+      "from": "B1.j25",
+      "to": "B1.bn25",
+      "color": "#333c4e",
+      "points": []
+    },
+    {
+      "from": "U1.GND2",
+      "to": "B1.bn2",
+      "color": "#333c4e",
+      "points": [
+        [
+          203,
+          360
+        ],
+        [
+          483,
+          360
+        ]
+      ]
+    }
+  ],
+  "sketch": "// Traffic light • pins 11, 12 and 13\nvoid setup() {\n  pinMode(11, OUTPUT);\n  pinMode(12, OUTPUT);\n  pinMode(13, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  digitalWrite(11, HIGH);\n  Serial.println(\"Red\");\n  delay(2200);\n  digitalWrite(11, LOW);\n  digitalWrite(13, HIGH);\n  Serial.println(\"Green\");\n  delay(2200);\n  digitalWrite(13, LOW);\n  digitalWrite(12, HIGH);\n  Serial.println(\"Yellow\");\n  delay(1000);\n  digitalWrite(12, LOW);\n}"
+}

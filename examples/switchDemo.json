@@ -1,0 +1,98 @@
+{
+  "parts": [
+    {
+      "id": "V1",
+      "type": "battery",
+      "x": 30,
+      "y": 120,
+      "props": {
+        "volts": 9,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "toggle",
+      "x": 195,
+      "y": 10,
+      "props": {
+        "closed": true,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "x": 351,
+      "y": 48,
+      "props": {
+        "ohms": 470,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "L1",
+      "type": "led",
+      "x": 505,
+      "y": 99,
+      "props": {
+        "color": "blue",
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "V1.pos",
+      "to": "S1.a",
+      "color": "#ed384d",
+      "points": [
+        [
+          55,
+          58
+        ]
+      ]
+    },
+    {
+      "from": "S1.b",
+      "to": "R1.a",
+      "color": "#ed384d",
+      "points": []
+    },
+    {
+      "from": "R1.b",
+      "to": "L1.a",
+      "color": "#2977eb",
+      "points": [
+        [
+          466,
+          58
+        ],
+        [
+          466,
+          164
+        ]
+      ]
+    },
+    {
+      "from": "L1.k",
+      "to": "V1.neg",
+      "color": "#333c4e",
+      "points": [
+        [
+          536,
+          292
+        ],
+        [
+          150,
+          292
+        ],
+        [
+          150,
+          125
+        ]
+      ]
+    }
+  ],
+  "sketch": ""
+}

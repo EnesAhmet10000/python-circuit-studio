@@ -1,0 +1,122 @@
+{
+  "parts": [
+    {
+      "id": "G1",
+      "type": "generator",
+      "x": 0,
+      "y": 82,
+      "props": {
+        "volts": 5,
+        "hz": 1,
+        "duty": 50,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "x": 235,
+      "y": 156,
+      "props": {
+        "ohms": 1000,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "C1",
+      "type": "electrolytic",
+      "x": 349,
+      "y": 93,
+      "props": {
+        "uf": 220,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "M1",
+      "type": "scope",
+      "x": 438,
+      "y": 0,
+      "props": {
+        "seconds": 4,
+        "volts": 6,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "G1.pos",
+      "to": "R1.a",
+      "color": "#ed384d",
+      "points": []
+    },
+    {
+      "from": "R1.b",
+      "to": "C1.pos",
+      "color": "#2977eb",
+      "points": []
+    },
+    {
+      "from": "G1.pos",
+      "to": "M1.a",
+      "color": "#f1ac16",
+      "points": [
+        [
+          145,
+          224
+        ],
+        [
+          651,
+          224
+        ]
+      ]
+    },
+    {
+      "from": "C1.pos",
+      "to": "M1.b",
+      "color": "#10a8cb",
+      "points": [
+        [
+          365,
+          245
+        ],
+        [
+          693,
+          245
+        ]
+      ]
+    },
+    {
+      "from": "G1.neg",
+      "to": "C1.neg",
+      "color": "#333c4e",
+      "points": [
+        [
+          117,
+          270
+        ],
+        [
+          379,
+          270
+        ]
+      ]
+    },
+    {
+      "from": "C1.neg",
+      "to": "M1.gnd",
+      "color": "#333c4e",
+      "points": [
+        [
+          379,
+          270
+        ],
+        [
+          735,
+          270
+        ]
+      ]
+    }
+  ],
+  "sketch": ""
+}

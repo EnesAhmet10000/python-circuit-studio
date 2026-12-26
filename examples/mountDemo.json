@@ -1,0 +1,88 @@
+{
+  "parts": [
+    {
+      "id": "B1",
+      "type": "breadboard",
+      "x": 0,
+      "y": 0,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "x": 181,
+      "y": 163,
+      "props": {
+        "ohms": 220,
+        "rotation": 90
+      }
+    },
+    {
+      "id": "V1",
+      "type": "aa",
+      "x": 560,
+      "y": 168,
+      "props": {
+        "volts": 3,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "L1",
+      "type": "led",
+      "x": 575,
+      "y": 14,
+      "props": {
+        "color": "red",
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "B1.a15",
+      "to": "B1.tn15",
+      "color": "#333c4e",
+      "points": []
+    },
+    {
+      "from": "B1.j14",
+      "to": "B1.bp14",
+      "color": "#ed384d",
+      "points": []
+    },
+    {
+      "from": "V1.neg",
+      "to": "B1.tn30",
+      "color": "#333c4e",
+      "points": [
+        [
+          638,
+          42
+        ]
+      ]
+    },
+    {
+      "from": "V1.pos",
+      "to": "B1.bp30",
+      "color": "#ed384d",
+      "points": [
+        [
+          582,
+          144
+        ],
+        [
+          518,
+          144
+        ],
+        [
+          518,
+          276
+        ]
+      ]
+    }
+  ],
+  "sketch": ""
+}

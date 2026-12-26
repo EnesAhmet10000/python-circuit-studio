@@ -1,0 +1,163 @@
+// Breakout modules with an ideal, decoded data interface. No wire-level bus emulation.
+(() => {
+  const fields = {
+    celsius: ['الحرارة °C|Temperature °C|Sıcaklık °C', -55, 150, 0.1, 24, [5, 24, 40]],
+    humidity: ['الرطوبة %|Humidity %|Nem %', 0, 100, 1, 50, [20, 50, 90]],
+    pressure: ['الضغط hPa|Pressure hPa|Basınç hPa', 300, 1100, 1, 1013, [650, 950, 1050]],
+    lux: ['الإضاءة lx|Illuminance lx|Aydınlık lx', 0, 65535, 1, 250, [1, 15, 1000]],
+    rangeMm: ['المسافة mm|Distance mm|Mesafe mm', 0, 4000, 1, 450, [50, 450, 1500]],
+    ax: ['تسارع X (g)|X (g)|X (g)', -16, 16, 0.1, 0, [-1, 0, 1]],
+    ay: ['تسارع Y (g)|Y (g)|Y (g)', -16, 16, 0.1, 0, [-1, 0, 1]],
+    az: ['تسارع Z (g)|Z (g)|Z (g)', -16, 16, 0.1, 1, [-1, 0, 1]],
+    gx: ['دوران X °/s|X °/s|X °/s', -2000, 2000, 1, 0, [-90, 0, 90]],
+    gy: ['دوران Y °/s|Y °/s|Y °/s', -2000, 2000, 1, 0, [-90, 0, 90]],
+    gz: ['دوران Z °/s|Z °/s|Z °/s', -2000, 2000, 1, 0, [-90, 0, 90]],
+    mx: ['مجال X µT|X µT|X µT', -800, 800, 1, 30, [-70, 0, 70]],
+    my: ['مجال Y µT|Y µT|Y µT', -800, 800, 1, 0, [-70, 0, 70]],
+    mz: ['مجال Z µT|Z µT|Z µT', -800, 800, 1, 0, [-70, 0, 70]],
+    carbon: ['ثاني أكسيد الكربون ppm|CO₂ ppm|CO₂ ppm', 0, 5000, 1, 420, [420, 1200, 3200]],
+    tvoc: ['المركّبات المتطايرة ppb|TVOC ppb|TVOC ppb', 0, 60000, 1, 80, [10, 80, 400]],
+    eco2: ['مكافئ CO₂ ppm|eCO₂ ppm|eCO₂ ppm', 400, 60000, 1, 500, [420, 1200, 3200]],
+    redLevel: ['أحمر|Red|Kırmızı', 0, 65535, 1, 800, [0, 800, 4000]],
+    greenLevel: ['أخضر|Green|Yeşil', 0, 65535, 1, 450, [0, 450, 4000]],
+    blueLevel: ['أزرق|Blue|Mavi', 0, 65535, 1, 150, [0, 150, 4000]],
+    surfaceC: ['حرارة السطح °C|Surface °C|Yüzey °C', -70, 380, 0.1, 32, [10, 32, 80]],
+    gasKohm: ['مقاومة الغاز kΩ|Gas resistance kΩ|Gaz direnci kΩ', 0, 1000, 1, 100, [5, 100, 500]],
+    proxValue: ['القرب|Proximity|Yakınlık', 0, 255, 1, 50, [5, 50, 240]],
+  };
+  const specs = Object.create(null),
+    models = {},
+    titles = {};
+  const axes = 'ax ay az',
+    gyro = 'gx gy gz',
+    mag = 'mx my mz',
+    temp = 'celsius',
+    weather = 'celsius humidity',
+    baro = 'celsius pressure',
+    rgb = 'redLevel greenLevel blueLevel';
+  function add(type, name, keys, kind = 'i2c', limits = {}) {
+    const channels = keys.split(' ');
+    const connectors =
+      kind === 'i2c'
+        ? ['vcc', 'gnd', 'sda', 'scl']
+        : kind === 'echo'
+          ? ['vcc', 'trig', 'echo', 'gnd']
+          : ['vcc', 'data', 'gnd'];
+    const w = kind === 'echo' ? 150 : 106,
+      h = 106;
+    const pins = Object.fromEntries(
+      connectors.map((k, i) => [k, [w / 2 + (i - (connectors.length - 1) / 2) * 21, h - 4]]),
+    );
+    const defaults = Object.fromEntries(channels.map((key) => [key, fields[key][4]]));
+    specs[type] = {
+      name,
+      kind,
+      channels,
+      limits,
+      signal: kind === 'i2c' ? 'sda' : kind === 'echo' ? 'echo' : 'data',
+      clock: kind === 'i2c' ? 'scl' : kind === 'echo' ? 'trig' : null,
+    };
+    models[type] = [w, h, pins, defaults];
+    titles[type] = [name, name, name].join('|');
+  }
+  add('dht11', 'DHT11', weather, 'digital', { celsius: [0, 50, 1] });
+  add('dht22', 'DHT22', weather, 'digital', { celsius: [-40, 80, 0.1] });
+  add('ds18b20', 'DS18B20', temp, 'digital', { celsius: [-55, 125, 0.1] });
+  add('hc_sr04', 'HC-SR04', 'rangeMm', 'echo', { rangeMm: [20, 4000, 1] });
+  add('vl53l0x', 'VL53L0X', 'rangeMm', 'i2c', { rangeMm: [0, 2000, 1] });
+  add('vl53l1x', 'VL53L1X', 'rangeMm');
+  add('bmp180', 'BMP180', baro);
+  add('bmp280', 'BMP280', baro);
+  add('bmp388', 'BMP388', baro);
+  add('bme280', 'BME280', weather + ' pressure');
+  add('bme680', 'BME680', weather + ' pressure gasKohm');
+  add('sht30', 'SHT30', weather);
+  add('sht31', 'SHT31', weather);
+  add('sht40', 'SHT40', weather);
+  add('aht10', 'AHT10', weather);
+  add('aht20', 'AHT20', weather);
+  add('si7021', 'Si7021', weather);
+  add('tmp102', 'TMP102', temp);
+  add('mlx90614', 'MLX90614', 'surfaceC celsius');
+  add('bh1750', 'BH1750', 'lux');
+  add('tsl2561', 'TSL2561', 'lux');
+  add('veml7700', 'VEML7700', 'lux');
+  add('tcs34725', 'TCS34725', rgb);
+  add('apds9960', 'APDS9960', 'proxValue ' + rgb);
+  add('mpu6050', 'MPU6050', axes + ' ' + gyro + ' celsius');
+  add('mpu9250', 'MPU9250', axes + ' ' + gyro + ' ' + mag);
+  add('lsm6ds3', 'LSM6DS3', axes + ' ' + gyro);
+  add('adxl345', 'ADXL345', axes);
+  add('lis3dh', 'LIS3DH', axes);
+  add('hmc5883l', 'HMC5883L', mag);
+  add('qmc5883l', 'QMC5883L', mag);
+  add('sgp30', 'SGP30', 'tvoc eco2');
+  add('ccs811', 'CCS811', 'tvoc eco2');
+  add('scd30', 'SCD30', 'carbon ' + weather);
+  add('scd40', 'SCD40', 'carbon ' + weather);
+  add('scd41', 'SCD41', 'carbon ' + weather);
+  for (const [k, [text]] of Object.entries(fields))
+    if (!['pressure', 'humidity'].includes(k)) titles[k] = text;
+  const range = (type, key) =>
+    specs[type]?.channels.includes(key) ? specs[type].limits[key] || fields[key].slice(1, 4) : null;
+  function art(q, id, state = {}) {
+    const { name, kind } = specs[q.type],
+      [w, h, pins] = models[q.type];
+    const color = kind === 'digital' ? '#09798a' : kind === 'echo' ? '#155894' : '#304494';
+    let body =
+      '<rect x="1" y="1" width="' + (w - 2) + '" height="86" rx="7" fill="' + color + '" stroke="#0b2844"/>';
+    for (const x of [10, w - 10])
+      body +=
+        '<circle cx="' +
+        x +
+        '" cy="10" r="5" fill="#d7b783"/><circle cx="' +
+        x +
+        '" cy="10" r="3" fill="#1a2937"/>';
+    if (kind === 'echo') {
+      for (const x of [39, 111])
+        body +=
+          '<circle cx="' +
+          x +
+          '" cy="39" r="27" fill="#c3cbd5" stroke="#6d7889" stroke-width="2"/><circle cx="' +
+          x +
+          '" cy="39" r="21" fill="#263343" stroke="#eef6ff" stroke-width="2"/><path d="M' +
+          (x - 17) +
+          ' 39h34m-32 -9h30m-30 18h30" stroke="#556073" stroke-dasharray="2 1"/>';
+    } else if (q.type.startsWith('dht')) {
+      body +=
+        '<rect x="24" y="5" width="58" height="55" rx="6" fill="' +
+        (q.type === 'dht11' ? '#4fc9ff' : '#f0f2f4') +
+        '"/>';
+      for (let i = 0; i < 6; i++)
+        body +=
+          '<path d="M31 ' + (13 + i * 8) + 'h44" stroke="#314862" stroke-width="4" stroke-dasharray="8 4"/>';
+    } else {
+      body +=
+        '<path d="M16 23h35v37h32M17 35h12v20h53" fill="none" stroke="#78a0cc"/><rect x="36" y="15" width="34" height="34" rx="3" fill="#19222f" stroke="#cad8dc" stroke-width="4" stroke-dasharray="3 2"/><circle cx="43" cy="22" r="2" fill="#81909c"/>';
+      if (['bh1750', 'tsl2561', 'veml7700', 'tcs34725', 'apds9960', 'vl53l0x', 'vl53l1x'].includes(q.type))
+        body +=
+          '<circle cx="53" cy="32" r="11" fill="#7a8ba7"/><circle cx="53" cy="32" r="8" fill="#1b213d"/><circle cx="50" cy="29" r="3" fill="#b1ddfc"/>';
+    }
+    body +=
+      '<circle cx="10" cy="70" r="3" fill="' +
+      (state.powered ? '#5fff72' : '#7993ac') +
+      '"/><text x="' +
+      w / 2 +
+      '" y="72" font-size="11" font-weight="bold" text-anchor="middle" fill="white">' +
+      name +
+      '</text>';
+    for (const [key, [x, y]] of Object.entries(pins))
+      body +=
+        '<path d="M' +
+        x +
+        ' 86V' +
+        y +
+        '" stroke="#d1ac60" stroke-width="5"/><text x="' +
+        x +
+        '" y="83" text-anchor="middle" font-size="7.5" fill="white">' +
+        key.toUpperCase() +
+        '</text>';
+    return body;
+  }
+  window.CFSmart = { specs, fields, models, titles, range, art };
+})();

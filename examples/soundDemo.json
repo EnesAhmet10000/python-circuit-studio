@@ -1,0 +1,146 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "uno",
+      "x": 0,
+      "y": 84,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "SP1",
+      "type": "speaker",
+      "x": 468,
+      "y": 30,
+      "props": {
+        "ohms": 8,
+        "volume": 70,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "BZ1",
+      "type": "buzzer",
+      "x": 608,
+      "y": 65,
+      "props": {
+        "hz": 1047,
+        "volume": 55,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "x": 463,
+      "y": 196,
+      "props": {
+        "ohms": 220,
+        "rotation": 90
+      }
+    },
+    {
+      "id": "R2",
+      "type": "resistor",
+      "x": 589,
+      "y": 196,
+      "props": {
+        "ohms": 100,
+        "rotation": 90
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.D9",
+      "to": "R1.b",
+      "color": "#2977eb",
+      "points": [
+        [
+          195,
+          30
+        ],
+        [
+          408,
+          30
+        ],
+        [
+          408,
+          264
+        ],
+        [
+          501,
+          264
+        ]
+      ]
+    },
+    {
+      "from": "R1.a",
+      "to": "SP1.pos",
+      "color": "#2977eb",
+      "points": []
+    },
+    {
+      "from": "U1.D8",
+      "to": "R2.b",
+      "color": "#0aa978",
+      "points": [
+        [
+          209,
+          55
+        ],
+        [
+          381,
+          55
+        ],
+        [
+          381,
+          290
+        ],
+        [
+          627,
+          290
+        ]
+      ]
+    },
+    {
+      "from": "R2.a",
+      "to": "BZ1.pos",
+      "color": "#0aa978",
+      "points": []
+    },
+    {
+      "from": "SP1.neg",
+      "to": "U1.GND2",
+      "color": "#333c4e",
+      "points": [
+        [
+          529,
+          389
+        ],
+        [
+          203,
+          389
+        ]
+      ]
+    },
+    {
+      "from": "BZ1.neg",
+      "to": "U1.GND3",
+      "color": "#333c4e",
+      "points": [
+        [
+          655,
+          415
+        ],
+        [
+          217,
+          415
+        ]
+      ]
+    }
+  ],
+  "sketch": "// Uno: D9 speaker, D8 buzzer. Edit frequency in Hz and duration in ms.\nconst int speaker = 9;\nconst int buzzer = 8;\n\nvoid setup() {\n  pinMode(speaker, OUTPUT);\n  pinMode(buzzer, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  Serial.println(\"Speaker - D9\");\n  tone(speaker, 440, 360);\n  delay(440);\n  tone(speaker, 554, 360);\n  delay(440);\n  tone(speaker, 659, 480);\n  delay(680);\n\n  Serial.println(\"Buzzer - D8\");\n  tone(buzzer, 880);\n  delay(300);\n  noTone(buzzer);\n  delay(160);\n  digitalWrite(buzzer, HIGH);\n  delay(320);\n  digitalWrite(buzzer, LOW);\n  delay(900);\n}"
+}

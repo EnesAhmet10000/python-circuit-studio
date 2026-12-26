@@ -1,0 +1,37 @@
+// Each prompt opens an actual, editable example. Keep the three translations together.
+export const tasks = {
+  nightDemo:
+    'صمّم مصباحًا يعمل في الظلام ببطارية 9 فولت وحساس ضوء وترانزستور NMOS.|Build a 9 V night light with a photoresistor and an NMOS. Switch the lamp on in darkness.|9 V pil, fotodirenç ve NMOS ile karanlıkta yanan bir lamba yap.',
+  cooling:
+    'شغّل مروحة عند 30 درجة وأوقفها عند 27 باستخدام Uno وTMP36.|Use an Uno and TMP36 to switch a fan on at 30 °C and off at 27 °C.|Uno ve TMP36 ile fanı 30 °C’de aç, 27 °C’de kapat.',
+  airDemo:
+    'اعرض قراءة حساس ثاني أكسيد الكربون في المراقب التسلسلي وغيّر لون الإشارة حسبها.|Read a CO₂ sensor, print the reading and change a traffic light as the level rises.|CO₂ ölçümünü seri monitöre yazdır ve seviyeye göre trafik ışığını değiştir.',
+  wiringDemo:
+    'جهّز بطارية ومقاومة ولمبة LED من دون توصيلها لأتدرّب على رسم الأسلاك.|Set out a battery, resistor and LED. Leave them unwired so I can practice connecting them.|Kablo bağlantısı çalışmam için pil, direnç ve LED’i bağlamadan yerleştir.',
+  mountDemo:
+    'جهّز لوحة تجارب بها مقاومة ومصدر طاقة واترك لي تركيب LED في c14 وc15.|Prepare a powered breadboard with a resistor. Leave the LED for me to fit in c14 and c15.|Direnç ve güç kaynağı bağlı bir deney tahtası hazırla. LED’i c14 ve c15’e ben takayım.',
+  driveDemo:
+    'اعكس اتجاه محرك تيار مستمر بجسر H مع توقّف بين الاتجاهين.|Drive a DC motor through an H-bridge. Pause before reversing direction.|H köprüsüyle bir DC motoru döndür. Yönü değiştirmeden önce durdur.',
+  wavesDemo:
+    'قارن موجة جيبية بتردد 1 هرتز وموجة مثلثية بتردد 2 هرتز على راسم الإشارة.|Compare a 1 Hz sine wave with a 2 Hz triangle wave on the same oscilloscope.|Aynı osiloskopta 1 Hz sinüs ile 2 Hz üçgen dalgayı karşılaştır.',
+  soundDemo:
+    'اختبر السماعة على D9 والطنّان على D8 بالتناوب باستخدام tone.|Alternate a speaker on D9 and a buzzer on D8 using tone and noTone.|D9’daki hoparlör ve D8’deki buzzer’ı tone ve noTone ile sırayla dene.',
+  softLed:
+    'شغّل ست لمبات بالتتابع واجعلها تضيء معًا عند الضغط على الزر.|Sequence six LEDs and light them all together while I hold a button.|Altı LED’i sırayla yak. Düğmeye bastığımda hepsi yansın.',
+  motionDemo:
+    'اجعل لمبة تضيء عند اكتشاف الحركة بحساس PIR.|Use a PIR sensor to light an LED when it detects motion.|PIR sensörü hareket algıladığında bir LED yak.',
+  counterDemo:
+    'اعرض عدّادًا ثنائيًا بأربع لمبات ومولّد نبضات.|Show a binary counter on four LEDs driven by a clock signal.|Saat sinyaliyle çalışan bir ikili sayacı dört LED ile göster.',
+  scopeDemo:
+    'قارن نبضات المولّد بجهد المكثّف على قناتين.|Compare the input pulse and capacitor voltage on two scope channels.|İki kanalda giriş darbesini ve kondansatör gerilimini karşılaştır.',
+  chargeDemo:
+    'اعرض شحن مكثّف عبر مقاومة لأجرّب تغيير زمن الشحن.|Charge a capacitor through a resistor and let me change the charging time.|Bir kondansatörü dirençle şarj et. Şarj süresini değiştirebileyim.',
+  traffic:
+    'برمج إشارة مرور بثلاث لمبات باستخدام Arduino.|Program an Arduino traffic light with red, yellow and green LEDs.|Arduino ile kırmızı, sarı ve yeşil LED’lerden bir trafik ışığı programla.',
+  switchDemo:
+    'استخدم مفتاحًا للتحكم بإضاءة لمبة.|Use a switch to control a light.|Bir anahtarla ışığı açıp kapat.',
+  divider:
+    'صمّم مقسّم جهد بمقاومتين وقِس جهد الخرج.|Build a two-resistor voltage divider and measure the output voltage.|İki dirençli bir gerilim bölücü kur ve çıkış gerilimini ölç.',
+  lightDemo:
+    'اقرأ حساس الضوء على A0 وشغّل LED على D13 عند انخفاض الإضاءة.|Read a photoresistor on A0 and switch on an LED on D13 in low light.|A0’daki fotodirenci oku, ışık azaldığında D13’teki LED’i yak.',
+};

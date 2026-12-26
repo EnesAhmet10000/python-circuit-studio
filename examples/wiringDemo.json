@@ -1,0 +1,36 @@
+{
+  "parts": [
+    {
+      "id": "L1",
+      "type": "led",
+      "x": 100,
+      "y": 0,
+      "props": {
+        "color": "red",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "x": 79,
+      "y": 175,
+      "props": {
+        "ohms": 220,
+        "rotation": 90
+      }
+    },
+    {
+      "id": "B1",
+      "type": "aa",
+      "x": 95,
+      "y": 297,
+      "props": {
+        "volts": 3,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [],
+  "sketch": ""
+}

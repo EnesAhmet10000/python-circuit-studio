@@ -1,0 +1,222 @@
+# Python Circuit library
+
+Use Python 3.10 or later. The installed package includes the browser editor and
+uses the Python standard library. The optional headless solver also needs Node.js
+on your PATH. No account, API token or cloud runtime is required.
+
+## Automatic wiring and environment controls
+
+Try `Circuit.example("nightDemo").show()`. Start the simulation and use Night / Day for all light inputs or Sensor controls for individual presets. These change the component properties in the editor. The original Python file stays unchanged.
+
+When drawing in the editor, omit `points` in `connect` for automatic routing. Pass explicit corners to keep your hand-routed geometry or `points=[]` for a manual straight line. The editor computes routes after placing parts. Headless simulation uses the same pin connections without needing the drawing paths.
+
+Dragging a segment now moves both bends at right angles. Editing a route by hand pins its shape in the editor. Use Alt-drag for a free waypoint, or Esc to cancel a drag.
+
+## Start the editor
+
+Install the local wheel from the project folder:
+
+```sh
+python -m pip install --no-index dist/python_circuit_studio-0.6.0-py3-none-any.whl
+python -m python_circuit
+```
+
+From the complete project folder, you can also run `python -m python_circuit`
+directly. To open a saved document on a fixed local port, use
+`python -m python_circuit divider.json --port 8421 --no-browser` and visit the
+printed address. Ctrl+C stops the server. The launcher only listens on
+127.0.0.1. Download changes from the editor before closing it. The original
+Python and JSON files stay unchanged.
+
+## Play a real Arduino-controlled sound example
+
+```python
+from python_circuit import Circuit
+
+c = Circuit.example("soundDemo")
+c.show()
+```
+
+Press Start simulation in the browser. SP1 plays three notes from D9. BZ1 plays a tone and a DC buzz from D8. The demo includes its own editable Uno sketch, wiring and current-limiting resistors. No Node.js is needed for live playback. Keep the tab visible and use the toolbar to mute the circuit. Both parts have a volume from 0 to 100. The buzzer's hz property sets its DC pitch. An Arduino tone takes priority while active.
+
+```python
+from python_circuit import Circuit
+
+c = Circuit.example()
+c.sketch = "void setup(){ tone(9, 523, 400); } void loop(){}"
+c.render_audio("note.wav", seconds=1)
+```
+
+Local Python can export 0–60 seconds (positive duration only) of mono 44.1 kHz PCM with Node.js on PATH. Each export starts a new simulation. The browser code panel accepts the wiring calls in examples/soundDemo.py. Paste examples/soundDemo.ino into the separate Arduino tab. Circuit.example and render_audio are local Python utilities.
+
+## Build a voltage divider
+
+```python
+from python_circuit import Circuit
+
+c = Circuit()
+c.battery("V1", volts=12)
+c.resistor("R1", ohms=1000)
+c.resistor("R2", ohms=2000)
+c.connect("V1.pos", "R1.a", color="#df3344")
+c.connect("R1.b", "R2.a")
+c.connect("R2.b", "V1.neg", color="#252733")
+c.save("divider.json")
+c.show()
+```
+
+- `c.add("R1", "resistor", x=100, y=150, ohms=220, rotation=90)` returns
+  the part ID. A named helper such as `c.resistor("R1", ohms=220)` is equivalent
+  to an add call with that part type. Omit both coordinates for auto-placement.
+  Give each part a unique ID. Rotate in 90-degree steps.
+- `c.connect("U.D13", "R1.a", color="#16a34a", points=[[123, 48]])` adds
+  a wire. Color and waypoints are optional. Pin names are case-sensitive.
+- `c.sketch` holds separate Arduino C++ text. The Python launcher sends it to
+  the editor as data. You can also paste it in the Arduino editor.
+- `c.to_dict()` returns the live parts, wires and sketch as a document.
+  `c.save(path)` writes that document as UTF-8 JSON.
+- `c.show(port=0, open_browser=True)` opens a snapshot of the document on a
+  free local port and waits until you press Ctrl+C.
+- `c.simulate()` returns a single DC solution with `volts` keyed by pin,
+  `currents` in amperes keyed by part ID, `brightness` and `warnings`.
+  For the example above, `c.simulate()["currents"]["R1"]` is about 0.004 A.
+  Pass `c.simulate({"D13": 5})` to drive a virtual Arduino pin directly.
+  Run time-based Arduino sketches in the browser.
+
+## Lab examples
+
+Use `Circuit.example("airDemo").show()` for the CO₂ indicator, `Circuit.example("driveDemo").show()` for the H-bridge or `Circuit.example("wavesDemo").show()` for the oscilloscope. The local API loads the corresponding sketch when present. With Node.js installed, `Circuit.example("wavesDemo").simulate_series([0,125,250,375,500])` exposes both channels in each frame under `frame["states"]["OSC"]["channels"]`.
+
+## Explore all 226 components
+
+`Circuit.catalog()` returns a copy of the model definitions. Each entry includes
+dimensions, a mapping of pin names to local coordinates, default properties and
+special ranges. Every type has a matching builder method. The editor generates
+the same calls when you move a part or change a value.
+
+```python
+from python_circuit import Circuit
+
+print(Circuit.catalog()["tmp36"])
+c = Circuit()
+c.supply("V", volts=5)
+c.tmp36("T", celsius=35)
+c.connect("V.pos", "T.vcc")
+c.connect("V.neg", "T.gnd")
+print(c.simulate()["volts"]["T.out"])  # About 0.85 V
+```
+
+Use local Python for headless measurements. A fresh call to
+`c.simulate_series(times_ms, outputs=None)` starts an independent run.
+Supply up to 1000 increasing, non-negative sample times in milliseconds.
+Every sample advances the solver once. Use small intervals to resolve the
+shortest pulse. The optional board output voltages stay fixed throughout a run.
+Use run_sketch for time-sampled sketches or open the editor for interactive simulation.
+
+```python
+from python_circuit import Circuit
+
+c = Circuit()
+c.generator("G", volts=5, hz=1, duty=50)
+c.resistor("R", ohms=1000)
+c.capacitor("C", uf=220)
+c.scope("M", seconds=4, volts=6)
+c.connect("G.pos", "R.a")
+c.connect("R.b", "C.a")
+c.connect("G.neg", "C.b")
+c.connect("M.gnd", "G.neg")
+c.connect("M.a", "G.pos")
+c.connect("M.b", "C.a")
+for frame in c.simulate_series(range(0, 2001, 10)):
+    print(frame["timeMs"], frame["states"]["M"]["channels"])
+```
+
+The Windows source bundle includes the complete pin table in PARTS.md and
+model assumptions in MODELS.md. The wheel includes the machine-readable pin
+table and the editor. Browser Python accepts circuit construction statements.
+Methods for querying the catalog and running measurements are for local Python.
+
+## Common parts and pins
+
+| Helper | Pins | Common properties |
+| --- | --- | --- |
+| uno | D0–D13, A0–A5, 5V, 3V3, GND, GND2, GND3 | |
+| breadboard | a1–j30, tp1–tp30, tn1–tn30, bp1–bp30, bn1–bn30 | |
+| battery, coin, aa, supply | pos, neg | volts |
+| resistor, lamp | a, b | ohms |
+| fuse | a, b | ohms, rating (A) |
+| led, bar | a, k | color |
+| rgb | r, k, g, b | |
+| diode | a, k | |
+| switch, button, toggle | a, b | closed |
+| spdt | a, com, b | closed |
+| ldr | a, b | lux |
+| pot, trim | a, w, b | ohms, value (percent) |
+| meter | pos, neg | |
+| buzzer | pos, neg | hz, volume |
+| speaker | pos, neg | ohms, volume |
+
+On a breadboard, a–e share one contact strip per column and f–j share
+another. Each power rail is continuous. Use explicit pin connections when
+creating circuits without assigned positions.
+
+## Python in the browser
+
+Paste the voltage divider above without the `c.save(...)` line. The editor
+reads a restricted subset of Python for building circuits. It understands
+`from python_circuit import Circuit`, a single `Circuit()`, the part helpers,
+`add`, `connect`, `show()`, and assignment to `c.sketch`. Variables, numeric
+arithmetic, lists, indexes, simple f-strings and bounded loops are supported.
+For example, start a new project and paste:
+
+```python
+from python_circuit import Circuit
+
+c = Circuit()
+c.uno("U")
+c.breadboard("B")
+colors = ["red", "yellow", "green"]
+for i in range(3):
+    c.resistor(f"R{i}", ohms=330)
+    c.led(f"L{i}", color=colors[i])
+    c.connect(f"U.D{11+i}", f"R{i}.a", color=["#ed384d", "#f1ac16", "#0aa978"][i])
+    c.connect(f"R{i}.b", f"L{i}.a")
+    c.connect(f"L{i}.k", "U.GND2")
+c.auto_layout("B")
+c.show()
+```
+
+Drive pins 11–13 in the separate Arduino tab to light these LEDs. The editor
+accepts at most 200 parts and 500 wires. Each loop may iterate up to 500
+times. Use local Python for trusted scripts that require more Python features,
+file I/O or headless simulation. The browser does not run arbitrary Python.
+
+## Breadboard placement
+
+Call `c.auto_layout("B")` once after describing your logical connections.
+It places all components, replaces existing coordinates, rotations and wire
+routes, and plugs small parts into the 30-column breadboard. It needs one
+board with no manual wiring. Legs on the same contact strip are connected
+without an extra wire. Shared ground uses the lower negative rail.
+
+The layout supports up to six groups. Each group can contain a single LED,
+light bar or LDR paired with a resistor or diode. Each of these can also
+occupy a group alone. Other devices stay outside the board. You can edit
+the resulting physical circuit and its jumpers directly. For larger or
+custom layouts, assign positions and connect the desired holes manually.
+
+## Run board sketches from the installed library
+
+```python
+from python_circuit import Circuit
+
+print(len(Circuit.examples()))
+blink = Circuit.example("blink_esp32")
+print([frame["outputs"]["GPIO4"] for frame in blink.run_sketch([0, 500, 1000])])
+weather = Circuit.example("read_bme280")
+print(weather.run_sketch([0])[0]["serial"])
+```
+
+The first list contains 3.3, 0 and 3.3. The second example prints temperature, humidity and pressure. Use a strictly increasing sequence of up to 1,000 non-negative timestamps in milliseconds. The program runs in a fresh bounded interpreter per call. Each sample returns outputs, serial lines, signals, voltages, currents, warnings and component states. The solver samples electrical state at the requested times. Choose short steps for transient behavior.
+
+Use `Circuit.catalog()["esp32"]["controller"]` for virtual pin metadata. The [model reference](docs/boards.md) documents sensorRead and supported channels. The local library and browser parser accept the old `from circuitflow import Circuit` form. The Python distribution is named `python-circuit-studio`. Install the wheel in a fresh environment to avoid mixing versions.

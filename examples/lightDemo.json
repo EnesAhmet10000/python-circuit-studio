@@ -1,0 +1,160 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "uno",
+      "x": 0,
+      "y": 24,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "A",
+      "type": "ldr",
+      "x": 478,
+      "y": 23,
+      "props": {
+        "lux": 200,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "x": 460,
+      "y": 164,
+      "props": {
+        "ohms": 10000,
+        "rotation": 90
+      }
+    },
+    {
+      "id": "L1",
+      "type": "led",
+      "x": 654,
+      "y": 16,
+      "props": {
+        "color": "red",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R2",
+      "type": "resistor",
+      "x": 647,
+      "y": 164,
+      "props": {
+        "ohms": 220,
+        "rotation": 90
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.5V",
+      "to": "A.a",
+      "color": "#ed384d",
+      "points": [
+        [
+          189,
+          342
+        ],
+        [
+          430,
+          342
+        ],
+        [
+          430,
+          82
+        ]
+      ]
+    },
+    {
+      "from": "A.b",
+      "to": "R1.a",
+      "color": "#2977eb",
+      "points": [
+        [
+          498,
+          102
+        ]
+      ]
+    },
+    {
+      "from": "U1.A0",
+      "to": "R1.a",
+      "color": "#2977eb",
+      "points": [
+        [
+          260,
+          318
+        ],
+        [
+          466,
+          318
+        ],
+        [
+          466,
+          139
+        ]
+      ]
+    },
+    {
+      "from": "R1.b",
+      "to": "U1.GND2",
+      "color": "#333c4e",
+      "points": [
+        [
+          498,
+          379
+        ],
+        [
+          203,
+          379
+        ]
+      ]
+    },
+    {
+      "from": "U1.D13",
+      "to": "L1.a",
+      "color": "#0aa978",
+      "points": [
+        [
+          139,
+          -35
+        ],
+        [
+          623,
+          -35
+        ],
+        [
+          623,
+          81
+        ]
+      ]
+    },
+    {
+      "from": "L1.k",
+      "to": "R2.a",
+      "color": "#f1ac16",
+      "points": []
+    },
+    {
+      "from": "R2.b",
+      "to": "R1.b",
+      "color": "#333c4e",
+      "points": [
+        [
+          685,
+          379
+        ],
+        [
+          498,
+          379
+        ]
+      ]
+    }
+  ],
+  "sketch": "void setup() {\n  pinMode(13, OUTPUT);\n  Serial.begin(9600);\n}\nvoid loop() {\n  int light = analogRead(A0);\n  Serial.println(light);\n  if (light < 500) {\n    digitalWrite(13, HIGH);\n  } else {\n    digitalWrite(13, LOW);\n  }\n  delay(100);\n}"
+}

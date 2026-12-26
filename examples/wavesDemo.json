@@ -1,0 +1,102 @@
+{
+  "parts": [
+    {
+      "id": "S1",
+      "type": "sine",
+      "x": 0,
+      "y": 0,
+      "props": {
+        "volts": 4,
+        "hz": 1,
+        "offset": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "T1",
+      "type": "triangle",
+      "x": 202,
+      "y": 0,
+      "props": {
+        "volts": 3,
+        "hz": 2,
+        "offset": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "OSC",
+      "type": "scope",
+      "x": 425,
+      "y": 0,
+      "props": {
+        "seconds": 3,
+        "volts": 5,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "S1.pos",
+      "to": "OSC.a",
+      "color": "#f1ac16",
+      "points": [
+        [
+          111,
+          226
+        ],
+        [
+          638,
+          226
+        ]
+      ]
+    },
+    {
+      "from": "T1.pos",
+      "to": "OSC.b",
+      "color": "#2977eb",
+      "points": [
+        [
+          313,
+          255
+        ],
+        [
+          680,
+          255
+        ]
+      ]
+    },
+    {
+      "from": "S1.neg",
+      "to": "T1.neg",
+      "color": "#333c4e",
+      "points": [
+        [
+          132,
+          154
+        ],
+        [
+          334,
+          154
+        ]
+      ]
+    },
+    {
+      "from": "T1.neg",
+      "to": "OSC.gnd",
+      "color": "#333c4e",
+      "points": [
+        [
+          334,
+          285
+        ],
+        [
+          722,
+          285
+        ]
+      ]
+    }
+  ],
+  "sketch": ""
+}

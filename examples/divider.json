@@ -1,0 +1,112 @@
+{
+  "parts": [
+    {
+      "id": "V1",
+      "type": "supply",
+      "x": 0,
+      "y": 140,
+      "props": {
+        "volts": 12,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "x": 264,
+      "y": 84,
+      "props": {
+        "ohms": 1000,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R2",
+      "type": "resistor",
+      "x": 406,
+      "y": 84,
+      "props": {
+        "ohms": 2000,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "M1",
+      "type": "meter",
+      "x": 514,
+      "y": 125,
+      "props": {
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "V1.pos",
+      "to": "R1.a",
+      "color": "#ed384d",
+      "points": [
+        [
+          212,
+          241
+        ],
+        [
+          212,
+          94
+        ]
+      ]
+    },
+    {
+      "from": "R1.b",
+      "to": "R2.a",
+      "color": "#2977eb",
+      "points": []
+    },
+    {
+      "from": "R2.b",
+      "to": "V1.neg",
+      "color": "#333c4e",
+      "points": [
+        [
+          505,
+          94
+        ],
+        [
+          505,
+          336
+        ],
+        [
+          96,
+          336
+        ]
+      ]
+    },
+    {
+      "from": "M1.neg",
+      "to": "R2.b",
+      "color": "#333c4e",
+      "points": [
+        [
+          544,
+          94
+        ]
+      ]
+    },
+    {
+      "from": "M1.pos",
+      "to": "R1.b",
+      "color": "#ed384d",
+      "points": [
+        [
+          614,
+          38
+        ],
+        [
+          337,
+          38
+        ]
+      ]
+    }
+  ],
+  "sketch": ""
+}

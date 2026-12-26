@@ -1,0 +1,2822 @@
+import { tasks } from './library';
+import Wire from './wire-edit.cjs';
+import './circuitflow/web/controllers.js';
+import './circuitflow/web/smart-sensors.js';
+import './circuitflow/web/boards.js';
+import './circuitflow/web/parts.js';
+import './circuitflow/web/extra.js';
+import './circuitflow/web/discretes.js';
+import './circuitflow/web/modules.js';
+import './circuitflow/web/displays.js';
+import './circuitflow/web/instruments.js';
+import './circuitflow/web/lab.js';
+import './circuitflow/web/logic.js';
+import './circuitflow/web/catalog.js';
+import './circuitflow/web/geometry.js';
+import './circuitflow/web/routing.js';
+import { sensors, luxToSlider, sliderToLux } from './sensors';
+import './circuitflow/web/engine.js';
+import './circuitflow/web/audio.js';
+import './circuitflow/web/examples.js';
+import { basicSetup } from 'codemirror';
+import { EditorView } from '@codemirror/view';
+import { python } from '@codemirror/lang-python';
+import { cpp } from '@codemirror/lang-cpp';
+import {
+  Route,
+  Sun,
+  Moon,
+  Sunset,
+  SlidersHorizontal,
+  Undo2,
+  Redo2,
+  MousePointer2,
+  Hand,
+  Cable,
+  RotateCw,
+  Trash2,
+  Minus,
+  Plus,
+  Maximize,
+  ChevronDown,
+  ChevronUp,
+  Boxes,
+  Search,
+  X,
+  Languages,
+  Play,
+  Square,
+  Code2,
+  FolderOpen,
+  FilePlus2,
+  Download,
+  Copy,
+  Check,
+  Terminal,
+  Sparkles,
+  Save,
+  PanelRight,
+  Upload,
+  CloudOff,
+  HardDrive,
+  FileCode2,
+  Pencil,
+  BookOpen,
+  CheckCheck,
+  CircleHelp,
+  Clipboard,
+  TriangleAlert,
+  Activity,
+  Box,
+  FileJson,
+  Volume2,
+  VolumeX,
+} from 'lucide';
+const icons = {
+  Route,
+  Sun,
+  Moon,
+  Sunset,
+  SlidersHorizontal,
+  Undo2,
+  Redo2,
+  MousePointer2,
+  Hand,
+  Cable,
+  RotateCw,
+  Trash2,
+  Minus,
+  Plus,
+  Maximize,
+  ChevronDown,
+  ChevronUp,
+  Boxes,
+  Search,
+  X,
+  Languages,
+  Play,
+  Square,
+  Code2,
+  FolderOpen,
+  FilePlus2,
+  Download,
+  Copy,
+  Check,
+  Terminal,
+  Sparkles,
+  Save,
+  PanelRight,
+  Upload,
+  CloudOff,
+  HardDrive,
+  FileCode2,
+  Pencil,
+  BookOpen,
+  CheckCheck,
+  CircleHelp,
+  Clipboard,
+  TriangleAlert,
+  Activity,
+  Box,
+  FileJson,
+  Volume2,
+  VolumeX,
+};
+const icon = (k: string) => {
+  let [tag, attrs, sub] = icons[k];
+  return (
+    '<svg class="i" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    sub
+      .map(
+        ([el, a]) =>
+          '<' +
+          el +
+          ' ' +
+          Object.keys(a)
+            .map((i) => i + '="' + a[i] + '"')
+            .join(' ') +
+          '/>',
+      )
+      .join('') +
+    '</svg>'
+  );
+};
+const $ = (s: string): any => document.getElementById(s);
+const G = window.CFGeometry,
+  M = G.models,
+  E = window.CFEngine;
+const esc = (v: any) =>
+  String(v)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+let lang = ['ar', 'en', 'tr'].includes(localStorage.cfLang) ? localStorage.cfLang : 'en';
+const C = window.CFCatalog;
+const isBoard = (q) => CFControllers.has(q.type);
+const dict = {
+  ...C.titles,
+  virtualRead:
+    'قراءة افتراضية للمحاكي فقط. استخدم أرقام الأطراف ورقم القناة.|Simulator-only decoded reading. Use pin numbers and a channel index.|Simülatöre özel okuma. Pin numaralarını ve kanal sırasını kullanın.',
+  library: 'مكتبة الدوائر|Circuit library|Devre kütüphanesi',
+  templates: 'دوائر جاهزة|Ready-made circuits|Hazır devreler',
+  prompts: 'جرّبني|Try prompts|İstemleri dene',
+  copyTask: 'نسخ مع تعليمات المكتبة|Copy with API guide|Kılavuzla kopyala',
+  openLab: 'فتح الدائرة|Open circuit|Devreyi aç',
+  labFind: 'ابحث باسم الدائرة أو القطعة|Search circuits or parts|Devre veya parça ara',
+  projects: 'مشاريع|Projects|Projeler',
+  labIntro:
+    'افتح دائرة لتجربتها أو تعديلها.|Open a circuit to run it or make your own version.|Denemek veya değiştirmek için bir devre açın.',
+  taskIntro:
+    'انسخ الطلب إلى مساعدك أو افتح الدائرة لتجربة النتيجة مباشرة.|Paste a prompt into your AI assistant or open the working example here.|İstemi yapay zekâ asistanınıza yapıştırın veya örneği burada açın.',
+
+  nightDemo: 'مصباح ليلي تلقائي|Automatic night light|Otomatik gece lambası',
+  routeOne: 'ترتيب هذا السلك|Route this wire|Bu kabloyu düzenle',
+  fixWire: 'تثبيت المسار|Keep this path|Yolu sabitle',
+  manualPath: 'يدوي|Manual|Elle',
+  autoPath: 'تلقائي|Automatic|Otomatik',
+  blockedWire:
+    'تعذّر ترتيب السلك. بقي مساره كما هو.|No route found. The path is unchanged.|Yol bulunamadı. Kablo değişmedi.',
+  arrange: 'ترتيب جميع الأسلاك|Route all wires|Kabloları düzenle',
+  routed:
+    'تم ترتيب الأسلاك. يمكنك التراجع.|Wires arranged. Undo is available.|Kablolar düzenlendi. Geri alabilirsiniz.',
+  routeLimit:
+    'تعذّر ترتيب بعض الأسلاك، جرّب إبعاد القطع.|Some wires could not be routed. Space the parts farther apart.|Bazı kablolar düzenlenemedi. Parçaları birbirinden uzaklaştırın.',
+  day: 'نهار|Day|Gündüz',
+  night: 'ليل|Night|Gece',
+  dayHint: 'نهار لجميع حساسات الضوء|Day for all light sensors|Tüm ışık sensörleri için gündüz',
+  nightHint: 'ليل لجميع حساسات الضوء|Night for all light sensors|Tüm ışık sensörleri için gece',
+  sensors: 'التحكم بالحساسات|Sensor controls|Sensör kontrolleri',
+  mountDemo: 'ركّب LED في c14 وc15|Place LED at c14 and c15|LED’i c14 ve c15’e tak',
+  wiringDemo: 'تدريب توصيل الأسلاك|Wiring practice|Kablo bağlantı alıştırması',
+  airDemo: 'حساس CO₂ وإشارة المرور|CO₂ indicator|CO₂ göstergesi',
+  driveDemo: 'عكس اتجاه المحرك|Motor reversal|Motor yön kontrolü',
+  wavesDemo: 'مقارنة الموجات|Wave comparison|Dalga karşılaştırma',
+  soundDemo: 'السماعة والطنّان|Speaker and buzzer|Hoparlör ve buzzer',
+  muteAudio: 'كتم صوت الدائرة|Mute circuit|Devre sesini kapat',
+  playAudio: 'تفعيل صوت الدائرة|Enable circuit audio|Devre sesini aç',
+  noAudio:
+    'تعذّر تشغيل الصوت. جرّب زر الصوت أو افتح التطبيق بمتصفح آخر.|Audio unavailable. Try the audio button or another browser.|Ses açılamadı. Ses düğmesini veya farklı bir tarayıcıyı deneyin.',
+  speakerHint:
+    'استخدم tone على طرف Arduino. الجهد الثابت يعطي نقرة فقط.|Use tone on an Arduino pin. DC produces a click.|Arduino pininde tone kullanın. DC yalnızca tık sesi verir.',
+  buzzerHint:
+    'شغّله بجهد مستمر أو اختر النغمة بأمر tone.|Supply DC or choose a pitch using tone.|DC ile çalıştırın veya tone ile frekans seçin.',
+  cooling: 'مروحة تلقائية بالحرارة|Temperature-controlled fan|Sıcaklık kontrollü fan',
+  motionDemo: 'إضاءة بالحركة|Motion light|Hareketle aydınlatma',
+  counterDemo: 'عدّاد باللمبات|Binary LED counter|LED sayacı',
+  scopeDemo: 'مشاهدة نبضات الشحن|Pulse & RC trace|Darbe ve RC grafiği',
+  chargeDemo: 'شحن مكثّف|Capacitor charging|Kondansatör şarjı',
+  softLed: 'تتابع اللمبات الست|Six LED chase|Altı LED sıralaması',
+  allLEDs: 'تطبيق على كل اللمبات|Apply to all LEDs|Tüm LED’lere uygula',
+  traffic: 'إشارة المرور|Traffic lights|Trafik ışıkları',
+  divider: 'مقسّم الجهد|Voltage divider|Gerilim bölücü',
+  switchDemo: 'دائرة مفتاح ولمبة|Switch & LED|Anahtar ve LED',
+  lightDemo: 'حساس الضوء|Light sensor|Işık sensörü',
+  blank: 'دائرة جديدة|New circuit|Yeni devre',
+  saved: 'محفوظ محليًا|Saved locally|Yerel kayıt',
+  parts: 'القطع الإلكترونية|Components|Bileşenler',
+  code: 'الكود|Code|Kod',
+  play: 'تشغيل المحاكاة|Start simulation|Simülasyonu başlat',
+  stop: 'إيقاف|Stop|Durdur',
+  find: 'ابحث عن قطعة|Search components|Bileşen ara',
+  all: 'الكل|All|Tümü',
+  basic: 'أساسية|Basic|Temel',
+  power: 'طاقة|Power|Güç',
+  io: C.titles.io,
+  none: 'لا توجد نتائج|No results|Sonuç yok',
+  uno: 'Arduino Uno R3',
+  occupiedHole: 'ثقب مشغول|Hole occupied|Delik dolu',
+  partialFit: 'بعض الأرجل خارج الثقوب|Unseated pins|Bazı uçlar boşta',
+  sharedStrip: 'طرفان متصلان معًا|Pins share a connection|Uçlar birbirine bağlı',
+  fitPins: 'مواضع الأرجل|Pin placement|Uç yerleşimi',
+  breadboard: 'لوحة تجارب|Breadboard|Breadboard',
+  led: 'ضوء LED|LED|LED',
+  resistor: 'مقاومة|Resistor|Direnç',
+  battery: 'بطارية 9V|9V battery|9V pil',
+  button: 'زر ضغط|Pushbutton|Buton',
+  switch: 'مفتاح منزلق|Slide switch|Sürgülü anahtar',
+  ldr: 'حساس ضوء|Photoresistor|Fotodirenç',
+  lamp: 'مصباح|Light bulb|Ampul',
+  buzzer: 'طنّان|Buzzer|Buzzer',
+  meter: 'فولتميتر|Voltmeter|Voltmetre',
+  pot: 'مقاومة متغيرة|Potentiometer|Potansiyometre',
+  diode: 'دايود|Diode|Diyot',
+  rgb: 'RGB LED',
+  bar: 'شريط ضوئي|Bar LED|Çubuk LED',
+  spdt: 'مفتاح SPDT|SPDT switch|SPDT anahtar',
+  coin: 'بطارية زرية|Coin cell|Düğme pil',
+  aa: 'حامل بطاريات|AA holder|Pil yuvası',
+  supply: 'مزوّد طاقة|DC supply|Güç kaynağı',
+  toggle: 'مفتاح سكين|Knife switch|Bıçaklı anahtar',
+  trim: 'مقاومة ضبط|Trimmer|Trimpot',
+  fuse: 'فيوز|Fuse|Sigorta',
+  select: 'تحديد وتحريك|Select and move|Seç ve taşı',
+  hand: 'تحريك اللوحة|Pan|Kaydır',
+  positivePin: 'موجب (+)|Positive (+)|Pozitif (+)',
+  negativePin: 'سالب (−)|Negative (−)|Negatif (−)',
+  firstPin: 'الطرف 1|Terminal 1|Uç 1',
+  secondPin: 'الطرف 2|Terminal 2|Uç 2',
+  powerPin: 'التغذية|Supply|Besleme',
+  anodePin: 'الأنود (+)|Anode (+)|Anot (+)',
+  cathodePin: 'الكاثود (−)|Cathode (−)|Katot (−)',
+  bendLimit:
+    'وصلت لحدّ نقاط السلك أو مساحة الرسم|Wire bend or coordinate limit reached|Kablo köşe veya koordinat sınırına ulaşıldı',
+  wireLimit: 'الحد الأقصى 500 سلك|Maximum 500 wires|En fazla 500 kablo',
+  wire: 'توصيل سلك|Wire|Kablo',
+  rotate: 'تدوير|Rotate|Döndür',
+  del: 'حذف|Delete|Sil',
+  undo: 'تراجع|Undo|Geri al',
+  redo: 'إعادة|Redo|Yinele',
+  out: 'تصغير|Zoom out|Uzaklaştır',
+  in: 'تكبير|Zoom in|Yakınlaştır',
+  fit: 'احتواء الدائرة|Fit to view|Ekrana sığdır',
+  monitor: 'المراقب التسلسلي|Serial monitor|Seri monitör',
+  close: 'إغلاق|Close|Kapat',
+  download: 'تنزيل|Download|İndir',
+  open: 'فتح ملف|Open file|Dosya aç',
+  rename: 'إعادة التسمية|Rename|Yeniden adlandır',
+  examples: 'أمثلة|Examples|Örnekler',
+  ai: 'نسخ تعليمات الذكاء الاصطناعي|Copy AI instructions|YZ talimatlarını kopyala',
+  copied: 'تم النسخ|Copied|Kopyalandı',
+  build: 'بناء الدائرة|Build circuit|Devreyi oluştur',
+  copy: 'نسخ|Copy|Kopyala',
+  check: 'تحقق|Check|Kontrol et',
+  valid: 'تم التحقق بنجاح|Check passed|Kontrol başarılı',
+  building: 'جارٍ بناء الدائرة…|Building…|Oluşturuluyor…',
+  color: 'اللون|Color|Renk',
+  volts: 'الجهد V|Voltage V|Gerilim V',
+  ohms: 'المقاومة Ω|Resistance Ω|Direnç Ω',
+  lux: 'الإضاءة lx|Light lx|Işık lx',
+  closed: 'إغلاق المفتاح|Closed|Kapalı',
+  value: 'الموضع %|Position %|Konum %',
+  red: 'أحمر|Red|Kırmızı',
+  green: 'أخضر|Green|Yeşil',
+  blue: 'أزرق|Blue|Mavi',
+  yellow: 'أصفر|Yellow|Sarı',
+  white: 'أبيض|White|Beyaz',
+  orange: 'برتقالي|Orange|Turuncu',
+  choose:
+    'اسحب مقطعًا لتحريكه بزاوية 90°. اضغط Alt واسحب لإضافة نقطة حرة.|Drag a segment to keep right angles. Alt-drag to add a free point.|Dik açıları korumak için kabloyu sürükle. Serbest nokta için Alt ile sürükle.',
+  lang: 'اللغة|Language|Dil',
+  replace:
+    'استبدال الدائرة الحالية؟ يمكنك التراجع.|Replace the current circuit? You can undo.|Devre değiştirilsin mi? Geri alınabilir.',
+  nothing: 'لا توجد بيانات بعد|No output yet|Henüz veri yok',
+  moved:
+    'تم تحديث الرسم. مسودة بايثون محفوظة.|Circuit changed. Your Python draft is saved.|Devre değişti. Python taslağı kaydedildi.',
+  old: 'مسودتي|My draft|Taslağım',
+  pyHelp:
+    'الصق كود المكتبة أو عدّله ثم اضغط بناء الدائرة.|Paste or edit Python Circuit code, then build.|Python Circuit kodunu yapıştırıp devreyi oluşturun.',
+  arduinoHelp:
+    'محاكاة تعليمية لأوامر Arduino على اللوحة المختارة.|Educational Arduino subset for the selected board.|Seçili kart için sınırlı Arduino komutları.',
+  aiHint:
+    'الصق التعليمات في مساعدك، ثم صف الدائرة التي تريدها.|Paste into your AI assistant, then describe your circuit.|Asistanınıza yapıştırıp devrenizi tarif edin.',
+  save: 'حفظ المشروع|Save project|Projeyi kaydet',
+  local: 'ملف المشروع|Project file|Proje dosyası',
+  noBoard: 'أضف لوحة لتشغيل هذا البرنامج.|Add a board to run this sketch.|Kod için bir kart ekleyin.',
+  busy: 'أوقف المحاكاة للتعديل|Stop simulation to edit|Düzenlemek için durdurun',
+  wireColor: 'لون السلك|Wire color|Kablo rengi',
+  changed:
+    'تغيّرت الدائرة أثناء البناء. أعد المحاولة.|Circuit changed during build. Try again.|Devre değişti. Tekrar deneyin.',
+  timeout:
+    'تعذر تشغيل بايثون. افتح الموقع من المشغّل المحلي.|Python unavailable. Use the local launcher.|Python için yerel sunucuyu kullanın.',
+  unoLimit: 'لوحة برمجية واحدة لكل دائرة|One programmable board per circuit|Devre başına bir kart',
+};
+const t = (k) => {
+  const a = (dict[k] || k).split('|');
+  return a[lang === 'ar' ? 0 : lang === 'en' ? 1 : 2] || a[0];
+};
+const dir = () => (lang === 'ar' ? 'rtl' : 'ltr');
+const btn = (a, k, title, html = '', cl = '') =>
+  `<button data-action="${a}" id="${a}" class="${cl}" title="${esc(t(title))}" aria-label="${esc(t(title))}">${k ? icon(k) : ''}${html}</button>`;
+const sep = '<div class="sep"></div>',
+  fill = '<div class="fill"></div>';
+const sorts = [
+  'uno',
+  'breadboard',
+  'led',
+  'resistor',
+  'battery',
+  'button',
+  'pot',
+  'ldr',
+  'switch',
+  'buzzer',
+  'meter',
+  'rgb',
+  'diode',
+  'lamp',
+  'aa',
+  'supply',
+  'spdt',
+  'coin',
+  'bar',
+  'toggle',
+  'trim',
+  'fuse',
+  ...Object.keys(C.libraries),
+];
+const colors = ['#ed384d', '#f1ac16', '#39be42', '#2977eb', '#8054ec', '#ef7b28', '#333c4e'];
+const baseDemos = Object.keys(tasks);
+const boardDemos = Object.keys(CFControllers.profiles).map((type) => 'blink_' + type);
+const sensorDemos = Object.keys(CFSmart.specs).map((type) => 'read_' + type);
+for (const key of boardDemos) {
+  const b = CFControllers.profiles[key.slice(6)],
+    pin = b.esp ? 'GPIO4' : 'D5';
+  dict[key] = b.name + ' · LED';
+  tasks[key] =
+    'اجعل لمبة خارجية على ' +
+    b.name +
+    ' تومض كل نصف ثانية باستخدام ' +
+    pin +
+    ' ومقاومة 330 أوم.|Blink an external LED on ' +
+    b.name +
+    ' using ' +
+    pin +
+    ' and a 330 Ω resistor. Toggle every 500 ms.|' +
+    b.name +
+    ' kartında ' +
+    pin +
+    ' ve 330 Ω direnç ile LED durumunu 500 ms aralıklarla değiştir.';
+}
+for (const key of sensorDemos) {
+  const sensor = CFSmart.specs[key.slice(5)];
+  const board = sensor.kind === 'i2c' ? 'ESP32' : sensor.kind === 'echo' ? 'Mega 2560' : 'Nano';
+  dict[key] = board + ' · ' + sensor.name;
+  tasks[key] =
+    'اعرض قراءات ' +
+    sensor.name +
+    ' على ' +
+    board +
+    ' في المراقب التسلسلي كل نصف ثانية باستخدام sensorRead.|Connect ' +
+    sensor.name +
+    ' to ' +
+    board +
+    ' and print all channels to Serial every 500 ms with sensorRead.|' +
+    sensor.name +
+    ' sensörünü ' +
+    board +
+    ' kartına bağla. sensorRead ile tüm kanalları 500 ms aralıklarla seri monitöre yazdır.';
+}
+const demos = [...baseDemos, ...boardDemos, ...sensorDemos];
+const queryDemo = new URLSearchParams(location.search).get('demo');
+const demo = queryDemo === 'soft-led' ? 'softLed' : demos.includes(queryDemo) ? queryDemo : null;
+const saveKey = demo === 'softLed' ? 'cfSoftLedDemo' : demo ? 'cfDemo_' + demo : 'cfProject';
+let project,
+  name = demo || 'softLed',
+  custom = '',
+  side = innerWidth > 740 ? 'parts' : '',
+  tab = 'python',
+  selected = '',
+  wireIdx = -1,
+  tool = 'select',
+  color = colors[2],
+  drawing = null,
+  category = 'all';
+let z = 1,
+  ox = 0,
+  oy = 0,
+  mode = null,
+  frame = null,
+  serial = '',
+  timer = 0,
+  sim = null;
+let editor = null,
+  worker = null,
+  draft = null,
+  prior = null,
+  dirty = false,
+  version = 0,
+  history = [],
+  future = [],
+  external = false;
+const active = () => project.parts.find((q) => q.id === selected);
+const snapshot = () => JSON.stringify({ project, name, custom, draft, prior, dirty });
+function save() {
+  try {
+    localStorage[external ? 'cfExternal' : saveKey] = snapshot();
+  } catch {
+    $('saved').innerHTML = icon('TriangleAlert');
+  }
+}
+function remember(before = snapshot()) {
+  history.push(before);
+  if (history.length > 80) history.shift();
+  future = [];
+}
+function hydrate(raw) {
+  let s = JSON.parse(raw);
+  project = G.normal(s.project);
+  name = s.name;
+  custom = s.custom;
+  draft = s.draft;
+  prior = s.prior;
+  dirty = s.dirty;
+  version++;
+}
+function clear() {
+  $('ports').style.display = '';
+  $('boardPorts').style.display = '';
+  $('work').classList.remove('placing');
+  selected = '';
+  wireIdx = -1;
+  drawing = null;
+  mode = null;
+  $('draft').innerHTML = '';
+  $('tip').hidden = true;
+}
+function restore(undo) {
+  const [a, b] = undo ? [history, future] : [future, history];
+  if (!a.length) return;
+  stop();
+  b.push(snapshot());
+  hydrate(a.pop());
+  clear();
+  refresh();
+  fit();
+}
+function update(before, geometry = true, reroute = false) {
+  if (reroute && window.CFRoute(project)) toast(t('routeLimit'));
+  if (before) remember(before);
+  version++;
+  if (geometry && draft !== null && !dirty) {
+    prior = draft;
+    draft = null;
+
+    dirty = false;
+  }
+  paint();
+  tools();
+  inspect();
+  save();
+  if (geometry && editor && tab === 'python' && !dirty) panel();
+}
+function toast(s) {
+  const e = $('notice');
+  e.dir = 'auto';
+  e.textContent = s;
+  e.hidden = false;
+  clearTimeout(timer);
+  timer = setTimeout(() => (e.hidden = true), 3500);
+}
+let mixer = null,
+  muted = localStorage.cfMuted === '1';
+function startAudio() {
+  try {
+    if (!mixer || mixer.ctx.state === 'closed') mixer = new CFAudio.Mixer(new AudioContext());
+    mixer.mute(muted);
+    if (mixer.ctx.state !== 'running') mixer.ctx.resume().catch(() => toast(t('noAudio')));
+  } catch {
+    toast(t('noAudio'));
+  }
+}
+window.addEventListener('pagehide', () => {
+  stop();
+  mixer?.ctx.close();
+  mixer = null;
+});
+document.addEventListener('visibilitychange', () => mixer?.mute(document.hidden || muted));
+function header() {
+  document.documentElement.lang = lang;
+  $('project').innerHTML = '<span dir="auto">' + esc(custom || t(name)) + '</span>' + icon('ChevronDown');
+  $('project').dataset.action = 'menu';
+  $('saved').innerHTML = icon('CheckCheck') + '<span>' + t('saved') + '</span>';
+  document.querySelector('.actions').innerHTML =
+    btn('library', 'BookOpen', 'library', '<span class="label">' + t('library') + '</span>', 'lav') +
+    btn('lang', 'Languages', 'lang', lang.toUpperCase()) +
+    (sim?.audio
+      ? btn(
+          'soundToggle',
+          muted ? 'VolumeX' : 'Volume2',
+          muted ? 'playAudio' : 'muteAudio',
+          '',
+          'square ' + (muted ? 'border' : 'on'),
+        )
+      : '') +
+    btn('download', 'Download', 'save', '', 'square border') +
+    sep +
+    btn('parts', 'Boxes', 'parts', '', 'square ' + (side === 'parts' ? 'on' : 'border')) +
+    btn(
+      'code',
+      'Code2',
+      'code',
+      '<span class="label">' + t('code') + '</span>',
+      side === 'code' ? 'on' : 'border',
+    ) +
+    btn(
+      'run',
+      sim ? 'Square' : 'Play',
+      sim ? 'stop' : 'play',
+      '<span>' + t(sim ? 'stop' : 'play') + '</span>',
+      'play ' + (sim ? 'stop' : ''),
+    );
+}
+const isSensor = (q) => Object.hasOwn(sensors, q.type);
+const isLight = (q) => isSensor(q) && sensors[q.type].key === 'lux';
+const local = (s) => s.split('|')[{ ar: 0, en: 1, tr: 2 }[lang]] || s;
+function syncLight() {
+  const lamps = project.parts.filter(isLight);
+  const night = lamps.length > 0 && lamps.every((q) => q.props.lux <= 2);
+  const day = lamps.length > 0 && lamps.every((q) => q.props.lux >= 200);
+  $('work').classList.toggle('at-night', night);
+  for (const [key, state] of [
+    ['day', day],
+    ['night', night],
+  ])
+    $(key)?.setAttribute('aria-pressed', String(state));
+}
+function presetButtons(q) {
+  const { key, values, labels } = sensors[q.type];
+  const options = values.map((v, i) => {
+    const symbol = key === 'lux' ? icon(['Moon', 'Sunset', 'Sun'][i]) : '';
+    return (
+      '<button type="button" data-action="sensorPreset" data-preset="' +
+      i +
+      '" aria-pressed="' +
+      (q.props[key] === v) +
+      '" title="' +
+      esc(local(labels[i])) +
+      '">' +
+      symbol +
+      '<span>' +
+      esc(local(labels[i])) +
+      '</span>' +
+      (typeof v === 'number' ? '<small dir="ltr">' + v + '</small>' : '') +
+      '</button>'
+    );
+  });
+  return (
+    '<div class="presets" role="group" aria-label="' + esc(t(q.type)) + '">' + options.join('') + '</div>'
+  );
+}
+function sensorHeader(q) {
+  const all = project.parts.filter(isSensor);
+  if (all.length < 2) return '';
+  return (
+    '<select id="sensorPick" aria-label="' +
+    t('sensors') +
+    '">' +
+    all
+      .map(
+        (v) =>
+          '<option value="' +
+          v.id +
+          '" ' +
+          (v === q ? 'selected' : '') +
+          '>' +
+          v.id +
+          ' · ' +
+          esc(t(v.type)) +
+          '</option>',
+      )
+      .join('') +
+    '</select>'
+  );
+}
+function chooseSensor(q) {
+  if (!q) return;
+  clear();
+  selected = q.id;
+  if (innerWidth <= 740 && side) {
+    side = '';
+    header();
+    panel();
+  }
+  paint();
+  tools();
+  inspect();
+}
+function applyEnvironment(which) {
+  const list = project.parts.filter(isLight);
+  if (!list.length) return;
+  const before = snapshot();
+  for (const q of list) q.props.lux = sensors[q.type].values[which === 'night' ? 0 : 2];
+  if (snapshot() !== before) update(before);
+  if (sim) step();
+}
+function routed(p, infer = false) {
+  const next = G.normal(p);
+  if (infer) for (const w of next.wires) if (!w.points.length && w.auto === undefined) w.auto = true;
+  if (window.CFRoute(next)) toast(t('routeLimit'));
+  return next;
+}
+function rearrange() {
+  if (sim || drawing || mode) return;
+  const before = snapshot(),
+    missing = window.CFRoute(project, true);
+  if (snapshot() !== before) {
+    clear();
+    update(before, true, false);
+    fit();
+  }
+  toast(t(missing ? 'routeLimit' : 'routed'));
+}
+
+function editRoute(action) {
+  const w = project.wires[wireIdx];
+  if (!w || sim || drawing || mode) return;
+  const before = snapshot();
+  if (action === 'fixWire') w.auto = false;
+  else if (window.CFRoute(project, false, w)) return toast(t('blockedWire'));
+  if (snapshot() !== before) update(before);
+}
+
+function wireActions() {
+  const bar = $('wireActions'),
+    w = project.wires[wireIdx];
+  bar.hidden = !w || !!sim || !!drawing;
+  if (bar.hidden) return;
+  bar.dir = dir();
+  const label = esc(w.from) + ' ↔ ' + esc(w.to);
+  bar.innerHTML =
+    '<div class="wire-info"><b dir="ltr" title="' +
+    label +
+    '">' +
+    label +
+    '</b>' +
+    '<span>' +
+    t(w.auto ? 'autoPath' : 'manualPath') +
+    '</span></div>' +
+    (w.auto ? btn('fixWire', '', 'fixWire', t('fixWire')) : '') +
+    btn('routeOne', 'Route', 'routeOne', t('routeOne'), 'lav');
+}
+$('tools').insertAdjacentHTML('afterend', '<div id="wireActions" class="float" hidden></div>');
+function tools() {
+  wireActions();
+  $('tools').innerHTML =
+    btn('select', 'MousePointer2', 'select') +
+    btn('hand', 'Hand', 'hand') +
+    btn('wire', 'Cable', 'wire') +
+    btn('arrange', 'Route', 'arrange') +
+    btn(
+      'palette',
+      '',
+      'wireColor',
+      '<span id="swatch" style="background:' + (project.wires[wireIdx]?.color ?? color) + '"></span>',
+    ) +
+    sep +
+    btn('undo', 'Undo2', 'undo') +
+    btn('redo', 'Redo2', 'redo') +
+    sep +
+    btn('rotate', 'RotateCw', 'rotate') +
+    btn('del', 'Trash2', 'del') +
+    (project.parts.some(isSensor)
+      ? sep + btn('sensors', 'SlidersHorizontal', 'sensors', '', active() && isSensor(active()) ? 'on' : '')
+      : '') +
+    (project.parts.some(isLight)
+      ? '<div class="sky" dir="' +
+        dir() +
+        '">' +
+        btn('day', 'Sun', 'dayHint', '<span>' + t('day') + '</span>') +
+        btn('night', 'Moon', 'nightHint', '<span>' + t('night') + '</span>') +
+        '</div>'
+      : '');
+  $('arrange').disabled = !!sim || !!drawing || !project.wires.length;
+  syncLight();
+  $(tool).classList.add('on');
+  $('undo').disabled = !history.length;
+  $('redo').disabled = !future.length;
+  $('rotate').disabled = !active() || !!sim;
+  $('del').disabled = (!active() && wireIdx < 0) || !!sim;
+  $('sheet').style.cursor = tool === 'hand' ? 'grab' : drawing || tool === 'wire' ? 'crosshair' : 'default';
+  $('sheet').classList.toggle('wiring', !!drawing);
+  $('zoom').innerHTML =
+    btn('out', 'Minus', 'out') +
+    '<span id="scale">' +
+    Math.round(z * 100) +
+    '%</span>' +
+    btn('in', 'Plus', 'in') +
+    sep +
+    btn('fit', 'Maximize', 'fit');
+  $('consoleBtn').innerHTML = btn(
+    'monitor',
+    'Terminal',
+    'monitor',
+    t('monitor') + icon($('console').hidden ? 'ChevronUp' : 'ChevronDown'),
+  );
+}
+function art(q, prefix) {
+  const { type, id } = q,
+    b = frame?.brightness || {},
+    v = frame?.volts || {};
+  const on =
+    type === 'rgb' ? ['r', 'g', 'b'].map((c) => b[id + '_' + c] || 0) : type === 'uno' ? !!sim : b[id] || 0;
+  const lib = C.libraries[type];
+  if (lib) {
+    const state = frame?.states?.[id] || {};
+    return lib.art(
+      q,
+      prefix,
+      type === 'scope' ? { ...state, history: sim?.traces.get(id) } : state,
+      sim?.time || 0,
+    );
+  }
+  return (CFExtra.models[type] ? CFExtra : CFParts).art(
+    q,
+    prefix,
+    on,
+    frame ? (v[id + '.pos'] || 0) - (v[id + '.neg'] || 0) : null,
+  );
+}
+const normalizeSearch = (text) =>
+  text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[_-]/g, ' ');
+function shelf() {
+  const list = $('catalog'),
+    query = normalizeSearch($('search').value.trim());
+  list.scrollTop = 0;
+  list.innerHTML =
+    sorts
+      .filter(
+        (k) =>
+          (category === 'all' || C.groups[category]?.includes(k)) &&
+          normalizeSearch(k + ' ' + dict[k].replaceAll('₂', '2') + ' ' + dict[k]).includes(query),
+      )
+      .map((k, i) => {
+        const [w, h, , props] = M[k],
+          margin = k === 'uno' || k === 'breadboard' ? 8 : Math.max(4, h * 0.11);
+        const viewBox =
+          k === 'led' ? '3 24 42 46' : `${-margin} ${-margin} ${w + 2 * margin} ${h + 2 * margin}`;
+        return `<button class="card" aria-label="${esc(t(k))}" title="c.${k}()" draggable="true" data-kind="${k}"><span class="add">${icon('Plus')}</span><span class="grabPart" aria-hidden="true"></span><svg class="art" viewBox="${viewBox}">${art({ type: k, id: 'thumb', props }, 'tm' + i)}</svg><span>${t(k)}</span></button>`;
+      })
+      .join('') || '<div class="empty">' + t('none') + '</div>';
+}
+function panel() {
+  const e = $('side');
+  e.dir = dir();
+  e.className = side === 'code' ? 'coding' : '';
+  e.hidden = !side;
+  editor?.destroy();
+  editor = null;
+  e.innerHTML = '';
+  if (!side) return;
+  const close = btn('close', 'X', 'close', '', 'square');
+  const heading = (k, ico) =>
+    '<div class="row"><h2 class="row">' +
+    icon(ico) +
+    t(k) +
+    '</h2>' +
+    (k === 'parts' ? '<span class="badge">' + sorts.length + '</span>' : '') +
+    fill +
+    close +
+    '</div>';
+  if (side === 'parts') {
+    e.innerHTML =
+      '<div class="sidehead">' +
+      heading('parts', 'Boxes') +
+      '<label class="search row">' +
+      icon('Search') +
+      '<input type="search" id="search" placeholder="' +
+      t('find') +
+      '"></label><div class="filters">' +
+      ['all', ...Object.keys(C.groups)]
+        .map((k) =>
+          btn(
+            'cat-' + k,
+            '',
+            k,
+            k === 'sensors' ? local(C.titles.sensors) : t(k),
+            category === k ? 'on' : '',
+          ),
+        )
+        .join('') +
+      '</div></div><div class="catalog" id="catalog"></div><div class="foot">' +
+      btn('ai', 'Sparkles', 'ai', t('ai')) +
+      '</div>';
+    $('search').oninput = shelf;
+    shelf();
+  } else {
+    e.innerHTML =
+      '<div class="sidehead">' +
+      heading('code', 'Code2') +
+      '<div class="tabs" dir="ltr">' +
+      btn('python', 'FileCode2', 'Python', 'Python', tab === 'python' ? 'on' : '') +
+      btn('arduino', 'Code2', 'Arduino C++', 'Arduino C++', tab === 'arduino' ? 'on' : '') +
+      '</div><div class="sub">' +
+      t(tab === 'python' ? 'pyHelp' : 'arduinoHelp') +
+      '</div></div><div id="editor"></div><div id="log"></div><div class="row codefoot">' +
+      btn(
+        'apply',
+        'Play',
+        tab === 'python' ? 'build' : 'check',
+        t(tab === 'python' ? 'build' : 'check'),
+        'primary',
+      ) +
+      btn('copy', 'Copy', 'copy', '', 'border square') +
+      btn('downcode', 'Download', 'download', '', 'border square') +
+      fill +
+      (tab === 'python'
+        ? btn('ai', 'Sparkles', 'ai', '', 'lav square') +
+          (prior !== null ? btn('old', 'Undo2', 'old', t('old')) : '')
+        : '') +
+      '</div>';
+    makeEditor();
+  }
+}
+function source() {
+  return tab === 'python' ? (draft ?? G.python(project)) : project.sketch;
+}
+let saveTimer;
+function makeEditor() {
+  editor?.destroy();
+  editor = new EditorView({
+    parent: $('editor'),
+    doc: source(),
+    extensions: [
+      basicSetup,
+      tab === 'python' ? python() : cpp(),
+      EditorView.updateListener.of((s) => {
+        if (!s.docChanged) return;
+        if (sim) stop();
+        if (tab === 'python') {
+          draft = s.state.doc.toString();
+          dirty = true;
+        } else project.sketch = s.state.doc.toString();
+        version++;
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(save, 240);
+      }),
+    ],
+  });
+}
+
+// Scene graph. Electrical contacts live in the same local coordinates as the artwork.
+function shape(q) {
+  const [w, h] = M[q.type],
+    R = q.props.rotation || 0;
+  const led = q.type === 'led';
+  const outline =
+    q.id === selected
+      ? led
+        ? '<rect x="7" y="25" width="34" height="47" rx="7" stroke="#8260f6" stroke-width="1.5" fill="#7755ff09" stroke-dasharray="4 3"/>'
+        : '<rect x="-5" y="-5" width="' +
+          (w + 10) +
+          '" height="' +
+          (h + 10) +
+          '" rx="8" stroke="#8260f6" stroke-width="2" fill="#7755ff09" stroke-dasharray="5 3"/>'
+      : '';
+  return `<g data-id="${q.id}" transform="translate(${q.x} ${q.y}) rotate(${R} ${w / 2} ${h / 2})">${outline}<g class="physical" style="filter:${led ? 'none' : `drop-shadow(0px ${w > 220 ? 5 : 2}px ${w > 220 ? 5 : 1.5}px #19234538)`}">${art(q, 'pt_' + q.id + '_')}</g></g>`;
+}
+function path(pts) {
+  let d = 'M' + pts[0];
+  for (let n = 1; n < pts.length - 1; n++) {
+    const a = pts[n],
+      p = pts[n - 1],
+      b = pts[n + 1];
+    const corner = ([x, y]) => {
+      const u = x - a[0],
+        v = y - a[1],
+        s = Math.min(0.45, 12 / (Math.hypot(u, v) || 1));
+      return [a[0] + u * s, a[1] + v * s];
+    };
+    d += ' L' + corner(p) + ' Q' + a + ' ' + corner(b);
+  }
+  return d + ' L' + pts.at(-1);
+}
+// A manual wire has exactly the corners the user placed. The endpoints
+// are always resolved from terminal IDs, including during a part drag.
+let endpoints = new Map();
+const wirePoints = (w) => [endpoints.get(w.from), ...w.points, endpoints.get(w.to)];
+const handleRadius = () => Math.min(10, Math.max(4, 6 / z));
+function handles(pts, ink, active = -1) {
+  const r = handleRadius();
+  return pts
+    .map(([x, y], i) => {
+      const end = i === 0 || i === pts.length - 1;
+      return `<g transform="translate(${x} ${y})" data-joint="${i}" class="joint${i === active ? ' held' : ''}"><circle r="${r + Math.min(3, 2 / z)}" fill="transparent"/><circle r="${r}" fill="${ink}" stroke="#fff" stroke-width="${1.25 / z}"/><circle r="${r * (i === active ? 0.68 : end ? 0.45 : 0.23)}" fill="white"/></g>`;
+    })
+    .join('');
+}
+function links() {
+  const edit = mode?.wire;
+  $('links').innerHTML = project.wires
+    .map((w, i) => {
+      const points = wirePoints(w);
+      const d = wirePath(points, w.auto === false),
+        picked = i === wireIdx;
+      return `<g data-wire="${i}" class="wire ${picked ? 'selected' : ''}"><path d="${d}" stroke="transparent" stroke-width="${Math.max(8, 13 / z)}"/><path class="under" d="${d}" stroke="var(--wire-gap,#f5f6f8)" stroke-opacity="1" stroke-width="7"/><path d="${d}" stroke="${w.color}" stroke-width="3.65"/>${[points[0], points.at(-1)].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.65" fill="${w.color}"/>`).join('')}</g>`;
+    })
+    .join('');
+  const w = project.wires[wireIdx];
+  const layer = $('joints');
+  if (!w || sim || drawing) {
+    layer.innerHTML = '';
+    return;
+  }
+  const pts = wirePoints(w);
+  layer.innerHTML = handles(pts, w.color, edit?.end ? edit.index : -1);
+}
+function nearestSegment(pts, x, y) {
+  let best = Infinity,
+    index = 1;
+  for (let i = 1; i < pts.length; i++) {
+    const [a, b] = pts[i - 1],
+      dx = pts[i][0] - a,
+      dy = pts[i][1] - b;
+    const ratio = Math.max(0, Math.min(1, ((x - a) * dx + (y - b) * dy) / (dx * dx + dy * dy || 1)));
+    const dist = Math.hypot(x - a - dx * ratio, y - b - dy * ratio);
+    if (dist < best) {
+      best = dist;
+      index = i;
+    }
+  }
+  return index;
+}
+function nearbyPin(e, x, y, exclude = '') {
+  const direct = e.target.dataset?.pin;
+  if (direct && direct !== exclude) return direct;
+  let best = e.pointerType === 'touch' ? 16 : 8,
+    found = '';
+  for (const [pin, [cx, cy]] of endpoints) {
+    const delta = Math.hypot(cx - x, cy - y) * z;
+    if (pin !== exclude && delta < best) {
+      best = delta;
+      found = pin;
+    }
+  }
+  return found;
+}
+function align(x, y, neighbors, free = false) {
+  const pt = [x, y];
+  let guides = '';
+  if (!free)
+    for (const axis of [0, 1]) {
+      let distance = 7 / z,
+        snapped = false;
+      for (const neighbor of neighbors) {
+        if (!neighbor) continue;
+        const delta = Math.abs(neighbor[axis] - (axis ? y : x));
+        if (delta < distance) {
+          distance = delta;
+          pt[axis] = neighbor[axis];
+          snapped = true;
+        }
+      }
+      if (snapped) {
+        const d = axis
+          ? `M${-ox / z} ${pt[1]}h${$('work').clientWidth / z}`
+          : `M${pt[0]} ${-oy / z}v${$('work').clientHeight / z}`;
+        guides += `<path class="alignment" d="${d}" stroke="#14b9e8" stroke-width="${1.25 / z}" opacity=".88"/>`;
+      }
+    }
+  return { pt, guides };
+}
+function pinLabel(pin) {
+  const [id, k] = pin.split('.'),
+    type = project.parts.find((q) => q.id === id)?.type;
+  let label = { pos: 'positivePin', neg: 'negativePin', k: 'cathodePin', gnd: 'ground', vcc: 'powerPin' }[k];
+  if (k === 'a' && Object.hasOwn(M[type][2], 'k')) label = 'anodePin';
+  if (type === 'resistor') label = k === 'a' ? 'firstPin' : 'secondPin';
+  return label ? t(label) + '  ·  ' + pin : pin;
+}
+function previewWire(e, x, y, pin) {
+  const start = endpoints.get(drawing.from);
+  const corners = [start, ...drawing.points];
+  const { pt, guides } = align(x, y, [corners.at(-1)], e.altKey);
+  const tip = pin ? endpoints.get(pin) : pt;
+  const leg = e.altKey ? [tip] : Wire.extend(corners, tip);
+  const d = wirePath([...corners, ...leg], true);
+  $('draft').innerHTML =
+    (pin ? '' : guides) +
+    `<path d="${d}" fill="none" stroke="${color}" stroke-width="3.65" stroke-linecap="round"/><circle cx="${tip[0]}" cy="${tip[1]}" r="${4 / z}" stroke="#fff" stroke-width="${1 / z}" fill="${color}"/>`;
+  return tip;
+}
+function startWire(pin) {
+  clear();
+  drawing = { from: pin, points: [], steps: [] };
+  paint();
+  tools();
+  inspect();
+}
+function finishWire(pin, free = false) {
+  if (drawing.from === pin) {
+    clear();
+    tools();
+    return;
+  }
+  if (project.wires.length >= 500) {
+    toast(t('wireLimit'));
+    return;
+  }
+  const corners = [endpoints.get(drawing.from), ...drawing.points];
+  const tip = endpoints.get(pin);
+  const auto = !drawing.points.length && !free;
+  const points = auto
+    ? []
+    : Wire.simplify([...corners, ...(free ? [tip] : Wire.extend(corners, tip))]).slice(1, -1);
+  if (points.length > 150) return toast(t('bendLimit'));
+  remember();
+  const w = { from: drawing.from, to: pin, points, color, auto };
+  clear();
+  wireIdx = project.wires.push(w) - 1;
+  update(null, true, true);
+}
+// Cursor and handle indicate which axis a whole run can move on.
+function gripMarkup([a, b], held = false) {
+  const vertical = a[0] === b[0];
+  const length = Math.hypot(b[0] - a[0], b[1] - a[1]) * z;
+  if (length < 20) return '';
+  const x = (a[0] + b[0]) / 2,
+    y = (a[1] + b[1]) / 2;
+  return `<g class="segment-grip" pointer-events="none" transform="translate(${x} ${y}) rotate(${vertical ? 90 : 0}) scale(${1 / z})"><rect x="-11" y="-6" width="22" height="12" rx="5" fill="${held ? '#4934ba' : '#fff'}" stroke="#6245df" stroke-width="1.5"/><path d="M-5 -1.5h10 M-5 1.5h10" fill="none" stroke="${held ? 'white' : '#6245df'}" stroke-width="1.5" stroke-linecap="round"/><path d="M-4 -10l4 -4 4 4 M-4 10l4 4 4 -4" stroke="#6245df" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+}
+function hoverRun(e, x, y) {
+  const line = e.target.closest?.('[data-wire]');
+  const overlay = $('draft');
+  if (!line || sim || tool === 'hand' || e.altKey || e.shiftKey) {
+    if (overlay.querySelector('.segment-grip')) overlay.replaceChildren();
+    if (line) line.style.cursor = '';
+    return;
+  }
+  const pts = wirePoints(project.wires[Number(line.dataset.wire)]);
+  const { left, right, axis } = Wire.segment(pts, nearestSegment(pts, x, y));
+  line.style.cursor = axis ? 'ns-resize' : 'ew-resize';
+  overlay.innerHTML = gripMarkup([pts[left], pts[right]]);
+}
+function wirePath(pts, manual) {
+  return manual && Wire.orthogonal(pts) ? 'M' + pts.join(' L') : path(pts);
+}
+function displayEdit(edit, pts, ink, grip = null, guides = '') {
+  const group = $('links').querySelector('[data-wire="' + wireIdx + '"]');
+  const d = wirePath(pts, true);
+  for (const el of group.querySelectorAll('path')) el.setAttribute('d', d);
+  const circles = group.querySelectorAll('circle');
+  [pts[0], pts.at(-1)].forEach(([x, y], i) => {
+    circles[i].setAttribute('cx', x);
+    circles[i].setAttribute('cy', y);
+  });
+  $('joints').innerHTML = handles(
+    pts,
+    ink,
+    edit.end === 'to' ? pts.length - 1 : edit.end === 'from' ? 0 : -1,
+  );
+  $('draft').innerHTML = guides + (grip ? gripMarkup(grip, true) : '');
+}
+function dragWire(e, x, y) {
+  const edit = mode.wire,
+    w = project.wires[wireIdx];
+  if (!mode.changed && Math.hypot(e.clientX - mode.screenX, e.clientY - mode.screenY) < 3) return '';
+  const { base, index, end, span } = edit;
+  const mark = [x, y];
+  let next = null,
+    grip = null,
+    guides = '',
+    pin = '';
+  if (end) {
+    pin = nearbyPin(e, x, y, end === 'from' ? w.to : w.from);
+    const target = pin ? endpoints.get(pin) : mark;
+    next = Wire.attach(base, end === 'from' ? target : base[0], end === 'to' ? target : base.at(-1));
+  } else if (span) {
+    const { axis, left, right } = span;
+    const delta = mark[axis] - edit.origin[axis];
+    if (!mode.changed && Math.abs(delta) * z < 2) return '';
+    const origin = base[left][axis];
+    let value = origin + delta;
+    if (base[left][axis] !== base[right][axis]) value = mark[axis];
+    // Snap to a neighboring lane so pulling a step flat removes its elbows.
+    if (!e.altKey) {
+      const candidates = [base[left - 1], base[right + 1]].filter(Boolean);
+      if (base[left][axis] === base[right][axis]) candidates.push(base[left]);
+      const requested = value;
+      let gap = 5 / z;
+      for (const p of candidates) {
+        const d = Math.abs(requested - p[axis]);
+        if (d < gap) {
+          gap = d;
+          value = p[axis];
+        }
+      }
+    }
+    if (value === origin && base[left][axis] === base[right][axis]) next = base;
+    else ({ path: next, grip } = Wire.slide(base, span, value));
+  } else if (edit.insert) {
+    next = [...base.slice(0, index), mark, ...base.slice(index)];
+  } else {
+    const snap = align(x, y, [base[index - 1], base[index + 1]], e.altKey);
+    guides = snap.guides;
+    next = Wire.corner(base, index, snap.pt);
+  }
+  mode.changed = true;
+  edit.pin = pin;
+  edit.invalid =
+    next.length > 152 || next.some((p) => p.some((v) => !Number.isFinite(v) || Math.abs(v) > 1e6));
+  edit.preview = edit.invalid ? base : next;
+  displayEdit(edit, edit.preview, w.color, edit.invalid ? null : grip, guides);
+  return pin;
+}
+function finishEdit(cancel = false) {
+  const { wire: edit, before, changed } = mode,
+    w = project.wires[wireIdx];
+  mode = null;
+  $('sheet').classList.remove('drag-row', 'drag-column', 'drag-bend');
+  $('draft').replaceChildren();
+  $('tip').hidden = true;
+  if (!cancel && edit.invalid) toast(t('bendLimit'));
+  if (!cancel && changed && !edit.invalid && edit.preview && (!edit.end || edit.pin)) {
+    if (edit.end) w[edit.end] = edit.pin;
+    w.points = edit.preview.slice(1, -1);
+    if (snapshot() !== before) {
+      if (!edit.end) w.auto = false;
+      update(before, true, !!edit.end && !!w.auto);
+      return;
+    }
+  }
+  if (changed) links();
+}
+function deleteCorner(w, i) {
+  const before = snapshot();
+  w.points = Wire.removeCorner(wirePoints(w), i).slice(1, -1);
+  w.auto = false;
+  update(before);
+}
+// Rebuild from the original corners for every drag frame. Never accumulate
+// rounding or lose a bend merely because the pointer briefly aligned two pins.
+function manualConnections(parts) {
+  const moving = new Set(parts.map((p) => p.id));
+  const moved = (k) => moving.has(k.split('.')[0]);
+  return project.wires
+    .filter((w) => !w.auto && moved(w.from) !== moved(w.to))
+    .map((w) => ({ w, base: wirePoints(w) }))
+    .filter(({ base }) => Wire.orthogonal(base));
+}
+function followParts(saved, pins = endpoints) {
+  for (const { w, base } of saved) {
+    w.points = Wire.attach(base, pins.get(w.from), pins.get(w.to)).slice(1, -1);
+  }
+}
+function paint() {
+  syncLight();
+  resetHighlights();
+  board = G.boardLayout(project);
+  endpoints = new Map(project.parts.flatMap(G.pins));
+  const base = (q) => q.type === 'breadboard' || isBoard(q);
+  $('bases').innerHTML = project.parts.filter(base).map(shape).join('');
+  $('objects').innerHTML = project.parts
+    .filter((q) => !base(q))
+    .map(shape)
+    .join('');
+  const holes = [],
+    ports = [];
+  for (const [k, [x, y]] of endpoints) {
+    const layer = board?.positions.has(k) ? holes : ports;
+    layer.push(`<circle class="pin" cx="${x}" cy="${y}" r="5.8" data-pin="${k}"/>`);
+  }
+  $('boardPorts').innerHTML = holes.join('');
+  $('ports').innerHTML = ports.join('');
+  links();
+  $('draft').innerHTML = '';
+  hoverBoard(drawing?.from);
+}
+function adjust() {
+  $('world').setAttribute('transform', `translate(${ox} ${oy}) scale(${z})`);
+  const step = z < 0.65 ? 42 * z : 21 * z;
+  $('grid').setAttribute('patternTransform', `translate(${ox} ${oy}) scale(${step / 21})`);
+  if ($('scale')) $('scale').textContent = Math.round(z * 100) + '%';
+}
+function bounds() {
+  const xs = [],
+    ys = [];
+  const point = ([x, y]) => {
+    xs.push(x);
+    ys.push(y);
+  };
+  for (const q of project.parts) {
+    const [w, h] = M[q.type];
+    point(G.world(q, [0, 0]));
+    point(G.world(q, [w, h]));
+  }
+  for (const w of project.wires) w.points.forEach(point);
+  return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+}
+function sensorInset() {
+  const inspector = $('inspector');
+  return innerWidth <= 740 && sim && !inspector.hidden && inspector.classList.contains('sensor-mode')
+    ? inspector.offsetHeight + 28
+    : 0;
+}
+function desktopPanelSpace() {
+  const show =
+    sim && innerWidth > 740 && !$('inspector').hidden && $('inspector').classList.contains('sensor-mode');
+  return show ? Math.min($('work').clientWidth * 0.4, $('inspector').offsetWidth + 25) : 0;
+}
+function fit() {
+  const margin = desktopPanelSpace(),
+    offset = margin && !$('inspector').classList.contains('opposite') ? margin : 0;
+  const monitor =
+    sim && innerWidth > 740 && !$('console').hidden ? Math.min(272, $('work').clientHeight * 0.34) : 0;
+  const w = $('work').clientWidth - margin,
+    h = Math.max(208, $('work').clientHeight - sensorInset() - monitor);
+  if (!project.parts.length) {
+    z = 1;
+    ox = w / 2;
+    oy = h / 2;
+  } else {
+    const [a, b, c, d] = bounds();
+    z = Math.max(0.06, Math.min(1.55, (w - 40) / (c - a + 44), (h - 155) / (d - b + 26)));
+    ox = offset + (w - z * (a + c)) / 2;
+    oy = (h - z * (b + d)) / 2;
+  }
+  adjust();
+  links();
+}
+function zoom(f, x = $('work').clientWidth / 2, y = $('work').clientHeight / 2) {
+  const next = Math.max(0.06, Math.min(4, z * f));
+  ox = x - ((x - ox) * next) / z;
+  oy = y - ((y - oy) * next) / z;
+  z = next;
+  adjust();
+  links();
+}
+function pos(e) {
+  const r = $('sheet').getBoundingClientRect();
+  return [Math.round((e.clientX - r.left - ox) / z), Math.round((e.clientY - r.top - oy) / z)];
+}
+// Dragging, hovering and circuit simulation share the same terminal groups.
+let board = null,
+  paletteDrag = null,
+  highlightKey = '';
+const traceColors = ['#008a66', '#3368e8', '#a345da', '#ca6800', '#098aa5', '#ca3572'];
+function resetHighlights() {
+  highlightKey = '';
+  $('strips').replaceChildren();
+  $('sockets').replaceChildren();
+  $('mountInfo').hidden = true;
+}
+function showContacts(layout, hits, stage = 'hover', blocked = false) {
+  if (!layout || !hits.some((h) => h.hole)) {
+    if (highlightKey) resetHighlights();
+    return;
+  }
+  const key = [stage, blocked, ...hits.map((h) => h.pin + '@' + h.hole)].join(':');
+  if (highlightKey === key) return;
+  highlightKey = key;
+  const bands = [],
+    marks = [],
+    labels = [],
+    seen = new Set(),
+    nets = new Map();
+  const primary = new Set(hits.map((h) => layout.strips.get(h.hole)));
+  let shared = false;
+  for (const hit of hits) {
+    const { pin, hole, pt } = hit;
+    const net = hole ? layout.connected(hole) : null;
+    if (net && nets.has(net)) shared = true;
+    if (net && !nets.has(net)) nets.set(net, traceColors[nets.size % traceColors.length]);
+    const conflict = blocked && layout.occupied.has(hole);
+    const ink = conflict ? '#d32840' : net ? nets.get(net) : '#bc5b00';
+    const terminal = pin.split('.')[1];
+    if (stage !== 'hover')
+      labels.push(
+        `<span style="--ink:${ink}" dir="ltr">${esc(terminal)} → ${hole ? esc(hole.split('.')[1]) : '–'}</span>`,
+      );
+    if (net)
+      for (const strip of net) {
+        if (seen.has(strip)) continue;
+        seen.add(strip);
+        const native = primary.has(strip);
+        const a = layout.positions.get(strip[0]),
+          b = layout.positions.get(strip.at(-1));
+        const color = nets.get(net);
+        bands.push(
+          `<g data-strip="${strip[0]}" data-direct="${native}" stroke="${color}" fill="none"><path d="M${a}L${b}" stroke-width="12.4" stroke-linecap="round" opacity="${native ? 0.24 : 0.11}"/>`,
+        );
+        for (const name of strip) {
+          const [x, y] = layout.positions.get(name);
+          bands.push(
+            `<circle data-hole="${name}" cx="${x}" cy="${y}" r="4.65" stroke-width="${native ? 1.6 : 1.25}" opacity="${native ? 1 : 0.82}" ${native ? '' : 'stroke-dasharray="3 1.5"'}/>`,
+          );
+        }
+        bands.push('</g>');
+      }
+    if (pt && (hole || stage === 'drag')) {
+      marks.push(
+        `<g transform="translate(${pt})" data-leg="${pin}" data-socket="${hole || ''}"><circle r="6" fill="${ink}" fill-opacity=".24" stroke="white" stroke-width="2.8"/><circle r="5.75" fill="none" stroke="${ink}" stroke-width="1.75"/>${conflict || !hole ? '<path d="M-3 -3L3 3M3 -3L-3 3" stroke="' + ink + '" stroke-width="2"/>' : ''}</g>`,
+      );
+    }
+  }
+  $('strips').innerHTML = bands.join('');
+  $('sockets').innerHTML = marks.join('');
+  const info = $('mountInfo');
+  info.hidden = stage !== 'drag';
+  if (!info.hidden) {
+    const status = blocked
+      ? 'occupiedHole'
+      : hits.some((h) => !h.hole)
+        ? 'partialFit'
+        : shared
+          ? 'sharedStrip'
+          : 'fitPins';
+    info.dataset.status = status;
+    info.dir = dir();
+    info.innerHTML =
+      '<b>' +
+      t(status) +
+      '</b>' +
+      labels.slice(0, 4).join('') +
+      (hits.length > 4 ? '<b dir="ltr">+' + (hits.length - 4) + '</b>' : '');
+  }
+}
+function hoverBoard(pin, body = '') {
+  if (!board) return;
+  if (pin) {
+    const hole = board.placed.get(pin) ?? pin;
+    if (board.positions.has(hole)) {
+      showContacts(board, [{ pin, hole, pt: board.positions.get(hole) }]);
+      return;
+    }
+    // A jumper ending at a remote terminal also reveals its breadboard net.
+    const remote = board.connected(pin)[0]?.[0];
+    if (remote) {
+      showContacts(board, [{ pin, hole: remote }]);
+      return;
+    }
+  }
+  const q = body ? project.parts.find((p) => p.id === body) : active();
+  if (!drawing && q && G.mountable(q)) showContacts(board, board.contactsAt(q), 'selected');
+  else if (highlightKey) resetHighlights();
+}
+function placement(q, layout) {
+  if (!layout || !G.mountable(q)) return null;
+  let result = layout.snap(q, Math.max(10, Math.min(15, 15 / z)));
+  if (result?.partial) {
+    const better = layout.snap(q, 16);
+    if (better && !better.partial && !better.blocked) result = better;
+  }
+  if (result) {
+    q.x = result.x;
+    q.y = result.y;
+  }
+  return result;
+}
+function mountPreview(q, layout) {
+  const result = placement(q, layout);
+  showContacts(layout, result?.hits ?? [], 'drag', !!result?.blocked);
+  return result;
+}
+function palettePart(type, at) {
+  const [w, h, ps, props] = M[type];
+  const q = {
+    id: 'preview',
+    type,
+    props: { rotation: 0, ...props },
+    x: Math.round(at[0] - w / 2),
+    y: Math.round(at[1] - h / 2),
+  };
+  // A header follows the pointer by its first leg over a board, so the drop
+  // target is the hole under the pointer, even for a tall sensor body.
+  if (board && G.mountable(q)) {
+    const [px, py] = Object.values(ps)[0];
+    const candidate = { ...q, x: at[0] - px, y: at[1] - py };
+    if (board.snap(candidate, 10)) return candidate;
+  }
+  return q;
+}
+function endPalette() {
+  paletteDrag = null;
+  $('side').classList.remove('pulling');
+  $('ghost').replaceChildren();
+  $('work').classList.remove('placing');
+  resetHighlights();
+  hoverBoard(null);
+}
+function moveGroup(q, group, dx, dy) {
+  for (const part of [q, ...group]) {
+    part.x += dx;
+    part.y += dy;
+    const el = document.querySelector('[data-id="' + part.id + '"]');
+    el?.setAttribute(
+      'transform',
+      el.getAttribute('transform').replace(/^translate\([^)]+\)/, 'translate(' + part.x + ' ' + part.y + ')'),
+    );
+    for (const [k, v] of G.pins(part)) endpoints.set(k, v);
+  }
+}
+function rotatePart(q) {
+  const before = snapshot(),
+    group = q.type === 'breadboard' ? mounted(q) : [];
+  const following = manualConnections([q, ...group]);
+  const [w, h] = M[q.type],
+    cx = q.x + w / 2,
+    cy = q.y + h / 2;
+  const turn = ([x, y]) => [cx - (y - cy), cy + (x - cx)];
+  for (const part of group) {
+    const [pw, ph] = M[part.type];
+    const [x, y] = turn([part.x + pw / 2, part.y + ph / 2]);
+    part.x = x - pw / 2;
+    part.y = y - ph / 2;
+    part.props.rotation = (part.props.rotation + 90) % 360;
+  }
+  if (q.type === 'breadboard') {
+    const moving = new Set([q, ...group].map((p) => p.id));
+    for (const wire of project.wires)
+      if ([wire.from, wire.to].every((pin) => moving.has(pin.split('.')[0])))
+        wire.points = wire.points.map(turn);
+  }
+  q.props.rotation = (q.props.rotation + 90) % 360;
+  const fit = placement(q, G.boardLayout(project, q));
+  if (fit?.blocked) {
+    hydrate(before);
+    refresh();
+    toast(t('occupiedHole'));
+    return;
+  }
+  followParts(following, new Map(project.parts.flatMap(G.pins)));
+  update(before, true, true);
+}
+function add(k, at) {
+  if (sim) return toast(t('busy'));
+  if (CFControllers.has(k) && project.parts.some(isBoard)) return toast(t('unoLimit'));
+  if (project.parts.length >= 200) return toast('200 components max');
+  let n = 1,
+    stem = { resistor: 'R', uno: 'U', led: 'L', breadboard: 'B', battery: 'V' }[k] || k.toUpperCase();
+  while (project.parts.some((q) => q.id === stem + n)) n++;
+  const [w, h, , props] = M[k];
+  let x = Math.round((at?.[0] ?? ($('work').clientWidth / 2 - ox) / z) - w / 2),
+    y = Math.round((at?.[1] ?? ($('work').clientHeight / 2 - oy) / z) - h / 2);
+  if (!at)
+    while (project.parts.some((q) => q.x === x && q.y === y)) {
+      x += 24;
+      y += 20;
+    }
+  let q = { type: k, id: stem + n, x, y, props: { rotation: 0, ...props } };
+  if (at) Object.assign(q, { ...palettePart(k, at), id: q.id });
+  const fit = placement(q, board);
+  if (fit?.blocked) return toast(t('occupiedHole'));
+  clear();
+  remember();
+  project.parts.push(q);
+  selected = q.id;
+  if (innerWidth <= 740) {
+    side = '';
+    panel();
+    header();
+  }
+  update(null, true, true);
+}
+function del() {
+  if (sim) return toast(t('busy'));
+  if (!selected && wireIdx < 0) return;
+  remember();
+  if (wireIdx >= 0) project.wires.splice(wireIdx, 1);
+  else {
+    project.parts = project.parts.filter((q) => q.id !== selected);
+    project.wires = project.wires.filter((w) => ![w.from, w.to].some((k) => k.split('.')[0] === selected));
+  }
+  clear();
+  update(null, true, true);
+}
+function inspect() {
+  let q = active(),
+    e = $('inspector');
+  e.dir = dir();
+  e.hidden = !q;
+  if (e.hidden) return;
+  const cx = ox + z * (q.x + M[q.type][0] / 2);
+  e.classList.toggle('sensor-mode', isSensor(q));
+  e.classList.toggle('opposite', cx < 265 && cx < $('work').clientWidth / 2);
+  e.classList.toggle('compact', !!board && !isSensor(q) && innerWidth <= 740);
+  let html =
+    '<div class="row"><b dir="ltr">' +
+    (q ? esc(q.id) : t('wire')) +
+    '</b>' +
+    btn('deselect', 'X', 'close', '', 'square') +
+    '</div>';
+  if (q) {
+    html += '<div class="sub">' + t(q.type) + '</div>';
+    if (board && G.mountable(q)) {
+      const hits = board.contactsAt(q);
+      if (hits.some((h) => h.hole)) {
+        const nets = new Set();
+        html +=
+          '<div class="mount-list" dir="ltr">' +
+          hits
+            .map(({ pin, hole }) => {
+              const net = hole ? board.connected(hole) : null;
+              if (net) nets.add(net);
+              const color = hole ? traceColors[[...nets].indexOf(net) % traceColors.length] : '#bc5b00';
+              return `<span style="--ink:${color}">${esc(pin.split('.')[1])} → ${hole ? esc(hole) : '–'}</span>`;
+            })
+            .join('') +
+          '</div>';
+        if (hits.filter((h) => h.hole).length > nets.size)
+          html += '<div class="mount-warning">' + t('sharedStrip') + '</div>';
+        if (hits.some((h) => !h.hole)) html += '<div class="mount-warning">' + t('partialFit') + '</div>';
+      }
+    }
+    html += '<div dir="ltr" class="method">c.' + q.type + '()</div>';
+    if (isBoard(q)) {
+      const b = CFControllers.profiles[q.type];
+      html +=
+        '<div class="sub" dir="ltr">' +
+        b.volts +
+        ' V · ' +
+        b.bits +
+        '-bit ADC · ' +
+        Object.keys(b.pins).length +
+        ' I/O</div>';
+    }
+    const smart = CFSmart.specs[q.type];
+    if (smart)
+      html +=
+        '<div class="sub">' +
+        t('virtualRead') +
+        '</div><div class="sensor-read" dir="ltr">sensorRead(' +
+        smart.signal +
+        ', n' +
+        (smart.clock ? ', ' + smart.clock : '') +
+        ')</div><div class="sub" dir="ltr">' +
+        smart.channels.map((k, i) => i + ' · ' + k).join(' / ') +
+        '</div>';
+    if (isSensor(q)) html += sensorHeader(q) + presetButtons(q);
+    if (CFAudio.isLoad(q)) html += '<div class="sub">' + t(q.type + 'Hint') + '</div>';
+    for (const [k, v] of Object.entries(q.props)) {
+      if (k === 'rotation') continue;
+      const field =
+        k === 'color'
+          ? '<select>' +
+            Object.keys(CFParts.hues)
+              .map(
+                (a) => '<option ' + (v === a ? 'selected' : '') + ' value="' + a + '">' + t(a) + '</option>',
+              )
+              .join('') +
+            '</select>'
+          : typeof v === 'boolean'
+            ? '<input type="checkbox" ' + (v ? 'checked' : '') + '>'
+            : `<input type="number" step="any" min="${C.range(q.type, k)?.[0] ?? 0}" value="${v}">`;
+      const label = t(
+        ['pressure', 'humidity'].includes(k) ? k + 'Label' : q.type === 'ncbutton' ? 'pressed' : k,
+      );
+      html += '<label data-field="' + k + '">' + label + field + '</label>';
+      const range = C.range(q.type, k);
+      if (range?.[2]) {
+        const [min, max, step] = range;
+        if (k === 'lux') {
+          const ceiling = Math.min(max, Math.max(100000, v));
+          html +=
+            '<input class="parameter light-range" type="range" data-prop="lux" data-ceiling="' +
+            ceiling +
+            '" aria-label="' +
+            label +
+            '" min="0" max="1000" step="1" value="' +
+            luxToSlider(v, ceiling) +
+            '" aria-valuetext="' +
+            v +
+            ' lx">';
+          continue;
+        }
+        html +=
+          '<input aria-label="' +
+          label +
+          '" class="parameter" type="range" data-prop="' +
+          k +
+          '" min="' +
+          min +
+          '" max="' +
+          max +
+          '" step="' +
+          step +
+          '" value="' +
+          v +
+          '">';
+      }
+    }
+    if (q.type === 'led') {
+      html +=
+        '<div class="led-colors">' +
+        Object.entries(CFParts.hues)
+          .map(
+            ([key, c]) =>
+              `<button type="button" data-led-color="${key}" aria-label="${t(key)}" title="${t(key)}" aria-pressed="${q.props.color === key}" style="background:${c}"></button>`,
+          )
+          .join('') +
+        '</div>';
+      if (project.parts.filter((p) => p.type === 'led').length > 1)
+        html += '<button data-action="allLEDs" class="apply-led">' + t('allLEDs') + '</button>';
+    }
+    html += '<div dir="ltr" class="reading" id="reading"></div>';
+    if (q.type !== 'breadboard')
+      html +=
+        '<div class="port-title">' +
+        t('pins') +
+        '</div><div class="port-values" id="pinlist" dir="ltr"></div>';
+  }
+  e.innerHTML = html;
+  readout();
+  let original = null;
+  e.oninput = (ev) => {
+    const k = ev.target.dataset.prop;
+    if (!q || !k) return;
+    original ??= snapshot();
+    q.props[k] =
+      k === 'lux'
+        ? sliderToLux(ev.target.valueAsNumber, Number(ev.target.dataset.ceiling))
+        : ev.target.valueAsNumber;
+    if (k === 'lux') ev.target.setAttribute('aria-valuetext', q.props[k] + ' lx');
+    if (sensors[q.type]?.key === k)
+      for (const b of e.querySelectorAll('[data-preset]'))
+        b.setAttribute(
+          'aria-pressed',
+          String(sensors[q.type].values[Number(b.dataset.preset)] === q.props[k]),
+        );
+    e.querySelector('[data-field="' + k + '"] input').value = q.props[k];
+    version++;
+    paint();
+    if (sim) step();
+  };
+  e.onchange = (ev) => {
+    if (ev.target.id === 'sensorPick')
+      return chooseSensor(project.parts.find((p) => p.id === ev.target.value));
+    if (ev.target.dataset.prop) {
+      if (original && original !== snapshot()) update(original);
+      return;
+    }
+    const k = ev.target.parentElement.dataset.field;
+    if (!q || !k) return;
+    const prior = snapshot(),
+      value = ev.target;
+    const val = value.type === 'checkbox' ? value.checked : k === 'color' ? value.value : value.valueAsNumber;
+    const trial = structuredClone(project);
+    trial.parts.find((p) => p.id === q.id).props[k] = val;
+    try {
+      project = G.normal(trial);
+      update(prior);
+      if (sim) step();
+    } catch (err) {
+      toast(err.message);
+      inspect();
+    }
+  };
+}
+function readout() {
+  const r = $('reading'),
+    q = active();
+  if (!r || !q) return;
+  const amps = frame?.currents[q.id],
+    ps = Object.keys(M[q.type][2]);
+  r.textContent = amps == null ? '' : (amps * 1000).toFixed(2) + ' mA';
+  const state = frame?.states?.[q.id];
+  const unit = {
+    ntc: ' Ω',
+    ptc: ' Ω',
+    rheostat: ' Ω',
+    fsr: ' Ω',
+    flex: ' Ω',
+    fan: ' RPM',
+    pump: ' RPM',
+    motor: ' RPM',
+    servo: '°',
+    wattmeter: ' W',
+    heater: ' W',
+    haptic: ' RPM',
+    h_bridge: ' V',
+    sine: ' V',
+    triangle: ' V',
+    sawtooth: ' V',
+    speaker: ' W',
+  }[q.type];
+  if (unit && state) r.textContent += ' · ' + Number(state.value.toFixed(3)) + unit;
+  const hz = sim?.notes?.find((v) => v.id === q.id && v.source !== 'edge')?.hz;
+  if (hz) r.textContent += ' · ' + hz + ' Hz';
+  if (state?.blown) r.textContent = t('blown');
+  const pinlist = $('pinlist');
+  if (pinlist)
+    pinlist.innerHTML = ps
+      .map((pin) => {
+        const v = frame?.volts?.[q.id + '.' + pin];
+        return '<span>' + pin + (v == null ? '' : ' <b>' + Number(v.toFixed(3)) + ' V</b>') + '</span>';
+      })
+      .join('');
+  if (frame && ps.length === 2)
+    r.textContent +=
+      '   ' +
+      ((frame.volts[q.id + '.' + ps[0]] || 0) - (frame.volts[q.id + '.' + ps[1]] || 0)).toFixed(2) +
+      ' V';
+}
+$('sheet').onwheel = (e) => {
+  e.preventDefault();
+  if (mode?.wire) return;
+  const r = $('sheet').getBoundingClientRect();
+  zoom(e.deltaY < 0 ? 1.12 : 1 / 1.12, e.clientX - r.x, e.clientY - r.y);
+};
+$('sheet').onpointerdown = (e) => {
+  if (e.button === 2 || mode?.wire || !e.isPrimary || paletteDrag) return;
+  closePop();
+  $('sheet').focus();
+  $('tip').hidden = true;
+  const pin = e.target.dataset.pin,
+    part = e.target.closest('[data-id]'),
+    line = e.target.closest('[data-wire]'),
+    [x, y] = pos(e);
+  const joint = e.target.closest('[data-joint]');
+  if (e.button === 1 || (!drawing && (tool === 'hand' || e.shiftKey))) {
+    mode = { pan: true, x: e.clientX - ox, y: e.clientY - oy };
+    return;
+  }
+  if (!sim && drawing) {
+    const dest = nearbyPin(e, x, y);
+    if (dest) finishWire(dest, e.altKey);
+    else if (drawing.points.length < 150) {
+      const pt = previewWire(e, x, y, '');
+      const last = drawing.points.at(-1) ?? endpoints.get(drawing.from);
+      if (Math.hypot(pt[0] - last[0], pt[1] - last[1]) * z > 2) {
+        const leg = e.altKey ? [pt] : Wire.extend([endpoints.get(drawing.from), ...drawing.points], pt);
+        if (drawing.points.length + leg.length > 150) return toast(t('bendLimit'));
+        drawing.steps.push(drawing.points.length);
+        drawing.points.push(...leg);
+      }
+    }
+    return;
+  }
+  if (!sim && (joint || line)) {
+    const idx = joint ? wireIdx : Number(line.dataset.wire);
+    const w = project.wires[idx];
+    const pts = wirePoints(w);
+    const index = joint ? Number(joint.dataset.joint) : nearestSegment(pts, x, y);
+    const end = joint ? (index === 0 ? 'from' : index === pts.length - 1 ? 'to' : null) : null;
+    if (end && (tool === 'wire' || e.altKey)) {
+      startWire(w[end]);
+      return;
+    }
+    clear();
+    wireIdx = idx;
+    if (joint && !end && e.altKey) return deleteCorner(w, index);
+    const span = joint || e.altKey ? null : Wire.segment(pts, index);
+    mode = {
+      wire: { index, end, insert: !joint && !span, base: pts, span, origin: [x, y] },
+      screenX: e.clientX,
+      screenY: e.clientY,
+      before: snapshot(),
+    };
+    $('sheet').classList.add(span ? (span.axis ? 'drag-row' : 'drag-column') : 'drag-bend');
+    if (!joint || e.pointerType === 'touch') $('sheet').setPointerCapture(e.pointerId);
+    if (!joint) {
+      paint();
+      tools();
+      inspect();
+    }
+    return;
+  }
+  if (pin && !sim) {
+    startWire(pin);
+    return;
+  }
+  clear();
+  selected = part?.dataset.id || pin?.split('.')[0] || '';
+  wireIdx = line ? +line.dataset.wire : -1;
+  const q = active();
+  if (q) {
+    if (sim && q.type === 'keypad') {
+      const hit = e.target.closest('[data-key]');
+      if (hit) {
+        const previous = q.props.key;
+        q.props.key = Number(hit.dataset.key);
+        update(null);
+        step();
+        mode = { pressed: q, control: 'key', previous };
+        return;
+      }
+    }
+    const control = ['closed', 'motion', 'detected', 'pressed', 'blocked'].find((key) => key in q.props);
+    if (sim && control) {
+      const before = snapshot();
+      const momentary = ['button', 'ncbutton', 'touch', 'limit'].includes(q.type);
+      const previous = q.props[control];
+      q.props[control] = momentary ? true : !previous;
+      update(before);
+      step();
+      if (momentary) mode = { pressed: q, control, previous };
+      return;
+    }
+    if (!sim)
+      mode = {
+        q,
+        before: snapshot(),
+        x: x - q.x,
+        y: y - q.y,
+        start: [x, y],
+        layout: G.mountable(q) ? G.boardLayout(project, q) : null,
+        group: q.type === 'breadboard' ? mounted(q) : [],
+      };
+    if (mode?.q) mode.following = manualConnections([q, ...mode.group]);
+    if (mode?.q?.type === 'breadboard') {
+      const ids = new Set([q, ...mode.group].map((p) => p.id));
+      mode.internal = project.wires.filter((w) => [w.from, w.to].every((k) => ids.has(k.split('.')[0])));
+    }
+    if (mode?.q && e.pointerType === 'touch') $('sheet').setPointerCapture(e.pointerId);
+  } else if (!line) mode = { pan: true, x: e.clientX - ox, y: e.clientY - oy };
+  paint();
+  inspect();
+  tools();
+};
+function mounted(b) {
+  return project.parts.filter(
+    (q) => G.mountable(q) && G.pins(q).some(([pin]) => board?.placed.get(pin)?.startsWith(b.id + '.')),
+  );
+}
+$('sheet').addEventListener('pointerleave', () => {
+  if (!mode && !paletteDrag) {
+    if (!drawing) $('draft').replaceChildren();
+    hoverBoard(null);
+    $('tip').hidden = true;
+  }
+});
+window.addEventListener('pointermove', (e) => {
+  if (!e.isPrimary) return;
+  const [x, y] = pos(e);
+  if (!mode && !drawing && !paletteDrag) hoverRun(e, x, y);
+  let pin = e.target.dataset?.pin;
+  if (!pin && !mode && !drawing && e.target.closest?.('[data-joint]')) {
+    const joint = +e.target.closest('[data-joint]').dataset.joint;
+    const w = project.wires[wireIdx];
+    if (w) pin = joint === 0 ? w.from : joint === w.points.length + 1 ? w.to : null;
+  }
+  if (mode?.wire) pin = dragWire(e, x, y);
+  else if (drawing && !mode) {
+    pin = nearbyPin(e, x, y);
+    previewWire(e, x, y, pin);
+  }
+  if (!paletteDrag && (!mode || mode.wire?.end))
+    hoverBoard(pin || drawing?.from, e.target.closest?.('#objects [data-id]')?.dataset.id);
+  const hint = $('tip');
+  hint.hidden = !pin || (!!mode && !mode.wire?.end);
+  if (!hint.hidden) {
+    const val = frame?.volts[pin],
+      box = $('sheet').getBoundingClientRect();
+    hint.textContent = pinLabel(pin) + (val != null ? '  ' + val.toFixed(2) + ' V' : '');
+    hint.style.left =
+      Math.max(5, Math.min(e.clientX - box.left - hint.clientWidth / 2, box.width - hint.clientWidth - 5)) +
+      'px';
+    hint.style.top = Math.max(4, e.clientY - box.top - hint.clientHeight - 15) + 'px';
+  }
+  if (mode?.wire) return;
+  if (!mode) return;
+  if (mode.pan) {
+    ox = e.clientX - mode.x;
+    oy = e.clientY - mode.y;
+    adjust();
+  }
+  if (mode.q && !sim) {
+    const { q, group, start } = mode;
+    if (!mode.changed && Math.hypot(x - start[0], y - start[1]) < 3) return;
+    const target = { ...q, x: x - mode.x, y: y - mode.y };
+    mode.fit = mountPreview(target, mode.layout);
+    const dx = target.x - q.x,
+      dy = target.y - q.y;
+    moveGroup(q, group, dx, dy);
+    followParts(mode.following);
+    if (mode.internal)
+      for (const wire of mode.internal) wire.points = wire.points.map(([x, y]) => [x + dx, y + dy]);
+    $('work').classList.add('placing');
+    $('ports').style.display = 'none';
+    $('boardPorts').style.display = 'none';
+    mode.changed = true;
+    links();
+  }
+});
+function finishPlacement(cancel) {
+  const { before, fit } = mode;
+  mode = null;
+  $('work').classList.remove('placing');
+  $('ports').style.display = '';
+  $('boardPorts').style.display = '';
+  if (cancel || fit?.blocked) {
+    hydrate(before);
+    paint();
+    inspect();
+    tools();
+    if (!cancel) toast(t('occupiedHole'));
+  } else if (snapshot() !== before) update(before, true, true);
+  else paint();
+}
+function release(event) {
+  if (event.isPrimary === false) return;
+  if (mode?.wire) {
+    if (event.type === 'pointerup' && mode.changed) dragWire(event, ...pos(event));
+    finishEdit(event.type !== 'pointerup');
+    return;
+  }
+  if (mode?.pressed) {
+    mode.pressed.props[mode.control] = mode.previous;
+    update(null);
+    if (sim) step();
+  }
+  if (mode?.changed) finishPlacement(event.type !== 'pointerup');
+  mode = null;
+}
+window.addEventListener('pointerup', release);
+window.addEventListener('blur', release);
+window.addEventListener('pointercancel', release);
+$('sheet').addEventListener('dblclick', (e) => {
+  const joint = e.target.closest('[data-joint]');
+  if (!joint || sim || wireIdx < 0) return;
+  const i = Number(joint.dataset.joint) - 1;
+  const w = project.wires[wireIdx];
+  if (i >= 0 && i < w.points.length) deleteCorner(w, i + 1);
+});
+$('sheet').oncontextmenu = (e) => {
+  e.preventDefault();
+  if (mode?.wire) return finishEdit(true);
+  if (mode?.changed && mode.q) {
+    finishPlacement(true);
+    return;
+  }
+  clear();
+  paint();
+  tools();
+  inspect();
+};
+// A horizontal pull starts a touch drag. Vertical swipes still scroll the catalog.
+let touchCard = null;
+$('side').addEventListener('pointerdown', (e) => {
+  const card = e.target.closest('[data-kind]');
+  if (e.isPrimary && e.pointerType === 'touch' && card && !sim)
+    touchCard = {
+      id: e.pointerId,
+      kind: card.dataset.kind,
+      free: !!e.target.closest('.grabPart'),
+      x: e.clientX,
+      y: e.clientY,
+    };
+});
+$('side').addEventListener('pointermove', (e) => {
+  if (!touchCard || e.pointerId !== touchCard.id) return;
+  const dx = e.clientX - touchCard.x,
+    dy = e.clientY - touchCard.y;
+  if (!paletteDrag) {
+    if (touchCard.free ? Math.hypot(dx, dy) < 9 : Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy)) return;
+    paletteDrag = touchCard.kind;
+    $('side').setPointerCapture(e.pointerId);
+    $('side').classList.add('pulling');
+    $('work').classList.add('placing');
+  }
+  showPalette(e);
+});
+function touchDrop(e) {
+  if (!touchCard || e.pointerId !== touchCard.id) return;
+  touchCard = null;
+  if (!paletteDrag) return;
+  const type = paletteDrag,
+    box = $('sheet').getBoundingClientRect();
+  const inside =
+    e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom;
+  endPalette();
+  if (inside && e.type === 'pointerup') add(type, pos(e));
+}
+$('side').addEventListener('pointerup', touchDrop);
+$('side').addEventListener('pointercancel', touchDrop);
+function showPalette(e) {
+  const q = palettePart(paletteDrag, pos(e));
+  mountPreview(q, board);
+  $('ghost').innerHTML = shape(q);
+}
+$('side').ondragstart = (e) => {
+  if (touchCard) {
+    e.preventDefault();
+    return;
+  }
+  const k = e.target.closest('[data-kind]')?.dataset.kind;
+  if (!k || sim) {
+    e.preventDefault();
+    return;
+  }
+  paletteDrag = k;
+  e.dataTransfer.setData('text/cf', k);
+  e.dataTransfer.effectAllowed = 'copy';
+  if (board) {
+    e.dataTransfer.setDragImage(document.createElement('canvas'), 0, 0);
+    $('work').classList.add('placing');
+  }
+};
+$('sheet').ondragover = (e) => {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'copy';
+  if (!paletteDrag || !board) return;
+  showPalette(e);
+};
+$('work').ondragleave = (e) => {
+  if (paletteDrag && !$('work').contains(e.relatedTarget)) {
+    $('ghost').replaceChildren();
+    resetHighlights();
+  }
+};
+$('side').ondragend = endPalette;
+$('sheet').ondrop = (e) => {
+  e.preventDefault();
+  const k = e.dataTransfer.getData('text/cf');
+  endPalette();
+  if (sorts.includes(k)) add(k, pos(e));
+};
+function localWarning(s) {
+  const labels = {
+    'Fuse open. Lower the load and restart the simulation.': [
+      'انصهر الفيوز. خفّض الحمل وأعد تشغيل المحاكاة.',
+      'Sigorta attı. Yükü azaltıp simülasyonu yeniden başlatın.',
+    ],
+    'Controlled outputs did not settle. Check for feedback or a weak supply.': [
+      'الخرج غير مستقر. افحص التغذية والتغذية الراجعة.',
+      'Çıkış kararsız. Beslemeyi ve geri beslemeyi kontrol edin.',
+    ],
+    'Supply polarity reversed.': ['قطبية التغذية معكوسة.', 'Besleme kutupları ters.'],
+    'Electrolytic capacitor is reverse biased.': ['قطبية المكثّف معكوسة.', 'Kondansatör kutupları ters.'],
+    'Voltage exceeds motor rating.': ['الجهد يتجاوز جهد المحرّك.', 'Motor gerilimi aşıldı.'],
+    'Regulator current above 1 A.': ['تيار المنظّم يتجاوز 1 أمبير.', 'Regülatör akımı 1 A üzerinde.'],
+    'Meter current exceeds 10 A. Connect the shunt in series.': [
+      'التيار يتجاوز 10 أمبير. صِل مقياس التيار على التوالي.',
+      'Akım 10 A üzerinde. Ampermetreyi seri bağlayın.',
+    ],
+    'Power above 0.25 W.': ['القدرة تتجاوز 0.25 واط.', 'Güç 0,25 W üzerinde.'],
+    'LED current above 20 mA. Increase series resistance.': [
+      'تيار LED فوق 20 mA. زِد قيمة المقاومة.',
+      'LED akımı 20 mA üzerinde. Direnci artırın.',
+    ],
+    'LED reverse voltage exceeds 5 V.': ['الجهد العكسي يتجاوز 5 فولت.', 'Ters gerilim 5 V üzerinde.'],
+  };
+  for (const [key, values] of Object.entries(labels))
+    if (s.endsWith(key) && lang !== 'en') return s.replace(key, values[lang === 'ar' ? 0 : 1]);
+  return s;
+}
+function step() {
+  try {
+    const time = performance.now() - sim.start;
+    if (sim.revision !== version) {
+      sim.net = G.expanded(project);
+      sim.revision = version;
+    }
+    let outputs = {},
+      signals = [];
+    if (sim.chip) {
+      const r = sim.chip.step(time, E.inputReader(sim.net, sim.uno, time, sim.memory));
+      outputs = r.outputs;
+      signals = r.signals;
+      if (r.serial.length) serial = (serial + r.serial.join('\n') + '\n').slice(-5000);
+    }
+    const key = JSON.stringify([outputs, signals, version, Array.from(outputs.__pullups || [])]);
+    sim.time = time;
+    const changed = key !== sim.key;
+    if (changed || sim.transient) {
+      sim.key = key;
+      frame = E.solve(sim.net, outputs, { timeMs: time, memory: sim.memory });
+      if (sim.audio) {
+        sim.notes = CFAudio.plan(sim.net, frame, outputs, signals, time, sim.memory, sim.previous);
+        for (const note of sim.notes) {
+          frame.brightness[note.id] = note.level;
+          if (frame.states[note.id]) frame.states[note.id].active = true;
+        }
+        mixer?.play(sim.notes, time);
+      }
+      readout();
+      const warning = frame.warnings.map(localWarning).join('\n');
+      if (warning && warning !== sim.warning) toast(warning);
+      sim.warning = warning;
+    }
+    for (const q of project.parts) {
+      const scope = q.type === 'scope';
+      if (scope)
+        sim.traces.set(q.id, CFInstruments.record(sim.traces.get(q.id), time, frame.states[q.id]?.channels));
+      const spin =
+        scope ||
+        (['motor', 'fan', 'pump', 'wind', 'haptic'].includes(q.type) && frame.states?.[q.id]?.active);
+      if (!changed && !spin && !sim.transient) continue;
+      if (!['led', 'lamp', 'meter', 'bar', 'rgb', 'buzzer', 'fuse'].includes(q.type) && !C.libraries[q.type])
+        continue;
+      const next = JSON.stringify([
+        frame.brightness[q.id],
+        frame.states?.[q.id],
+        frame.volts[q.id + '.pos'],
+        frame.volts[q.id + '.neg'],
+      ]);
+      if (!changed && !spin && q.type !== 'rgb' && sim.last.get(q.id) === next) continue;
+      sim.last.set(q.id, next);
+      const el = document.querySelector('[data-id="' + q.id + '"] .physical');
+      if (el) el.innerHTML = art(q, 'pt_' + q.id + '_');
+    }
+    if (!$('console').hidden) serialView();
+  } catch (err) {
+    stop();
+    toast(err.message);
+  }
+}
+function stop() {
+  if (!sim) return;
+  clearInterval(sim.interval);
+  mixer?.stop();
+  sim = frame = null;
+  $('notice').hidden = true;
+  paint();
+  tools();
+  header();
+  inspect();
+}
+function run() {
+  if (sim) {
+    stop();
+    return;
+  }
+  try {
+    clear();
+    const controller = project.parts.find(isBoard),
+      uno = controller?.id;
+    if (project.sketch.trim() && !uno && tab === 'arduino' && side === 'code') toast(t('noBoard'));
+    serial = '';
+    const audio = project.parts.some(CFAudio.isLoad);
+    if (audio) startAudio();
+    sim = {
+      audio,
+      previous: new Map(),
+      notes: [],
+      start: performance.now(),
+      memory: {},
+      last: new Map(),
+      traces: new Map(),
+      transient: project.parts.some(E.isTransient),
+      chip: uno && project.sketch.trim() ? E.compile(project.sketch, controller.type) : null,
+      uno,
+      interval: setInterval(step, audio ? 10 : 40),
+    };
+    paint();
+    header();
+    tools();
+    inspect();
+    step();
+  } catch (err) {
+    stop();
+    toast(err.message);
+  }
+}
+function serialView() {
+  const e = $('console');
+  e.dir = dir();
+  if (!e.firstChild)
+    e.innerHTML =
+      '<div class="row">' +
+      icon('Terminal') +
+      t('monitor') +
+      fill +
+      btn('hideconsole', 'X', 'close', '', 'square') +
+      '</div><pre></pre>';
+  const log = e.querySelector('pre');
+  const s = (serial || t('nothing')) + (frame?.warnings.length ? '\n' + frame.warnings.join('\n') : '');
+  if (log.textContent !== s) {
+    log.textContent = s;
+    log.scrollTop = log.scrollHeight;
+  }
+}
+function download(s, ext) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([s], { type: 'text/plain;charset=utf-8' }));
+  a.download = (custom || name) + '.' + ext;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+async function copy(s, ai = false) {
+  try {
+    await navigator.clipboard.writeText(s);
+    toast(t('copied') + (ai ? '\n' + t('aiHint') : ''));
+  } catch {
+    prompt(t('copy'), s);
+  }
+}
+function instructions() {
+  const specs = sorts
+    .map((k) => {
+      const [w, h, p, d] = M[k];
+      const sensor = CFSmart.specs[k],
+        board = CFControllers.profiles[k];
+      const detail = sensor
+        ? ' sensorRead(' +
+          sensor.signal +
+          'Pin,channel' +
+          (sensor.clock ? ',' + sensor.clock + 'Pin' : '') +
+          ') channels 0.. ' +
+          sensor.channels.join(',')
+        : board
+          ? ' ' + board.volts + 'V ' + board.bits + 'bit ADC ' + board.adc.join(',')
+          : '';
+      return (
+        k +
+        detail +
+        ' (' +
+        w +
+        'x' +
+        h +
+        ') pins ' +
+        (k === 'breadboard' ? 'a1..j30, tp1..tp30 tn1..tn30 bp1..bp30 bn1..bn30' : Object.keys(p).join(',')) +
+        ' properties ' +
+        JSON.stringify(d) +
+        ' ' +
+        Object.keys(d)
+          .filter((p) => C.range(k, p))
+          .map((p) => p + '=' + C.range(k, p).slice(0, 2).join('..'))
+          .join(' ')
+      );
+    })
+    .join('\n');
+  return `I use Python Circuit 0.6.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use only setup/loop, int, if/else, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. Use a dedicated data pin for each module.
+Start with:
+from python_circuit import Circuit
+c = Circuit()
+Example part syntax and wiring:
+c.battery("V1",x=20,y=100,volts=5)
+c.resistor("R1",x=230,y=40,ohms=330)
+c.led("L1",x=410,y=100,color="red")
+c.connect("V1.pos","R1.a",color="#ed384d")
+c.connect("R1.b","L1.a",color="#0aa978")
+c.connect("L1.k","V1.neg",color="#333c4e")
+c.show()
+Omit points for automatic obstacle-aware wiring. Supply points only for a requested manual path. Use unique IDs, both x and y top left or neither for auto layout. Coordinates are pixels. Wires connect pin strings. Use #rrggbb. Supported simple variables, lists, bounded for/range, f-strings. No custom functions. Only one programmable board per project. Use D0 etc. for Arduino wiring and GPIO4 etc. for ESP wiring, numeric GPIO indices for ESP sketches. No networking or external drivers. Provide clear, spaced positions. When the user requests an LED breadboard circuit, declare c.breadboard("B1"), use direct c.connect links to the actual part pins (no board holes), then call c.auto_layout("B1") once before c.show(). Keep physical boards off explicit routes in this mode. Use no more than six LEDs and six resistors. Otherwise connect directly and space the components clearly. Rotation optional multiples of 90 about component center. For breadboard x+37+14*(col-1), y+[82,96,110,124,138,180,194,208,222,236]. Hole groups a-e and f-j connected per column. Each of four rails continuous. Pin coincidence connects automatically on breadboard. LED a is anode and k cathode. Use a series resistor per LED. RGB common cathode. Uno pin notation U1.D13 and U1.GND. LED colors red green blue yellow orange white. Use real True/False for booleans.
+For sound, connect speaker.pos via 220 ohms to D9, buzzer.pos via 100 ohms to D8, and each neg to GND. Use tone on one pin at a time. Duration is non-blocking. Use delay between notes. Release the previous pin with noTone before switching. A buzzer also sounds with digitalWrite HIGH in OUTPUT mode. Both support volume 0..100.
+Connect vcc and gnd on powered modules and logic ICs. Sensor out goes to an analog or digital input. H bridge has vcc and gnd, enable en, directions a and b, motor terminals out1 and out2. Traffic_led has r y g with internal resistors and gnd. Sine, triangle and sawtooth use peak volts and DC offset. Digital sensors are active high. Logic clock inputs use rising edges, reset is active high, d0/q0 are least significant. Servo sig uses average PWM (0..5 V for 0..180 degrees). Sevensegment is common cathode k and needs one resistor per segment. Matrix8 uses anode rows and cathode columns. A scope plots a and b relative to gnd over seconds and ±volts. Keypad uses index row*4+column and -1 for no key. Use only supported parts. The pasted code must end with c.show().
+Models (method names, size, pins, allowed properties):
+${specs}
+My request: `;
+}
+function showLibrary(prompts = false) {
+  const box = document.createElement('dialog');
+  box.id = 'labLibrary';
+  box.dir = dir();
+  box.setAttribute('aria-labelledby', 'labTitle');
+  box.innerHTML =
+    '<div class="labHead"><div class="row">' +
+    icon('BookOpen') +
+    '<h2 id="labTitle">' +
+    t('library') +
+    '</h2>' +
+    fill +
+    btn('labClose', 'X', 'close', '', 'square') +
+    '</div>' +
+    '<div class="labSwitch">' +
+    btn('templates', '', 'templates', t('templates')) +
+    btn('prompts', 'Sparkles', 'prompts', t('prompts')) +
+    '<select id="labGroup" aria-label="' +
+    t('library') +
+    '">' +
+    ['all', 'projects', 'boards', 'sensors']
+      .map((k) => '<option value="' + k + '">' + t(k) + '</option>')
+      .join('') +
+    '</select>' +
+    '<label class="search row">' +
+    icon('Search') +
+    '<input id="labQuery" type="search" aria-label="' +
+    t('labFind') +
+    '" placeholder="' +
+    t('labFind') +
+    '"></label></div><p id="labIntro"></p></div><div id="labGrid"></div>';
+  document.body.append(box);
+  const cards = demos.map((key, i) => {
+    const doc = G.normal(CFExample(key));
+    const kinds = [...new Set(doc.parts.map((q) => q.type))];
+    const hint = t(tasks[key]);
+    const terms = normalizeSearch([dict[key], tasks[key], ...kinds, ...kinds.map((k) => dict[k])].join(' '));
+    const visual = kinds
+      .slice(0, 4)
+      .map((kind, j) => {
+        const [w, h, , props] = M[kind];
+        const svg = art({ type: kind, props, id: 'labPreview' }, 'lab' + i + '_' + j + '_');
+        return '<svg aria-hidden="true" viewBox="-6 -6 ' + (w + 12) + ' ' + (h + 12) + '">' + svg + '</svg>';
+      })
+      .join('');
+    const group = key.startsWith('read_') ? 'sensors' : key.startsWith('blink_') ? 'boards' : 'projects';
+    return { key, terms, hint, visual, group, sketch: !!doc.sketch };
+  });
+  const grid = $('labGrid'),
+    search = $('labQuery');
+  function draw() {
+    $('templates').setAttribute('aria-pressed', String(!prompts));
+    $('prompts').setAttribute('aria-pressed', String(prompts));
+    $('labIntro').textContent = t(prompts ? 'taskIntro' : 'labIntro');
+    const filter = normalizeSearch(search.value.trim());
+    grid.innerHTML =
+      cards
+        .filter(
+          (c) =>
+            ($('labGroup').value === 'all' || $('labGroup').value === c.group) && c.terms.includes(filter),
+        )
+        .map(
+          ({ key, hint, visual, sketch }) =>
+            '<article><div class="labArt">' +
+            visual +
+            '</div><div class="labBody"><small dir="ltr">Python' +
+            (sketch ? ' + Arduino C++' : '') +
+            '</small><h3>' +
+            esc(t(key)) +
+            '</h3><p>' +
+            esc(hint) +
+            '</p><div class="labFoot">' +
+            (prompts ? btn('prompt-' + key, 'Copy', 'copyTask', t('copyTask'), 'lav') : '') +
+            btn('open-' + key, '', 'openLab', t('openLab'), prompts ? '' : 'lav') +
+            '</div></div></article>',
+        )
+        .join('') || '<p class="empty">' + t('none') + '</p>';
+    grid.scrollTop = 0;
+  }
+  search.oninput = draw;
+  $('labGroup').onchange = draw;
+  box.onclose = () => box.remove();
+  box.onclick = async (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    e.stopPropagation();
+    if (b.id === 'labClose') return box.close();
+    if (['templates', 'prompts'].includes(b.id)) {
+      prompts = b.id === 'prompts';
+      draw();
+      return;
+    }
+    const [op, key] = b.id.split('-');
+    if (!demos.includes(key)) return;
+    if (op === 'open' && replace(CFExample(key), key)) box.close();
+    if (op === 'prompt') {
+      const request = instructions() + t(tasks[key]);
+      try {
+        await navigator.clipboard.writeText(request);
+        b.textContent = t('copied');
+        setTimeout(() => (b.innerHTML = icon('Copy') + t('copyTask')), 1800);
+      } catch {
+        prompt(t('copy'), request);
+      }
+    }
+  };
+  draw();
+  box.showModal();
+}
+function parse(source) {
+  return new Promise((resolve, reject) => {
+    worker ??= new Worker('worker.js');
+    const reset = () => {
+      worker?.terminate();
+      worker = null;
+      reject(Error(t('timeout')));
+    };
+    const timeout = setTimeout(reset, 20000);
+    worker.onerror = () => {
+      clearTimeout(timeout);
+      reset();
+    };
+    worker.onmessage = ({ data }) => {
+      clearTimeout(timeout);
+      if (data.error) reject(Error(data.error));
+      else resolve(data.project);
+    };
+    worker.postMessage({ source });
+  });
+}
+let pending = false;
+function log(msg) {
+  if ($('log')) $('log').textContent = msg;
+  else toast(msg);
+}
+async function apply() {
+  if (pending) return;
+  stop();
+  try {
+    if (tab === 'arduino') {
+      E.compile(project.sketch, project.parts.find(isBoard)?.type);
+      log('');
+      toast(t('valid'));
+      return;
+    }
+    pending = true;
+    log(t('building'));
+    const v = version,
+      s = source(),
+      next = routed(await parse(s), true);
+    if (v !== version) throw Error(t('changed'));
+    if (next.parts.filter(isBoard).length > 1) throw Error(t('unoLimit'));
+    remember();
+    if (!next.sketch && next.parts.some(isBoard))
+      next.sketch = project.parts.some(isBoard) ? project.sketch : '';
+    if (project.sketch && !next.parts.some(isBoard)) next.sketch = project.sketch;
+    if (
+      !custom &&
+      (project.parts.length !== next.parts.length ||
+        next.parts.some((p, i) => p.id !== project.parts[i].id || p.type !== project.parts[i].type))
+    ) {
+      name = 'blank';
+      custom = 'Python';
+    }
+    project = next;
+    header();
+    version++;
+    draft = s;
+    dirty = false;
+    clear();
+    save();
+    paint();
+    tools();
+    inspect();
+    fit();
+    if (side === 'code' && tab === 'arduino') panel();
+    log('');
+    if ($('notice').hidden || $('notice').textContent !== t('routeLimit')) toast(t('valid'));
+    return true;
+  } catch (err) {
+    log(err.message);
+  } finally {
+    pending = false;
+  }
+}
+function replace(p, title, filename = '') {
+  const test = routed(p, !!filename);
+  if (test.parts.filter(isBoard).length > 1) throw Error(t('unoLimit'));
+  if ((project.parts.length || project.sketch.trim() || dirty) && !confirm(t('replace'))) return false;
+  stop();
+  remember();
+  project = test;
+  version++;
+  clear();
+  custom = filename;
+  name = title;
+  draft = prior = null;
+  dirty = false;
+  serial = '';
+  $('notice').hidden = true;
+  serialView();
+  refresh();
+  fit();
+  return true;
+}
+$('importer').onchange = async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    if (f.size > 2000000) throw Error('Max 2MB');
+    const s = await f.text();
+    if (f.name.endsWith('.json')) replace(JSON.parse(s), 'blank', f.name.slice(0, -5));
+    else {
+      stop();
+      remember();
+      side = 'code';
+      version++;
+      if (f.name.endsWith('.ino')) {
+        tab = 'arduino';
+        project.sketch = s;
+      } else {
+        tab = 'python';
+        prior = draft;
+        draft = s;
+        dirty = true;
+      }
+      refresh();
+    }
+  } catch (err) {
+    toast(err.message);
+  }
+  e.target.value = '';
+};
+const swatches = () =>
+  '<div class="colors">' +
+  colors.map((c) => `<button title="${c}" style="background:${c}" data-color="${c}"></button>`).join('') +
+  '</div>';
+function closePop() {
+  $('popover').hidden = true;
+}
+function pop(anchor, content) {
+  const e = $('popover'),
+    r = anchor.getBoundingClientRect();
+  e.innerHTML = content;
+  e.dir = dir();
+  e.hidden = false;
+  e.style.left = Math.max(6, Math.min(innerWidth - e.offsetWidth - 6, r.x)) + 'px';
+  e.style.top = r.bottom + 7 + 'px';
+}
+function refresh() {
+  header();
+  tools();
+  panel();
+  paint();
+  inspect();
+  save();
+}
+document.addEventListener('click', (e) => {
+  const button = e.target.closest('button');
+  closePop();
+  if (!button) return;
+  const a = button.dataset.action;
+  if (button.dataset.kind) return add(button.dataset.kind, null);
+  if (button.dataset.ledColor || a === 'allLEDs') {
+    const q = active();
+    if (q?.type !== 'led') return;
+    const nextColor = button.dataset.ledColor || q.props.color;
+    if (!Object.hasOwn(CFParts.hues, nextColor)) return;
+    const before = snapshot();
+    for (const p of project.parts)
+      if (p.type === 'led' && (p === q || a === 'allLEDs')) p.props.color = nextColor;
+    update(before);
+    if (sim) step();
+    return;
+  }
+  if (button.dataset.color) {
+    if (sim) return toast(t('busy'));
+    color = button.dataset.color;
+    if (wireIdx >= 0) {
+      remember();
+      project.wires[wireIdx].color = color;
+      update(null);
+    }
+    tools();
+    return;
+  }
+  if (!a) return;
+  if (a === 'library') return showLibrary();
+  if (a.startsWith('cat-')) {
+    category = a.slice(4);
+    document.querySelectorAll('.filters button').forEach((el) => el.classList.toggle('on', el === button));
+    shelf();
+    return;
+  }
+  if (a.startsWith('l-')) {
+    localStorage.cfLang = lang = a.slice(2);
+    $('console').innerHTML = '';
+    serialView();
+    refresh();
+    return;
+  }
+  if (a.startsWith('ex-')) {
+    let title = a.slice(3);
+    replace(CFExample(title), title);
+    return;
+  }
+  if (['hand', 'wire', 'select', 'deselect'].includes(a)) {
+    clear();
+    tool = a === 'deselect' ? 'select' : a;
+    paint();
+    inspect();
+    tools();
+    if (a === 'wire') toast(t('choose'));
+    return;
+  }
+  if (a === 'routeOne' || a === 'fixWire') return editRoute(a);
+  if (a === 'arrange') return rearrange();
+  if (a === 'sensors')
+    return chooseSensor(active() && isSensor(active()) ? active() : project.parts.find(isSensor));
+  if (a === 'day' || a === 'night') return applyEnvironment(a);
+  if (button.dataset.preset !== undefined) {
+    const q = active();
+    if (!q || !isSensor(q)) return;
+    const spec = sensors[q.type],
+      val = spec.values[Number(button.dataset.preset)];
+    if (val === undefined || q.props[spec.key] === val) return;
+    const before = snapshot();
+    q.props[spec.key] = val;
+    update(before);
+    if (sim) step();
+    return;
+  }
+  switch (a) {
+    case 'soundToggle':
+      muted = !muted;
+      if (!muted) {
+        startAudio();
+        if (sim && mixer && !mixer.active.size) mixer.play(sim.notes, sim.time);
+      }
+      mixer?.mute(muted);
+      localStorage.cfMuted = muted ? '1' : '0';
+      header();
+      break;
+    case 'menu':
+      pop(
+        button,
+        [
+          ['blank', 'FilePlus2'],
+          ['rename', 'Pencil'],
+          ['open', 'FolderOpen'],
+          ['save', 'Save'],
+        ]
+          .map(([k, i]) => btn(k === 'blank' ? 'ex-blank' : k, i, k, t(k)))
+          .join('<br>') +
+          '<hr><div class="sub">' +
+          t('examples') +
+          '</div>' +
+          baseDemos.map((k) => btn('ex-' + k, 'Activity', k, t(k))).join('<br>'),
+      );
+      break;
+    case 'rename': {
+      let n = prompt(t('rename'), custom || t(name));
+      if (n?.trim()) {
+        custom = n.trim().slice(0, 60);
+        header();
+        save();
+      }
+      break;
+    }
+    case 'open':
+      $('importer').click();
+      break;
+    case 'lang':
+      pop(
+        button,
+        ['en', 'ar', 'tr']
+          .map((k, i) => btn('l-' + k, k === lang ? 'Check' : '', k, ['English', 'العربية', 'Türkçe'][i]))
+          .join('<br>'),
+      );
+      break;
+    case 'download':
+      pop(
+        button,
+        btn('save', 'FileJson', 'local', t('local') + ' .json') +
+          '<br>' +
+          btn('dlpy', 'FileCode2', 'Python', 'Python .py') +
+          '<br>' +
+          btn('dlino', 'Code2', 'Arduino', 'Arduino .ino') +
+          '<hr>' +
+          btn('open', 'FolderOpen', 'open', t('open')),
+      );
+      break;
+    case 'save':
+      download(JSON.stringify(project, null, 2), 'json');
+      break;
+    case 'dlpy':
+      download(draft && !dirty ? draft : G.python(project), 'py');
+      break;
+    case 'dlino':
+      download(project.sketch, 'ino');
+      break;
+    case 'run':
+      if (pending) toast(t('building'));
+      else if (!sim && dirty && side === 'code' && tab === 'python')
+        apply().then((ok) => {
+          if (ok) run();
+        });
+      else run();
+      break;
+    case 'parts':
+    case 'code':
+    case 'close':
+      side = side === a || a === 'close' ? '' : a;
+      header();
+      panel();
+      break;
+    case 'arduino':
+    case 'python':
+      tab = a;
+      panel();
+      break;
+    case 'apply':
+      apply();
+      break;
+    case 'ai':
+      copy(instructions(), true);
+      break;
+    case 'downcode':
+      download(source(), tab === 'python' ? 'py' : 'ino');
+      break;
+    case 'copy':
+      copy(source());
+      break;
+    case 'old':
+      [draft, prior] = [prior, draft];
+      dirty = true;
+      version++;
+      panel();
+      save();
+      break;
+    case 'undo':
+    case 'redo':
+      restore(a === 'undo');
+      break;
+    case 'del':
+      del();
+      break;
+    case 'rotate':
+      if (active() && !sim) rotatePart(active());
+      break;
+    case 'palette':
+      pop(button, swatches());
+      break;
+    case 'in':
+      zoom(1.2);
+      break;
+    case 'out':
+      zoom(1 / 1.2);
+      break;
+    case 'fit':
+      fit();
+      break;
+    case 'monitor':
+    case 'hideconsole':
+      $('console').hidden = !$('console').hidden;
+      serialView();
+      tools();
+      if (sim) fit();
+      break;
+  }
+});
+window.addEventListener('keydown', (e) => {
+  if (document.querySelector('dialog[open]')) return;
+  if (e.target.closest('input,select,.cm-editor') && e.key !== 'Escape') return;
+  if (mode?.q && mode.changed) {
+    if (e.key === 'Escape') finishPlacement(true);
+    return;
+  }
+  if (e.key === 'Escape' && paletteDrag) {
+    touchCard = null;
+    endPalette();
+    return;
+  }
+  if (e.key === 'Escape' && mode?.wire) {
+    finishEdit(true);
+    return;
+  }
+  if (
+    drawing &&
+    (e.key === 'Backspace' || e.key === 'Delete' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z'))
+  ) {
+    e.preventDefault();
+    if (drawing.points.length) {
+      drawing.points.length = drawing.steps.pop();
+      const pts = [endpoints.get(drawing.from), ...drawing.points];
+      $('draft').innerHTML =
+        pts.length > 1
+          ? `<path d="${wirePath(pts, true)}" fill="none" stroke="${color}" stroke-width="3.65"/>`
+          : '';
+    } else {
+      clear();
+      tools();
+    }
+    return;
+  }
+  if (e.key === 'Escape') {
+    clear();
+    closePop();
+    tool = 'select';
+    paint();
+    inspect();
+    tools();
+    return;
+  }
+  if (mode?.wire) return;
+  if (e.key === 'Delete' || e.key === 'Backspace') del();
+  if ((e.ctrlKey || e.metaKey) && ['z', 'y', 's'].includes(e.key)) {
+    e.preventDefault();
+    if (e.key === 's') $('download').click();
+    else restore(e.key === 'z' && !e.shiftKey);
+  }
+  if (e.key.toLowerCase() === 'r' && !e.ctrlKey && !e.metaKey) $('rotate').click();
+});
+async function boot() {
+  project = routed(CFExample(demo || 'softLed'));
+  try {
+    let initial =
+      location.protocol === 'file:'
+        ? null
+        : await fetch('/api/project')
+            .then((r) => (r.ok ? r.json() : null))
+            .catch(() => null);
+    if (initial) {
+      external = true;
+      name = 'blank';
+      project = routed(initial, true);
+    } else if (localStorage[saveKey]) hydrate(localStorage[saveKey]);
+  } catch (err) {
+    toast(err.message);
+  }
+  refresh();
+  if (['library', 'prompts'].includes(location.hash.slice(1))) showLibrary(location.hash === '#prompts');
+  new ResizeObserver(fit).observe($('work'));
+  let previousInset = 0;
+  new ResizeObserver(() => {
+    const inset = sensorInset() + desktopPanelSpace();
+    if (previousInset !== inset && !mode?.q && !drawing) fit();
+    previousInset = inset;
+  }).observe($('inspector'));
+  fit();
+}
+boot();

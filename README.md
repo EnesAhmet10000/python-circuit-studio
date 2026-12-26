@@ -1,0 +1,66 @@
+# Python Circuit
+
+Build circuits with Python, edit their wiring visually and run educational Arduino sketches in the browser.
+
+[العربية](README.ar.md) · [Türkçe](README.tr.md) · [Python API](PYTHON.md) · [Pin reference](PARTS.md) · [Simulation models](MODELS.md)
+
+## Try it
+
+Download the [private release](https://github.com/EnesAhmet10000/python-circuit-studio/releases). On Windows, open the portable executable and leave its small launcher running. The editor opens on your computer. English is the default. Choose Arabic or Turkish from the language control. Arabic uses bundled Amiri fonts.
+
+1. Open **Circuit library**. Search for `BME280` and open the ESP32 example.
+2. Select **Start simulation** and **Serial monitor**. Choose **Sensor controls** and change the temperature. The next reading reflects your change.
+3. Stop the simulation and drag a wire segment. Select **Route this wire** to recompute just that path. The other routes stay in place.
+4. Select **Try prompts** in the library. Copy a request together with the API guide into your preferred assistant, or open the included example directly. The editor does not send your circuit to an AI service.
+
+![ESP32 and BME280 in Python Circuit](docs/esp32.png)
+
+The library contains **94 editable examples** with prompts in three languages. The 17 projects include two hands-on wiring exercises. Another 41 examples blink an external LED using different board profiles, and 36 read decoded sensor channels. Use `/#library`, `/#prompts`, `/?demo=read_bme280` or `/?demo=blink_mega` on the local editor.
+
+## Install the Python library
+
+Download the wheel from the private release. Use Python 3.10 or newer in a clean virtual environment. The packaged editor works offline. Headless solving and sketch sampling also require Node.js on PATH.
+
+```sh
+python -m pip install --no-index python_circuit_studio-0.6.0-py3-none-any.whl
+python -m python_circuit
+```
+
+```python
+from python_circuit import Circuit
+
+c = Circuit.example("read_bme280")
+print(c.run_sketch([0, 500])[0]["serial"])
+c.show()
+```
+
+The original `from circuitflow import Circuit` import remains supported. Use `Circuit.examples()` to list projects and `Circuit.catalog()` for component specifications. In the browser, use the declarative Python subset to create parts and connections. Put the sketch in the separate Arduino C++ tab. The desktop library also exposes headless functions that are unavailable in the browser parser.
+
+## Build from source
+
+Use Node.js 24 with npm and Python 3.10 or newer. Run the build before launching the app or packaging a wheel. It bundles the interpreter, fonts, JavaScript and license notices from the locked dependencies.
+
+```sh
+npm ci
+npm run build
+python -B -m python_circuit --no-browser --port 48173
+```
+
+Open [the local editor](http://127.0.0.1:48173/). Browser storage is tied to the exact origin. Export a JSON project before changing ports or machines. Keep any custom Python source separately.
+
+```sh
+npm test
+npm run test:python
+npx playwright install chromium
+npm run test:browser
+python build-web.py
+python -m pip wheel --no-deps --wheel-dir dist .
+```
+
+For the Windows executable, install PyInstaller and run `./build-desktop.ps1` in PowerShell. The build performs a local self-test. The web ZIP is a static bundle. Serve its extracted directory over HTTP with WebAssembly MIME support. Clipboard access requires localhost or HTTPS.
+
+## What the models cover
+
+The catalog includes 226 components and 74 types with interactive environment controls. A project supports one programmable board, up to 200 parts and 500 wires. Board profiles expose a logical subset of pins, voltages, ADC readings and averaged PWM. They share a bounded sketch interpreter. Pin positions are schematic. Timing, radios, CPU instructions, camera hardware, full peripheral protocols, vendor libraries and the complete C++ language are outside this model.
+
+The 36 decoded sensor modules require power, common ground and their data connections. Their `sensorRead` function is an editor extension. It does not exist in Arduino firmware. Use the manufacturer's documentation and drivers when moving to real hardware. See [board and sensor notes](docs/boards.md) before adapting examples.

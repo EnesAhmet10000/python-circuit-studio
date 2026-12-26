@@ -1,0 +1,181 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "uno",
+      "x": 0,
+      "y": 90,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "H1",
+      "type": "h_bridge",
+      "x": 460,
+      "y": 164,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "M1",
+      "type": "motor",
+      "x": 654,
+      "y": 32,
+      "props": {
+        "volts": 5,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "V1",
+      "type": "supply",
+      "x": 618,
+      "y": 230,
+      "props": {
+        "volts": 5,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "H1.out1",
+      "to": "M1.pos",
+      "color": "#ed384d",
+      "points": [
+        [
+          513,
+          50
+        ]
+      ]
+    },
+    {
+      "from": "H1.out2",
+      "to": "M1.neg",
+      "color": "#333c4e",
+      "points": [
+        [
+          541,
+          92
+        ]
+      ]
+    },
+    {
+      "from": "H1.en",
+      "to": "U1.D9",
+      "color": "#f1ac16",
+      "points": [
+        [
+          527,
+          311
+        ],
+        [
+          420,
+          311
+        ],
+        [
+          420,
+          15
+        ],
+        [
+          195,
+          15
+        ]
+      ]
+    },
+    {
+      "from": "H1.a",
+      "to": "U1.D8",
+      "color": "#0aa978",
+      "points": [
+        [
+          541,
+          330
+        ],
+        [
+          440,
+          330
+        ],
+        [
+          440,
+          37
+        ],
+        [
+          209,
+          37
+        ]
+      ]
+    },
+    {
+      "from": "H1.b",
+      "to": "U1.D7",
+      "color": "#2977eb",
+      "points": [
+        [
+          555,
+          349
+        ],
+        [
+          458,
+          349
+        ],
+        [
+          458,
+          59
+        ],
+        [
+          232,
+          59
+        ]
+      ]
+    },
+    {
+      "from": "V1.pos",
+      "to": "H1.vcc",
+      "color": "#ed384d",
+      "points": [
+        [
+          756,
+          404
+        ],
+        [
+          499,
+          404
+        ]
+      ]
+    },
+    {
+      "from": "V1.neg",
+      "to": "H1.gnd",
+      "color": "#333c4e",
+      "points": [
+        [
+          714,
+          377
+        ],
+        [
+          513,
+          377
+        ]
+      ]
+    },
+    {
+      "from": "H1.gnd",
+      "to": "U1.GND2",
+      "color": "#333c4e",
+      "points": [
+        [
+          513,
+          377
+        ],
+        [
+          203,
+          377
+        ]
+      ]
+    }
+  ],
+  "sketch": "// H-bridge with a separate 5 V motor supply and shared ground.\nvoid setup() {\n  pinMode(9, OUTPUT);\n  pinMode(8, OUTPUT);\n  pinMode(7, OUTPUT);\n}\nvoid loop() {\n  digitalWrite(8, HIGH);\n  digitalWrite(7, LOW);\n  digitalWrite(9, HIGH);\n  delay(1800);\n  digitalWrite(9, LOW);\n  delay(600);\n  digitalWrite(8, LOW);\n  digitalWrite(7, HIGH);\n  digitalWrite(9, HIGH);\n  delay(1800);\n  digitalWrite(9, LOW);\n  delay(600);\n}"
+}

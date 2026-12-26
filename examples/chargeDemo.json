@@ -1,0 +1,103 @@
+{
+  "parts": [
+    {
+      "id": "V1",
+      "type": "supply",
+      "x": 0,
+      "y": 15,
+      "props": {
+        "volts": 5,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "x": 232,
+      "y": 106,
+      "props": {
+        "ohms": 4700,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "C1",
+      "type": "electrolytic",
+      "x": 340,
+      "y": 43,
+      "props": {
+        "uf": 1000,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "M1",
+      "type": "meter",
+      "x": 480,
+      "y": 0,
+      "props": {
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "V1.pos",
+      "to": "R1.a",
+      "color": "#ed384d",
+      "points": []
+    },
+    {
+      "from": "R1.b",
+      "to": "C1.pos",
+      "color": "#2977eb",
+      "points": []
+    },
+    {
+      "from": "C1.pos",
+      "to": "M1.pos",
+      "color": "#2977eb",
+      "points": [
+        [
+          356,
+          174
+        ],
+        [
+          580,
+          174
+        ]
+      ]
+    },
+    {
+      "from": "V1.neg",
+      "to": "C1.neg",
+      "color": "#333c4e",
+      "points": [
+        [
+          96,
+          211
+        ],
+        [
+          370,
+          211
+        ]
+      ]
+    },
+    {
+      "from": "C1.neg",
+      "to": "M1.neg",
+      "color": "#333c4e",
+      "points": [
+        [
+          370,
+          211
+        ],
+        [
+          510,
+          211
+        ]
+      ]
+    }
+  ],
+  "sketch": ""
+}

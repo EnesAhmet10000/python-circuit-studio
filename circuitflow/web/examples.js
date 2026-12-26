@@ -1,0 +1,439 @@
+(() => {
+  const red = '#ed384d',
+    green = '#0aa978',
+    yellow = '#f1ac16',
+    black = '#333c4e',
+    blue = '#2977eb';
+  function example(name) {
+    const parts = [],
+      wires = [];
+    let sketch = '';
+    const add = (type, id, x, y, props = {}) => parts.push({ id, type, x, y, props });
+    const link = (from, to, color, ...points) => wires.push({ from, to, color, points });
+    if (name.startsWith('blink_') && CFControllers.has(name.slice(6))) {
+      const type = name.slice(6),
+        board = CFControllers.profiles[type];
+      const pin = board.esp ? 4 : 5;
+      const x = (CFControllers.models[type]?.[0] || 356) + 96;
+      add(type, 'U1', 0, 55);
+      add('resistor', 'R1', x, 22, { ohms: 330 });
+      add('led', 'L1', x + 105, 85, { color: 'red' });
+      link('U1.' + board.pins[pin], 'R1.a', green);
+      link('R1.b', 'L1.a', red);
+      link('L1.k', 'U1.GND', black);
+      sketch =
+        'void setup() { pinMode(' +
+        pin +
+        ', OUTPUT); }\nvoid loop() {\n  digitalWrite(' +
+        pin +
+        ', HIGH);\n  delay(500);\n  digitalWrite(' +
+        pin +
+        ', LOW);\n  delay(500);\n}';
+      for (const w of wires) w.auto = true;
+    } else if (name.startsWith('read_') && CFSmart.specs[name.slice(5)]) {
+      const type = name.slice(5),
+        spec = CFSmart.specs[type];
+      const esp = spec.kind === 'i2c',
+        board = esp ? 'esp32' : spec.kind === 'echo' ? 'mega' : 'nano';
+      const [signal, clock] = esp ? [21, 22] : [4, 5];
+      const info = CFControllers.profiles[board],
+        x = CFControllers.models[board][0] + 112;
+      add(board, 'U1', 0, 60);
+      add(type, 'S1', x, 20);
+      link('U1.' + info.rail, 'S1.vcc', red);
+      link('U1.GND', 'S1.gnd', black);
+      link('U1.' + info.pins[signal], 'S1.' + spec.signal, green);
+      if (spec.clock) link('U1.' + info.pins[clock], 'S1.' + spec.clock, blue);
+      const lines = spec.channels.map(
+        (key, i) =>
+          '  Serial.print("' +
+          key +
+          ' = ");\n  Serial.println(sensorRead(' +
+          signal +
+          ', ' +
+          i +
+          (spec.clock ? ', ' + clock : '') +
+          '));',
+      );
+      sketch =
+        '// sensorRead is a simulator extension for decoded readings.\nvoid setup() { Serial.begin(9600); }\nvoid loop() {\n' +
+        lines.join('\n') +
+        '\n  delay(500);\n}';
+      for (const w of wires) w.auto = true;
+    } else if (name === 'nightDemo') {
+      add('battery', 'B1', 40, 150, { volts: 9 });
+      add('resistor', 'R1', 220, 40, { ohms: 10000 });
+      add('ldr', 'LDR1', 235, 260, { lux: 200 });
+      add('nmos', 'Q1', 420, 240, { threshold: 4 });
+      add('lamp', 'L1', 415, 40, { ohms: 100 });
+      link('B1.pos', 'R1.a', red);
+      link('R1.b', 'LDR1.a', blue);
+      link('R1.b', 'Q1.g', blue);
+      link('LDR1.b', 'B1.neg', black);
+      link('B1.pos', 'L1.a', red);
+      link('L1.b', 'Q1.d', '#ef8c18');
+      link('Q1.s', 'B1.neg', black);
+      for (const w of wires) w.auto = true;
+    } else if (name === 'mountDemo') {
+      add('breadboard', 'B1', 0, 0);
+      add('resistor', 'R1', 181, 163, { rotation: 90, ohms: 220 });
+      add('aa', 'V1', 560, 168, { volts: 3 });
+      add('led', 'L1', 575, 14, { color: 'red' });
+      link('B1.a15', 'B1.tn15', black);
+      link('B1.j14', 'B1.bp14', red);
+      link('V1.neg', 'B1.tn30', black, [638, 42]);
+      link('V1.pos', 'B1.bp30', red, [582, 144], [518, 144], [518, 276]);
+    } else if (name === 'wiringDemo') {
+      add('led', 'L1', 100, 0, { color: 'red' });
+      add('resistor', 'R1', 79, 175, { rotation: 90, ohms: 220 });
+      add('aa', 'B1', 95, 297, { volts: 3 });
+    } else if (name === 'driveDemo') {
+      add('uno', 'U1', 0, 90);
+      add('h_bridge', 'H1', 460, 164);
+      add('motor', 'M1', 654, 32, { volts: 5 });
+      add('supply', 'V1', 618, 230, { volts: 5 });
+      link('H1.out1', 'M1.pos', red, [513, 50]);
+      link('H1.out2', 'M1.neg', black, [541, 92]);
+      link('H1.en', 'U1.D9', yellow, [527, 311], [420, 311], [420, 15], [195, 15]);
+      link('H1.a', 'U1.D8', green, [541, 330], [440, 330], [440, 37], [209, 37]);
+      link('H1.b', 'U1.D7', blue, [555, 349], [458, 349], [458, 59], [232, 59]);
+      link('V1.pos', 'H1.vcc', red, [756, 404], [499, 404]);
+      link('V1.neg', 'H1.gnd', black, [714, 377], [513, 377]);
+      link('H1.gnd', 'U1.GND2', black, [513, 377], [203, 377]);
+      sketch = `// H-bridge with a separate 5 V motor supply and shared ground.
+void setup() {
+  pinMode(9, OUTPUT);
+  pinMode(8, OUTPUT);
+  pinMode(7, OUTPUT);
+}
+void loop() {
+  digitalWrite(8, HIGH);
+  digitalWrite(7, LOW);
+  digitalWrite(9, HIGH);
+  delay(1800);
+  digitalWrite(9, LOW);
+  delay(600);
+  digitalWrite(8, LOW);
+  digitalWrite(7, HIGH);
+  digitalWrite(9, HIGH);
+  delay(1800);
+  digitalWrite(9, LOW);
+  delay(600);
+}`;
+    } else if (name === 'wavesDemo') {
+      add('sine', 'S1', 0, 0, { hz: 1, volts: 4 });
+      add('triangle', 'T1', 202, 0, { hz: 2, volts: 3 });
+      add('scope', 'OSC', 425, 0, { seconds: 3, volts: 5 });
+      link('S1.pos', 'OSC.a', yellow, [111, 226], [638, 226]);
+      link('T1.pos', 'OSC.b', blue, [313, 255], [680, 255]);
+      link('S1.neg', 'T1.neg', black, [132, 154], [334, 154]);
+      link('T1.neg', 'OSC.gnd', black, [334, 285], [722, 285]);
+    } else if (name === 'airDemo') {
+      add('uno', 'U1', 0, 65);
+      add('co2', 'S1', 411, 168, { carbon: 420 });
+      add('traffic_led', 'L1', 572, 80);
+      link('U1.5V', 'S1.vcc', red, [189, 397], [439, 397]);
+      link('U1.GND2', 'S1.gnd', black, [203, 370], [467, 370]);
+      link('U1.A0', 'S1.out', blue, [260, 345], [453, 345]);
+      link('U1.GND3', 'L1.gnd', black, [217, 424], [628, 424]);
+      for (const [i, k] of ['r', 'y', 'g'].entries()) {
+        const x = 586 + i * 14,
+          y = 4 + i * 22,
+          x2 = 548 - i * 17;
+        link(
+          'U1.D' + (8 - i),
+          'L1.' + k,
+          [red, yellow, green][i],
+          [[209, 232, 246][i], y],
+          [x2, y],
+          [x2, 290 + i * 20],
+          [x, 290 + i * 20],
+        );
+      }
+      sketch = `// Change the CO2 sensor slider. Thresholds are for this demo.
+void setup() {
+  pinMode(6, OUTPUT);
+  pinMode(7, OUTPUT);
+  pinMode(8, OUTPUT);
+  Serial.begin(9600);
+}
+void loop() {
+  int ppm = map(analogRead(A0), 0, 1023, 0, 5000);
+  digitalWrite(8, ppm >= 1500);
+  digitalWrite(7, ppm >= 800 && ppm < 1500);
+  digitalWrite(6, ppm < 800);
+  Serial.println(ppm);
+  delay(100);
+}`;
+    } else if (name === 'soundDemo') {
+      add('uno', 'U1', 0, 84);
+      add('speaker', 'SP1', 468, 30, { ohms: 8, volume: 70 });
+      add('buzzer', 'BZ1', 608, 65, { hz: 1047, volume: 55 });
+      add('resistor', 'R1', 463, 196, { rotation: 90, ohms: 220 });
+      add('resistor', 'R2', 589, 196, { rotation: 90, ohms: 100 });
+      link('U1.D9', 'R1.b', blue, [195, 30], [408, 30], [408, 264], [501, 264]);
+      link('R1.a', 'SP1.pos', blue);
+      link('U1.D8', 'R2.b', green, [209, 55], [381, 55], [381, 290], [627, 290]);
+      link('R2.a', 'BZ1.pos', green);
+      link('SP1.neg', 'U1.GND2', black, [529, 389], [203, 389]);
+      link('BZ1.neg', 'U1.GND3', black, [655, 415], [217, 415]);
+      sketch = `// Uno: D9 speaker, D8 buzzer. Edit frequency in Hz and duration in ms.
+const int speaker = 9;
+const int buzzer = 8;
+
+void setup() {
+  pinMode(speaker, OUTPUT);
+  pinMode(buzzer, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  Serial.println("Speaker - D9");
+  tone(speaker, 440, 360);
+  delay(440);
+  tone(speaker, 554, 360);
+  delay(440);
+  tone(speaker, 659, 480);
+  delay(680);
+
+  Serial.println("Buzzer - D8");
+  tone(buzzer, 880);
+  delay(300);
+  noTone(buzzer);
+  delay(160);
+  digitalWrite(buzzer, HIGH);
+  delay(320);
+  digitalWrite(buzzer, LOW);
+  delay(900);
+}`;
+    } else if (name === 'softLed') {
+      add('breadboard', 'B1', 0, 0);
+      add('uno', 'U1', 75, 430);
+      const signals = ['#fb8000', '#ffd000', '#39b94b', '#60c9d6', '#009ed3', '#863ba1'];
+      ['red', 'blue', 'white', 'orange', 'yellow', 'green'].forEach((color, i) => {
+        const col = 4 + i * 3,
+          x = 37 + 14 * (col - 1),
+          pin = 13 - i,
+          target = 214 + i * 14;
+        // Anode on left as in saved CircuitFlow projects. LED cathode goes to the lower ground rail.
+        add('led', 'L' + (i + 1), x - 17, 45, { color });
+        add('resistor', 'R' + (i + 1), x - 38, 163, { ohms: 220, rotation: 90 });
+        link('B1.d' + (col + 1), 'B1.bn' + (col + 1), black);
+        const level = 395 - 17 * i;
+        link('B1.i' + col, 'U1.D' + pin, signals[i], [x, level], [target, level]);
+      });
+      add('button', 'S1', 368, 84);
+      link('B1.e25', 'U1.D7', '#d71f85', [373, 339], [307, 339]);
+      link('B1.e28', 'B1.bn28', black);
+      link('B1.bn1', 'U1.GND', black, [-13, 290], [-13, 413], [200, 413]);
+      sketch = `// Soft LEDs • hold the button on D7 to light all six.
+void setup() {
+  pinMode(7, INPUT_PULLUP);
+  for (int pin = 8; pin <= 13; pin++) {
+    pinMode(pin, OUTPUT);
+  }
+}
+
+void loop() {
+  int index = (millis() / 500) % 6;
+  for (int i = 0; i < 6; i++) {
+    if (digitalRead(7) == LOW || i == index) {
+      digitalWrite(13 - i, HIGH);
+    } else {
+      digitalWrite(13 - i, LOW);
+    }
+  }
+  delay(10);
+}`;
+    } else if (name === 'cooling') {
+      add('uno', 'U1', 0, 48);
+      add('tmp36', 'T1', 490, 321, { celsius: 35 });
+      add('nmos', 'Q1', 404, 58);
+      add('diode', 'D1', 470, 227, { rotation: 90 });
+      add('relay', 'K1', 546, 188);
+      add('supply', 'V1', 747, 276, { volts: 5 });
+      add('fan', 'F1', 751, 30);
+      link('U1.5V', 'D1.k', red, [189, 451], [602, 451], [602, 300], [508, 300]);
+      link('U1.GND3', 'T1.gnd', black, [217, 427], [527, 427]);
+      link('U1.A0', 'T1.out', blue, [260, 402], [513, 402]);
+      // A MOSFET drives the coil. The diode is reverse-biased while the coil is energized.
+      link('U1.D9', 'Q1.g', green, [195, 24], [380, 24], [380, 140]);
+      link('U1.GND', 'Q1.s', black, [125, 0], [490, 0], [490, 140]);
+      link('Q1.d', 'D1.a', yellow, [432, 202]);
+      link('D1.a', 'K1.coil1', yellow, [528, 202], [528, 216]);
+      link('T1.vcc', 'D1.k', red, [463, 380], [463, 272]);
+      link('D1.k', 'K1.coil2', red, [528, 272], [528, 258]);
+      // The relay's normally open contact switches the fan's separate supply.
+      link('V1.pos', 'K1.com', red, [885, 412], [947, 412], [947, 237]);
+      link('K1.no', 'F1.pos', '#f87a23', [793, 209]);
+      link('V1.neg', 'F1.neg', black, [843, 435], [970, 435], [970, 182], [821, 182]);
+      sketch = `// Adjust T1. Fan starts at 30 °C and stops at 27 °C.
+void setup() {
+  pinMode(9, OUTPUT);
+  Serial.begin(9600);
+}
+void loop() {
+  int celsius = int(analogRead(A0) * 500.0 / 1023.0 + 0.5) - 50;
+  if (celsius >= 30) {
+    digitalWrite(9, HIGH);
+  }
+  if (celsius <= 27) {
+    digitalWrite(9, LOW);
+  }
+  Serial.println(celsius);
+  delay(100);
+}`;
+    } else if (name === 'motionDemo') {
+      add('supply', 'V1', 0, 39, { volts: 5 });
+      add('pir', 'P1', 227, 0, { motion: true });
+      add('resistor', 'R1', 405, 143, { ohms: 330 });
+      add('led', 'L1', 525, 88, { color: 'green' });
+      link('V1.pos', 'P1.vcc', red, [138, 189], [279, 189]);
+      link('V1.neg', 'P1.gnd', black, [96, 223], [293, 223]);
+      link('P1.out', 'R1.a', green);
+      link('R1.b', 'L1.a', green);
+      link('L1.k', 'P1.gnd', black, [556, 223], [293, 223]);
+    } else if (name === 'counterDemo') {
+      add('supply', 'V1', 0, 57, { volts: 5 });
+      add('generator', 'G1', 0, 284, { hz: 1, volts: 5, duty: 50 });
+      add('counter4', 'C1', 330, 300);
+      link('G1.pos', 'C1.clk', green, [145, 401], [371, 401]);
+      link('V1.pos', 'C1.vcc', red, [138, 260], [357, 260]);
+      link('V1.neg', 'G1.neg', black, [96, 183], [-22, 183], [-22, 431], [117, 431]);
+      link('C1.gnd', 'G1.neg', black, [399, 431], [117, 431]);
+      link('C1.rst', 'C1.gnd', black, [385, 413], [399, 413]);
+      ['red', 'yellow', 'green', 'blue'].forEach((color, i) => {
+        const x = 244 + i * 94,
+          k = i + 1;
+        add('led', 'L' + k, x - 17, 28, { color });
+        add('resistor', 'R' + k, x - 38, 154, { ohms: 330, rotation: 90 });
+        link('L' + k + '.a', 'R' + k + '.a', green);
+        const y = [222, 244, 252, 222][i];
+        link('C1.q' + i, 'R' + k + '.b', [red, yellow, green, blue][i], [371 + 14 * i, y], [x, y]);
+        link(
+          'L' + k + '.k',
+          i ? 'L' + i + '.k' : 'V1.neg',
+          black,
+          [x + 14, 106],
+          [x + 43, 106],
+          [x + 43, 14],
+          ...(i
+            ? [
+                [x - 51, 14],
+                [x - 51, 106],
+                [x - 80, 106],
+              ]
+            : [
+                [-22, 14],
+                [-22, 183],
+                [96, 183],
+              ]),
+        );
+      });
+    } else if (name === 'scopeDemo') {
+      add('generator', 'G1', 0, 82, { volts: 5, hz: 1, duty: 50 });
+      add('resistor', 'R1', 235, 156, { ohms: 1000 });
+      add('electrolytic', 'C1', 349, 93, { uf: 220 });
+      add('scope', 'M1', 438, 0, { seconds: 4, volts: 6 });
+      link('G1.pos', 'R1.a', red);
+      link('R1.b', 'C1.pos', blue);
+      link('G1.pos', 'M1.a', yellow, [145, 224], [651, 224]);
+      link('C1.pos', 'M1.b', '#10a8cb', [365, 245], [693, 245]);
+      link('G1.neg', 'C1.neg', black, [117, 270], [379, 270]);
+      link('C1.neg', 'M1.gnd', black, [379, 270], [735, 270]);
+    } else if (name === 'chargeDemo') {
+      add('supply', 'V1', 0, 15, { volts: 5 });
+      add('resistor', 'R1', 232, 106, { ohms: 4700 });
+      add('electrolytic', 'C1', 340, 43, { uf: 1000 });
+      add('meter', 'M1', 480, 0);
+      link('V1.pos', 'R1.a', red);
+      link('R1.b', 'C1.pos', blue);
+      link('C1.pos', 'M1.pos', blue, [356, 174], [580, 174]);
+      link('V1.neg', 'C1.neg', black, [96, 211], [370, 211]);
+      link('C1.neg', 'M1.neg', black, [370, 211], [510, 211]);
+    } else if (name === 'traffic') {
+      add('uno', 'U1', 0, 24);
+      add('breadboard', 'B1', 432, 0);
+      ['red', 'yellow', 'green'].forEach((color, i) => {
+        const n = [6, 15, 24][i],
+          x = 432 + 37 + (n - 1) * 14,
+          y = -32 - i * 19;
+        add('led', 'L' + (i + 1), x - 17, 59, { color });
+        add('resistor', 'R' + (i + 1), x + 14 - 38, 163, { rotation: 90, ohms: 220 });
+        link('U1.D' + (11 + i), 'B1.a' + n, [red, yellow, green][i], [167 - i * 14, y], [x, y]);
+        link('B1.j' + (n + 1), 'B1.bn' + (n + 1), black);
+      });
+      link('U1.GND2', 'B1.bn2', black, [203, 360], [483, 360]);
+      sketch = `// Traffic light • pins 11, 12 and 13
+void setup() {
+  pinMode(11, OUTPUT);
+  pinMode(12, OUTPUT);
+  pinMode(13, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  digitalWrite(11, HIGH);
+  Serial.println("Red");
+  delay(2200);
+  digitalWrite(11, LOW);
+  digitalWrite(13, HIGH);
+  Serial.println("Green");
+  delay(2200);
+  digitalWrite(13, LOW);
+  digitalWrite(12, HIGH);
+  Serial.println("Yellow");
+  delay(1000);
+  digitalWrite(12, LOW);
+}`;
+    } else if (name === 'divider') {
+      add('supply', 'V1', 0, 140, { volts: 12 });
+      add('resistor', 'R1', 264, 84, { ohms: 1000 });
+      add('resistor', 'R2', 406, 84, { ohms: 2000 });
+      add('meter', 'M1', 514, 125);
+      link('V1.pos', 'R1.a', red, [212, 241], [212, 94]);
+      link('R1.b', 'R2.a', blue);
+      link('R2.b', 'V1.neg', black, [505, 94], [505, 336], [96, 336]);
+      link('M1.neg', 'R2.b', black, [544, 94]);
+      link('M1.pos', 'R1.b', red, [614, 38], [337, 38]);
+    } else if (name === 'switchDemo') {
+      add('battery', 'V1', 30, 120);
+      add('toggle', 'S1', 195, 10, { closed: true });
+      add('resistor', 'R1', 351, 48, { ohms: 470 });
+      add('led', 'L1', 505, 99, { color: 'blue' });
+      link('V1.pos', 'S1.a', red, [55, 58]);
+      link('S1.b', 'R1.a', red);
+      link('R1.b', 'L1.a', blue, [466, 58], [466, 164]);
+      link('L1.k', 'V1.neg', black, [536, 292], [150, 292], [150, 125]);
+    } else if (name === 'lightDemo') {
+      add('uno', 'U1', 0, 24);
+      add('ldr', 'A', 478, 23);
+      add('resistor', 'R1', 460, 164, { rotation: 90, ohms: 10000 });
+      add('led', 'L1', 654, 16, { color: 'red' });
+      add('resistor', 'R2', 647, 164, { rotation: 90, ohms: 220 });
+      link('U1.5V', 'A.a', red, [189, 342], [430, 342], [430, 82]);
+      link('A.b', 'R1.a', blue, [498, 102]);
+      link('U1.A0', 'R1.a', blue, [260, 318], [466, 318], [466, 139]);
+      link('R1.b', 'U1.GND2', black, [498, 379], [203, 379]);
+      link('U1.D13', 'L1.a', green, [139, -35], [623, -35], [623, 81]);
+      link('L1.k', 'R2.a', yellow);
+      link('R2.b', 'R1.b', black, [685, 379], [498, 379]);
+      sketch = `void setup() {
+  pinMode(13, OUTPUT);
+  Serial.begin(9600);
+}
+void loop() {
+  int light = analogRead(A0);
+  Serial.println(light);
+  if (light < 500) {
+    digitalWrite(13, HIGH);
+  } else {
+    digitalWrite(13, LOW);
+  }
+  delay(100);
+}`;
+    }
+    return { parts, wires, sketch };
+  }
+  window.CFExample = example;
+})();

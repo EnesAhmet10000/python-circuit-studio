@@ -1,0 +1,21 @@
+# Python Circuit
+
+İlk açılışta arayüz İngilizcedir. Üst çubuktaki **EN** düğmesine basıp Türkçe seçin. Dil tercihi bu tarayıcıda saklanır.
+
+## İlk deneme
+
+1. Windows uygulamasını açın ve küçük başlatıcı penceresini açık bırakın.
+2. **Devre kütüphanesi** içinde BME280 arayın. ESP32 örneğini açın.
+3. **Simülasyonu başlat** ve **Seri monitör** düğmelerine basın.
+4. **Sensör kontrolleri** üzerinden sıcaklığı değiştirin. Yeni ölçüm bir sonraki satırda görünür.
+5. Simülasyonu durdurup kablonun ortasından sürükleyin. **Bu kabloyu düzenle** yalnızca seçtiğiniz kabloyu yeniden çizer.
+
+## Yapay zekâ ile devre oluşturma
+
+**İstemleri dene** sekmesinde bir kart seçin. **Kılavuzla kopyala** komutu devre isteğinizi ve desteklenen Python komutlarını birlikte kopyalar. Metni ChatGPT'ye yapıştırın. İsterseniz doğrudan **Devreyi aç** düğmesiyle hazır örneği çalıştırın.
+
+Python bağlantı kodunu Kod → Python sekmesine yapıştırıp devreyi oluşturun. Arduino kodunu ayrı Arduino C++ sekmesine yapıştırın. Çalışmanızı JSON olarak indirin.
+
+Bu sürüm eğitim amaçlıdır. Kartların mantıksal bağlantıları ve belirli Arduino komutları desteklenir. 36 sensör örneğindeki sensorRead simülatöre özeldir. Gerçek kartta ilgili donanım kütüphaneleri gerekir.
+
+[Python API](PYTHON.md) · [Bileşenler](PARTS.md) · [Model sınırları](docs/boards.md)

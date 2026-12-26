@@ -1,0 +1,321 @@
+{
+  "parts": [
+    {
+      "id": "B1",
+      "type": "breadboard",
+      "x": 0,
+      "y": 0,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "U1",
+      "type": "uno",
+      "x": 75,
+      "y": 430,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "L1",
+      "type": "led",
+      "x": 62,
+      "y": 45,
+      "props": {
+        "color": "red",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "x": 41,
+      "y": 163,
+      "props": {
+        "ohms": 220,
+        "rotation": 90
+      }
+    },
+    {
+      "id": "L2",
+      "type": "led",
+      "x": 104,
+      "y": 45,
+      "props": {
+        "color": "blue",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R2",
+      "type": "resistor",
+      "x": 83,
+      "y": 163,
+      "props": {
+        "ohms": 220,
+        "rotation": 90
+      }
+    },
+    {
+      "id": "L3",
+      "type": "led",
+      "x": 146,
+      "y": 45,
+      "props": {
+        "color": "white",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R3",
+      "type": "resistor",
+      "x": 125,
+      "y": 163,
+      "props": {
+        "ohms": 220,
+        "rotation": 90
+      }
+    },
+    {
+      "id": "L4",
+      "type": "led",
+      "x": 188,
+      "y": 45,
+      "props": {
+        "color": "orange",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R4",
+      "type": "resistor",
+      "x": 167,
+      "y": 163,
+      "props": {
+        "ohms": 220,
+        "rotation": 90
+      }
+    },
+    {
+      "id": "L5",
+      "type": "led",
+      "x": 230,
+      "y": 45,
+      "props": {
+        "color": "yellow",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R5",
+      "type": "resistor",
+      "x": 209,
+      "y": 163,
+      "props": {
+        "ohms": 220,
+        "rotation": 90
+      }
+    },
+    {
+      "id": "L6",
+      "type": "led",
+      "x": 272,
+      "y": 45,
+      "props": {
+        "color": "green",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R6",
+      "type": "resistor",
+      "x": 251,
+      "y": 163,
+      "props": {
+        "ohms": 220,
+        "rotation": 90
+      }
+    },
+    {
+      "id": "S1",
+      "type": "button",
+      "x": 368,
+      "y": 84,
+      "props": {
+        "closed": false,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "B1.d5",
+      "to": "B1.bn5",
+      "color": "#333c4e",
+      "points": []
+    },
+    {
+      "from": "B1.i4",
+      "to": "U1.D13",
+      "color": "#fb8000",
+      "points": [
+        [
+          79,
+          395
+        ],
+        [
+          214,
+          395
+        ]
+      ]
+    },
+    {
+      "from": "B1.d8",
+      "to": "B1.bn8",
+      "color": "#333c4e",
+      "points": []
+    },
+    {
+      "from": "B1.i7",
+      "to": "U1.D12",
+      "color": "#ffd000",
+      "points": [
+        [
+          121,
+          378
+        ],
+        [
+          228,
+          378
+        ]
+      ]
+    },
+    {
+      "from": "B1.d11",
+      "to": "B1.bn11",
+      "color": "#333c4e",
+      "points": []
+    },
+    {
+      "from": "B1.i10",
+      "to": "U1.D11",
+      "color": "#39b94b",
+      "points": [
+        [
+          163,
+          361
+        ],
+        [
+          242,
+          361
+        ]
+      ]
+    },
+    {
+      "from": "B1.d14",
+      "to": "B1.bn14",
+      "color": "#333c4e",
+      "points": []
+    },
+    {
+      "from": "B1.i13",
+      "to": "U1.D10",
+      "color": "#60c9d6",
+      "points": [
+        [
+          205,
+          344
+        ],
+        [
+          256,
+          344
+        ]
+      ]
+    },
+    {
+      "from": "B1.d17",
+      "to": "B1.bn17",
+      "color": "#333c4e",
+      "points": []
+    },
+    {
+      "from": "B1.i16",
+      "to": "U1.D9",
+      "color": "#009ed3",
+      "points": [
+        [
+          247,
+          327
+        ],
+        [
+          270,
+          327
+        ]
+      ]
+    },
+    {
+      "from": "B1.d20",
+      "to": "B1.bn20",
+      "color": "#333c4e",
+      "points": []
+    },
+    {
+      "from": "B1.i19",
+      "to": "U1.D8",
+      "color": "#863ba1",
+      "points": [
+        [
+          289,
+          310
+        ],
+        [
+          284,
+          310
+        ]
+      ]
+    },
+    {
+      "from": "B1.e25",
+      "to": "U1.D7",
+      "color": "#d71f85",
+      "points": [
+        [
+          373,
+          339
+        ],
+        [
+          307,
+          339
+        ]
+      ]
+    },
+    {
+      "from": "B1.e28",
+      "to": "B1.bn28",
+      "color": "#333c4e",
+      "points": []
+    },
+    {
+      "from": "B1.bn1",
+      "to": "U1.GND",
+      "color": "#333c4e",
+      "points": [
+        [
+          -13,
+          290
+        ],
+        [
+          -13,
+          413
+        ],
+        [
+          200,
+          413
+        ]
+      ]
+    }
+  ],
+  "sketch": "// Soft LEDs • hold the button on D7 to light all six.\nvoid setup() {\n  pinMode(7, INPUT_PULLUP);\n  for (int pin = 8; pin <= 13; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n}\n\nvoid loop() {\n  int index = (millis() / 500) % 6;\n  for (int i = 0; i < 6; i++) {\n    if (digitalRead(7) == LOW || i == index) {\n      digitalWrite(13 - i, HIGH);\n    } else {\n      digitalWrite(13 - i, LOW);\n    }\n  }\n  delay(10);\n}"
+}

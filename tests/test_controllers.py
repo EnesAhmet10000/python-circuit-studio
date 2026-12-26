@@ -1,0 +1,52 @@
+import json
+import shutil
+import unittest
+from pathlib import Path
+from python_circuit import Circuit
+from circuitflow import Circuit as Legacy
+from circuitflow.web.parse import parse_json
+
+
+class ControllerTests(unittest.TestCase):
+    def test_catalog(self):
+        self.assertIs(Legacy, Circuit)
+        catalog = Circuit.catalog()
+        self.assertEqual(len([m for m in catalog.values() if "controller" in m]), 41)
+        self.assertEqual(len([m for m in catalog.values() if "sensor" in m]), 36)
+        self.assertEqual(len(Circuit.examples()), 94)
+        c = Circuit()
+        c.esp32("U")
+        with self.assertRaises(ValueError):
+            c.nano("N")
+        with self.assertRaises(ValueError):
+            c.run_sketch([0])
+
+    def test_every_export(self):
+        root = Path(__file__).resolve().parents[1] / "examples"
+        for key in Circuit.examples():
+            with self.subTest(key=key):
+                c = Circuit.example(key)
+                folder = "boards" if key.startswith("blink_") else "sensors" if key.startswith("read_") else ""
+                path = root / folder / key
+                self.assertEqual(json.loads(path.with_suffix(".json").read_text("utf8")), c.to_dict())
+                if c.sketch:
+                    self.assertEqual(path.with_suffix(".ino").read_text("utf8").rstrip(), c.sketch.rstrip())
+                parsed = json.loads(parse_json(path.with_suffix(".py").read_text("utf8")))
+                self.assertNotIn("error", parsed)
+                doc = parsed["project"]
+                for part in doc["parts"]:
+                    part["props"].setdefault("rotation", 0)
+                self.assertEqual(doc["parts"], c.parts)
+                self.assertEqual([(w["from"],w["to"],w["color"]) for w in doc["wires"]],
+                                 [(w["from"],w["to"],w["color"]) for w in c.wires])
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js required")
+    def test_sketch(self):
+        c = Circuit.example("blink_esp32")
+        frames = c.run_sketch([0, 500, 1000])
+        self.assertEqual([x["outputs"]["GPIO4"] for x in frames], [3.3,0,3.3])
+        self.assertEqual([x["brightness"]["L1"]>0 for x in frames], [True,False,True])
+        c = Circuit.example("read_bme280")
+        self.assertEqual(c.run_sketch([0])[0]["serial"], ["celsius = 24","humidity = 50","pressure = 1013"])
+        with self.assertRaises(ValueError):
+            c.run_sketch([10, 9])

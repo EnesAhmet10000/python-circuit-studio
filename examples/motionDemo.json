@@ -1,0 +1,104 @@
+{
+  "parts": [
+    {
+      "id": "V1",
+      "type": "supply",
+      "x": 0,
+      "y": 39,
+      "props": {
+        "volts": 5,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "P1",
+      "type": "pir",
+      "x": 227,
+      "y": 0,
+      "props": {
+        "motion": true,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "x": 405,
+      "y": 143,
+      "props": {
+        "ohms": 330,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "L1",
+      "type": "led",
+      "x": 525,
+      "y": 88,
+      "props": {
+        "color": "green",
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "V1.pos",
+      "to": "P1.vcc",
+      "color": "#ed384d",
+      "points": [
+        [
+          138,
+          189
+        ],
+        [
+          279,
+          189
+        ]
+      ]
+    },
+    {
+      "from": "V1.neg",
+      "to": "P1.gnd",
+      "color": "#333c4e",
+      "points": [
+        [
+          96,
+          223
+        ],
+        [
+          293,
+          223
+        ]
+      ]
+    },
+    {
+      "from": "P1.out",
+      "to": "R1.a",
+      "color": "#0aa978",
+      "points": []
+    },
+    {
+      "from": "R1.b",
+      "to": "L1.a",
+      "color": "#0aa978",
+      "points": []
+    },
+    {
+      "from": "L1.k",
+      "to": "P1.gnd",
+      "color": "#333c4e",
+      "points": [
+        [
+          556,
+          223
+        ],
+        [
+          293,
+          223
+        ]
+      ]
+    }
+  ],
+  "sketch": ""
+}

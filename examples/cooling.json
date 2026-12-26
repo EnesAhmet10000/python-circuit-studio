@@ -1,0 +1,275 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "uno",
+      "x": 0,
+      "y": 48,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "T1",
+      "type": "tmp36",
+      "x": 490,
+      "y": 321,
+      "props": {
+        "celsius": 35,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "Q1",
+      "type": "nmos",
+      "x": 404,
+      "y": 58,
+      "props": {
+        "threshold": 2,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "D1",
+      "type": "diode",
+      "x": 470,
+      "y": 227,
+      "props": {
+        "rotation": 90
+      }
+    },
+    {
+      "id": "K1",
+      "type": "relay",
+      "x": 546,
+      "y": 188,
+      "props": {
+        "volts": 5,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "V1",
+      "type": "supply",
+      "x": 747,
+      "y": 276,
+      "props": {
+        "volts": 5,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "F1",
+      "type": "fan",
+      "x": 751,
+      "y": 30,
+      "props": {
+        "volts": 5,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.5V",
+      "to": "D1.k",
+      "color": "#ed384d",
+      "points": [
+        [
+          189,
+          451
+        ],
+        [
+          602,
+          451
+        ],
+        [
+          602,
+          300
+        ],
+        [
+          508,
+          300
+        ]
+      ]
+    },
+    {
+      "from": "U1.GND3",
+      "to": "T1.gnd",
+      "color": "#333c4e",
+      "points": [
+        [
+          217,
+          427
+        ],
+        [
+          527,
+          427
+        ]
+      ]
+    },
+    {
+      "from": "U1.A0",
+      "to": "T1.out",
+      "color": "#2977eb",
+      "points": [
+        [
+          260,
+          402
+        ],
+        [
+          513,
+          402
+        ]
+      ]
+    },
+    {
+      "from": "U1.D9",
+      "to": "Q1.g",
+      "color": "#0aa978",
+      "points": [
+        [
+          195,
+          24
+        ],
+        [
+          380,
+          24
+        ],
+        [
+          380,
+          140
+        ]
+      ]
+    },
+    {
+      "from": "U1.GND",
+      "to": "Q1.s",
+      "color": "#333c4e",
+      "points": [
+        [
+          125,
+          0
+        ],
+        [
+          490,
+          0
+        ],
+        [
+          490,
+          140
+        ]
+      ]
+    },
+    {
+      "from": "Q1.d",
+      "to": "D1.a",
+      "color": "#f1ac16",
+      "points": [
+        [
+          432,
+          202
+        ]
+      ]
+    },
+    {
+      "from": "D1.a",
+      "to": "K1.coil1",
+      "color": "#f1ac16",
+      "points": [
+        [
+          528,
+          202
+        ],
+        [
+          528,
+          216
+        ]
+      ]
+    },
+    {
+      "from": "T1.vcc",
+      "to": "D1.k",
+      "color": "#ed384d",
+      "points": [
+        [
+          463,
+          380
+        ],
+        [
+          463,
+          272
+        ]
+      ]
+    },
+    {
+      "from": "D1.k",
+      "to": "K1.coil2",
+      "color": "#ed384d",
+      "points": [
+        [
+          528,
+          272
+        ],
+        [
+          528,
+          258
+        ]
+      ]
+    },
+    {
+      "from": "V1.pos",
+      "to": "K1.com",
+      "color": "#ed384d",
+      "points": [
+        [
+          885,
+          412
+        ],
+        [
+          947,
+          412
+        ],
+        [
+          947,
+          237
+        ]
+      ]
+    },
+    {
+      "from": "K1.no",
+      "to": "F1.pos",
+      "color": "#f87a23",
+      "points": [
+        [
+          793,
+          209
+        ]
+      ]
+    },
+    {
+      "from": "V1.neg",
+      "to": "F1.neg",
+      "color": "#333c4e",
+      "points": [
+        [
+          843,
+          435
+        ],
+        [
+          970,
+          435
+        ],
+        [
+          970,
+          182
+        ],
+        [
+          821,
+          182
+        ]
+      ]
+    }
+  ],
+  "sketch": "// Adjust T1. Fan starts at 30 °C and stops at 27 °C.\nvoid setup() {\n  pinMode(9, OUTPUT);\n  Serial.begin(9600);\n}\nvoid loop() {\n  int celsius = int(analogRead(A0) * 500.0 / 1023.0 + 0.5) - 50;\n  if (celsius >= 30) {\n    digitalWrite(9, HIGH);\n  }\n  if (celsius <= 27) {\n    digitalWrite(9, LOW);\n  }\n  Serial.println(celsius);\n  delay(100);\n}"
+}

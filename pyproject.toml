@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "python-circuit-studio"
+version = "0.6.0"
+description = "Build circuits in Python and open them in a local interactive electronics lab"
+readme = "PYTHON.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+python-circuit = "circuitflow.__main__:main"
+circuitflow = "circuitflow.__main__:main"
+
+[tool.setuptools]
+packages = ["circuitflow", "python_circuit"]
+
+[tool.setuptools.package-data]
+circuitflow = ["web/*", "_simulate.cjs"]
+
+[tool.setuptools.exclude-package-data]
+circuitflow = ["web/arabic.woff2", "web/__pycache__/*"]
