@@ -47,6 +47,18 @@ class Circuit:
         """Return independent copies of all models, including pin positions and defaults."""
         return deepcopy(_CATALOG)
 
+    @staticmethod
+    def board_pins(board: str, signal: str = "") -> dict:
+        """Return pin functions, optionally filtered by a role or a board alias."""
+        meta = _CATALOG.get(board) if isinstance(board, str) else None
+        if not meta or "controller" not in meta:
+            raise ValueError("Choose a board from Circuit.catalog().")
+        if not isinstance(signal, str):
+            raise ValueError("Expected a signal name.")
+        wanted = signal.strip().upper().replace("²", "2")
+        return {pin: list(roles) for pin, roles in meta["pinRoles"].items()
+                if not wanted or pin == wanted or wanted in roles}
+
     def add(self, id: str, type: str, x=None, y=None, **props) -> str:
         """Add one component. Leave both coordinates empty for automatic placement."""
         if not isinstance(id, str) or not re.fullmatch(r"[a-zA-Z_][a-zA-Z0-9_-]{0,63}", id):

@@ -69,7 +69,7 @@
       const [rx, tx] = mega ? [19, 18] : native ? [0, 1] : [first, second];
       let changes = [];
       if (!mega && !native) {
-        if (b.esp)
+        if (b.esp && b.core !== 'esp8266')
           changes = [
             ['Serial1.begin(9600);', 'Serial1.begin(9600, SERIAL_8N1, ' + rx + ', ' + tx + ');'],
             ['Serial1.begin(115200);', 'Serial1.begin(115200, SERIAL_8N1, ' + rx + ', ' + tx + ');'],

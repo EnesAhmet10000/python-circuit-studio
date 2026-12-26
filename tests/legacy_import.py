@@ -3,13 +3,14 @@ from circuitflow import Circuit as Legacy
 from python_circuit import Circuit
 
 assert Legacy is Circuit
+assert set(Circuit.board_pins("nano_xl_link", "I²C")) == {"D26","D27"}
 assert Circuit.example("read_bme280",board="m5stack_core2").run_sketch([0])[0]["serial"][2] == "pressure = 1013"
 assert Circuit.example("pixelChain").run_sketch([1200])[0]["states"]["P2"]["value"] == 2
 assert Circuit.example("read_mq2",board="xiao_esp32c6").run_sketch([0])[0]["serial"][-1] == "DO = 1"
 assert Circuit.example("read_bme280",board="xiao_esp32c6").run_sketch([0])[0]["serial"][0] == "celsius = 24"
 assert Circuit.example("stepperDrive").run_sketch([550])[0]["states"]["M1"]["angle"] == 90
-assert len(Circuit.catalog()) == 777
-assert len(Circuit.examples()) == 686
+assert len(Circuit.catalog()) == 825
+assert len(Circuit.examples()) == 734
 assert Circuit.example("read_dht22").run_sketch([0])[0]["serial"] == ["celsius = 24","humidity = 50"]
 assert Circuit.example("scanI2C").run_sketch([0])[0]["serial"] == ["0x23", "0x76"]
 assert Circuit.example("parkingGate").run_sketch([0, 50])[1]["serial"] == ["45 cm / 0"]

@@ -229,6 +229,253 @@
     i2c: ['D0', 'D1'],
     spi: null,
   });
+  // Selected Arduino core pins. Use numeric gaps where the core places the
+  // analog block or the bus signals above the main digital header.
+  function header(type, name, digital, analog, pwm, led, bus, spi, options = {}) {
+    const pins = Object.fromEntries(digital.map((n) => [n, 'D' + n]));
+    const adc = analog.map((n, i) => {
+      pins[n] = 'A' + i;
+      return pins[n];
+    });
+    const i2c = bus?.map((n) => pins[n]);
+    add(type, name, options.volts ?? 3.3, pins, adc, pwm, led, {
+      ...options,
+      spi,
+      i2c,
+      blink: options.blink ?? pwm[0],
+    });
+    if (!bus) delete profiles[type].i2c;
+  }
+  // ATmega32U4. The analog numbers start at 18, separate from SPI.
+  for (const [key, title, volts] of [
+    ['esplora', 'Arduino Esplora', 5],
+    ['robot_control', 'Arduino Robot Control', 5],
+    ['robot_motor', 'Arduino Robot Motor', 5],
+    ['industrial_101', 'Arduino Industrial 101', 5],
+    ['linino_one', 'Linino One', 5],
+    ['circuitplay32u4', 'Adafruit Circuit Playground Classic', 3.3],
+  ])
+    header(
+      key,
+      title,
+      seq(18),
+      seq(6, 18),
+      [...classic, 13],
+      key.startsWith('robot_') ? null : 13,
+      [2, 3],
+      [15, 14, 16, 17],
+      { volts, aliases: { RX: 0, TX: 1 } },
+    );
+  header(
+    'lilypad_usb',
+    'LilyPad Arduino USB',
+    [2, 3, 9, 10, 11, 13],
+    seq(4, 18),
+    [3, 9, 10, 11, 13],
+    13,
+    [2, 3],
+    null,
+    { blink: 9 },
+  );
+  header(
+    'tian',
+    'Arduino Tian',
+    [...seq(14), 16, 17, 18, 20, 21],
+    seq(6, 24),
+    [3, 5, 6, 9, 10, 11],
+    13,
+    [16, 17],
+    null,
+  );
+  header(
+    'circuitplay_m0',
+    'Adafruit Circuit Playground Express',
+    seq(14),
+    seq(8, 14),
+    [3, 5, 6, 9, 10, 11],
+    13,
+    [2, 3],
+    null,
+  );
+  for (const [id, model] of [
+    ['nicla_sense_me', 'Sense ME'],
+    ['nicla_voice', 'Voice'],
+  ])
+    header(id, 'Arduino Nicla ' + model, seq(10), [10, 11], seq(10), null, [4, 3], [9, 7, 8, 6], {
+      blink: 5,
+    });
+  header(
+    'edge_control',
+    'Arduino Edge Control',
+    [...seq(11), 27, 28, 30, 31, 32, 33],
+    seq(8, 11),
+    seq(8),
+    null,
+    [27, 28],
+    [31, 33, 32, 30],
+  );
+  header(
+    'portenta_x8',
+    'Arduino Portenta X8 (MCU)',
+    [...seq(7), 29, 33, 38],
+    seq(8, 7),
+    seq(7),
+    33,
+    [38, 29],
+    [12, 0, 13, 1],
+    { blink: 5 },
+  );
+  header(
+    'opta',
+    'Arduino Opta (MCU)',
+    [...seq(13), 24],
+    seq(8, 15),
+    [3, 5, 6, 9, 10, 11],
+    24,
+    [11, 12],
+    [9, 10, 8, 7],
+    { blink: 24 },
+  );
+  header(
+    'opta_digital',
+    'Arduino Opta Digital (MCU)',
+    [...seq(14), 34, 35],
+    seq(16, 14),
+    [3, 5, 6, 9, 10, 11],
+    null,
+    [34, 35],
+    [13, 12, 11, 10],
+  );
+  header(
+    'opta_analog',
+    'Arduino Opta Analog (MCU)',
+    [...seq(4, 4), ...seq(8, 10), 29, 30, 31, 32, 33, 34],
+    [],
+    [4, 7, 6, 5],
+    null,
+    [30, 29],
+    [33, 31, 32, 34],
+  );
+  header(
+    'muxto',
+    'Science Kit R3 Audio (MUXTO)',
+    seq(16),
+    seq(6, 16),
+    [3, 5, 6, 9, 10, 11],
+    4,
+    [20, 21],
+    null,
+  );
+  header('stella', 'Arduino Stella', seq(14), seq(8, 14), seq(14), 13, [18, 19], [13, 12, 11, 10], {
+    aliases: { RX: 1, TX: 0 },
+  });
+  header(
+    'pico',
+    'Raspberry Pi Pico (Mbed)',
+    [...seq(23), 25],
+    seq(3, 26),
+    seq(23),
+    25,
+    [4, 5],
+    [18, 16, 19, 17],
+    { aliases: { TX: 0, RX: 1 } },
+  );
+  header(
+    'ventuno_q',
+    'Arduino VENTUNO Q (MCU)',
+    [...seq(14), 20, 21],
+    seq(6, 14),
+    [3, 5, 6, 9, 11],
+    null,
+    [20, 21],
+    [13, 12, 11, 10],
+  );
+  header(
+    'nano_xl_link',
+    'Arduino Nano XL Link',
+    [...seq(14), ...seq(6, 22), 34, 35, 38],
+    seq(8, 14),
+    seq(8, 2),
+    38,
+    [26, 27],
+    [13, 12, 11, 10],
+    { aliases: { TX: 0, RX: 1 }, blink: 5 },
+  );
+
+  // The ESP8266 index includes the four different Sonoff menu configurations.
+  // prettier-ignore
+  const esp8266Index = [
+    ["ESPDuino","","ESPDuino (ESP-13 Module)",["espduino"],["ESPDuino (ESP-13 Module)"],[4,5],16,{"D0":0,"D1":1,"D2":2,"D3":3,"D4":4,"D5":5,"D12":12,"D13":13,"D14":14,"D15":15,"D16":16}],
+    ["adafruit","","Adafruit Feather HUZZAH ESP8266",["huzzah"],["Adafruit Feather HUZZAH ESP8266"],[4,5],0,{}],
+    ["agruminolemonv4","","Lifely Agrumino Lemon v4",["agruminolemon"],["Lifely Agrumino Lemon v4"],[2,14],2,{"D0":16}],
+    ["d1","","LOLIN(WeMos) D1 R1",["d1"],["LOLIN(WeMos) D1 R1"],[4,5],2,{"D0":3,"D1":1,"D2":16,"D3":5,"D4":4,"D5":14,"D6":12,"D7":13,"D8":0,"D9":2,"D10":15,"D11":13,"D12":12,"D13":14,"D14":4,"D15":5}],
+    ["d1_mini","","LOLIN(WEMOS) D1 R2 and mini",["d1_wroom_02","d1_mini","d1_mini_clone","d1_mini_lite","d1_mini_pro"],["LOLIN(WEMOS) D1 ESP-WROOM-02","LOLIN(WEMOS) D1 R2 & mini","LOLIN(WEMOS) D1 mini (clone)","LOLIN(WEMOS) D1 mini Lite","LOLIN(WEMOS) D1 mini Pro"],[4,5],2,{"D0":16,"D1":5,"D2":4,"D3":0,"D4":2,"D5":14,"D6":12,"D7":13,"D8":15}],
+    ["eduinowifi","","Schirmilabs Eduino WiFi",["eduinowifi"],["Schirmilabs Eduino WiFi"],[4,5],2,{"D0":3,"D1":1,"D2":16,"D3":5,"D4":4,"D5":14,"D6":12,"D7":13,"D8":0,"D9":2,"D10":15,"D11":13,"D12":12,"D13":14,"D14":4,"D15":5}],
+    ["esp8285","","Generic ESP8285 Module",["esp8285","espmxdevkit"],["Generic ESP8285 Module","DOIT ESP-Mx DevKit (ESP8285)"],[4,5],1,{}],
+    ["espectro","","ESPectro Core",["espectro"],["ESPectro Core"],[4,5],15,{}],
+    ["espino","","ESPino (ESP-12 Module)",["espino"],["ESPino (ESP-12 Module)"],[4,5],2,{}],
+    ["espinotee","","ThaiEasyElec's ESPino",["espinotee"],["ThaiEasyElec's ESPino"],[4,5],16,{}],
+    ["espresso_lite_v1","","ESPresso Lite 1.0",["espresso_lite_v1"],["ESPresso Lite 1.0"],[4,5],16,{}],
+    ["espresso_lite_v2","","ESPresso Lite 2.0",["espresso_lite_v2"],["ESPresso Lite 2.0"],[4,5],2,{}],
+    ["generic","","Generic ESP8266 Module",["generic","gen4iod","arduino-esp8266","esp210"],["Generic ESP8266 Module","4D Systems gen4 IoD Range","Arduino","SweetPea ESP-210"],[4,5],1,{}],
+    ["inventone","","Invent One",["inventone"],["Invent One"],[2,14],2,{"D1":15,"D2":0,"D3":14,"D4":2,"D5":5,"D6":4,"D7":13,"D8":12,"D9":16,"A0":0,"A1":1,"A2":2,"A3":3,"A4":4}],
+    ["itead","sonoffBasic","ITEAD Sonoff Basic",["sonoff"],["ITEAD Sonoff"],null,13,{}],
+    ["itead","sonoffS20","ITEAD Sonoff S20",["sonoff"],["ITEAD Sonoff"],null,13,{}],
+    ["itead","sonoffSV","ITEAD Sonoff SV",["sonoff"],["ITEAD Sonoff"],[4,5],13,{}],
+    ["itead","sonoffTH","ITEAD Sonoff TH",["sonoff"],["ITEAD Sonoff"],[4,14],13,{}],
+    ["modwifi","","Olimex MOD-WIFI-ESP8266(-DEV)",["modwifi"],["Olimex MOD-WIFI-ESP8266(-DEV)"],[2,14],1,{}],
+    ["nodemcu","","NodeMCU 0.9 (ESP-12 Module)",["nodemcu","nodemcuv2"],["NodeMCU 0.9 (ESP-12 Module)","NodeMCU 1.0 (ESP-12E Module)"],[4,5],2,{"D0":16,"D1":5,"D2":4,"D3":0,"D4":2,"D5":14,"D6":12,"D7":13,"D8":15,"D9":3,"D10":1}],
+    ["oak","","Digistump Oak",["oak"],["Digistump Oak"],[2,0],5,{"P0":2,"P1":5,"P2":0,"P3":3,"P4":1,"P5":4,"P6":15,"P7":13,"P8":12,"P9":14,"P10":16,"P11":17}],
+    ["phoenix_v1","","Phoenix 1.0",["phoenix_v1"],["Phoenix 1.0"],[4,5],16,{}],
+    ["phoenix_v2","","Phoenix 2.0",["phoenix_v2"],["Phoenix 2.0"],[4,5],2,{}],
+    ["thing","","SparkFun ESP8266 Thing",["blynk","thing","thingdev"],["SparkFun Blynk Board","SparkFun ESP8266 Thing","SparkFun ESP8266 Thing Dev"],[2,14],5,{}],
+    ["wifi_kit_8","","WiFi Kit 8",["wifi_kit_8"],["WiFi Kit 8"],[4,5],null,{"D0":16,"D1":5,"D2":4,"D3":0,"D6":12,"D7":13,"D8":15}],
+    ["wifi_slot","","Amperka WiFi Slot",["wifi_slot"],["Amperka WiFi Slot"],[2,0],2,{"A0":3,"A1":1,"A2":16,"A3":13,"A4":5,"A5":14,"A6":4,"A7":12}],
+    ["wifiduino","","WiFiduino",["wifiduino"],["WiFiduino"],[4,5],2,{"D0":3,"D1":1,"D2":2,"D3":0,"D4":4,"D5":5,"D6":16,"D7":14,"D8":12,"D9":13,"D10":15,"D11":13,"D12":12,"D13":14}],
+    ["wifinfo","","WifInfo",["wifinfo"],["WifInfo"],[4,5],12,{"D0":16,"D1":5,"D2":4,"D3":0,"D4":2,"D5":14,"D6":12,"D7":13,"D8":15,"D9":3,"D10":1}],
+    ["wiolink","","Seeed Wio Link",["wiolink"],["Seeed Wio Link"],[4,5],2,{}],
+    ["xinabox","","XinaBox CW01",["cw01"],["XinaBox CW01"],[2,14],5,{}],
+  ]; // end esp8266Index
+  for (const [variant, option, title, ids, names, bus, led, aliases] of esp8266Index) {
+    const type =
+      { nodemcu: 'esp8266', d1_mini: 'esp8266_d1_mini', esp8285: 'esp8285' }[variant] ??
+      'esp8266_' + (option ? option.replace('sonoff', 'sonoff_') : variant).toLowerCase();
+    const mux = variant === 'wifi_slot' || variant === 'inventone';
+    if (!profiles[type]) {
+      const io = option
+        ? [0, 1, 3, 12, 13, ...new Set([...(bus ?? []), ...(option === 'sonoffBasic' ? [14] : [])])]
+        : [0, 1, 2, 3, 4, 5, 12, 13, 14, 15, 16];
+      const pins = Object.fromEntries(io.map((n) => [n, 'GPIO' + n]));
+      if (!mux && !option) pins[17] = 'A0';
+      const adc = mux
+        ? Object.entries(aliases)
+            .filter(([key]) => /^A\d+$/.test(key))
+            .map(([, n]) => pins[n])
+        : option
+          ? []
+          : ['A0'];
+      const blink = option ? 13 : (aliases.D2 ?? 4);
+      add(type, title, 3.3, pins, adc, io, led, {
+        blink,
+        esp: true,
+        adcOnly: pins[17] ? ['A0'] : [],
+        spi: option ? null : [14, 12, 13, 15],
+        i2c: bus?.map((n) => pins[n]),
+      });
+    }
+    const b = profiles[type];
+    b.led = led;
+    b.spi = option ? null : [14, 12, 13, 15];
+    Object.assign(b.numbers, aliases, { RX: 3, TX: 1 });
+    Object.assign(b, {
+      variant,
+      chip: variant === 'esp8285' ? 'esp8285' : 'esp8266',
+      core: 'esp8266',
+      boardNames: [...ids, ...names, option, title].filter(Boolean),
+    });
+  }
+  profiles.esp8266_esp01.chip = 'esp8266';
+  profiles.esp8266_esp01.core = 'esp8266';
   // Public pin constants from the ESP32 Arduino core. Each row stores
   // variant, name, [SDA,SCL], [SCK,MISO,MOSI,SS], [RX,TX], LED, A*, D*.
   // Compact profiles only expose named GPIO functions, not internal signals.
@@ -741,7 +988,7 @@
   ]; // end espIndex
   const byVariant = new Map(
     Object.values(profiles)
-      .filter((b) => b.variant)
+      .filter((b) => b.variant && b.core !== 'esp8266')
       .map((b) => [b.variant, b.type]),
   );
   byVariant.set('arduino_nano_nora', 'nano_esp32');
@@ -786,7 +1033,127 @@
     const b = profiles[type];
     b.variant = variant;
     b.chip = chip;
+    b.core = 'esp32';
     b.boardNames = names;
+  }
+  // Keep hardware IDs searchable without multiplying target and bootloader aliases.
+  // prettier-ignore
+  const arduinoIndex = [
+    ["yun","avr","yun","Arduino Y\u00fan"],
+    ["uno","avr","uno","Arduino UNO"],
+    ["uno_mini","avr","unomini","Arduino UNO Mini"],
+    ["diecimila","avr","diecimila","Arduino Duemilanove or Diecimila"],
+    ["nano","avr","nano","Arduino Nano"],
+    ["mega","avr","mega","Arduino Mega or Mega 2560"],
+    ["mega_adk","avr","megaADK","Arduino Mega ADK"],
+    ["leonardo","avr","leonardo","Arduino Leonardo"],
+    ["leonardo_eth","avr","leonardoeth","Arduino Leonardo ETH"],
+    ["micro","avr","micro","Arduino Micro"],
+    ["esplora","avr","esplora","Arduino Esplora"],
+    ["mini_05","avr","mini","Arduino Mini"],
+    ["ethernet","avr","ethernet","Arduino Ethernet"],
+    ["fio","avr","fio","Arduino Fio"],
+    ["arduino_bt","avr","bt","Arduino BT"],
+    ["lilypad_usb","avr","LilyPadUSB","LilyPad Arduino USB"],
+    ["lilypad_main","avr","lilypad","LilyPad Arduino"],
+    ["pro_5v","avr","pro","Arduino Pro or Pro Mini"],
+    ["ng","avr","atmegang","Arduino NG or older"],
+    ["robot_control","avr","robotControl","Arduino Robot Control"],
+    ["robot_motor","avr","robotMotor","Arduino Robot Motor"],
+    ["gemma","avr","gemma","Arduino Gemma"],
+    ["circuitplay32u4","avr","circuitplay32u4cat","Adafruit Circuit Playground"],
+    ["yun_mini","avr","yunmini","Arduino Y\u00fan Mini"],
+    ["industrial_101","avr","chiwawa","Arduino Industrial 101"],
+    ["linino_one","avr","one","Linino One"],
+    ["uno_wifi","avr","unowifi","Arduino UNO WiFi"],
+    ["edge_control","mbed","edge_control","Arduino Edge Control"],
+    ["portenta_h7","mbed","envie_m7","Arduino Portenta H7"],
+    ["portenta_h7","mbed","envie_m7_thread_debug","Arduino Portenta H7 (ThreadDebug)"],
+    ["portenta_x8","mbed","portenta_x8","Arduino Portenta X8"],
+    ["nano_33_ble","mbed","nano33ble","Arduino Nano 33 BLE"],
+    ["nano_rp2040","mbed","nanorp2040connect","Arduino Nano RP2040 Connect"],
+    ["pico","mbed","pico","Raspberry Pi Pico"],
+    ["nicla_sense_me","mbed","nicla_sense","Arduino Nicla Sense ME"],
+    ["nicla_voice","mbed","nicla_voice","Arduino Nicla Voice"],
+    ["nicla_vision","mbed","nicla_vision","Arduino Nicla Vision"],
+    ["opta","mbed","opta","Opta"],
+    ["giga_r1","mbed","giga","Arduino Giga R1"],
+    ["stella","mbed","stella","Arduino Stella"],
+    ["uno_wifi_rev2","megaavr","uno2018","Arduino UNO WiFi Rev2"],
+    ["nano_every","megaavr","nona4809","Arduino Nano Every"],
+    ["portenta_c33","renesas","portenta_c33","Arduino Portenta C33"],
+    ["uno_r4_minima","renesas","minima","Arduino UNO R4 Minima"],
+    ["uno_r4_wifi","renesas","unor4wifi","Arduino UNO R4 WiFi"],
+    ["nano_r4","renesas","nanor4","Arduino Nano R4"],
+    ["opta_digital","renesas","opta_digital","Arduino OPTA DIGITAL"],
+    ["opta_analog","renesas","opta_analog","Arduino OPTA ANALOG"],
+    ["muxto","renesas","muxto","Science Kit R3 Audio Module"],
+    ["zero","samd","arduino_zero_edbg","Arduino Zero (Programming Port)"],
+    ["zero","samd","arduino_zero_native","Arduino Zero (Native USB Port)"],
+    ["mkr_1000","samd","mkr1000","Arduino MKR 1000 WiFi"],
+    ["mkr_zero","samd","mkrzero","Arduino MKR Zero"],
+    ["mkr_wifi_1010","samd","mkrwifi1010","Arduino MKR WiFi 1010"],
+    ["nano_33_iot","samd","nano_33_iot","Arduino NANO 33 IoT"],
+    ["mkr_fox_1200","samd","mkrfox1200","Arduino MKR FOX 1200"],
+    ["mkr_wan_1300","samd","mkrwan1300","Arduino MKR WAN 1300"],
+    ["mkr_wan_1310","samd","mkrwan1310","Arduino MKR WAN 1310"],
+    ["mkr_gsm_1400","samd","mkrgsm1400","Arduino MKR GSM 1400"],
+    ["mkr_nb_1500","samd","mkrnb1500","Arduino MKR NB 1500"],
+    ["mkr_vidor_4000","samd","mkrvidor4000","Arduino MKR Vidor 4000"],
+    ["circuitplay_m0","samd","adafruit_circuitplayground_m0","Adafruit Circuit Playground Express"],
+    ["m0_pro","samd","mzero_pro_bl_dbg","Arduino M0 Pro (Programming Port)"],
+    ["m0_pro","samd","mzero_pro_bl","Arduino M0 Pro (Native USB Port)"],
+    ["m0","samd","mzero_bl","Arduino M0"],
+    ["tian","samd","tian","Arduino Tian"],
+    ["tian","samd","tian_cons","Arduino Tian (MIPS Console port)"],
+    ["giga_r1","zephyr","giga","Arduino Giga R1"],
+    ["nano_33_ble","zephyr","nano33ble","Arduino Nano 33 BLE"],
+    ["portenta_h7","zephyr","portentah7","Arduino Portenta H7"],
+    ["nicla_vision","zephyr","nicla_vision","Arduino Nicla Vision"],
+    ["nicla_sense_me","zephyr","nicla_sense","Arduino Nicla Sense ME"],
+    ["portenta_c33","zephyr","portentac33","Arduino Portenta C33"],
+    ["opta","zephyr","opta","Arduino Opta"],
+    ["nano_matter","zephyr","nano_matter","Arduino Nano Matter"],
+    ["uno_q","zephyr","unoq","Arduino UNO Q"],
+    ["nano_rp2040","zephyr","nano_connect","Arduino Nano RP2040 Connect"],
+    ["ventuno_q","zephyr","ventunoq","Arduino Ventuno Q"],
+    ["nano_xl_link","zephyr","nanoxllink","Arduino Nano XL Link"],
+  ]; // end arduinoIndex
+  for (const [type, core, key, humanName] of arduinoIndex) {
+    const b = profiles[type];
+    if (!b) throw Error('Missing board for ' + key);
+    (b.arduinoIds ??= []).push(core + ':' + key);
+    (b.boardNames ??= []).push(key, humanName);
+  }
+  // The same signals drive the inspector and the Python pin lookup.
+  function pinRoles(type, contacts) {
+    const b = profiles[type];
+    const roles = Object.fromEntries(Object.keys(contacts).map((pin) => [pin, []]));
+    function tag(pin, key) {
+      if (roles[pin] && !roles[pin].includes(key)) roles[pin].push(key);
+    }
+    for (const pin of Object.keys(contacts)) {
+      if (/^(?:[35]V3?|GND\d*|VIN|IOREF)$/.test(pin)) tag(pin, 'POWER');
+      if (b.adc.includes(pin)) tag(pin, 'ADC');
+      if (b.adcOnly.includes(pin) || b.readonly.includes(pin)) tag(pin, 'INPUT_ONLY');
+      if (b.pwm.includes(b.numbers[pin])) tag(pin, 'PWM');
+    }
+    if (b.led != null) tag(b.pins[b.led], 'LED_BUILTIN');
+    b.i2c?.forEach((pin, i) => {
+      const signal = i ? 'SCL' : 'SDA';
+      for (const contact of [pin, signal]) {
+        tag(contact, 'I2C');
+        tag(contact, signal);
+      }
+    });
+    CFPorts.defaults(b)?.forEach((n, i) => {
+      tag(b.pins[n], 'SPI');
+      tag(b.pins[n], ['SCK', 'MISO', 'MOSI', 'SS'][i]);
+    });
+    for (const [k, n] of Object.entries(b.numbers)) {
+      if (k !== b.pins[n]) tag(b.pins[n], k);
+    }
+    return roles;
   }
   function art(q, id, state = {}) {
     const info = profiles[q.type],
@@ -851,5 +1218,12 @@
       header
     );
   }
-  window.CFControllers = { profiles, models, titles, art, has: (type) => Object.hasOwn(profiles, type) };
+  window.CFControllers = {
+    pinRoles,
+    profiles,
+    models,
+    titles,
+    art,
+    has: (type) => Object.hasOwn(profiles, type),
+  };
 })();

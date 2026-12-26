@@ -206,6 +206,54 @@ These models cover the measurement paths shown above. Register writes, sensor ca
 | `c.ng()` | Arduino NG (ATmega168) | 5 V | 10 | A4 / A5 |
 | `c.lilypad_simple()` | Arduino LilyPad Simple | 3.3 V | 10 | A4 / A5 |
 | `c.gemma()` | Arduino Gemma | 3.3 V | 10 | D0 / D1 |
+| `c.esplora()` | Arduino Esplora | 5 V | 10 | D2 / D3 |
+| `c.robot_control()` | Arduino Robot Control | 5 V | 10 | D2 / D3 |
+| `c.robot_motor()` | Arduino Robot Motor | 5 V | 10 | D2 / D3 |
+| `c.industrial_101()` | Arduino Industrial 101 | 5 V | 10 | D2 / D3 |
+| `c.linino_one()` | Linino One | 5 V | 10 | D2 / D3 |
+| `c.circuitplay32u4()` | Adafruit Circuit Playground Classic | 3.3 V | 10 | D2 / D3 |
+| `c.lilypad_usb()` | LilyPad Arduino USB | 3.3 V | 10 | D2 / D3 |
+| `c.tian()` | Arduino Tian | 3.3 V | 10 | D16 / D17 |
+| `c.circuitplay_m0()` | Adafruit Circuit Playground Express | 3.3 V | 10 | D2 / D3 |
+| `c.nicla_sense_me()` | Arduino Nicla Sense ME | 3.3 V | 10 | D4 / D3 |
+| `c.nicla_voice()` | Arduino Nicla Voice | 3.3 V | 10 | D4 / D3 |
+| `c.edge_control()` | Arduino Edge Control | 3.3 V | 10 | D27 / D28 |
+| `c.portenta_x8()` | Arduino Portenta X8 (MCU) | 3.3 V | 10 | D38 / D29 |
+| `c.opta()` | Arduino Opta (MCU) | 3.3 V | 10 | D11 / D12 |
+| `c.opta_digital()` | Arduino Opta Digital (MCU) | 3.3 V | 10 | D34 / D35 |
+| `c.opta_analog()` | Arduino Opta Analog (MCU) | 3.3 V | — | D30 / D29 |
+| `c.muxto()` | Science Kit R3 Audio (MUXTO) | 3.3 V | 10 | A4 / A5 |
+| `c.stella()` | Arduino Stella | 3.3 V | 10 | A4 / A5 |
+| `c.pico()` | Raspberry Pi Pico (Mbed) | 3.3 V | 10 | D4 / D5 |
+| `c.ventuno_q()` | Arduino VENTUNO Q (MCU) | 3.3 V | 10 | D20 / D21 |
+| `c.nano_xl_link()` | Arduino Nano XL Link | 3.3 V | 10 | D26 / D27 |
+| `c.esp8266_espduino()` | ESPDuino (ESP-13 Module) | 3.3 V | 10 | GPIO4 / GPIO5 |
+| `c.esp8266_adafruit()` | Adafruit Feather HUZZAH ESP8266 | 3.3 V | 10 | GPIO4 / GPIO5 |
+| `c.esp8266_agruminolemonv4()` | Lifely Agrumino Lemon v4 | 3.3 V | 10 | GPIO2 / GPIO14 |
+| `c.esp8266_d1()` | LOLIN(WeMos) D1 R1 | 3.3 V | 10 | GPIO4 / GPIO5 |
+| `c.esp8266_eduinowifi()` | Schirmilabs Eduino WiFi | 3.3 V | 10 | GPIO4 / GPIO5 |
+| `c.esp8266_espectro()` | ESPectro Core | 3.3 V | 10 | GPIO4 / GPIO5 |
+| `c.esp8266_espino()` | ESPino (ESP-12 Module) | 3.3 V | 10 | GPIO4 / GPIO5 |
+| `c.esp8266_espinotee()` | ThaiEasyElec's ESPino | 3.3 V | 10 | GPIO4 / GPIO5 |
+| `c.esp8266_espresso_lite_v1()` | ESPresso Lite 1.0 | 3.3 V | 10 | GPIO4 / GPIO5 |
+| `c.esp8266_espresso_lite_v2()` | ESPresso Lite 2.0 | 3.3 V | 10 | GPIO4 / GPIO5 |
+| `c.esp8266_generic()` | Generic ESP8266 Module | 3.3 V | 10 | GPIO4 / GPIO5 |
+| `c.esp8266_inventone()` | Invent One | 3.3 V | 10 | GPIO2 / GPIO14 |
+| `c.esp8266_sonoff_basic()` | ITEAD Sonoff Basic | 3.3 V | — | — |
+| `c.esp8266_sonoff_s20()` | ITEAD Sonoff S20 | 3.3 V | — | — |
+| `c.esp8266_sonoff_sv()` | ITEAD Sonoff SV | 3.3 V | — | GPIO4 / GPIO5 |
+| `c.esp8266_sonoff_th()` | ITEAD Sonoff TH | 3.3 V | — | GPIO4 / GPIO14 |
+| `c.esp8266_modwifi()` | Olimex MOD-WIFI-ESP8266(-DEV) | 3.3 V | 10 | GPIO2 / GPIO14 |
+| `c.esp8266_oak()` | Digistump Oak | 3.3 V | 10 | GPIO2 / GPIO0 |
+| `c.esp8266_phoenix_v1()` | Phoenix 1.0 | 3.3 V | 10 | GPIO4 / GPIO5 |
+| `c.esp8266_phoenix_v2()` | Phoenix 2.0 | 3.3 V | 10 | GPIO4 / GPIO5 |
+| `c.esp8266_thing()` | SparkFun ESP8266 Thing | 3.3 V | 10 | GPIO2 / GPIO14 |
+| `c.esp8266_wifi_kit_8()` | WiFi Kit 8 | 3.3 V | 10 | GPIO4 / GPIO5 |
+| `c.esp8266_wifi_slot()` | Amperka WiFi Slot | 3.3 V | 10 | GPIO2 / GPIO0 |
+| `c.esp8266_wifiduino()` | WiFiduino | 3.3 V | 10 | GPIO4 / GPIO5 |
+| `c.esp8266_wifinfo()` | WifInfo | 3.3 V | 10 | GPIO4 / GPIO5 |
+| `c.esp8266_wiolink()` | Seeed Wio Link | 3.3 V | 10 | GPIO4 / GPIO5 |
+| `c.esp8266_xinabox()` | XinaBox CW01 | 3.3 V | 10 | GPIO2 / GPIO14 |
 | `c.xiao_esp32c3()` | XIAO ESP32-C3 | 3.3 V | 12 | GPIO6 / GPIO7 |
 | `c.xiao_esp32c5()` | XIAO ESP32-C5 | 3.3 V | 12 | GPIO23 / GPIO24 |
 | `c.xiao_esp32c6()` | XIAO ESP32-C6 | 3.3 V | 12 | GPIO22 / GPIO23 |
@@ -613,11 +661,19 @@ These models cover the measurement paths shown above. Register writes, sensor ca
 
 ### Selecting a board
 
-In **Circuit library → I²C sensors**, select one of 471 profiles with a default SDA and SCL pair. The template uses the 3V3 rail, common GND and the two bus wires. The example's numeric indices reflect Arduino sketch constants, so on an Uno the wire names A4 and A5 correspond to 18 and 19. The simulator ignores level shifting, physical pull-ups and bus timing. Profiles with no preset pair stay out of the selector. Type a name, alias or chip in **Find a board**. Clear the field to see every compatible profile again.
+In **Circuit library → I²C sensors**, select one of 517 profiles with a default SDA and SCL pair. The template uses the 3V3 rail, common GND and the two bus wires. The example's numeric indices reflect Arduino sketch constants, so on an Uno the wire names A4 and A5 correspond to 18 and 19. The simulator ignores level shifting, physical pull-ups and bus timing. Profiles with no preset pair stay out of the selector. Type a name, alias or chip in **Find a board**. Clear the field to see every compatible profile again.
 
 The index maps 418 distinct variant folders selected by the default and revision entries in [boards.txt](https://github.com/espressif/arduino-esp32/blob/4.0.0/boards.txt) to logical profiles. Board IDs that share a variant are searchable aliases. Generic family entries without a variant do not add profiles. The ESP profiles use named functions from [Espressif Arduino core 4.0.0](https://github.com/espressif/arduino-esp32/tree/4.0.0/variants). For a profile with a `variant` field, its source is the corresponding folder's `pins_arduino.h`. The simulator exposes a logical subset of analog, digital, serial and bus signals. It omits GPIOs outside the model, virtual RGB LED numbers, radio peripherals and integrated displays. I²C and SPI defaults can share pins. Configure one function per pin in a given circuit. Check the [ESP32-P4 ADC mapping](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32p4/schematic-checklist-esp32p4.html) and [ESP32-S31 pin table](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s31/api-reference/peripherals/gpio.html) for hardware details. Paired ADC channels are simplified to independent values.
 
 The Portenta H7 variants use the same logical MKR header. See the [Mbed definitions](https://github.com/arduino/ArduinoCore-mbed/tree/main/variants), [Portenta C33 definitions](https://github.com/arduino/ArduinoCore-renesas/tree/main/variants/PORTENTA_C33), [Arduino AVR boards](https://github.com/arduino/ArduinoCore-avr/blob/master/boards.txt), [Gemma](https://docs.arduino.cc/retired/boards/arduino-gemma/) and [LilyPad Simple](https://docs.arduino.cc/retired/boards/lilypad-arduino-simple). The Gemma model uses D2 as the physical contact for A1 and a virtual serial monitor. The educational models do not run system software, cameras, radios or firmware images.
+
+### Arduino and ESP8266 profiles
+
+The [Arduino index](board-index.md) maps 79 target IDs from six pinned core revisions. Download the linked raw boards.txt files as avr.txt, megaavr.txt, mbed.txt, renesas.txt, samd.txt and zephyr.txt into one directory. Run `python tools/arduino_index.py DIRECTORY` to regenerate the mapping. Board names and aliases are searchable. Linux hosts, proprietary expansion buses and onboard peripherals are outside the simulation.
+
+The [ESP8266 3.1.2 archive](https://codeload.github.com/esp8266/Arduino/zip/refs/tags/3.1.2) supplies 38 board IDs across 27 variant headers. Run `python tools/esp8266_index.py ARCHIVE.zip` then `npm run build`. Four Sonoff choices share a header. Only SV and TH have a preset I²C pair in this group. Use the models for virtual logic exercises only. ESP-01 remains a separate reduced profile. XinaBox has distinct ESP32 and ESP8266 models.
+
+Select the controller in a circuit, then use the pin search. An exact alias takes priority over a prefix. Choose a row to highlight its contact. Available tags reflect the simulation. ADC readings prefer the matching analog pin before falling back to an indexed channel.
 
 ### Reproducing the ESP32 index
 
@@ -631,16 +687,16 @@ In the library, select the signal category to see its board selector. **Sensors*
 
 | Category | Templates | Available boards | Combinations |
 | --- | ---: | ---: | ---: |
-| I²C | 84 | 471 | 39,564 |
-| Analog | 27 | 407 | 10,989 |
-| AO + DO | 18 | 407 | 7,326 |
-| Digital inputs | 11 | 486 | 5,346 |
-| Single data line | 3 | 486 | 1,458 |
-| Trigger and echo | 3 | 485 | 1,455 |
-| One-pin sonar | 2 | 486 | 972 |
-| UART | 6 | 485 | 2,910 |
-| SPI | 2 | 440 | 880 |
-| Total | 156 | | 70,900 |
+| I²C | 84 | 517 | 43,428 |
+| Analog | 27 | 450 | 12,150 |
+| AO + DO | 18 | 450 | 8,100 |
+| Digital inputs | 11 | 534 | 5,874 |
+| Single data line | 3 | 534 | 1,602 |
+| Trigger and echo | 3 | 533 | 1,599 |
+| One-pin sonar | 2 | 534 | 1,068 |
+| UART | 6 | 533 | 3,198 |
+| SPI | 2 | 481 | 962 |
+| Total | 156 | | 77,981 |
 
 ESP-01 has no ADC in this profile. SPI targets require a complete set of four distinct default pins. Read-only probes leave MOSI unconnected. UART experiments use Serial1 on supported hardware profiles, explicitly assigned ESP UART pins, or the simulated SoftwareSerial interface. RX on the board connects to TX on the module. Streaming sensors may leave board TX unused.
 

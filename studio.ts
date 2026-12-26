@@ -1372,6 +1372,7 @@ function paint() {
   }
   $('boardPorts').innerHTML = holes.join('');
   $('ports').innerHTML = ports.join('');
+  if ($('pinExplorer')) markPin();
   links();
   $('draft').innerHTML = '';
   hoverBoard(drawing?.from);
@@ -1408,13 +1409,19 @@ function desktopPanelSpace() {
     sim && innerWidth > 740 && !$('inspector').hidden && $('inspector').classList.contains('sensor-mode');
   return show ? Math.min($('work').clientWidth * 0.4, $('inspector').offsetWidth + 25) : 0;
 }
-function fit() {
-  const margin = desktopPanelSpace(),
+function fit(locatePin = false) {
+  const locating = locatePin === true && $('pinExplorer');
+  const margin = locating && innerWidth > 740 ? $('inspector').offsetWidth + 25 : desktopPanelSpace(),
     offset = margin && !$('inspector').classList.contains('opposite') ? margin : 0;
   const monitor =
     sim && innerWidth > 740 && !$('console').hidden ? Math.min(272, $('work').clientHeight * 0.34) : 0;
   const w = $('work').clientWidth - margin,
-    h = Math.max(208, $('work').clientHeight - sensorInset() - monitor);
+    h = Math.max(
+      208,
+      $('work').clientHeight -
+        (locating && innerWidth <= 740 ? $('inspector').offsetHeight + 48 : sensorInset()) -
+        monitor,
+    );
   if (!project.parts.length) {
     z = 1;
     ox = w / 2;
@@ -1674,7 +1681,75 @@ function del() {
   clear();
   update(null, true, true);
 }
+function markPin() {
+  const pin = $('pinExplorer')?.querySelector('[aria-pressed="true"]')?.dataset.locate;
+  const xy = pin && endpoints.get(active()?.id + '.' + pin);
+  $('pinFocus').innerHTML = xy
+    ? `<circle cx="${xy[0]}" cy="${xy[1]}" r="9" stroke="#ffce47" stroke-width="3" fill="#ffce4738" style="filter:drop-shadow(0 1px 2px #152436)"/>`
+    : '';
+}
+function pinGuide(q) {
+  const roles = CFControllers.pinRoles(q.type, M[q.type][2]);
+  return (
+    '<div id="pinExplorer"><label for="pinQuery">' +
+    local('حدّد طرفًا لإبرازه|Select a pin to locate it|Pini kartta göster') +
+    '</label><input type="search" id="pinQuery" dir="ltr" placeholder="SDA, PWM, D2…" autocomplete="off"><div class="pinFilters" dir="ltr">' +
+    ['I²C', 'SPI', 'ADC', 'PWM']
+      .filter((key) => Object.values(roles).some((list) => list.includes(key.replace('²', '2'))))
+      .map((key) => '<button type="button" data-filter="' + key + '">' + key + '</button>')
+      .join('') +
+    '</div><div dir="ltr" class="pinRows">' +
+    Object.entries(roles)
+      .map(
+        ([pin, list]) =>
+          '<button type="button" aria-pressed="false" data-locate="' +
+          esc(pin) +
+          '" data-roles="' +
+          esc(list.join(' ')) +
+          '"><strong>' +
+          esc(pin) +
+          '</strong><b></b><small>' +
+          esc(list.join(' · ')) +
+          '</small></button>',
+      )
+      .join('') +
+    '</div><div id="pinEmpty" class="sub" hidden>' +
+    local('لا يوجد طرف مطابق|No matching pin|Eşleşen pin yok') +
+    '</div></div>'
+  );
+}
+function bindPinGuide() {
+  const query = $('pinQuery'),
+    guide = $('pinExplorer');
+  const rows = Array.from(guide.querySelectorAll('[data-locate]'));
+  function select(row) {
+    for (const el of rows) el.setAttribute('aria-pressed', String(el === row));
+    if (row) fit(true);
+    markPin();
+  }
+  query.oninput = () => {
+    const needle = query.value.trim().toUpperCase().replace('²', '2');
+    const keys = (row) => [row.dataset.locate, ...row.dataset.roles.split(' ')];
+    const exact = rows.some((row) => keys(row).includes(needle));
+    const hits = rows.filter((row) => {
+      row.hidden = !!needle && !keys(row).some((k) => (exact ? k === needle : k.startsWith(needle)));
+      return !row.hidden;
+    });
+    $('pinEmpty').hidden = !!hits.length;
+    guide.querySelector('.pinRows').scrollTop = 0;
+    select(needle && hits.length === 1 ? hits[0] : null);
+  };
+  guide.onclick = (ev) => {
+    const row = ev.target.closest('button');
+    if (!row) return;
+    if (row.dataset.filter) {
+      query.value = query.value === row.dataset.filter ? '' : row.dataset.filter;
+      query.oninput();
+    } else select(row.getAttribute('aria-pressed') === 'true' ? null : row);
+  };
+}
 function inspect() {
+  $('pinFocus').replaceChildren();
   let q = active(),
     e = $('inspector');
   e.dir = dir();
@@ -1682,6 +1757,7 @@ function inspect() {
   if (e.hidden) return;
   const cx = ox + z * (q.x + M[q.type][0] / 2);
   e.classList.toggle('sensor-mode', isSensor(q));
+  e.classList.toggle('pin-mode', isBoard(q));
   e.classList.toggle('opposite', cx < 265 && cx < $('work').clientWidth / 2);
   e.classList.toggle('compact', !!board && !isSensor(q) && innerWidth <= 740);
   let html =
@@ -1735,7 +1811,7 @@ function inspect() {
           '<div class="sub" dir="ltr" style="overflow-wrap:anywhere">' +
           esc(b.chip.toUpperCase() + ' · ' + b.variant) +
           '</div>';
-        const aliases = Object.entries(b.numbers).filter(([k]) => /^(?:A\d+|D\d+|RX|TX)$/.test(k));
+        const aliases = Object.entries(b.numbers).filter(([k]) => /^(?:A\d+|D\d+|P\d+|RX|TX)$/.test(k));
         if (aliases.length)
           html +=
             '<details class="pinNames"><summary>' +
@@ -1884,13 +1960,15 @@ function inspect() {
         html += '<button data-action="allLEDs" class="apply-led">' + t('allLEDs') + '</button>';
     }
     html += '<div dir="ltr" class="reading" id="reading"></div>';
-    if (q.type !== 'breadboard')
+    if (isBoard(q)) html += pinGuide(q);
+    else if (q.type !== 'breadboard')
       html +=
         '<div class="port-title">' +
         t('pins') +
         '</div><div class="port-values" id="pinlist" dir="ltr"></div>';
   }
   e.innerHTML = html;
+  if ($('pinExplorer')) bindPinGuide();
   readout();
   let original = null;
   e.oninput = (ev) => {
@@ -1999,6 +2077,13 @@ function readout() {
     }
   }
   if (state?.blown) r.textContent = t('blown');
+  if ($('pinExplorer'))
+    for (const row of $('pinExplorer').querySelectorAll('[data-locate]')) {
+      const v = frame?.volts?.[q.id + '.' + row.dataset.locate];
+      const value = v == null ? '' : Number(v.toFixed(3)) + ' V';
+      const out = row.querySelector('b');
+      if (out.textContent !== value) out.textContent = value;
+    }
   const pinlist = $('pinlist');
   if (pinlist)
     pinlist.innerHTML = ps
@@ -2605,7 +2690,7 @@ function instructions() {
       );
     })
     .join('\n');
-  return `I use Python Circuit 0.14.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Adafruit_NeoPixel (RGB, GRB, begin, show, clear, fill, Color, setPixelColor, getPixelColor, numPixels, setBrightness, getBrightness), Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
+  return `I use Python Circuit 0.15.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Adafruit_NeoPixel (RGB, GRB, begin, show, clear, fill, Color, setPixelColor, getPixelColor, numPixels, setBrightness, getBrightness), Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
 Start with:
 from python_circuit import Circuit
 c = Circuit()

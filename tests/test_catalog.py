@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class CatalogTests(unittest.TestCase):
     def test_every_model_with_defaults_and_pins(self):
         catalog = Circuit.catalog()
-        self.assertEqual(len(catalog), 777)
+        self.assertEqual(len(catalog), 825)
         embedded = runpy.run_path(str(ROOT / "circuitflow/web/api.py"))["Circuit"]
         self.assertEqual(catalog, embedded.catalog())
         for name, meta in catalog.items():
@@ -51,8 +51,8 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(other.parts[0]["type"], "uno")
         self.assertEqual(other.parts[1]["props"]["responsePct"], 30)
         self.assertEqual(len(other.wires), 4)
-        self.assertEqual(len(Circuit.compatible_boards("read_mq2")), 407)
-        self.assertEqual(len(Circuit.compatible_boards("read_max31855")), 440)
+        self.assertEqual(len(Circuit.compatible_boards("read_mq2")), 450)
+        self.assertEqual(len(Circuit.compatible_boards("read_max31855")), 481)
         self.assertEqual(Circuit.compatible_boards("soundDemo"), [])
 
     def test_invalid_parameters(self):

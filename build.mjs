@@ -82,7 +82,11 @@ for (const [type, [width, height, pins, defaults]] of Object.entries(CFGeometry.
   catalog[type] = {
     ...(CFSmart.specs[type] ? { sensor: CFSmart.specs[type] } : {}),
     ...(CFControllers.has(type)
-      ? { controller: CFControllers.profiles[type], routes: CFSensorLab.targets[type] }
+      ? {
+          controller: CFControllers.profiles[type],
+          pinRoles: CFControllers.pinRoles(type, pins),
+          routes: CFSensorLab.targets[type],
+        }
       : {}),
     ...(CFSensorLab.experiments[type] ? { experiment: CFSensorLab.experiments[type] } : {}),
     width,

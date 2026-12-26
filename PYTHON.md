@@ -17,7 +17,7 @@ Dragging a segment now moves both bends at right angles. Editing a route by hand
 Install the local wheel from the project folder:
 
 ```sh
-python -m pip install --no-index dist/python_circuit_studio-0.14.0-py3-none-any.whl
+python -m pip install --no-index dist/python_circuit_studio-0.15.0-py3-none-any.whl
 python -m python_circuit
 ```
 
@@ -87,7 +87,19 @@ c.show()
 
 Use `Circuit.example("airDemo").show()` for the CO₂ indicator, `Circuit.example("driveDemo").show()` for the H-bridge or `Circuit.example("wavesDemo").show()` for the oscilloscope. The local API loads the corresponding sketch when present. With Node.js installed, `Circuit.example("wavesDemo").simulate_series([0,125,250,375,500])` exposes both channels in each frame under `frame["states"]["OSC"]["channels"]`.
 
-## Explore all 777 components
+## Find a pin by function
+
+```python
+from python_circuit import Circuit
+
+print(Circuit.board_pins("nano_xl_link", "I²C"))
+# {'D26': ['I2C', 'SDA'], 'D27': ['I2C', 'SCL']}
+print(Circuit.board_pins("esp8266_thing", "SDA"))
+```
+
+Omit the signal to see all contacts. The filter accepts an exact pin name, alias or role and ignores case. An unavailable function returns an empty dictionary. See the [board reference](docs/boards.md) for profile limits.
+
+## Explore all 825 components
 
 `Circuit.catalog()` returns a copy of the model definitions. Each entry includes
 dimensions, a mapping of pin names to local coordinates, default properties and

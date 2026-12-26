@@ -1,4 +1,4 @@
-# Python Circuit 0.14.0 · Python pin reference
+# Python Circuit 0.15.0 · Python pin reference
 
 Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=30)`. All parts also accept x, y and rotation. Pin names are case sensitive. Default coordinates and parameter ranges are available through `Circuit.catalog()`.
 
@@ -98,6 +98,54 @@ Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=3
 | `c.ng()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 5V, 3V3, GND, GND2, RESET |  |
 | `c.lilypad_simple()` | D5, D6, D9, D10, D11, A2, A3, A4, A5, 3V3, GND, GND2, RESET |  |
 | `c.gemma()` | D0, D1, D2, 3V3, GND, GND2, RESET |  |
+| `c.esplora()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, D14, D15, D16, D17, A0, A1, A2, A3, A4, A5, 5V, 3V3, GND, GND2, RESET |  |
+| `c.robot_control()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, D14, D15, D16, D17, A0, A1, A2, A3, A4, A5, 5V, 3V3, GND, GND2, RESET |  |
+| `c.robot_motor()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, D14, D15, D16, D17, A0, A1, A2, A3, A4, A5, 5V, 3V3, GND, GND2, RESET |  |
+| `c.industrial_101()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, D14, D15, D16, D17, A0, A1, A2, A3, A4, A5, 5V, 3V3, GND, GND2, RESET |  |
+| `c.linino_one()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, D14, D15, D16, D17, A0, A1, A2, A3, A4, A5, 5V, 3V3, GND, GND2, RESET |  |
+| `c.circuitplay32u4()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, D14, D15, D16, D17, A0, A1, A2, A3, A4, A5, 3V3, GND, GND2, RESET |  |
+| `c.lilypad_usb()` | D2, D3, D9, D10, D11, D13, A0, A1, A2, A3, 3V3, GND, GND2, RESET |  |
+| `c.tian()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, D16, D17, D18, D20, D21, A0, A1, A2, A3, A4, A5, 3V3, GND, GND2, RESET |  |
+| `c.circuitplay_m0()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, A6, A7, 3V3, GND, GND2, RESET |  |
+| `c.nicla_sense_me()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, A0, A1, 3V3, GND, GND2, RESET |  |
+| `c.nicla_voice()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, A0, A1, 3V3, GND, GND2, RESET |  |
+| `c.edge_control()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, A0, A1, A2, A3, A4, A5, A6, A7, D27, D28, D30, D31, D32, D33, 3V3, GND, GND2, RESET |  |
+| `c.portenta_x8()` | D0, D1, D2, D3, D4, D5, D6, A0, A1, A2, A3, A4, A5, A6, A7, D29, D33, D38, 3V3, GND, GND2, RESET |  |
+| `c.opta()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, A0, A1, A2, A3, A4, A5, A6, A7, D24, 3V3, GND, GND2, RESET |  |
+| `c.opta_digital()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, D34, D35, 3V3, GND, GND2, RESET |  |
+| `c.opta_analog()` | D4, D5, D6, D7, D10, D11, D12, D13, D14, D15, D16, D17, D29, D30, D31, D32, D33, D34, 3V3, GND, GND2, RESET |  |
+| `c.muxto()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, D14, D15, A0, A1, A2, A3, A4, A5, 3V3, GND, GND2, RESET |  |
+| `c.stella()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, A6, A7, 3V3, GND, GND2, RESET |  |
+| `c.pico()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, D14, D15, D16, D17, D18, D19, D20, D21, D22, D25, A0, A1, A2, 3V3, GND, GND2, RESET |  |
+| `c.ventuno_q()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, D20, D21, 3V3, GND, GND2, RESET |  |
+| `c.nano_xl_link()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, A6, A7, D22, D23, D24, D25, D26, D27, D34, D35, D38, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_espduino()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_adafruit()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_agruminolemonv4()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_d1()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_eduinowifi()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_espectro()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_espino()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_espinotee()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_espresso_lite_v1()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_espresso_lite_v2()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_generic()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_inventone()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_sonoff_basic()` | GPIO0, GPIO1, GPIO3, GPIO12, GPIO13, GPIO14, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_sonoff_s20()` | GPIO0, GPIO1, GPIO3, GPIO12, GPIO13, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_sonoff_sv()` | GPIO0, GPIO1, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_sonoff_th()` | GPIO0, GPIO1, GPIO3, GPIO4, GPIO12, GPIO13, GPIO14, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_modwifi()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_oak()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_phoenix_v1()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_phoenix_v2()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_thing()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_wifi_kit_8()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_wifi_slot()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_wifiduino()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_wifinfo()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_wiolink()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_xinabox()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
 | `c.xiao_esp32c3()` | GPIO2, GPIO3, GPIO4, GPIO5, GPIO6, GPIO7, GPIO8, GPIO9, GPIO10, GPIO20, GPIO21, 3V3, GND, GND2, RESET |  |
 | `c.xiao_esp32c5()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO7, GPIO8, GPIO9, GPIO10, GPIO11, GPIO12, GPIO23, GPIO24, GPIO25, GPIO27, 3V3, GND, GND2, RESET |  |
 | `c.xiao_esp32c6()` | GPIO0, GPIO1, GPIO2, GPIO15, GPIO16, GPIO17, GPIO18, GPIO19, GPIO20, GPIO21, GPIO22, GPIO23, 3V3, GND, GND2, RESET |  |

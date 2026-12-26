@@ -1461,7 +1461,9 @@ pre {
   gap: 4px;
 }
 #echoMeter b {
-  font: 600 13px Consolas, monospace;
+  font:
+    600 13px Consolas,
+    monospace;
   color: #513cbd;
 }
 #echoMeter svg {
@@ -1481,10 +1483,11 @@ pre {
 }
 #serialForm {
   display: grid;
-  grid-template-columns: minmax(0,1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   gap: 6px;
 }
-#serialForm input, #serialForm select {
+#serialForm input,
+#serialForm select {
   border: 1px solid #d8dcef;
   border-radius: 7px;
   background: white;
@@ -1501,14 +1504,32 @@ pre {
   color: white;
   font-size: 13px;
 }
-#serialForm button:hover:not(:disabled) { background: #5033ba; }
-#serialForm :focus-visible { outline: 2px solid #795cfa; outline-offset: 1px; }
+#serialForm button:hover:not(:disabled) {
+  background: #5033ba;
+}
+#serialForm :focus-visible {
+  outline: 2px solid #795cfa;
+  outline-offset: 1px;
+}
 @media (max-width: 480px) {
-  #console { right: 8px; width: calc(100% - 16px); padding: 8px; }
-  #console .row { gap: 5px; font-size: 13px; }
-  #console pre { max-height: 100px; }
-  #serialForm { gap: 4px; }
-  #serialForm button { padding: 6px 9px; }
+  #console {
+    right: 8px;
+    width: calc(100% - 16px);
+    padding: 8px;
+  }
+  #console .row {
+    gap: 5px;
+    font-size: 13px;
+  }
+  #console pre {
+    max-height: 100px;
+  }
+  #serialForm {
+    gap: 4px;
+  }
+  #serialForm button {
+    padding: 6px 9px;
+  }
 }
 
 #lastPacket {
@@ -1523,7 +1544,9 @@ pre {
   display: block;
   color: #5336bb;
   margin-top: 4px;
-  font: 600 13px/1.5 Consolas, monospace;
+  font:
+    600 13px/1.5 Consolas,
+    monospace;
   text-align: left;
   overflow-wrap: anywhere;
 }
@@ -1538,7 +1561,8 @@ pre {
   min-width: 0;
   max-width: 100%;
 }
-#boardLookup, #labBoard {
+#boardLookup,
+#labBoard {
   font: inherit;
   color: #2c2379;
   background: #f4f2ff;
@@ -1553,29 +1577,154 @@ pre {
   font-size: 12px;
   color: #394a69;
 }
-.pinNames summary { color: var(--accent); cursor: pointer; }
-.pinNames div { display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px;font-size:11px; }
-@media (max-width:670px){
-  #labTarget:not([hidden]){width:100%;order:3;}
-  #labBoard{flex:1;}
+.pinNames summary {
+  color: var(--accent);
+  cursor: pointer;
+}
+.pinNames div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 11px;
+}
+@media (max-width: 670px) {
+  #labTarget:not([hidden]) {
+    width: 100%;
+    order: 3;
+  }
+  #labBoard {
+    flex: 1;
+  }
 }
 
-#boardLookup { width: 130px; background: white; font-weight: 500; }
-#labTarget { flex-wrap: wrap; }
-#labBoard { flex: 1; min-width: 130px; max-width: 220px; }
-#labTarget label { white-space: nowrap; }
+#boardLookup {
+  width: 130px;
+  background: white;
+  font-weight: 500;
+}
+#labTarget {
+  flex-wrap: wrap;
+}
+#labBoard {
+  flex: 1;
+  min-width: 130px;
+  max-width: 220px;
+}
+#labTarget label {
+  white-space: nowrap;
+}
 @media (max-width: 670px) {
-  #labTarget label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  #boardLookup { width: 38%; }
-  #labBoard { max-width: none; min-width: 0; }
+  #labTarget label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #boardLookup {
+    width: 38%;
+  }
+  #labBoard {
+    max-width: none;
+    min-width: 0;
+  }
 }
 
 @media (min-width: 1080px) {
-  .labSwitch:has(#labTarget:not([hidden])) .search { min-width: 0; width: 160px; flex: 1; }
-  .labSwitch .search input { min-width: 0; width: 100%; }
+  .labSwitch:has(#labTarget:not([hidden])) .search {
+    min-width: 0;
+    width: 160px;
+    flex: 1;
+  }
+  .labSwitch .search input {
+    min-width: 0;
+    width: 100%;
+  }
 }
 @media (max-width: 510px) {
-  .labSwitch button { flex: 1 0 45%; }
-  #labGroup { flex: 1 1 45%; min-width: 0; }
-  .labSwitch .search { flex: 1 1 45%; min-width: 0; width: auto; }
+  .labSwitch button {
+    flex: 1 0 45%;
+  }
+  #labGroup {
+    flex: 1 1 45%;
+    min-width: 0;
+  }
+  .labSwitch .search {
+    flex: 1 1 45%;
+    min-width: 0;
+    width: auto;
+  }
+}
+
+#inspector #pinQuery {
+  width: 100%;
+  max-width: none;
+}
+.pinFilters {
+  display: flex;
+  gap: 4px;
+  margin: 6px 0;
+}
+.pinFilters button {
+  flex: 1;
+  padding: 3px;
+  font-size: 11px;
+  min-width: 0;
+}
+.pinRows {
+  max-height: min(30vh, 260px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.pinRows button:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  text-align: left;
+  width: 100%;
+  padding: 6px 8px;
+  height: auto;
+  gap: 2px;
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+.pinRows small {
+  grid-column: 1/-1;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  opacity: 0.82;
+}
+.pinRows small:empty {
+  display: none;
+}
+.pinRows button[aria-pressed='true'] {
+  background: #ffda71;
+  color: #182636;
+  border-color: #ebb632;
+}
+.pinRows b {
+  font-weight: 500;
+}
+
+@media (max-width: 740px) {
+  #inspector.pin-mode {
+    top: auto;
+    bottom: 55px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: 39%;
+    padding: 10px;
+  }
+  .pin-mode .pinRows {
+    max-height: 120px;
+  }
+  .pin-mode .pinRows button:not([hidden]) {
+    grid-template-columns: 70px auto 1fr;
+    align-items: center;
+  }
+  .pin-mode .pinRows small {
+    grid-column: auto;
+    text-align: right;
+  }
 }

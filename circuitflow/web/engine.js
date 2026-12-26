@@ -1770,7 +1770,7 @@
           return inputs.sensor(pin, b, pins[c], outputs, pullups, undefined, d);
         }
         case 'analogRead': {
-          const channel = !board.esp && a < board.adc.length ? board.adc[a] : pin;
+          const channel = !board.esp && !board.adc.includes(pin) && a < board.adc.length ? board.adc[a] : pin;
           if (!board.adc.includes(channel)) fail('Use analog pins ' + board.adc.join(', ') + '.');
           return Math.round((clamp(voltage(channel) ?? 0, 0, supply) * (2 ** board.bits - 1)) / supply);
         }

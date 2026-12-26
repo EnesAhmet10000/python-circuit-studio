@@ -10,7 +10,7 @@ from circuitflow.web.parse import parse_json
 class ControllerTests(unittest.TestCase):
     def test_esp_index(self):
         boards = {name: item["controller"] for name, item in Circuit.catalog().items() if "controller" in item}
-        self.assertEqual(len({b["variant"] for b in boards.values() if "variant" in b}), 418)
+        self.assertEqual(len({b["variant"] for b in boards.values() if b.get("core") == "esp32"}), 418)
         self.assertIn("WeMosBat", boards["pocket_32"]["boardNames"])
         self.assertEqual(boards["arduino_nesso_n1"]["numbers"]["D2"], 2)
         self.assertNotIn("RX", boards["arduino_nesso_n1"]["numbers"])
@@ -21,9 +21,33 @@ class ControllerTests(unittest.TestCase):
         self.assertIn("GPIO38", boards["m5stack_core2"]["readonly"])
         self.assertEqual(boards["ozobot_drvkit"]["numbers"]["D0"], 35)
 
+    def test_pin_guide(self):
+        catalog = Circuit.catalog()
+        boards = {k: v["controller"] for k,v in catalog.items() if "controller" in v}
+        self.assertEqual(sum(len(b.get("arduinoIds", [])) for b in boards.values()), 79)
+        esp = [b for b in boards.values() if b.get("core") == "esp8266" and "variant" in b]
+        self.assertEqual(len(esp), 30)
+        self.assertEqual(len({b["variant"] for b in esp}), 27)
+        self.assertEqual(boards["xinabox"]["core"], "esp32")
+        self.assertEqual(boards["esp8266_xinabox"]["core"], "esp8266")
+        for key, pair in [("nano_xl_link", ["D26", "D27"]), ("ventuno_q", ["D20", "D21"]),
+                          ("esp8266_thing", ["GPIO2", "GPIO14"]), ("esp8266_sonoff_sv", ["GPIO4", "GPIO5"]),
+                          ("esp8266_sonoff_th", ["GPIO4", "GPIO14"])]:
+            self.assertEqual(set(Circuit.board_pins(key, "i²c")), set(pair))
+            for pin, signal in zip(pair, ["SDA", "SCL"]):
+                self.assertIn(pin, Circuit.board_pins(key, signal))
+        self.assertEqual(Circuit.board_pins("esp8266_sonoff_basic", "I2C"), {})
+        for key in boards:
+            pins = Circuit.board_pins(key)
+            self.assertEqual(set(pins), set(catalog[key]["pins"]), key)
+        Circuit.board_pins("ventuno_q")["D20"].clear()
+        self.assertIn("D20", Circuit.board_pins("ventuno_q", "SDA"))
+        with self.assertRaises(ValueError):
+            Circuit.board_pins("led")
+
     def test_i2c_templates(self):
         catalog = Circuit.catalog()
-        for name in ("m5stack_core2","arduino_nesso_n1","lilygo_t3_s3_sx1262","mega","gemma","xiao_esp32c6","portenta_h7","lolin_s3_mini","uno","esp32_c6","nicla_vision"):
+        for name in ("esp8266_thing","ventuno_q","nano_xl_link","m5stack_core2","arduino_nesso_n1","lilygo_t3_s3_sx1262","mega","gemma","xiao_esp32c6","portenta_h7","lolin_s3_mini","uno","esp32_c6","nicla_vision"):
             board = catalog[name]["controller"]
             c = Circuit.example("read_bme280", board=name)
             self.assertEqual(c.parts[0]["type"], name)
@@ -58,9 +82,9 @@ class ControllerTests(unittest.TestCase):
     def test_catalog(self):
         self.assertIs(Legacy, Circuit)
         catalog = Circuit.catalog()
-        self.assertEqual(len([m for m in catalog.values() if "controller" in m]), 486)
+        self.assertEqual(len([m for m in catalog.values() if "controller" in m]), 534)
         self.assertEqual(len([m for m in catalog.values() if "sensor" in m]), 100)
-        self.assertEqual(len(Circuit.examples()), 686)
+        self.assertEqual(len(Circuit.examples()), 734)
         c = Circuit()
         c.esp32("U")
         with self.assertRaises(ValueError):
