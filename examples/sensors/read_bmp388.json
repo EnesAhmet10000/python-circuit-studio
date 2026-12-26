@@ -17,6 +17,7 @@
       "props": {
         "celsius": 24,
         "pressure": 1013,
+        "address": 119,
         "rotation": 0
       }
     }

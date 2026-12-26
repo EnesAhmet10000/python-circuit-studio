@@ -3,6 +3,7 @@ const test = require('node:test'),
 global.window = global;
 for (const n of [
   'controllers',
+  'i2c',
   'smart-sensors',
   'boards',
   'parts',
@@ -40,7 +41,7 @@ function demo(key) {
 for (const [type, board] of Object.entries(CFControllers.profiles)) {
   test(type + ' drives loaded GPIO at its logic voltage and reads the ADC', () => {
     const { step } = demo('blink_' + type);
-    const pin = board.esp ? 'GPIO4' : 'D5';
+    const pin = board.pins[board.blink];
     const high = step(0);
     assert.equal(high.outputs[pin], board.volts);
     assert.ok(high.brightness.L1 > 0.15);

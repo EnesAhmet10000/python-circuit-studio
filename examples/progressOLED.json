@@ -1,0 +1,54 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "nano",
+      "x": 0,
+      "y": 75,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "M1",
+      "type": "ssd1306_32",
+      "x": 400,
+      "y": 0,
+      "props": {
+        "address": 60,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.5V",
+      "to": "M1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "M1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.A4",
+      "to": "M1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.A5",
+      "to": "M1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\nAdafruit_SSD1306 screen(128, 32, &Wire, -1);\nint percent = 0;\nvoid setup() {\n  Wire.begin();\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n}\nvoid loop() {\n  screen.clearDisplay();\n  screen.setCursor(12, 3);\n  screen.print(\"PROGRESS  \");\n  screen.print(percent);\n  screen.print(\" %\");\n  screen.drawRect(12, 16, 104, 12, SSD1306_WHITE);\n  screen.fillRect(14, 18, percent, 8, SSD1306_WHITE);\n  screen.display();\n  percent = (percent + 5) % 105;\n  delay(200);\n}"
+}

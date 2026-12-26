@@ -10,10 +10,150 @@
     let sketch = '';
     const add = (type, id, x, y, props = {}) => parts.push({ id, type, x, y, props });
     const link = (from, to, color, ...points) => wires.push({ from, to, color, points });
-    if (name.startsWith('blink_') && CFControllers.has(name.slice(6))) {
+    const buses = {
+      weatherOLED: ['esp32', 'ssd1306', 'bme280'],
+      climateLCD: ['uno', 'lcd1602', 'dht22'],
+      megaLCD: ['mega', 'lcd2004'],
+      progressOLED: ['nano', 'ssd1306_32'],
+      scanI2C: ['esp32', 'bh1750', 'bme280'],
+    };
+    if (Object.hasOwn(buses, name)) {
+      const [type, device, sensor] = buses[name],
+        board = CFControllers.profiles[type];
+      const width = CFControllers.models[type]?.[0] || 356;
+      add(type, 'U1', 0, 75);
+      function wire(id, model, x, y) {
+        add(model, id, x, y);
+        link('U1.' + board.rail, id + '.vcc', red);
+        link('U1.GND', id + '.gnd', black);
+        if (model === 'dht22') link('U1.D4', id + '.data', green);
+        else {
+          link('U1.' + board.i2c[0], id + '.sda', green);
+          link('U1.' + board.i2c[1], id + '.scl', blue);
+        }
+      }
+      wire('M1', device, width + 120, 0);
+      if (sensor) wire('S1', sensor, width + 136, 234);
+      for (const w of wires) w.auto = true;
+      sketch = {
+        weatherOLED: `#include <Wire.h>
+#include <Adafruit_BME280.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+Adafruit_BME280 weather;
+Adafruit_SSD1306 display(128, 64, &Wire, -1);
+void setup() {
+  Wire.begin(21, 22);
+  weather.begin(0x76);
+  display.begin(SSD1306_SWITCHCAPVCC, 0x3C);
+  display.setTextColor(SSD1306_WHITE);
+}
+void loop() {
+  display.clearDisplay();
+  display.setTextSize(1);
+  display.setCursor(2, 1);
+  display.print("WEATHER   /   BME280");
+  display.drawLine(0, 11, 127, 11, SSD1306_WHITE);
+  display.setTextSize(2);
+  display.setCursor(2, 16);
+  display.print(weather.readTemperature(), 1);
+  display.print(" C");
+  display.setTextSize(1);
+  display.setCursor(2, 37);
+  display.print("Humidity    ");
+  display.print(weather.readHumidity(), 0);
+  display.print(" %");
+  display.setCursor(2, 50);
+  display.print("Pressure  ");
+  display.print(weather.readPressure() / 100, 0);
+  display.print(" hPa");
+  display.display();
+  delay(500);
+}`,
+        climateLCD: `#include <Wire.h>
+#include <DHT.h>
+#include <LiquidCrystal_I2C.h>
+DHT sensor(4, DHT22);
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+void setup() {
+  Wire.begin();
+  sensor.begin();
+  lcd.init();
+  lcd.backlight();
+}
+void loop() {
+  lcd.clear();
+  lcd.print("Temp   ");
+  lcd.print(sensor.readTemperature(), 1);
+  lcd.print(" C");
+  lcd.setCursor(0, 1);
+  lcd.print("RH     ");
+  lcd.print(sensor.readHumidity(), 1);
+  lcd.print(" %");
+  delay(2000);
+}`,
+        megaLCD: `#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+LiquidCrystal_I2C lcd(0x27, 20, 4);
+int seconds = 0;
+void setup() {
+  Wire.begin();
+  lcd.init();
+  lcd.backlight();
+  lcd.print("ARDUINO MEGA 2560");
+  lcd.setCursor(0, 1);
+  lcd.print("--------------------");
+  lcd.setCursor(0, 2);
+  lcd.print("Seconds running");
+}
+void loop() {
+  lcd.setCursor(0, 3);
+  lcd.print(seconds);
+  seconds++;
+  delay(1000);
+}`,
+        progressOLED: `#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+Adafruit_SSD1306 screen(128, 32, &Wire, -1);
+int percent = 0;
+void setup() {
+  Wire.begin();
+  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);
+  screen.setTextColor(SSD1306_WHITE);
+}
+void loop() {
+  screen.clearDisplay();
+  screen.setCursor(12, 3);
+  screen.print("PROGRESS  ");
+  screen.print(percent);
+  screen.print(" %");
+  screen.drawRect(12, 16, 104, 12, SSD1306_WHITE);
+  screen.fillRect(14, 18, percent, 8, SSD1306_WHITE);
+  screen.display();
+  percent = (percent + 5) % 105;
+  delay(200);
+}`,
+        scanI2C: `#include <Wire.h>
+void setup() {
+  Serial.begin(9600);
+  Wire.begin(21, 22);
+}
+void loop() {
+  for (int address = 8; address < 120; address++) {
+    Wire.beginTransmission(address);
+    if (Wire.endTransmission() == 0) {
+      Serial.print("0x");
+      Serial.println(address, HEX);
+    }
+  }
+  delay(2000);
+}`,
+      }[name];
+    } else if (name.startsWith('blink_') && CFControllers.has(name.slice(6))) {
       const type = name.slice(6),
         board = CFControllers.profiles[type];
-      const pin = board.esp ? 4 : 5;
+      const pin = board.blink;
       const x = (CFControllers.models[type]?.[0] || 356) + 96;
       add(type, 'U1', 0, 55);
       add('resistor', 'R1', x, 22, { ohms: 330 });

@@ -1,0 +1,96 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "esp32",
+      "x": 0,
+      "y": 75,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "M1",
+      "type": "bh1750",
+      "x": 418,
+      "y": 0,
+      "props": {
+        "lux": 250,
+        "address": 35,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "bme280",
+      "x": 434,
+      "y": 234,
+      "props": {
+        "celsius": 24,
+        "humidity": 50,
+        "pressure": 1013,
+        "address": 118,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.3V3",
+      "to": "M1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "M1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO21",
+      "to": "M1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO22",
+      "to": "M1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.3V3",
+      "to": "S1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO21",
+      "to": "S1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO22",
+      "to": "S1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "#include <Wire.h>\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin(21, 22);\n}\nvoid loop() {\n  for (int address = 8; address < 120; address++) {\n    Wire.beginTransmission(address);\n    if (Wire.endTransmission() == 0) {\n      Serial.print(\"0x\");\n      Serial.println(address, HEX);\n    }\n  }\n  delay(2000);\n}"
+}

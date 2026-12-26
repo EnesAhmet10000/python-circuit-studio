@@ -22,6 +22,24 @@
     );
     profiles[type] = {
       type,
+      blink: esp ? (pins[4] ? 4 : 2) : 5,
+      i2c: esp
+        ? {
+            esp32_pico: ['GPIO21', 'GPIO22'],
+            esp8266: ['GPIO4', 'GPIO5'],
+            esp8266_d1_mini: ['GPIO4', 'GPIO5'],
+            esp32: ['GPIO21', 'GPIO22'],
+            esp32_s3: ['GPIO8', 'GPIO9'],
+            esp32_s2: ['GPIO8', 'GPIO9'],
+            esp32_c3: ['GPIO8', 'GPIO9'],
+          }[type]
+        : type.startsWith('mega') || type === 'due' || type === 'giga_r1'
+          ? ['D20', 'D21']
+          : type.startsWith('mkr_')
+            ? ['D11', 'D12']
+            : ['leonardo', 'micro', 'yun', 'yun_rev2', 'leonardo_eth'].includes(type)
+              ? ['D2', 'D3']
+              : ['A4', 'A5'],
       name,
       volts,
       pins,
@@ -45,6 +63,22 @@
     add(type, 'Arduino ' + name, v, pins, pins.slice(d), pwm, led, opts);
   }
   arduino('uno', 'Uno R3');
+  arduino('uno_q', 'UNO Q (MCU)', 14, 6, 3.3);
+  arduino('uno_r3_smd', 'Uno R3 SMD');
+  arduino('uno_mini', 'Uno Mini');
+  arduino('uno_wifi', 'Uno WiFi');
+  arduino('nano_r4', 'Nano R4', 14, 8);
+  arduino('nano_matter', 'Nano Matter', 14, 8, 3.3, seq(14));
+  arduino('arduino101', '101', 14, 6, 3.3, [3, 5, 6, 9]);
+  arduino('ethernet', 'Ethernet', 14, 6, 5, [3, 5, 6, 9], 9);
+  arduino('diecimila', 'Diecimila');
+  arduino('duemilanove', 'Duemilanove');
+  arduino('mega_adk', 'Mega ADK', 54, 16, 5, [...seq(12, 2), 44, 45, 46]);
+  arduino('yun_rev2', 'Yún Rev2', 14, 6, 5, [...classic, 13]);
+  arduino('leonardo_eth', 'Leonardo ETH', 14, 6, 5, [...classic, 13]);
+  arduino('m0', 'M0', 14, 6, 3.3, seq(12, 2));
+  arduino('m0_pro', 'M0 Pro', 14, 6, 3.3, seq(12, 2));
+  arduino('fio', 'Fio', 14, 8, 3.3, classic, 13, { adcOnly: ['A6', 'A7'] });
   arduino('uno_r4_minima', 'Uno R4 Minima');
   arduino('uno_r4_wifi', 'Uno R4 WiFi');
   arduino('uno_wifi_rev2', 'Uno WiFi Rev2', 14, 6, 5, [3, 5, 6, 9, 10]);
@@ -68,6 +102,7 @@
   arduino('pro_mini_5v', 'Pro Mini 5V', 14, 8, 5, classic, 13, { adcOnly: ['A6', 'A7'] });
   arduino('pro_mini_3v3', 'Pro Mini 3.3V', 14, 8, 3.3, classic, 13, { adcOnly: ['A6', 'A7'] });
   for (const [id, title] of Object.entries({
+    mkr_fox_1200: 'FOX 1200',
     mkr_zero: 'Zero',
     mkr_1000: '1000 WiFi',
     mkr_wifi_1010: 'WiFi 1010',
@@ -81,7 +116,7 @@
   function esp(type, name, io, analog, led, readonly = [], aliases = {}) {
     const pins = Object.fromEntries(io.map((i) => [i, 'GPIO' + i]));
     const adc = analog.filter((i) => pins[i]).map((i) => pins[i]);
-    if (type.startsWith('esp8266')) {
+    if (type.startsWith('esp8266') && !type.includes('esp01')) {
       pins[17] = 'A0';
       adc.push('A0');
     }
@@ -117,6 +152,11 @@
   esp('esp32_c3', 'ESP32-C3', [...seq(11), 18, 19, 20, 21], seq(6), 8);
   esp('esp32_c6', 'ESP32-C6', [...seq(10), ...seq(12, 12)], seq(7), 8);
   esp('esp32_h2', 'ESP32-H2', [...seq(6), 8, 9, 10, 11, 12, 13, 14, ...seq(6, 22)], seq(5, 1), 8);
+  esp('esp8266_esp01', 'ESP8266 ESP-01', [0, 1, 2, 3], [], 1);
+  esp('esp32_pico', 'ESP32-PICO-KIT', io32, adc32, 2, [34, 35, 36, 39]);
+  esp('esp32_c5', 'ESP32-C5', [...seq(10), ...seq(5, 23)], seq(6, 1), 27);
+  esp('esp32_c61', 'ESP32-C61', [...seq(10), ...seq(6, 18)], [1, 3, 4, 5], 8);
+  esp('esp32_p4', 'ESP32-P4', [...seq(24), ...seq(6, 49)], seq(8, 16), 4);
   function art(q, id, state = {}) {
     const info = profiles[q.type],
       [w, h, contacts] = models[q.type];
@@ -163,8 +203,8 @@
       '</text><text x="116" y="98" font-size="10">' +
       info.volts +
       ' V  ·  ' +
-      info.bits +
-      ' bit ADC</text></g>' +
+      (info.adc.length ? info.bits + ' bit ADC' : 'digital I/O') +
+      '</text></g>' +
       header
     );
   }

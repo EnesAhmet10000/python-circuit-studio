@@ -16,6 +16,7 @@
       "y": 20,
       "props": {
         "lux": 250,
+        "address": 16,
         "rotation": 0
       }
     }

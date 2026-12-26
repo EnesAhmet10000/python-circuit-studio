@@ -5,6 +5,7 @@ const web = 'circuitflow/web/';
 globalThis.window = globalThis;
 for (const name of [
   'controllers',
+  'i2c',
   'smart-sensors',
   'boards',
   'parts',
@@ -36,6 +37,11 @@ const demos = [
   'counterDemo',
   'scopeDemo',
   'chargeDemo',
+  'weatherOLED',
+  'climateLCD',
+  'megaLCD',
+  'progressOLED',
+  'scanI2C',
   'traffic',
   'switchDemo',
   'divider',

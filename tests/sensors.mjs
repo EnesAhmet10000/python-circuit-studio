@@ -124,11 +124,21 @@ try {
       assert.deepEqual(state, ['true', true], types[i] + '.' + k);
     }
   }
+  const proximity = (await saved()).parts
+    .filter((q) => q.props.lux !== undefined && q.props.proxValue !== undefined)
+    .map((q) => q.props.proxValue);
+  assert.equal(proximity.length, 2);
   await click('day');
   for (const q of (await saved()).parts.filter((q) => q.props.lux !== undefined))
     assert.ok(q.props.lux >= 1000);
   await click('night');
   for (const q of (await saved()).parts.filter((q) => q.props.lux !== undefined)) assert.ok(q.props.lux <= 1);
+  assert.deepEqual(
+    (await saved()).parts
+      .filter((q) => q.props.lux !== undefined && q.props.proxValue !== undefined)
+      .map((q) => q.props.proxValue),
+    proximity,
+  );
   console.log(types.length, 'interactive sensors OK');
   for (const demo of ['motionDemo', 'cooling', 'airDemo']) {
     await p.goto(url + '?demo=' + demo);

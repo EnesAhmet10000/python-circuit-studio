@@ -18,6 +18,7 @@
         "redLevel": 800,
         "greenLevel": 450,
         "blueLevel": 150,
+        "address": 41,
         "rotation": 0
       }
     }

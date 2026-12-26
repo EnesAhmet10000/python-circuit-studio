@@ -16,6 +16,7 @@
       "y": 20,
       "props": {
         "rangeMm": 450,
+        "address": 41,
         "rotation": 0
       }
     }

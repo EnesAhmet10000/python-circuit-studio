@@ -1,0 +1,54 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "mega",
+      "x": 0,
+      "y": 75,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "M1",
+      "type": "lcd2004",
+      "x": 832,
+      "y": 0,
+      "props": {
+        "address": 39,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.5V",
+      "to": "M1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "M1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.D20",
+      "to": "M1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.D21",
+      "to": "M1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\nLiquidCrystal_I2C lcd(0x27, 20, 4);\nint seconds = 0;\nvoid setup() {\n  Wire.begin();\n  lcd.init();\n  lcd.backlight();\n  lcd.print(\"ARDUINO MEGA 2560\");\n  lcd.setCursor(0, 1);\n  lcd.print(\"--------------------\");\n  lcd.setCursor(0, 2);\n  lcd.print(\"Seconds running\");\n}\nvoid loop() {\n  lcd.setCursor(0, 3);\n  lcd.print(seconds);\n  seconds++;\n  delay(1000);\n}"
+}

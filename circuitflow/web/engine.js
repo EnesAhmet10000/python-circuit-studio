@@ -678,6 +678,17 @@
       }
 
       // Powered breakout with decoded channels, no bit-level bus timing.
+      if (Object.hasOwn(root.CFBus.screens, type)) {
+        const power = branch('vcc', 'gnd', type.startsWith('lcd') ? 220 : 470);
+        branch('sda', 'vcc', 10000);
+        branch('scl', 'vcc', 10000);
+        measurements.push(() => {
+          const powered = drop(power) >= 2;
+          const screen = powered ? outputs.__screens?.[id] : undefined;
+          write(0, powered && !!screen?.on, amps(power), +powered, { powered, screen });
+        });
+        return;
+      }
       const smart = root.CFSmart.specs[type];
       if (smart) {
         const supply = branch('vcc', 'gnd', 2500);
@@ -930,6 +941,10 @@
     if (typeof source !== 'string' || source.length > 64000)
       throw new Error('Sketch must be less than 64 kB.');
     source = source.replace(
+      /^[ \t]*#\s*include[ \t]*[<"](?:Wire|LiquidCrystal_I2C|Adafruit_GFX|Adafruit_SSD1306|Adafruit_BME280|Adafruit_BMP280|Adafruit_Sensor|DHT)\.h[>"][ \t]*/gm,
+      '',
+    );
+    source = source.replace(
       /^[ \t]*#define[ \t]+([A-Za-z_]\w*)[ \t]+([^\r\n/]+)(?=\/\/|[\r\n]|$)/gm,
       'const int $1=$2;',
     );
@@ -1017,6 +1032,17 @@
         true: 1,
         false: 0,
         LED_BUILTIN: board.led,
+        SSD1306_SWITCHCAPVCC: 2,
+        SSD1306_WHITE: 1,
+        SSD1306_BLACK: 0,
+        WHITE: 1,
+        BLACK: 0,
+        DHT11: 11,
+        DHT22: 22,
+        HEX: 16,
+        DEC: 10,
+        BIN: 2,
+        ...(board.i2c ? { SDA: board.numbers[board.i2c[0]], SCL: board.numbers[board.i2c[1]] } : {}),
         INPUT: 0,
         OUTPUT: 1,
         INPUT_PULLUP: 2,
@@ -1025,6 +1051,7 @@
     );
 
   function parse(source, constants) {
+    const instances = new Map([['Wire', 'Wire']]);
     const tokens = tokenize(source),
       instructions = [],
       functions = new Map(),
@@ -1062,7 +1089,10 @@
     function expression(min = 1) {
       const { s, line: l } = tokens[pos];
       let node;
-      if (take('(')) {
+      if (take('&')) {
+        expect('Wire');
+        node = { op: 'literal', value: -1000 };
+      } else if (take('(')) {
         node = expression();
         expect(')');
       } else if (take('!') || take('-') || take('+') || take('~'))
@@ -1079,19 +1109,33 @@
         }
       } else {
         let name = ident();
-        if (name === 'Serial' && take('.')) name += '.' + ident();
+        let signatures;
+        if ((name === 'Serial' || instances.has(name)) && take('.')) {
+          const method = ident();
+          if (name !== 'Serial') {
+            const api = root.CFBus.methods[instances.get(name)];
+            if (!Object.hasOwn(api, method)) fail('Unsupported method ' + name + '.' + method + '.');
+            signatures = api[method];
+          }
+          name += '.' + method;
+        }
         if (peek() === '(') {
           const a = args();
-          if (!arity.has(name)) fail('Unsupported function "' + name + '".');
+          if (signatures && !signatures.includes(a.length))
+            fail('Incorrect argument count for ' + name + '.');
+          if (!signatures && !arity.has(name)) fail('Unsupported function "' + name + '".');
           if (
+            !signatures &&
             arity.get(name) !== a.length &&
+            !(['Serial.print', 'Serial.println'].includes(name) && a.length === 2) &&
             !(name === 'Serial.println' && !a.length) &&
+            !(name === 'sensorRead' && a.length === 4) &&
             !(['tone', 'sensorRead'].includes(name) && a.length === 3)
           )
             fail(
               name +
                 ' expects ' +
-                (['tone', 'sensorRead'].includes(name) ? '2 or 3' : arity.get(name)) +
+                (name === 'sensorRead' ? '2, 3 or 4' : name === 'tone' ? '2 or 3' : arity.get(name)) +
                 ' argument(s).',
             );
           node = { op: 'call', name, args: a, line: l };
@@ -1191,7 +1235,18 @@
       }
     }
     while (peek() !== '<end>') {
-      if (take('void')) {
+      if (Object.hasOwn(root.CFBus.constructors, peek())) {
+        const kind = ident(),
+          name = ident();
+        if (instances.size > 32 || instances.has(name) || constants.has(name) || name === 'Serial')
+          fail('Invalid or duplicate device object.');
+        const params = peek() === '(' ? args() : [];
+        if (!root.CFBus.constructors[kind].includes(params.length))
+          fail('Check the ' + kind + ' constructor.');
+        expect(';');
+        instances.set(name, kind);
+        emit('construct', { kind, name, params });
+      } else if (take('void')) {
         const name = ident();
         if (functions.has(name)) fail('Duplicate function "' + name + '".');
         expect('(');
@@ -1234,6 +1289,7 @@
       supply = board.volts,
       constants = boardConstants(board);
     const { instructions, functions, loop } = parse(source, constants);
+    const bus = root.CFBus.runtime(board, fail);
     const globals = new Map(),
       stack = [],
       modes = new Map(),
@@ -1281,6 +1337,8 @@
     }
     function builtin(name, args) {
       const [a, b, c, d, e] = args;
+      if (name.includes('.') && !name.startsWith('Serial.'))
+        return bus.call(name, args, inputs, outputs, pullups);
       const pin = pins[a];
       if (
         ['pinMode', 'digitalWrite', 'analogWrite', 'digitalRead', 'analogRead', 'tone', 'noTone'].includes(
@@ -1366,7 +1424,7 @@
           )
             fail('Invalid sensor pin or channel.');
           if (typeof inputs.sensor !== 'function') fail('A wired sensor is required.');
-          return inputs.sensor(pin, b, pins[c], outputs, pullups);
+          return inputs.sensor(pin, b, pins[c], outputs, pullups, undefined, d);
         }
         case 'analogRead': {
           const channel = !board.esp && a < board.adc.length ? board.adc[a] : pin;
@@ -1385,7 +1443,12 @@
           return 0;
         case 'Serial.print':
         case 'Serial.println':
-          partial = (partial + String(a ?? '')).slice(-2048);
+          partial = (
+            partial +
+            (typeof a === 'number' && [16, 10, 2].includes(b)
+              ? Math.trunc(a).toString(b).toUpperCase()
+              : String(a ?? ''))
+          ).slice(-2048);
           if (name === 'Serial.println') {
             if (serial.length === 100) serial.shift();
             serial.push(partial);
@@ -1486,6 +1549,9 @@
         const op = instructions[pc++];
         line = op.line;
         switch (op.op) {
+          case 'construct':
+            bus.create(op.name, op.kind, op.params.map(read));
+            break;
           case 'declare':
             locals.set(op.name, {
               type: op.type,
@@ -1547,6 +1613,7 @@
     function result() {
       expire(observed);
       const snapshot = { ...outputs };
+      Object.defineProperty(snapshot, '__screens', { value: bus.snapshot() });
       Object.defineProperty(snapshot, '__pullups', { value: new Set(pullups) });
       return { outputs: snapshot, serial, signals: [...pwm.values(), ...(tone ? [tone] : [])] };
     }
@@ -1579,7 +1646,47 @@
       return frame.volts[uno + '.' + pin];
     };
     let connections;
-    read.sensor = (pin, channel, clock, outputs, pullups) => {
+    read.device = ([data, clk], address, outputs, pullups, scan = false) => {
+      read(data, outputs, pullups);
+      connections ??= connectivity(net).net;
+      const pin = (k) => connections.find(uno + '.' + k);
+      const sda = pin(data),
+        scl = pin(clk),
+        ground = pin('GND');
+      if (
+        sda === scl ||
+        [ground, pin('5V'), pin('3V3')].some((x) => x === sda || x === scl) ||
+        outputs[data] === 0 ||
+        outputs[clk] === 0
+      )
+        throw Error('I2C bus is shorted or held low. Check SDA and SCL.');
+      const devices = net.parts.filter((q) => {
+        if (!Object.hasOwn(root.CFBus.addresses, q.type) || !frame.states[q.id]?.powered) return false;
+        const wire = (k) => connections.find(q.id + '.' + k);
+        return (
+          wire('sda') === sda &&
+          wire('scl') === scl &&
+          wire('gnd') === ground &&
+          (q.props.address ?? root.CFBus.addresses[q.type]) === address
+        );
+      });
+      if (devices.length > 1)
+        throw Error('I2C address conflict at 0x' + address.toString(16) + '. Choose different addresses.');
+      if (!devices.length) {
+        if (scan) return null;
+        throw Error('I2C device missing at 0x' + address.toString(16) + '. Check sensor power and wiring.');
+      }
+      const q = devices[0];
+      return { id: q.id, type: q.type, channels: frame.states[q.id].channels };
+    };
+    read.sensor = (pin, channel, clock, outputs, pullups, expected, address) => {
+      if (address !== undefined) {
+        if (!clock || !Number.isInteger(address) || address < 8 || address > 119)
+          throw Error('Invalid I2C sensor address.');
+        const device = read.device([pin, clock], address, outputs, pullups);
+        if (!device.channels || channel >= device.channels.length) throw Error('Invalid sensor channel.');
+        return device.channels[channel];
+      }
       read(pin, outputs, pullups);
       connections ??= connectivity(net).net;
       const rootPin = (key) => connections.find(uno + '.' + key);
@@ -1589,7 +1696,7 @@
         throw Error('Sensor lines are shorted.');
       const candidates = net.parts.filter((q) => {
         const spec = root.CFSmart.specs[q.type];
-        if (!spec) return false;
+        if (!spec || (expected && q.type !== expected)) return false;
         const wire = (key) => connections.find(q.id + '.' + key);
         return (
           wire(spec.signal) === signal &&

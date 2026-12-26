@@ -2,6 +2,16 @@
 export const tasks = {
   nightDemo:
     'صمّم مصباحًا يعمل في الظلام ببطارية 9 فولت وحساس ضوء وترانزستور NMOS.|Build a 9 V night light with a photoresistor and an NMOS. Switch the lamp on in darkness.|9 V pil, fotodirenç ve NMOS ile karanlıkta yanan bir lamba yap.',
+  weatherOLED:
+    'وصّل BME280 وشاشة OLED على GPIO21 وGPIO22 للوحة ESP32 واعرض الحرارة والرطوبة والضغط كل نصف ثانية.|Share GPIO21 and GPIO22 between a BME280 and an OLED on ESP32. Show temperature, humidity and pressure every 500 ms.|ESP32 üzerinde GPIO21 ve GPIO22 hatlarını BME280 ve OLED arasında paylaş. Sıcaklık, nem ve basıncı 500 ms arayla göster.',
+  climateLCD:
+    'اقرأ DHT22 على D4 من Uno واعرض الحرارة والرطوبة على شاشة LCD مقاس 16×2.|Read a DHT22 on Uno D4 and show temperature and humidity on a 16×2 LCD.|Uno D4 üzerinden DHT22 oku. Sıcaklık ve nemi 16×2 LCD ekranda göster.',
+  megaLCD:
+    'اعرض عدد الثواني منذ تشغيل Mega على شاشة 20×4 موصولة بالمنفذين 20 و21.|Connect a 20×4 LCD to Mega pins 20 and 21. Show elapsed seconds since startup.|20×4 LCD ekranı Mega kartının 20 ve 21 numaralı pinlerine bağla. Geçen saniyeleri göster.',
+  progressOLED:
+    'ارسم شريط تقدّم متحركًا على شاشة 128×32 باستخدام Nano.|Animate a progress bar on a 128×32 OLED with a Nano.|Nano ile 128×32 OLED üzerinde hareketli bir ilerleme çubuğu çiz.',
+  scanI2C:
+    'افحص عناوين حساسَي BH1750 وBME280 على خط واحد واطبعها بالنظام الست عشري.|Scan one ESP32 bus for a BH1750 and a BME280. Print detected addresses in hexadecimal.|Aynı ESP32 hattında BH1750 ve BME280 adreslerini tara ve onaltılık biçimde yazdır.',
   cooling:
     'شغّل مروحة عند 30 درجة وأوقفها عند 27 باستخدام Uno وTMP36.|Use an Uno and TMP36 to switch a fan on at 30 °C and off at 27 °C.|Uno ve TMP36 ile fanı 30 °C’de aç, 27 °C’de kapat.',
   airDemo:

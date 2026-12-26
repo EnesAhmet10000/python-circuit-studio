@@ -18,6 +18,7 @@
         "carbon": 420,
         "celsius": 24,
         "humidity": 50,
+        "address": 97,
         "rotation": 0
       }
     }

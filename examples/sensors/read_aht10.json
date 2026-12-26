@@ -17,6 +17,7 @@
       "props": {
         "celsius": 24,
         "humidity": 50,
+        "address": 56,
         "rotation": 0
       }
     }

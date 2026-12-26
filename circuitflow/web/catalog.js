@@ -2,6 +2,7 @@
 (() => {
   const families = [
     window.CFControllers,
+    window.CFBus,
     window.CFSmart,
     window.CFDiscretes,
     window.CFModules,
@@ -23,11 +24,13 @@
     io: 'button switch touch joystick rotary spdt toggle reed tilt limit ncbutton dpdt dip4 slider keypad rotary_encoder',
     power: 'battery supply ground aa coin lipo cell solar generator sine triangle sawtooth',
     output:
-      'led rgb sevensegment motor h_bridge traffic_led solenoid haptic heater fan servo relay pump speaker lamp buzzer bar matrix8 bargraph10 dual_led rgb_anode seven_anode dual_digit',
+      'led rgb sevensegment motor h_bridge traffic_led solenoid haptic heater fan servo relay pump speaker lamp buzzer bar matrix8 bargraph10 dual_led rgb_anode seven_anode dual_digit ' +
+      Object.keys(CFBus.models).join(' '),
     measure: 'meter ammeter wattmeter scope logic_probe',
     logic: Object.keys(window.CFLogic?.models || {}).join(' '),
   };
   const titles = {
+    ...CFBus.titles,
     ...CFSmart.titles,
     boards: 'لوحات التطوير|Boards|Kartlar',
     ...CFControllers.titles,
@@ -173,6 +176,7 @@
     value: pct,
   };
   function range(type, key) {
+    if (key === 'address') return [8, 119];
     const sensorRange = CFSmart.range(type, key);
     if (sensorRange) return sensorRange;
     if (key === 'volts' && ['solenoid', 'haptic', 'sine', 'triangle', 'sawtooth'].includes(type))

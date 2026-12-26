@@ -1,6 +1,7 @@
 import { tasks } from './library';
 import Wire from './wire-edit.cjs';
 import './circuitflow/web/controllers.js';
+import './circuitflow/web/i2c.js';
 import './circuitflow/web/smart-sensors.js';
 import './circuitflow/web/boards.js';
 import './circuitflow/web/parts.js';
@@ -208,6 +209,11 @@ const dict = {
   chargeDemo: 'شحن مكثّف|Capacitor charging|Kondansatör şarjı',
   softLed: 'تتابع اللمبات الست|Six LED chase|Altı LED sıralaması',
   allLEDs: 'تطبيق على كل اللمبات|Apply to all LEDs|Tüm LED’lere uygula',
+  weatherOLED: 'طقس على شاشة OLED|OLED weather station|OLED hava istasyonu',
+  climateLCD: 'مقياس الحرارة والرطوبة|DHT22 climate monitor|DHT22 iklim ekranı',
+  megaLCD: 'عداد وقت التشغيل|Mega uptime counter|Mega çalışma süresi',
+  progressOLED: 'شريط تقدّم OLED|OLED progress bar|OLED ilerleme çubuğu',
+  scanI2C: 'استكشاف عناوين I²C|I²C device scanner|I²C cihaz tarayıcı',
   traffic: 'إشارة المرور|Traffic lights|Trafik ışıkları',
   divider: 'مقسّم الجهد|Voltage divider|Gerilim bölücü',
   switchDemo: 'دائرة مفتاح ولمبة|Switch & LED|Anahtar ve LED',
@@ -361,7 +367,7 @@ const boardDemos = Object.keys(CFControllers.profiles).map((type) => 'blink_' + 
 const sensorDemos = Object.keys(CFSmart.specs).map((type) => 'read_' + type);
 for (const key of boardDemos) {
   const b = CFControllers.profiles[key.slice(6)],
-    pin = b.esp ? 'GPIO4' : 'D5';
+    pin = b.pins[b.blink];
   dict[key] = b.name + ' · LED';
   tasks[key] =
     'اجعل لمبة خارجية على ' +
@@ -551,7 +557,7 @@ function header() {
     );
 }
 const isSensor = (q) => Object.hasOwn(sensors, q.type);
-const isLight = (q) => isSensor(q) && sensors[q.type].key === 'lux';
+const isLight = (q) => isSensor(q) && Object.hasOwn(q.props, 'lux');
 const local = (s) => s.split('|')[{ ar: 0, en: 1, tr: 2 }[lang]] || s;
 function syncLight() {
   const lamps = project.parts.filter(isLight);
@@ -629,7 +635,10 @@ function applyEnvironment(which) {
   const list = project.parts.filter(isLight);
   if (!list.length) return;
   const before = snapshot();
-  for (const q of list) q.props.lux = sensors[q.type].values[which === 'night' ? 0 : 2];
+  for (const q of list) {
+    const presets = sensors[q.type].key === 'lux' ? sensors[q.type] : sensors.light;
+    q.props.lux = presets.values[which === 'night' ? 0 : 2];
+  }
   if (snapshot() !== before) update(before);
   if (sim) step();
 }
@@ -1553,6 +1562,8 @@ function inspect() {
         Object.keys(b.pins).length +
         ' I/O</div>';
     }
+    if (q.props.address !== undefined)
+      html += '<div class="sub" dir="ltr">I²C · 0x' + q.props.address.toString(16).toUpperCase() + '</div>';
     const smart = CFSmart.specs[q.type];
     if (smart)
       html +=
@@ -1562,6 +1573,7 @@ function inspect() {
         smart.signal +
         ', n' +
         (smart.clock ? ', ' + smart.clock : '') +
+        (smart.kind === 'i2c' ? ', 0x' + q.props.address.toString(16).toUpperCase() : '') +
         ')</div><div class="sub" dir="ltr">' +
         smart.channels.map((k, i) => i + ' · ' + k).join(' / ') +
         '</div>';
@@ -2088,7 +2100,13 @@ function step() {
       signals = r.signals;
       if (r.serial.length) serial = (serial + r.serial.join('\n') + '\n').slice(-5000);
     }
-    const key = JSON.stringify([outputs, signals, version, Array.from(outputs.__pullups || [])]);
+    const key = JSON.stringify([
+      outputs,
+      outputs.__screens,
+      signals,
+      version,
+      Array.from(outputs.__pullups || []),
+    ]);
     sim.time = time;
     const changed = key !== sim.key;
     if (changed || sim.transient) {
@@ -2249,7 +2267,7 @@ function instructions() {
       );
     })
     .join('\n');
-  return `I use Python Circuit 0.6.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use only setup/loop, int, if/else, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. Use a dedicated data pin for each module.
+  return `I use Python Circuit 0.7.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. Use the examples for exact syntax.
 Start with:
 from python_circuit import Circuit
 c = Circuit()
@@ -2364,7 +2382,10 @@ function showLibrary(prompts = false) {
     if (!demos.includes(key)) return;
     if (op === 'open' && replace(CFExample(key), key)) box.close();
     if (op === 'prompt') {
-      const request = instructions() + t(tasks[key]);
+      const reference = ['weatherOLED', 'climateLCD', 'megaLCD', 'progressOLED', 'scanI2C'].includes(key)
+        ? '\n\nSupported sketch syntax for this example\n' + CFExample(key).sketch
+        : '';
+      const request = instructions() + t(tasks[key]) + reference;
       try {
         await navigator.clipboard.writeText(request);
         b.textContent = t('copied');

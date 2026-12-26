@@ -3,7 +3,7 @@ from python_circuit import Circuit
 c = Circuit()
 
 c.esp32("U1", x=0, y=60)
-c.bh1750("S1", x=410, y=20, lux=250)
+c.bh1750("S1", x=410, y=20, lux=250, address=35)
 
 c.connect("U1.3V3", "S1.vcc", color="#ed384d")
 c.connect("U1.GND", "S1.gnd", color="#333c4e")

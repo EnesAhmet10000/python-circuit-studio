@@ -49,6 +49,11 @@
       connectors.map((k, i) => [k, [w / 2 + (i - (connectors.length - 1) / 2) * 21, h - 4]]),
     );
     const defaults = Object.fromEntries(channels.map((key) => [key, fields[key][4]]));
+    if (type === 'vl6180x') defaults.rangeMm = 100;
+    if (kind === 'i2c') {
+      if (!Object.hasOwn(CFBus.addresses, type)) throw Error('Missing device address for ' + type);
+      defaults.address = CFBus.addresses[type];
+    }
     specs[type] = {
       name,
       kind,
@@ -95,6 +100,40 @@
   add('ccs811', 'CCS811', 'tvoc eco2');
   add('scd30', 'SCD30', 'carbon ' + weather);
   add('scd40', 'SCD40', 'carbon ' + weather);
+  add('mcp9808', 'MCP9808', temp);
+  add('pct2075', 'PCT2075', temp);
+  add('tmp117', 'TMP117', temp);
+  add('adt7410', 'ADT7410', temp);
+  add('tmp006', 'TMP006', 'surfaceC celsius');
+  add('tmp007', 'TMP007', 'surfaceC celsius');
+  add('hdc1008', 'HDC1008', weather);
+  add('htu21d_f', 'HTU21D-F', weather);
+  add('htu31d', 'HTU31D', weather);
+  add('sht45', 'SHT45', weather);
+  add('am2315', 'AM2315', weather);
+  add('am2320', 'AM2320', weather);
+  add('hts221', 'HTS221', weather);
+  add('lps22', 'LPS22', baro);
+  add('lps25', 'LPS25', baro);
+  add('lps33hw', 'LPS33HW', baro);
+  add('lps35hw', 'LPS35HW', baro);
+  add('lis331', 'LIS331', axes);
+  add('mma8451', 'MMA8451', axes);
+  add('adxl343', 'ADXL343', axes);
+  add('lis2mdl', 'LIS2MDL', mag);
+  add('lis3mdl', 'LIS3MDL', mag);
+  add('itg3200', 'ITG3200', gyro);
+  add('l3gd20h', 'L3GD20H', gyro);
+  add('lsm6ds33', 'LSM6DS33', axes + ' ' + gyro);
+  add('lsm6dsox', 'LSM6DSOX', axes + ' ' + gyro);
+  add('icm_20649', 'ICM-20649', axes + ' ' + gyro);
+  add('bno055', 'BNO055', axes + ' ' + gyro + ' ' + mag);
+  add('bno085', 'BNO085', axes + ' ' + gyro + ' ' + mag);
+  add('isl29125', 'ISL29125', rgb);
+  add('vcnl4040', 'VCNL4040', 'proxValue lux');
+  add('tsl2591', 'TSL2591', 'lux');
+  add('vl6180x', 'VL6180X', 'rangeMm', 'i2c', { rangeMm: [0, 255, 1] });
+  add('vcnl4010', 'VCNL4010', 'proxValue lux');
   add('scd41', 'SCD41', 'carbon ' + weather);
   for (const [k, [text]] of Object.entries(fields))
     if (!['pressure', 'humidity'].includes(k)) titles[k] = text;
@@ -134,7 +173,22 @@
     } else {
       body +=
         '<path d="M16 23h35v37h32M17 35h12v20h53" fill="none" stroke="#78a0cc"/><rect x="36" y="15" width="34" height="34" rx="3" fill="#19222f" stroke="#cad8dc" stroke-width="4" stroke-dasharray="3 2"/><circle cx="43" cy="22" r="2" fill="#81909c"/>';
-      if (['bh1750', 'tsl2561', 'veml7700', 'tcs34725', 'apds9960', 'vl53l0x', 'vl53l1x'].includes(q.type))
+      if (
+        [
+          'bh1750',
+          'tsl2561',
+          'veml7700',
+          'tcs34725',
+          'apds9960',
+          'vl53l0x',
+          'vl53l1x',
+          'tsl2591',
+          'vcnl4040',
+          'vcnl4010',
+          'vl6180x',
+          'isl29125',
+        ].includes(q.type)
+      )
         body +=
           '<circle cx="53" cy="32" r="11" fill="#7a8ba7"/><circle cx="53" cy="32" r="8" fill="#1b213d"/><circle cx="50" cy="29" r="3" fill="#b1ddfc"/>';
     }

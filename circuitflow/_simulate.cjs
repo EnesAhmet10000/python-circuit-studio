@@ -3,6 +3,7 @@ const fs = require('node:fs');
 globalThis.window = globalThis;
 for (const file of [
   'controllers',
+  'i2c',
   'smart-sensors',
   'boards',
   'parts',

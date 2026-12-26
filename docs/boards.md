@@ -8,7 +8,7 @@ Use `D5` for Arduino wire names and `GPIO4` for ESP wire names. Sketches use num
 
 ## Reading decoded sensor modules
 
-Use a dedicated data line for each sensor. Connect vcc and gnd to the supplies in the corresponding example. Select the sensor to see the channel indices. The interpreter verifies connectivity before returning values. Each module stores input properties rather than reproducing raw device registers.
+Use a dedicated line for single-wire sensors. For shared I²C lines, specify the address in each read. Connect vcc and gnd to the supplies in the corresponding example. Select the sensor to see the channel indices. The interpreter verifies connectivity before returning values. Each module stores input properties rather than reproducing raw device registers.
 
 | Example | Sketch expression | Result |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Use a dedicated data line for each sensor. Connect vcc and gnd to the supplies i
 | read_bme280 on ESP32 | `sensorRead(21, 2, 22)` | Pressure in hPa |
 | read_hc_sr04 on Mega | `sensorRead(4, 0, 5)` | Distance in millimetres |
 
-Order the arguments as data or echo pin, channel index and optional clock or trigger pin. The controls set simulated measurements. Presets and ranges are for experiments. There is no I²C address selection, bus arbitration, calibration, timing waveform, error model or hardware driver. A shared bus with more than one device on the same lines is unsupported.
+Order the arguments as data or echo pin, channel index and optional clock or trigger pin. The controls set simulated measurements. Presets and ranges are for experiments. On a shared bus, use `sensorRead(21, 2, 22, 0x76)` for BME280 pressure. Select each part to see the address in hex and edit it in decimal. The simulator accepts addresses 8 through 119 for experiments. Real devices may use fixed addresses.
 
 ## Coverage and reference material
 
@@ -25,89 +25,168 @@ The definitive set of controller and sensor models for this version appears belo
 - [Arduino board catalog](https://docs.arduino.cc/hardware/), [Mega 2560 Rev3](https://docs.arduino.cc/hardware/mega-2560/), [Nano](https://docs.arduino.cc/hardware/nano/), [Nano ESP32](https://docs.arduino.cc/tutorials/nano-esp32/cheat-sheet/) and [UNO R4 WiFi](https://docs.arduino.cc/hardware/uno-r4-wifi/)
 - [Espressif development kits](https://docs.espressif.com/projects/esp-dev-kits/en/latest/), [ESP32-DevKitC](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html), [ESP32-C3](https://docs.espressif.com/projects/arduino-esp32/en/latest/boards/ESP32-C3-DevKitM-1.html) and [ESP8266 Arduino core](https://arduino-esp8266.readthedocs.io/)
 
+- [UNO Q](https://docs.arduino.cc/tutorials/uno-q/user-manual/), [Nano R4](https://docs.arduino.cc/hardware/nano-r4/) and [Espressif profiles](https://docs.espressif.com/projects/arduino-esp32/en/latest/boards/boards.html)
+- [I²C address reference](https://learn.adafruit.com/i2c-addresses/the-list) and [Arduino Wire return codes](https://docs.arduino.cc/language-reference/en/functions/communication/wire/endTransmission/)
+
+## Shared I²C and display examples
+
+Open a demo by name with `Circuit.example(name)` or append `?demo=weatherOLED` to the editor URL. Run the sketch, open Sensor controls, and change the temperature. Each reading updates on the next loop iteration.
+
+| Demo | Wiring | What to try |
+|---|---|---|
+| `weatherOLED` | ESP32 GPIO21/22, BME280 at 0x76, SSD1306 128×64 at 0x3C | Change pressure. The Adafruit method returns Pa, the screen shows hPa. |
+| `climateLCD` | Uno D4 for DHT22, A4/A5 for LCD 16×2 at 0x27 | Try a negative temperature and wait two seconds. |
+| `megaLCD` | Mega D20/D21, LCD 20×4 at 0x27 | Edit the counter interval. |
+| `progressOLED` | Nano A4/A5, SSD1306 128×32 at 0x3C | Edit the rectangle and refresh interval. |
+| `scanI2C` | ESP32 GPIO21/22, BME280 and BH1750 | Look for 0x23 and 0x76 in Serial monitor. Change one address or unplug one device. |
+
+The interpreter recognizes a fixed set of library calls. Header names act as syntax markers. No third-party drivers are loaded. Consult the sketches for constructor syntax and the method tables in [i2c.js](../circuitflow/web/i2c.js) for supported argument counts.
+
+- `Wire.begin()` uses the default pair below. Use `Wire.begin(dataPin, clockPin)` to choose two writable pins. A matching device needs power, common ground, both lines and a unique address. A scan returns 0 for an acknowledgement or 2 for a missing device. Duplicate addresses raise an error.
+- `beginTransmission`, `write` and `endTransmission` can select one register. Multiple bytes return 3. `requestFrom`, `available` and `read` expose a single identity byte on BME280, BMP280, BMP180, MPU6050, MPU9250, ADXL345, LIS3DH or LSM6DS3. Other registers return no bytes.
+- `LiquidCrystal_I2C` supports initialization, backlight, visibility, clear, home, cursor and text. `Adafruit_SSD1306` buffers up to 256 operations between clears. Use `display()` to commit text, lines, pixels and rectangles. Font rendering and clipping are approximate.
+- DHT11 and DHT22 use `DHT`. BME280 and BMP280 use their Adafruit-style classes. Temperature defaults to Celsius and humidity is a percentage. Measurement inputs are editable.
+- The simulator models high-level transactions. Bus timing, arbitration, radio stacks, camera data, onboard Linux, calibration, physical packaging and manufacturer firmware are outside its scope. All headers are teaching subsets. Verify physical pinouts independently.
+
 ## Controller profiles
 
-| Python helper | Board | Logic | ADC bits |
-|---|---|---|---|
-| `c.uno()` | Arduino Uno R3 | 5 V | 10 |
-| `c.uno_r4_minima()` | Arduino Uno R4 Minima | 5 V | 10 |
-| `c.uno_r4_wifi()` | Arduino Uno R4 WiFi | 5 V | 10 |
-| `c.uno_wifi_rev2()` | Arduino Uno WiFi Rev2 | 5 V | 10 |
-| `c.nano()` | Arduino Nano | 5 V | 10 |
-| `c.nano_every()` | Arduino Nano Every | 5 V | 10 |
-| `c.nano_33_iot()` | Arduino Nano 33 IoT | 3.3 V | 10 |
-| `c.nano_33_ble()` | Arduino Nano 33 BLE | 3.3 V | 10 |
-| `c.nano_33_ble_sense()` | Arduino Nano 33 BLE Sense | 3.3 V | 10 |
-| `c.nano_33_ble_rev2()` | Arduino Nano 33 BLE Rev2 | 3.3 V | 10 |
-| `c.nano_33_ble_sense_rev2()` | Arduino Nano 33 BLE Sense Rev2 | 3.3 V | 10 |
-| `c.nano_rp2040()` | Arduino Nano RP2040 Connect | 3.3 V | 10 |
-| `c.nano_esp32()` | Arduino Nano ESP32 | 3.3 V | 12 |
-| `c.mega()` | Arduino Mega 2560 | 5 V | 10 |
-| `c.mega_1280()` | Arduino Mega 1280 | 5 V | 10 |
-| `c.due()` | Arduino Due | 3.3 V | 10 |
-| `c.giga_r1()` | Arduino GIGA R1 WiFi | 3.3 V | 10 |
-| `c.leonardo()` | Arduino Leonardo | 5 V | 10 |
-| `c.micro()` | Arduino Micro | 5 V | 10 |
-| `c.zero()` | Arduino Zero | 3.3 V | 10 |
-| `c.yun()` | Arduino Yún | 5 V | 10 |
-| `c.pro_mini_5v()` | Arduino Pro Mini 5V | 5 V | 10 |
-| `c.pro_mini_3v3()` | Arduino Pro Mini 3.3V | 3.3 V | 10 |
-| `c.mkr_zero()` | Arduino MKR Zero | 3.3 V | 10 |
-| `c.mkr_1000()` | Arduino MKR 1000 WiFi | 3.3 V | 10 |
-| `c.mkr_wifi_1010()` | Arduino MKR WiFi 1010 | 3.3 V | 10 |
-| `c.mkr_wan_1300()` | Arduino MKR WAN 1300 | 3.3 V | 10 |
-| `c.mkr_wan_1310()` | Arduino MKR WAN 1310 | 3.3 V | 10 |
-| `c.mkr_gsm_1400()` | Arduino MKR GSM 1400 | 3.3 V | 10 |
-| `c.mkr_nb_1500()` | Arduino MKR NB 1500 | 3.3 V | 10 |
-| `c.mkr_vidor_4000()` | Arduino MKR Vidor 4000 | 3.3 V | 10 |
-| `c.esp8266()` | ESP8266 NodeMCU | 3.3 V | 10 |
-| `c.esp8266_d1_mini()` | ESP8266 D1 mini | 3.3 V | 10 |
-| `c.esp32()` | ESP32 DevKitC | 3.3 V | 12 |
-| `c.esp32_cam()` | ESP32-CAM | 3.3 V | 12 |
-| `c.esp32_s2()` | ESP32-S2 | 3.3 V | 12 |
-| `c.esp32_s3()` | ESP32-S3 | 3.3 V | 12 |
-| `c.esp32_c2()` | ESP32-C2 | 3.3 V | 12 |
-| `c.esp32_c3()` | ESP32-C3 | 3.3 V | 12 |
-| `c.esp32_c6()` | ESP32-C6 | 3.3 V | 12 |
-| `c.esp32_h2()` | ESP32-H2 | 3.3 V | 12 |
+| Python helper | Board | Logic | ADC bits | Default virtual SDA / SCL |
+|---|---|---|---|---|
+| `c.uno()` | Arduino Uno R3 | 5 V | 10 | A4 / A5 |
+| `c.uno_q()` | Arduino UNO Q (MCU) | 3.3 V | 10 | A4 / A5 |
+| `c.uno_r3_smd()` | Arduino Uno R3 SMD | 5 V | 10 | A4 / A5 |
+| `c.uno_mini()` | Arduino Uno Mini | 5 V | 10 | A4 / A5 |
+| `c.uno_wifi()` | Arduino Uno WiFi | 5 V | 10 | A4 / A5 |
+| `c.nano_r4()` | Arduino Nano R4 | 5 V | 10 | A4 / A5 |
+| `c.nano_matter()` | Arduino Nano Matter | 3.3 V | 10 | A4 / A5 |
+| `c.arduino101()` | Arduino 101 | 3.3 V | 10 | A4 / A5 |
+| `c.ethernet()` | Arduino Ethernet | 5 V | 10 | A4 / A5 |
+| `c.diecimila()` | Arduino Diecimila | 5 V | 10 | A4 / A5 |
+| `c.duemilanove()` | Arduino Duemilanove | 5 V | 10 | A4 / A5 |
+| `c.mega_adk()` | Arduino Mega ADK | 5 V | 10 | D20 / D21 |
+| `c.yun_rev2()` | Arduino Yún Rev2 | 5 V | 10 | D2 / D3 |
+| `c.leonardo_eth()` | Arduino Leonardo ETH | 5 V | 10 | D2 / D3 |
+| `c.m0()` | Arduino M0 | 3.3 V | 10 | A4 / A5 |
+| `c.m0_pro()` | Arduino M0 Pro | 3.3 V | 10 | A4 / A5 |
+| `c.fio()` | Arduino Fio | 3.3 V | 10 | A4 / A5 |
+| `c.uno_r4_minima()` | Arduino Uno R4 Minima | 5 V | 10 | A4 / A5 |
+| `c.uno_r4_wifi()` | Arduino Uno R4 WiFi | 5 V | 10 | A4 / A5 |
+| `c.uno_wifi_rev2()` | Arduino Uno WiFi Rev2 | 5 V | 10 | A4 / A5 |
+| `c.nano()` | Arduino Nano | 5 V | 10 | A4 / A5 |
+| `c.nano_every()` | Arduino Nano Every | 5 V | 10 | A4 / A5 |
+| `c.nano_33_iot()` | Arduino Nano 33 IoT | 3.3 V | 10 | A4 / A5 |
+| `c.nano_33_ble()` | Arduino Nano 33 BLE | 3.3 V | 10 | A4 / A5 |
+| `c.nano_33_ble_sense()` | Arduino Nano 33 BLE Sense | 3.3 V | 10 | A4 / A5 |
+| `c.nano_33_ble_rev2()` | Arduino Nano 33 BLE Rev2 | 3.3 V | 10 | A4 / A5 |
+| `c.nano_33_ble_sense_rev2()` | Arduino Nano 33 BLE Sense Rev2 | 3.3 V | 10 | A4 / A5 |
+| `c.nano_rp2040()` | Arduino Nano RP2040 Connect | 3.3 V | 10 | A4 / A5 |
+| `c.nano_esp32()` | Arduino Nano ESP32 | 3.3 V | 12 | A4 / A5 |
+| `c.mega()` | Arduino Mega 2560 | 5 V | 10 | D20 / D21 |
+| `c.mega_1280()` | Arduino Mega 1280 | 5 V | 10 | D20 / D21 |
+| `c.due()` | Arduino Due | 3.3 V | 10 | D20 / D21 |
+| `c.giga_r1()` | Arduino GIGA R1 WiFi | 3.3 V | 10 | D20 / D21 |
+| `c.leonardo()` | Arduino Leonardo | 5 V | 10 | D2 / D3 |
+| `c.micro()` | Arduino Micro | 5 V | 10 | D2 / D3 |
+| `c.zero()` | Arduino Zero | 3.3 V | 10 | A4 / A5 |
+| `c.yun()` | Arduino Yún | 5 V | 10 | D2 / D3 |
+| `c.pro_mini_5v()` | Arduino Pro Mini 5V | 5 V | 10 | A4 / A5 |
+| `c.pro_mini_3v3()` | Arduino Pro Mini 3.3V | 3.3 V | 10 | A4 / A5 |
+| `c.mkr_fox_1200()` | Arduino MKR FOX 1200 | 3.3 V | 10 | D11 / D12 |
+| `c.mkr_zero()` | Arduino MKR Zero | 3.3 V | 10 | D11 / D12 |
+| `c.mkr_1000()` | Arduino MKR 1000 WiFi | 3.3 V | 10 | D11 / D12 |
+| `c.mkr_wifi_1010()` | Arduino MKR WiFi 1010 | 3.3 V | 10 | D11 / D12 |
+| `c.mkr_wan_1300()` | Arduino MKR WAN 1300 | 3.3 V | 10 | D11 / D12 |
+| `c.mkr_wan_1310()` | Arduino MKR WAN 1310 | 3.3 V | 10 | D11 / D12 |
+| `c.mkr_gsm_1400()` | Arduino MKR GSM 1400 | 3.3 V | 10 | D11 / D12 |
+| `c.mkr_nb_1500()` | Arduino MKR NB 1500 | 3.3 V | 10 | D11 / D12 |
+| `c.mkr_vidor_4000()` | Arduino MKR Vidor 4000 | 3.3 V | 10 | D11 / D12 |
+| `c.esp8266()` | ESP8266 NodeMCU | 3.3 V | 10 | GPIO4 / GPIO5 |
+| `c.esp8266_d1_mini()` | ESP8266 D1 mini | 3.3 V | 10 | GPIO4 / GPIO5 |
+| `c.esp32()` | ESP32 DevKitC | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.esp32_cam()` | ESP32-CAM | 3.3 V | 12 | choose pins |
+| `c.esp32_s2()` | ESP32-S2 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.esp32_s3()` | ESP32-S3 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.esp32_c2()` | ESP32-C2 | 3.3 V | 12 | choose pins |
+| `c.esp32_c3()` | ESP32-C3 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.esp32_c6()` | ESP32-C6 | 3.3 V | 12 | choose pins |
+| `c.esp32_h2()` | ESP32-H2 | 3.3 V | 12 | choose pins |
+| `c.esp8266_esp01()` | ESP8266 ESP-01 | 3.3 V | — | choose pins |
+| `c.esp32_pico()` | ESP32-PICO-KIT | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.esp32_c5()` | ESP32-C5 | 3.3 V | 12 | choose pins |
+| `c.esp32_c61()` | ESP32-C61 | 3.3 V | 12 | choose pins |
+| `c.esp32_p4()` | ESP32-P4 | 3.3 V | 12 | choose pins |
 
 ## Decoded sensor modules
 
-| Python helper | Module | Channel order starting at zero |
-|---|---|---|
-| `c.dht11()` | DHT11 | celsius, humidity |
-| `c.dht22()` | DHT22 | celsius, humidity |
-| `c.ds18b20()` | DS18B20 | celsius |
-| `c.hc_sr04()` | HC-SR04 | rangeMm |
-| `c.vl53l0x()` | VL53L0X | rangeMm |
-| `c.vl53l1x()` | VL53L1X | rangeMm |
-| `c.bmp180()` | BMP180 | celsius, pressure |
-| `c.bmp280()` | BMP280 | celsius, pressure |
-| `c.bmp388()` | BMP388 | celsius, pressure |
-| `c.bme280()` | BME280 | celsius, humidity, pressure |
-| `c.bme680()` | BME680 | celsius, humidity, pressure, gasKohm |
-| `c.sht30()` | SHT30 | celsius, humidity |
-| `c.sht31()` | SHT31 | celsius, humidity |
-| `c.sht40()` | SHT40 | celsius, humidity |
-| `c.aht10()` | AHT10 | celsius, humidity |
-| `c.aht20()` | AHT20 | celsius, humidity |
-| `c.si7021()` | Si7021 | celsius, humidity |
-| `c.tmp102()` | TMP102 | celsius |
-| `c.mlx90614()` | MLX90614 | surfaceC, celsius |
-| `c.bh1750()` | BH1750 | lux |
-| `c.tsl2561()` | TSL2561 | lux |
-| `c.veml7700()` | VEML7700 | lux |
-| `c.tcs34725()` | TCS34725 | redLevel, greenLevel, blueLevel |
-| `c.apds9960()` | APDS9960 | proxValue, redLevel, greenLevel, blueLevel |
-| `c.mpu6050()` | MPU6050 | ax, ay, az, gx, gy, gz, celsius |
-| `c.mpu9250()` | MPU9250 | ax, ay, az, gx, gy, gz, mx, my, mz |
-| `c.lsm6ds3()` | LSM6DS3 | ax, ay, az, gx, gy, gz |
-| `c.adxl345()` | ADXL345 | ax, ay, az |
-| `c.lis3dh()` | LIS3DH | ax, ay, az |
-| `c.hmc5883l()` | HMC5883L | mx, my, mz |
-| `c.qmc5883l()` | QMC5883L | mx, my, mz |
-| `c.sgp30()` | SGP30 | tvoc, eco2 |
-| `c.ccs811()` | CCS811 | tvoc, eco2 |
-| `c.scd30()` | SCD30 | carbon, celsius, humidity |
-| `c.scd40()` | SCD40 | carbon, celsius, humidity |
-| `c.scd41()` | SCD41 | carbon, celsius, humidity |
+| Python helper | Module | Channel order starting at zero | Virtual address |
+|---|---|---|---|
+| `c.dht11()` | DHT11 | celsius, humidity | — |
+| `c.dht22()` | DHT22 | celsius, humidity | — |
+| `c.ds18b20()` | DS18B20 | celsius | — |
+| `c.hc_sr04()` | HC-SR04 | rangeMm | — |
+| `c.vl53l0x()` | VL53L0X | rangeMm | 0x29 |
+| `c.vl53l1x()` | VL53L1X | rangeMm | 0x29 |
+| `c.bmp180()` | BMP180 | celsius, pressure | 0x77 |
+| `c.bmp280()` | BMP280 | celsius, pressure | 0x76 |
+| `c.bmp388()` | BMP388 | celsius, pressure | 0x77 |
+| `c.bme280()` | BME280 | celsius, humidity, pressure | 0x76 |
+| `c.bme680()` | BME680 | celsius, humidity, pressure, gasKohm | 0x77 |
+| `c.sht30()` | SHT30 | celsius, humidity | 0x44 |
+| `c.sht31()` | SHT31 | celsius, humidity | 0x44 |
+| `c.sht40()` | SHT40 | celsius, humidity | 0x44 |
+| `c.aht10()` | AHT10 | celsius, humidity | 0x38 |
+| `c.aht20()` | AHT20 | celsius, humidity | 0x38 |
+| `c.si7021()` | Si7021 | celsius, humidity | 0x40 |
+| `c.tmp102()` | TMP102 | celsius | 0x48 |
+| `c.mlx90614()` | MLX90614 | surfaceC, celsius | 0x5A |
+| `c.bh1750()` | BH1750 | lux | 0x23 |
+| `c.tsl2561()` | TSL2561 | lux | 0x39 |
+| `c.veml7700()` | VEML7700 | lux | 0x10 |
+| `c.tcs34725()` | TCS34725 | redLevel, greenLevel, blueLevel | 0x29 |
+| `c.apds9960()` | APDS9960 | proxValue, redLevel, greenLevel, blueLevel | 0x39 |
+| `c.mpu6050()` | MPU6050 | ax, ay, az, gx, gy, gz, celsius | 0x68 |
+| `c.mpu9250()` | MPU9250 | ax, ay, az, gx, gy, gz, mx, my, mz | 0x68 |
+| `c.lsm6ds3()` | LSM6DS3 | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.adxl345()` | ADXL345 | ax, ay, az | 0x53 |
+| `c.lis3dh()` | LIS3DH | ax, ay, az | 0x18 |
+| `c.hmc5883l()` | HMC5883L | mx, my, mz | 0x1E |
+| `c.qmc5883l()` | QMC5883L | mx, my, mz | 0x0D |
+| `c.sgp30()` | SGP30 | tvoc, eco2 | 0x58 |
+| `c.ccs811()` | CCS811 | tvoc, eco2 | 0x5A |
+| `c.scd30()` | SCD30 | carbon, celsius, humidity | 0x61 |
+| `c.scd40()` | SCD40 | carbon, celsius, humidity | 0x62 |
+| `c.mcp9808()` | MCP9808 | celsius | 0x18 |
+| `c.pct2075()` | PCT2075 | celsius | 0x48 |
+| `c.tmp117()` | TMP117 | celsius | 0x48 |
+| `c.adt7410()` | ADT7410 | celsius | 0x48 |
+| `c.tmp006()` | TMP006 | surfaceC, celsius | 0x40 |
+| `c.tmp007()` | TMP007 | surfaceC, celsius | 0x40 |
+| `c.hdc1008()` | HDC1008 | celsius, humidity | 0x40 |
+| `c.htu21d_f()` | HTU21D-F | celsius, humidity | 0x40 |
+| `c.htu31d()` | HTU31D | celsius, humidity | 0x40 |
+| `c.sht45()` | SHT45 | celsius, humidity | 0x44 |
+| `c.am2315()` | AM2315 | celsius, humidity | 0x5C |
+| `c.am2320()` | AM2320 | celsius, humidity | 0x5C |
+| `c.hts221()` | HTS221 | celsius, humidity | 0x5F |
+| `c.lps22()` | LPS22 | celsius, pressure | 0x5C |
+| `c.lps25()` | LPS25 | celsius, pressure | 0x5D |
+| `c.lps33hw()` | LPS33HW | celsius, pressure | 0x5D |
+| `c.lps35hw()` | LPS35HW | celsius, pressure | 0x5D |
+| `c.lis331()` | LIS331 | ax, ay, az | 0x18 |
+| `c.mma8451()` | MMA8451 | ax, ay, az | 0x1D |
+| `c.adxl343()` | ADXL343 | ax, ay, az | 0x53 |
+| `c.lis2mdl()` | LIS2MDL | mx, my, mz | 0x1E |
+| `c.lis3mdl()` | LIS3MDL | mx, my, mz | 0x1C |
+| `c.itg3200()` | ITG3200 | gx, gy, gz | 0x68 |
+| `c.l3gd20h()` | L3GD20H | gx, gy, gz | 0x6A |
+| `c.lsm6ds33()` | LSM6DS33 | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.lsm6dsox()` | LSM6DSOX | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.icm_20649()` | ICM-20649 | ax, ay, az, gx, gy, gz | 0x68 |
+| `c.bno055()` | BNO055 | ax, ay, az, gx, gy, gz, mx, my, mz | 0x28 |
+| `c.bno085()` | BNO085 | ax, ay, az, gx, gy, gz, mx, my, mz | 0x4A |
+| `c.isl29125()` | ISL29125 | redLevel, greenLevel, blueLevel | 0x44 |
+| `c.vcnl4040()` | VCNL4040 | proxValue, lux | 0x60 |
+| `c.tsl2591()` | TSL2591 | lux | 0x29 |
+| `c.vl6180x()` | VL6180X | rangeMm | 0x29 |
+| `c.vcnl4010()` | VCNL4010 | proxValue, lux | 0x13 |
+| `c.scd41()` | SCD41 | carbon, celsius, humidity | 0x62 |

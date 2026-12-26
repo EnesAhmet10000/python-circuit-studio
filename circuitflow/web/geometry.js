@@ -3,6 +3,7 @@
     {},
     CFParts.models,
     CFControllers.models,
+    CFBus.models,
     CFSmart.models,
     window.CFExtra?.models,
     window.CFDiscretes?.models,
@@ -70,7 +71,8 @@
         const bounds = window.CFCatalog?.range(type, k);
         if (bounds && (v < bounds[0] || v > bounds[1]))
           throw Error(id + ': ' + k + ' (' + bounds[0] + ' … ' + bounds[1] + ')');
-        if (['key', 'position'].includes(k) && !Number.isInteger(v)) throw Error(id + ': integer required');
+        if (['key', 'position', 'address'].includes(k) && !Number.isInteger(v))
+          throw Error(id + ': integer required');
         o[k] = v;
       }
       let px = q.x,

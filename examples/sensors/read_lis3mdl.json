@@ -1,0 +1,57 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "esp32",
+      "x": 0,
+      "y": 60,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "lis3mdl",
+      "x": 410,
+      "y": 20,
+      "props": {
+        "mx": 30,
+        "my": 0,
+        "mz": 0,
+        "address": 28,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.3V3",
+      "to": "S1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO21",
+      "to": "S1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO22",
+      "to": "S1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "// sensorRead is a simulator extension for decoded readings.\nvoid setup() { Serial.begin(9600); }\nvoid loop() {\n  Serial.print(\"mx = \");\n  Serial.println(sensorRead(21, 0, 22));\n  Serial.print(\"my = \");\n  Serial.println(sensorRead(21, 1, 22));\n  Serial.print(\"mz = \");\n  Serial.println(sensorRead(21, 2, 22));\n  delay(500);\n}"
+}

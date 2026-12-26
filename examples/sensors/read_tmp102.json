@@ -16,6 +16,7 @@
       "y": 20,
       "props": {
         "celsius": 24,
+        "address": 72,
         "rotation": 0
       }
     }

@@ -19,6 +19,7 @@
         "humidity": 50,
         "pressure": 1013,
         "gasKohm": 100,
+        "address": 119,
         "rotation": 0
       }
     }

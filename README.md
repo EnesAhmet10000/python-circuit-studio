@@ -13,16 +13,18 @@ Download the [private release](https://github.com/EnesAhmet10000/python-circuit-
 3. Stop the simulation and drag a wire segment. Select **Route this wire** to recompute just that path. The other routes stay in place.
 4. Select **Try prompts** in the library. Copy a request together with the API guide into your preferred assistant, or open the included example directly. The editor does not send your circuit to an AI service.
 
-![ESP32 and BME280 in Python Circuit](docs/esp32.png)
+Try **OLED weather station** to see the sensor and a display share the same two ESP32 data lines. Change the temperature in **Sensor controls**. The OLED updates every half second. See the [I²C examples and supported calls](docs/boards.md#shared-i²c-and-display-examples).
 
-The library contains **94 editable examples** with prompts in three languages. The 17 projects include two hands-on wiring exercises. Another 41 examples blink an external LED using different board profiles, and 36 read decoded sensor channels. Use `/#library`, `/#prompts`, `/?demo=read_bme280` or `/?demo=blink_mega` on the local editor.
+![Live ESP32 weather station in Python Circuit](docs/weather.png)
+
+The library contains **155 editable examples** with prompts in three languages. The 22 projects include two hands-on wiring exercises. Another 63 examples blink an external LED using different board profiles, and 70 read decoded sensor channels. Use `/#library`, `/#prompts`, `/?demo=read_bme280` or `/?demo=blink_mega` on the local editor.
 
 ## Install the Python library
 
 Download the wheel from the private release. Use Python 3.10 or newer in a clean virtual environment. The packaged editor works offline. Headless solving and sketch sampling also require Node.js on PATH.
 
 ```sh
-python -m pip install --no-index python_circuit_studio-0.6.0-py3-none-any.whl
+python -m pip install --no-index python_circuit_studio-0.7.0-py3-none-any.whl
 python -m python_circuit
 ```
 
@@ -61,6 +63,6 @@ For the Windows executable, install PyInstaller and run `./build-desktop.ps1` in
 
 ## What the models cover
 
-The catalog includes 226 components and 74 types with interactive environment controls. A project supports one programmable board, up to 200 parts and 500 wires. Board profiles expose a logical subset of pins, voltages, ADC readings and averaged PWM. They share a bounded sketch interpreter. Pin positions are schematic. Timing, radios, CPU instructions, camera hardware, full peripheral protocols, vendor libraries and the complete C++ language are outside this model.
+The catalog includes 286 components and 108 types with interactive environment controls. A project supports one programmable board, up to 200 parts and 500 wires. Board profiles expose a logical subset of pins, voltages, ADC readings and averaged PWM. They share a bounded sketch interpreter. Pin positions are schematic. Timing, radios, CPU instructions, camera hardware, full peripheral protocols, complete vendor libraries and the complete C++ language are outside this model.
 
-The 36 decoded sensor modules require power, common ground and their data connections. Their `sensorRead` function is an editor extension. It does not exist in Arduino firmware. Use the manufacturer's documentation and drivers when moving to real hardware. See [board and sensor notes](docs/boards.md) before adapting examples.
+The 70 decoded sensor modules require power, common ground and their data connections. Their `sensorRead` function is an editor extension. It does not exist in Arduino firmware. Use the manufacturer's documentation and drivers when moving to real hardware. See [board and sensor notes](docs/boards.md) before adapting examples.

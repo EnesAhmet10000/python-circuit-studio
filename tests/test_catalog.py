@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class CatalogTests(unittest.TestCase):
     def test_every_model_with_defaults_and_pins(self):
         catalog = Circuit.catalog()
-        self.assertEqual(len(catalog), 226)
+        self.assertEqual(len(catalog), 286)
         embedded = runpy.run_path(str(ROOT / "circuitflow/web/api.py"))["Circuit"]
         self.assertEqual(catalog, embedded.catalog())
         for name, meta in catalog.items():
@@ -51,7 +51,7 @@ class CatalogTests(unittest.TestCase):
     def test_editor_generated_python_roundtrip(self):
         data = subprocess.check_output(["node", "-e", """
             global.window=global;
-            for(const file of ['controllers','smart-sensors','boards','parts','extra','discretes','modules','displays','instruments','lab','logic','catalog','geometry','examples'])
+            for(const file of ['controllers','i2c','smart-sensors','boards','parts','extra','discretes','modules','displays','instruments','lab','logic','catalog','geometry','examples'])
                 require('./circuitflow/web/'+file);
             const types=Object.keys(CFGeometry.models);
             const docs=types.map(type=>({parts:[{type,id:'P'}],wires:[]}));

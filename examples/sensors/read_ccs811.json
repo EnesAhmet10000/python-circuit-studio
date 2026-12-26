@@ -17,6 +17,7 @@
       "props": {
         "tvoc": 80,
         "eco2": 500,
+        "address": 90,
         "rotation": 0
       }
     }

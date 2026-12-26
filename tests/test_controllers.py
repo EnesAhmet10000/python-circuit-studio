@@ -11,15 +11,25 @@ class ControllerTests(unittest.TestCase):
     def test_catalog(self):
         self.assertIs(Legacy, Circuit)
         catalog = Circuit.catalog()
-        self.assertEqual(len([m for m in catalog.values() if "controller" in m]), 41)
-        self.assertEqual(len([m for m in catalog.values() if "sensor" in m]), 36)
-        self.assertEqual(len(Circuit.examples()), 94)
+        self.assertEqual(len([m for m in catalog.values() if "controller" in m]), 63)
+        self.assertEqual(len([m for m in catalog.values() if "sensor" in m]), 70)
+        self.assertEqual(len(Circuit.examples()), 155)
         c = Circuit()
         c.esp32("U")
         with self.assertRaises(ValueError):
             c.nano("N")
         with self.assertRaises(ValueError):
             c.run_sketch([0])
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js required")
+    def test_screens(self):
+        c = Circuit.example("weatherOLED")
+        self.assertEqual(c.run_sketch([0])[0]["states"]["M1"]["screen"]["ops"][2]["text"], "24.0")
+        c = Circuit.example("scanI2C")
+        self.assertEqual(c.run_sketch([0])[0]["serial"], ["0x23", "0x76"])
+        for value in (7, 120, 32.5):
+            with self.assertRaises(ValueError):
+                Circuit().lcd1602("M", address=value)
 
     def test_every_export(self):
         root = Path(__file__).resolve().parents[1] / "examples"

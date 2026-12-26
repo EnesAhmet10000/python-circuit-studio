@@ -3,6 +3,7 @@ globalThis.window = globalThis;
 const fs = require('node:fs');
 for (const file of [
   'controllers',
+  'i2c',
   'smart-sensors',
   'boards',
   'parts',
@@ -22,6 +23,11 @@ fs.mkdirSync('examples', { recursive: true });
 for (const name of [
   ...Object.keys(CFControllers.profiles).map((type) => 'blink_' + type),
   ...Object.keys(CFSmart.specs).map((type) => 'read_' + type),
+  'weatherOLED',
+  'climateLCD',
+  'megaLCD',
+  'progressOLED',
+  'scanI2C',
   'traffic',
   'softLed',
   'switchDemo',
@@ -53,7 +59,7 @@ for (const name of [
   if (project.sketch) fs.writeFileSync(file + '.ino', project.sketch + '\n');
 }
 const rows = [
-  '# Python Circuit 0.6.0 · Python pin reference',
+  '# Python Circuit 0.7.0 · Python pin reference',
   '',
   'Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=30)`. All parts also accept x, y and rotation. Pin names are case sensitive. Default coordinates and parameter ranges are available through `Circuit.catalog()`.',
   '',

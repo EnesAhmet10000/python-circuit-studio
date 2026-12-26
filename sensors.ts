@@ -23,7 +23,7 @@ export const sensors = {
           ? lighting
           : presets(
               key,
-              window.CFSmart.fields[key][5],
+              type === 'vl6180x' ? [25, 100, 220] : window.CFSmart.fields[key][5],
               key === 'celsius' || key === 'surfaceC' ? [cold, normal, hot] : undefined,
             ),
       ];

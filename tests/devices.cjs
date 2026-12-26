@@ -2,6 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 globalThis.window = globalThis;
+require('../circuitflow/web/i2c.js');
 require('../circuitflow/web/smart-sensors.js');
 require('../circuitflow/web/controllers.js');
 require('../circuitflow/web/engine.js');

@@ -17,7 +17,7 @@ Dragging a segment now moves both bends at right angles. Editing a route by hand
 Install the local wheel from the project folder:
 
 ```sh
-python -m pip install --no-index dist/python_circuit_studio-0.6.0-py3-none-any.whl
+python -m pip install --no-index dist/python_circuit_studio-0.7.0-py3-none-any.whl
 python -m python_circuit
 ```
 
@@ -60,7 +60,7 @@ c.resistor("R1", ohms=1000)
 c.resistor("R2", ohms=2000)
 c.connect("V1.pos", "R1.a", color="#df3344")
 c.connect("R1.b", "R2.a")
-c.connect("R2.b", "V1.neg", color="#252733")
+c.connect("R2.b", "V1.neg", color="#286733")
 c.save("divider.json")
 c.show()
 ```
@@ -87,7 +87,7 @@ c.show()
 
 Use `Circuit.example("airDemo").show()` for the CO₂ indicator, `Circuit.example("driveDemo").show()` for the H-bridge or `Circuit.example("wavesDemo").show()` for the oscilloscope. The local API loads the corresponding sketch when present. With Node.js installed, `Circuit.example("wavesDemo").simulate_series([0,125,250,375,500])` exposes both channels in each frame under `frame["states"]["OSC"]["channels"]`.
 
-## Explore all 226 components
+## Explore all 286 components
 
 `Circuit.catalog()` returns a copy of the model definitions. Each entry includes
 dimensions, a mapping of pin names to local coordinates, default properties and
@@ -220,3 +220,17 @@ print(weather.run_sketch([0])[0]["serial"])
 The first list contains 3.3, 0 and 3.3. The second example prints temperature, humidity and pressure. Use a strictly increasing sequence of up to 1,000 non-negative timestamps in milliseconds. The program runs in a fresh bounded interpreter per call. Each sample returns outputs, serial lines, signals, voltages, currents, warnings and component states. The solver samples electrical state at the requested times. Choose short steps for transient behavior.
 
 Use `Circuit.catalog()["esp32"]["controller"]` for virtual pin metadata. The [model reference](docs/boards.md) documents sensorRead and supported channels. The local library and browser parser accept the old `from circuitflow import Circuit` form. The Python distribution is named `python-circuit-studio`. Install the wheel in a fresh environment to avoid mixing versions.
+
+## Inspect a simulated screen
+
+```python
+from python_circuit import Circuit
+
+weather = Circuit.example("weatherOLED")
+screen = weather.run_sketch([0])[0]["states"]["M1"]["screen"]
+print([item["text"] for item in screen["ops"] if item["kind"] == "text"])
+lcd = Circuit.example("climateLCD")
+print(lcd.run_sketch([0])[0]["states"]["M1"]["screen"]["lines"])
+```
+
+A powered display has a screen snapshot after initialization for LCD or after the first flush for OLED. See [shared bus examples](docs/boards.md) for wiring and supported commands.

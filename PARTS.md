@@ -1,4 +1,4 @@
-# Python Circuit 0.6.0 · Python pin reference
+# Python Circuit 0.7.0 · Python pin reference
 
 Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=30)`. All parts also accept x, y and rotation. Pin names are case sensitive. Default coordinates and parameter ranges are available through `Circuit.catalog()`.
 
@@ -17,6 +17,22 @@ Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=3
 | `c.lamp()` | a, b | ohms=100 |
 | `c.meter()` | pos, neg |  |
 | `c.buzzer()` | pos, neg | hz=1047, volume=55 |
+| `c.uno_q()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 3V3, GND, GND2, RESET |  |
+| `c.uno_r3_smd()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 5V, 3V3, GND, GND2, RESET |  |
+| `c.uno_mini()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 5V, 3V3, GND, GND2, RESET |  |
+| `c.uno_wifi()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 5V, 3V3, GND, GND2, RESET |  |
+| `c.nano_r4()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, A6, A7, 5V, 3V3, GND, GND2, RESET |  |
+| `c.nano_matter()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, A6, A7, 3V3, GND, GND2, RESET |  |
+| `c.arduino101()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 3V3, GND, GND2, RESET |  |
+| `c.ethernet()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 5V, 3V3, GND, GND2, RESET |  |
+| `c.diecimila()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 5V, 3V3, GND, GND2, RESET |  |
+| `c.duemilanove()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 5V, 3V3, GND, GND2, RESET |  |
+| `c.mega_adk()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, D14, D15, D16, D17, D18, D19, D20, D21, D22, D23, D24, D25, D26, D27, D28, D29, D30, D31, D32, D33, D34, D35, D36, D37, D38, D39, D40, D41, D42, D43, D44, D45, D46, D47, D48, D49, D50, D51, D52, D53, A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, 5V, 3V3, GND, GND2, RESET |  |
+| `c.yun_rev2()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 5V, 3V3, GND, GND2, RESET |  |
+| `c.leonardo_eth()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 5V, 3V3, GND, GND2, RESET |  |
+| `c.m0()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 3V3, GND, GND2, RESET |  |
+| `c.m0_pro()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 3V3, GND, GND2, RESET |  |
+| `c.fio()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, A6, A7, 3V3, GND, GND2, RESET |  |
 | `c.uno_r4_minima()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 5V, 3V3, GND, GND2, RESET |  |
 | `c.uno_r4_wifi()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 5V, 3V3, GND, GND2, RESET |  |
 | `c.uno_wifi_rev2()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 5V, 3V3, GND, GND2, RESET |  |
@@ -39,6 +55,7 @@ Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=3
 | `c.yun()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, 5V, 3V3, GND, GND2, RESET |  |
 | `c.pro_mini_5v()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, A6, A7, 5V, 3V3, GND, GND2, RESET |  |
 | `c.pro_mini_3v3()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, A0, A1, A2, A3, A4, A5, A6, A7, 3V3, GND, GND2, RESET |  |
+| `c.mkr_fox_1200()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, D14, A0, A1, A2, A3, A4, A5, A6, 3V3, GND, GND2, RESET |  |
 | `c.mkr_zero()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, D14, A0, A1, A2, A3, A4, A5, A6, 3V3, GND, GND2, RESET |  |
 | `c.mkr_1000()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, D14, A0, A1, A2, A3, A4, A5, A6, 3V3, GND, GND2, RESET |  |
 | `c.mkr_wifi_1010()` | D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, D14, A0, A1, A2, A3, A4, A5, A6, 3V3, GND, GND2, RESET |  |
@@ -57,42 +74,85 @@ Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=3
 | `c.esp32_c3()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO6, GPIO7, GPIO8, GPIO9, GPIO10, GPIO18, GPIO19, GPIO20, GPIO21, 3V3, GND, GND2, RESET |  |
 | `c.esp32_c6()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO6, GPIO7, GPIO8, GPIO9, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, GPIO17, GPIO18, GPIO19, GPIO20, GPIO21, GPIO22, GPIO23, 3V3, GND, GND2, RESET |  |
 | `c.esp32_h2()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO8, GPIO9, GPIO10, GPIO11, GPIO12, GPIO13, GPIO14, GPIO22, GPIO23, GPIO24, GPIO25, GPIO26, GPIO27, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_esp01()` | GPIO0, GPIO1, GPIO2, GPIO3, 3V3, GND, GND2, RESET |  |
+| `c.esp32_pico()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, GPIO17, GPIO18, GPIO19, GPIO21, GPIO22, GPIO23, GPIO25, GPIO26, GPIO27, GPIO32, GPIO33, GPIO34, GPIO35, GPIO36, GPIO39, 3V3, GND, GND2, RESET |  |
+| `c.esp32_c5()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO6, GPIO7, GPIO8, GPIO9, GPIO23, GPIO24, GPIO25, GPIO26, GPIO27, 3V3, GND, GND2, RESET |  |
+| `c.esp32_c61()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO6, GPIO7, GPIO8, GPIO9, GPIO18, GPIO19, GPIO20, GPIO21, GPIO22, GPIO23, 3V3, GND, GND2, RESET |  |
+| `c.esp32_p4()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO6, GPIO7, GPIO8, GPIO9, GPIO10, GPIO11, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, GPIO17, GPIO18, GPIO19, GPIO20, GPIO21, GPIO22, GPIO23, GPIO49, GPIO50, GPIO51, GPIO52, GPIO53, GPIO54, 3V3, GND, GND2, RESET |  |
+| `c.lcd1602()` | vcc, gnd, sda, scl | address=39 |
+| `c.lcd2004()` | vcc, gnd, sda, scl | address=39 |
+| `c.ssd1306()` | vcc, gnd, sda, scl | address=60 |
+| `c.ssd1306_32()` | vcc, gnd, sda, scl | address=60 |
 | `c.dht11()` | vcc, data, gnd | celsius=24, humidity=50 |
 | `c.dht22()` | vcc, data, gnd | celsius=24, humidity=50 |
 | `c.ds18b20()` | vcc, data, gnd | celsius=24 |
 | `c.hc_sr04()` | vcc, trig, echo, gnd | rangeMm=450 |
-| `c.vl53l0x()` | vcc, gnd, sda, scl | rangeMm=450 |
-| `c.vl53l1x()` | vcc, gnd, sda, scl | rangeMm=450 |
-| `c.bmp180()` | vcc, gnd, sda, scl | celsius=24, pressure=1013 |
-| `c.bmp280()` | vcc, gnd, sda, scl | celsius=24, pressure=1013 |
-| `c.bmp388()` | vcc, gnd, sda, scl | celsius=24, pressure=1013 |
-| `c.bme280()` | vcc, gnd, sda, scl | celsius=24, humidity=50, pressure=1013 |
-| `c.bme680()` | vcc, gnd, sda, scl | celsius=24, humidity=50, pressure=1013, gasKohm=100 |
-| `c.sht30()` | vcc, gnd, sda, scl | celsius=24, humidity=50 |
-| `c.sht31()` | vcc, gnd, sda, scl | celsius=24, humidity=50 |
-| `c.sht40()` | vcc, gnd, sda, scl | celsius=24, humidity=50 |
-| `c.aht10()` | vcc, gnd, sda, scl | celsius=24, humidity=50 |
-| `c.aht20()` | vcc, gnd, sda, scl | celsius=24, humidity=50 |
-| `c.si7021()` | vcc, gnd, sda, scl | celsius=24, humidity=50 |
-| `c.tmp102()` | vcc, gnd, sda, scl | celsius=24 |
-| `c.mlx90614()` | vcc, gnd, sda, scl | surfaceC=32, celsius=24 |
-| `c.bh1750()` | vcc, gnd, sda, scl | lux=250 |
-| `c.tsl2561()` | vcc, gnd, sda, scl | lux=250 |
-| `c.veml7700()` | vcc, gnd, sda, scl | lux=250 |
-| `c.tcs34725()` | vcc, gnd, sda, scl | redLevel=800, greenLevel=450, blueLevel=150 |
-| `c.apds9960()` | vcc, gnd, sda, scl | proxValue=50, redLevel=800, greenLevel=450, blueLevel=150 |
-| `c.mpu6050()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, celsius=24 |
-| `c.mpu9250()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, mx=30, my=0, mz=0 |
-| `c.lsm6ds3()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0 |
-| `c.adxl345()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1 |
-| `c.lis3dh()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1 |
-| `c.hmc5883l()` | vcc, gnd, sda, scl | mx=30, my=0, mz=0 |
-| `c.qmc5883l()` | vcc, gnd, sda, scl | mx=30, my=0, mz=0 |
-| `c.sgp30()` | vcc, gnd, sda, scl | tvoc=80, eco2=500 |
-| `c.ccs811()` | vcc, gnd, sda, scl | tvoc=80, eco2=500 |
-| `c.scd30()` | vcc, gnd, sda, scl | carbon=420, celsius=24, humidity=50 |
-| `c.scd40()` | vcc, gnd, sda, scl | carbon=420, celsius=24, humidity=50 |
-| `c.scd41()` | vcc, gnd, sda, scl | carbon=420, celsius=24, humidity=50 |
+| `c.vl53l0x()` | vcc, gnd, sda, scl | rangeMm=450, address=41 |
+| `c.vl53l1x()` | vcc, gnd, sda, scl | rangeMm=450, address=41 |
+| `c.bmp180()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=119 |
+| `c.bmp280()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=118 |
+| `c.bmp388()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=119 |
+| `c.bme280()` | vcc, gnd, sda, scl | celsius=24, humidity=50, pressure=1013, address=118 |
+| `c.bme680()` | vcc, gnd, sda, scl | celsius=24, humidity=50, pressure=1013, gasKohm=100, address=119 |
+| `c.sht30()` | vcc, gnd, sda, scl | celsius=24, humidity=50, address=68 |
+| `c.sht31()` | vcc, gnd, sda, scl | celsius=24, humidity=50, address=68 |
+| `c.sht40()` | vcc, gnd, sda, scl | celsius=24, humidity=50, address=68 |
+| `c.aht10()` | vcc, gnd, sda, scl | celsius=24, humidity=50, address=56 |
+| `c.aht20()` | vcc, gnd, sda, scl | celsius=24, humidity=50, address=56 |
+| `c.si7021()` | vcc, gnd, sda, scl | celsius=24, humidity=50, address=64 |
+| `c.tmp102()` | vcc, gnd, sda, scl | celsius=24, address=72 |
+| `c.mlx90614()` | vcc, gnd, sda, scl | surfaceC=32, celsius=24, address=90 |
+| `c.bh1750()` | vcc, gnd, sda, scl | lux=250, address=35 |
+| `c.tsl2561()` | vcc, gnd, sda, scl | lux=250, address=57 |
+| `c.veml7700()` | vcc, gnd, sda, scl | lux=250, address=16 |
+| `c.tcs34725()` | vcc, gnd, sda, scl | redLevel=800, greenLevel=450, blueLevel=150, address=41 |
+| `c.apds9960()` | vcc, gnd, sda, scl | proxValue=50, redLevel=800, greenLevel=450, blueLevel=150, address=57 |
+| `c.mpu6050()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, celsius=24, address=104 |
+| `c.mpu9250()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, mx=30, my=0, mz=0, address=104 |
+| `c.lsm6ds3()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.adxl345()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, address=83 |
+| `c.lis3dh()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, address=24 |
+| `c.hmc5883l()` | vcc, gnd, sda, scl | mx=30, my=0, mz=0, address=30 |
+| `c.qmc5883l()` | vcc, gnd, sda, scl | mx=30, my=0, mz=0, address=13 |
+| `c.sgp30()` | vcc, gnd, sda, scl | tvoc=80, eco2=500, address=88 |
+| `c.ccs811()` | vcc, gnd, sda, scl | tvoc=80, eco2=500, address=90 |
+| `c.scd30()` | vcc, gnd, sda, scl | carbon=420, celsius=24, humidity=50, address=97 |
+| `c.scd40()` | vcc, gnd, sda, scl | carbon=420, celsius=24, humidity=50, address=98 |
+| `c.mcp9808()` | vcc, gnd, sda, scl | celsius=24, address=24 |
+| `c.pct2075()` | vcc, gnd, sda, scl | celsius=24, address=72 |
+| `c.tmp117()` | vcc, gnd, sda, scl | celsius=24, address=72 |
+| `c.adt7410()` | vcc, gnd, sda, scl | celsius=24, address=72 |
+| `c.tmp006()` | vcc, gnd, sda, scl | surfaceC=32, celsius=24, address=64 |
+| `c.tmp007()` | vcc, gnd, sda, scl | surfaceC=32, celsius=24, address=64 |
+| `c.hdc1008()` | vcc, gnd, sda, scl | celsius=24, humidity=50, address=64 |
+| `c.htu21d_f()` | vcc, gnd, sda, scl | celsius=24, humidity=50, address=64 |
+| `c.htu31d()` | vcc, gnd, sda, scl | celsius=24, humidity=50, address=64 |
+| `c.sht45()` | vcc, gnd, sda, scl | celsius=24, humidity=50, address=68 |
+| `c.am2315()` | vcc, gnd, sda, scl | celsius=24, humidity=50, address=92 |
+| `c.am2320()` | vcc, gnd, sda, scl | celsius=24, humidity=50, address=92 |
+| `c.hts221()` | vcc, gnd, sda, scl | celsius=24, humidity=50, address=95 |
+| `c.lps22()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=92 |
+| `c.lps25()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=93 |
+| `c.lps33hw()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=93 |
+| `c.lps35hw()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=93 |
+| `c.lis331()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, address=24 |
+| `c.mma8451()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, address=29 |
+| `c.adxl343()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, address=83 |
+| `c.lis2mdl()` | vcc, gnd, sda, scl | mx=30, my=0, mz=0, address=30 |
+| `c.lis3mdl()` | vcc, gnd, sda, scl | mx=30, my=0, mz=0, address=28 |
+| `c.itg3200()` | vcc, gnd, sda, scl | gx=0, gy=0, gz=0, address=104 |
+| `c.l3gd20h()` | vcc, gnd, sda, scl | gx=0, gy=0, gz=0, address=106 |
+| `c.lsm6ds33()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.lsm6dsox()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.icm_20649()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=104 |
+| `c.bno055()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, mx=30, my=0, mz=0, address=40 |
+| `c.bno085()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, mx=30, my=0, mz=0, address=74 |
+| `c.isl29125()` | vcc, gnd, sda, scl | redLevel=800, greenLevel=450, blueLevel=150, address=68 |
+| `c.vcnl4040()` | vcc, gnd, sda, scl | proxValue=50, lux=250, address=96 |
+| `c.tsl2591()` | vcc, gnd, sda, scl | lux=250, address=41 |
+| `c.vl6180x()` | vcc, gnd, sda, scl | rangeMm=100, address=41 |
+| `c.vcnl4010()` | vcc, gnd, sda, scl | proxValue=50, lux=250, address=19 |
+| `c.scd41()` | vcc, gnd, sda, scl | carbon=420, celsius=24, humidity=50, address=98 |
 | `c.rgb()` | r, k, g, b |  |
 | `c.spdt()` | a, com, b | closed=False |
 | `c.coin()` | pos, neg | volts=3 |
