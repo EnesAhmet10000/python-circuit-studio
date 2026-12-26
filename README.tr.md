@@ -2,9 +2,13 @@
 
 İlk açılışta arayüz İngilizcedir. Üst çubuktaki **EN** düğmesine basıp Türkçe seçin. Dil tercihi bu tarayıcıda saklanır.
 
-Kütüphanede 302 bileşen, 73 kart profili ve 174 düzenlenebilir örnek var. **OLED hava istasyonu** örneğinde BME280 sıcaklığını değiştirin. OLED ekranı yarım saniyede bir güncellenir. **I²C cihaz tarayıcı** örneğinde bağlı cihazların adreslerini seri monitörde görebilirsiniz.
+Kütüphanede 310 bileşen, 73 kart profili ve 186 düzenlenebilir örnek var. **OLED hava istasyonu** örneğinde BME280 sıcaklığını değiştirin. OLED ekranı yarım saniyede bir güncellenir. **I²C cihaz tarayıcı** örneğinde bağlı cihazların adreslerini seri monitörde görebilirsiniz.
 
 **Ultrasonik otopark kapısı** örneğini çalıştırın. Sensör kontrollerinden mesafeyi 50 mm yaparak kapıyı açın. 1500 mm seçerek kapatın. Servo kolunu ve yankı darbesinin genişliğini izleyin.
+
+**Seri LED kontrolü** örneğini çalıştırın. Seri monitöre 1 yazıp Enter tuşuna basarak LED’i açın, 0 göndererek kapatın. **Seri servo kontrolü** örneğinde 0 ile 180 arasında bir açı gönderin. **Seri mesaj panosu** örneğinde metni LCD üzerinde görebilirsiniz.
+
+Altı UART ve iki SPI sensör modeli eklendi. MH-Z19B örneğinde CO₂ seviyesini değiştirin. Sensör panelindeki son baytları seri monitördeki ölçümle karşılaştırın.
 
 ## İlk deneme
 

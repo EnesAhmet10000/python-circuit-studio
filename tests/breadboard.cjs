@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 global.window = global;
 for (const file of [
   'controllers',
+  'ports',
   'i2c',
   'smart-sensors',
   'boards',

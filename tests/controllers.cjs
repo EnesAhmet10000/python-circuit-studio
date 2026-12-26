@@ -3,6 +3,7 @@ const test = require('node:test'),
 global.window = global;
 for (const n of [
   'controllers',
+  'ports',
   'i2c',
   'smart-sensors',
   'boards',
@@ -61,13 +62,25 @@ for (const [type, spec] of Object.entries(CFSmart.specs)) {
     const { net, step } = demo('read_' + type);
     const props = net.parts.find((q) => q.id === 'S1').props;
     const expected = () => spec.channels.map((k) => k + ' = ' + props[k]);
-    assert.deepEqual(step(0).serial, expected());
+    const peripheral = Object.hasOwn(CFPorts.devices, type);
+    const start = spec.kind === 'uart' ? (spec.clock ? 200 : 50) : 0;
+    assert.deepEqual(step(start).serial, expected());
     for (const k of spec.channels) props[k] = CFSmart.range(type, k)[0];
-    assert.deepEqual(step(500).serial, expected());
+    const updated = step(start + 500).serial;
+    assert.deepEqual(
+      updated,
+      Array.from({ length: spec.kind === 'uart' && !spec.clock ? 5 : 1 }, expected).flat(),
+    );
     for (const pin of Object.keys(CFSmart.models[type][2])) {
       const disconnected = demo('read_' + type);
       disconnected.net.wires = disconnected.net.wires.filter((w) => w.to !== 'S1.' + pin);
-      assert.throws(() => disconnected.step(0), /sensor/i);
+      if (peripheral)
+        assert.deepEqual(
+          disconnected.step(start).serial,
+          spec.kind === 'spi' ? ['No SPI data'] : [],
+          type + ' ' + pin,
+        );
+      else assert.throws(() => disconnected.step(0), /sensor/i);
     }
   });
 }

@@ -18267,6 +18267,414 @@
       ]
     }
   },
+  "us100_uart": {
+    "sensor": {
+      "name": "US-100 UART",
+      "kind": "uart",
+      "channels": [
+        "rangeMm",
+        "celsius"
+      ],
+      "limits": {
+        "rangeMm": [
+          20,
+          3500,
+          1
+        ],
+        "celsius": [
+          -15,
+          60,
+          1
+        ]
+      },
+      "baud": 9600,
+      "signal": "tx",
+      "clock": "rx"
+    },
+    "width": 140,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        38.5,
+        102
+      ],
+      "gnd": [
+        59.5,
+        102
+      ],
+      "tx": [
+        80.5,
+        102
+      ],
+      "rx": [
+        101.5,
+        102
+      ]
+    },
+    "defaults": {
+      "rangeMm": 450,
+      "celsius": 24
+    },
+    "ranges": {
+      "rangeMm": [
+        20,
+        3500
+      ],
+      "celsius": [
+        -15,
+        60
+      ]
+    }
+  },
+  "mhz19b": {
+    "sensor": {
+      "name": "MH-Z19B",
+      "kind": "uart",
+      "channels": [
+        "carbon"
+      ],
+      "limits": {
+        "carbon": [
+          0,
+          5000,
+          1
+        ]
+      },
+      "baud": 9600,
+      "signal": "tx",
+      "clock": "rx"
+    },
+    "width": 140,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        38.5,
+        102
+      ],
+      "gnd": [
+        59.5,
+        102
+      ],
+      "tx": [
+        80.5,
+        102
+      ],
+      "rx": [
+        101.5,
+        102
+      ]
+    },
+    "defaults": {
+      "carbon": 420
+    },
+    "ranges": {
+      "carbon": [
+        0,
+        5000
+      ]
+    }
+  },
+  "a02yyuw": {
+    "sensor": {
+      "name": "A02YYUW",
+      "kind": "uart",
+      "channels": [
+        "rangeMm"
+      ],
+      "limits": {
+        "rangeMm": [
+          30,
+          4500,
+          1
+        ]
+      },
+      "baud": 9600,
+      "signal": "tx",
+      "clock": null
+    },
+    "width": 140,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        49,
+        102
+      ],
+      "gnd": [
+        70,
+        102
+      ],
+      "tx": [
+        91,
+        102
+      ]
+    },
+    "defaults": {
+      "rangeMm": 450
+    },
+    "ranges": {
+      "rangeMm": [
+        30,
+        4500
+      ]
+    }
+  },
+  "tfmini_plus": {
+    "sensor": {
+      "name": "TFmini Plus",
+      "kind": "uart",
+      "channels": [
+        "rangeMm",
+        "celsius"
+      ],
+      "limits": {
+        "rangeMm": [
+          100,
+          12000,
+          10
+        ],
+        "celsius": [
+          -20,
+          70,
+          1
+        ]
+      },
+      "baud": 115200,
+      "signal": "tx",
+      "clock": null
+    },
+    "width": 140,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        49,
+        102
+      ],
+      "gnd": [
+        70,
+        102
+      ],
+      "tx": [
+        91,
+        102
+      ]
+    },
+    "defaults": {
+      "rangeMm": 450,
+      "celsius": 24
+    },
+    "ranges": {
+      "rangeMm": [
+        100,
+        12000
+      ],
+      "celsius": [
+        -20,
+        70
+      ]
+    }
+  },
+  "pms5003": {
+    "sensor": {
+      "name": "PMS5003",
+      "kind": "uart",
+      "channels": [
+        "pm1",
+        "pm25",
+        "pm10"
+      ],
+      "limits": {},
+      "baud": 9600,
+      "signal": "tx",
+      "clock": null
+    },
+    "width": 140,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        49,
+        102
+      ],
+      "gnd": [
+        70,
+        102
+      ],
+      "tx": [
+        91,
+        102
+      ]
+    },
+    "defaults": {
+      "pm1": 8,
+      "pm25": 15,
+      "pm10": 22
+    },
+    "ranges": {
+      "pm1": [
+        0,
+        1000
+      ],
+      "pm25": [
+        0,
+        999
+      ],
+      "pm10": [
+        0,
+        999
+      ]
+    }
+  },
+  "sds011": {
+    "sensor": {
+      "name": "SDS011",
+      "kind": "uart",
+      "channels": [
+        "pm25",
+        "pm10"
+      ],
+      "limits": {},
+      "baud": 9600,
+      "signal": "tx",
+      "clock": null
+    },
+    "width": 140,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        49,
+        102
+      ],
+      "gnd": [
+        70,
+        102
+      ],
+      "tx": [
+        91,
+        102
+      ]
+    },
+    "defaults": {
+      "pm25": 15,
+      "pm10": 22
+    },
+    "ranges": {
+      "pm25": [
+        0,
+        999
+      ],
+      "pm10": [
+        0,
+        999
+      ]
+    }
+  },
+  "max6675": {
+    "sensor": {
+      "name": "MAX6675",
+      "kind": "spi",
+      "channels": [
+        "probeC"
+      ],
+      "limits": {
+        "probeC": [
+          0,
+          1023.75,
+          0.25
+        ]
+      },
+      "signal": "miso",
+      "clock": "sck"
+    },
+    "width": 140,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        28,
+        102
+      ],
+      "gnd": [
+        49,
+        102
+      ],
+      "sck": [
+        70,
+        102
+      ],
+      "miso": [
+        91,
+        102
+      ],
+      "cs": [
+        112,
+        102
+      ]
+    },
+    "defaults": {
+      "probeC": 125
+    },
+    "ranges": {
+      "probeC": [
+        0,
+        1023.75
+      ]
+    }
+  },
+  "max31855": {
+    "sensor": {
+      "name": "MAX31855K",
+      "kind": "spi",
+      "channels": [
+        "probeC",
+        "junctionC"
+      ],
+      "limits": {
+        "probeC": [
+          -200,
+          1350,
+          0.25
+        ]
+      },
+      "signal": "miso",
+      "clock": "sck"
+    },
+    "width": 140,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        28,
+        102
+      ],
+      "gnd": [
+        49,
+        102
+      ],
+      "sck": [
+        70,
+        102
+      ],
+      "miso": [
+        91,
+        102
+      ],
+      "cs": [
+        112,
+        102
+      ]
+    },
+    "defaults": {
+      "probeC": 125,
+      "junctionC": 25
+    },
+    "ranges": {
+      "probeC": [
+        -200,
+        1350
+      ],
+      "junctionC": [
+        -40,
+        125
+      ]
+    }
+  },
   "hc_sr04": {
     "sensor": {
       "name": "HC-SR04",

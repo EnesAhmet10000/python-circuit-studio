@@ -17,7 +17,7 @@ Dragging a segment now moves both bends at right angles. Editing a route by hand
 Install the local wheel from the project folder:
 
 ```sh
-python -m pip install --no-index dist/python_circuit_studio-0.8.0-py3-none-any.whl
+python -m pip install --no-index dist/python_circuit_studio-0.9.0-py3-none-any.whl
 python -m python_circuit
 ```
 
@@ -60,7 +60,7 @@ c.resistor("R1", ohms=1000)
 c.resistor("R2", ohms=2000)
 c.connect("V1.pos", "R1.a", color="#df3344")
 c.connect("R1.b", "R2.a")
-c.connect("R2.b", "V1.neg", color="#302733")
+c.connect("R2.b", "V1.neg", color="#310733")
 c.save("divider.json")
 c.show()
 ```
@@ -87,7 +87,7 @@ c.show()
 
 Use `Circuit.example("airDemo").show()` for the CO₂ indicator, `Circuit.example("driveDemo").show()` for the H-bridge or `Circuit.example("wavesDemo").show()` for the oscilloscope. The local API loads the corresponding sketch when present. With Node.js installed, `Circuit.example("wavesDemo").simulate_series([0,125,250,375,500])` exposes both channels in each frame under `frame["states"]["OSC"]["channels"]`.
 
-## Explore all 302 components
+## Explore all 310 components
 
 `Circuit.catalog()` returns a copy of the model definitions. Each entry includes
 dimensions, a mapping of pin names to local coordinates, default properties and
@@ -249,3 +249,19 @@ print(frame["states"]["M1"]["value"])   # 90 degrees
 ```
 
 This example uses the local Node.js-backed sketch simulator. Sample once after the trigger and echo have completed to obtain the new measurement.
+
+## Send serial commands on the simulation clock
+
+```python
+from python_circuit import Circuit
+
+lamp = Circuit.example("serialLamp")
+frames = lamp.run_sketch([0, 100, 200], serial_input={100: "1", 200: "0"})
+print([f["outputs"]["D5"] for f in frames])  # [0, 5, 0]
+
+co2 = Circuit.example("read_mhz19b").run_sketch([0, 100])[1]
+print(co2["states"]["S1"]["received"])
+print(co2["serial"])  # ['carbon = 420']
+```
+
+Input keys are nonnegative timestamps in milliseconds. Each value is a string, with explicit line endings if needed. Up to 4096 UTF-8 bytes may be scheduled per run. An entry becomes available when the sketch reaches its timestamp. Each frame has complete output lines in `serial` and the current unfinished line in `partial`. The last received sensor packet is available in the powered sensor's state after a successful read.

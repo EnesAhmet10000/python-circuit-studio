@@ -1,0 +1,61 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "esp32",
+      "x": 0,
+      "y": 56,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "max6675",
+      "x": 396,
+      "y": 10,
+      "props": {
+        "probeC": 125,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.3V3",
+      "to": "S1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO18",
+      "to": "S1.sck",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO19",
+      "to": "S1.miso",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO5",
+      "to": "S1.cs",
+      "color": "#f1ac16",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "#include <SPI.h>\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(SS, OUTPUT);\n  digitalWrite(SS, HIGH);\n  SPI.begin();\n}\nvoid loop() {\n  digitalWrite(SS, LOW);\n  unsigned int raw = SPI.transfer16(0);\n  digitalWrite(SS, HIGH);\n  if (raw == 65535) Serial.println(\"No SPI data\");\n  else {\n    Serial.print(\"probeC = \");\n    Serial.println((raw >> 3) * 0.25);\n  }\n  delay(500);\n}"
+}

@@ -1,0 +1,48 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "mega",
+      "x": 0,
+      "y": 56,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "sds011",
+      "x": 810,
+      "y": 10,
+      "props": {
+        "pm25": 15,
+        "pm10": 22,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.5V",
+      "to": "S1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.D19",
+      "to": "S1.tx",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "void setup() {\n  Serial.begin(9600);\n  Serial1.begin(9600);\n}\nvoid loop() {\n  if (Serial1.available() >= 10 && Serial1.read() == 0xAA && Serial1.read() == 0xC0) {\n    int a = Serial1.read();\n    int b = Serial1.read();\n    int c = Serial1.read();\n    int d = Serial1.read();\n    int sum = a + b + c + d;\n    sum += Serial1.read();\n    sum += Serial1.read();\n    if ((sum & 255) == Serial1.read() && Serial1.read() == 0xAB) {\n      Serial.print(\"pm25 = \");\n      Serial.println((b * 256 + a) / 10.0);\n      Serial.print(\"pm10 = \");\n      Serial.println((d * 256 + c) / 10.0);\n    }\n  }\n  delay(10);\n}"
+}

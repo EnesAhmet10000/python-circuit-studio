@@ -706,6 +706,7 @@
       const smart = root.CFSmart.specs[type];
       if (smart) {
         const supply = branch('vcc', 'gnd', 2500);
+        if (smart.kind === 'spi') branch('cs', 'vcc', 10000);
         branch(smart.signal, smart.triggerUs ? 'gnd' : 'vcc', 10000);
         if (smart.clock) branch(smart.clock, smart.triggerUs ? 'gnd' : 'vcc', 10000);
         measurements.push(() => {
@@ -716,6 +717,7 @@
             powered,
             channels,
             ...(echoUs ? { echoUs } : {}),
+            ...(powered && outputs.__packets?.[id] ? { received: outputs.__packets[id] } : {}),
           });
         });
         return;
@@ -960,7 +962,7 @@
     if (typeof source !== 'string' || source.length > 64000)
       throw new Error('Sketch must be less than 64 kB.');
     source = source.replace(
-      /^[ \t]*#\s*include[ \t]*[<"](?:Wire|LiquidCrystal_I2C|Adafruit_GFX|Adafruit_SSD1306|Adafruit_BME280|Adafruit_BMP280|Adafruit_Sensor|DHT|Servo|ESP32Servo)\.h[>"][ \t]*/gm,
+      /^[ \t]*#\s*include[ \t]*[<"](?:Wire|LiquidCrystal_I2C|Adafruit_GFX|Adafruit_SSD1306|Adafruit_BME280|Adafruit_BMP280|Adafruit_Sensor|DHT|Servo|ESP32Servo|SPI|SoftwareSerial|HardwareSerial)\.h[>"][ \t]*/gm,
       '',
     );
     source = source.replace(
@@ -968,7 +970,7 @@
       'const int $1=$2;',
     );
     const lex =
-      /\s+|\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\\n])*"|0x[\da-fA-F]+|\d+(?:\.\d*)?(?:[uU][lL]?|[fFlL])?|[A-Za-z_]\w*|==|!=|<=|>=|&&|\|\||\+\+|--|\+=|-=|\*=|\/=|[(){}\[\].,;!~+\-*/%=<>?:&|^]/y;
+      /\s+|\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])'|0x[\da-fA-F]+|\d+(?:\.\d*)?(?:[uU][lL]?|[fFlL])?|[A-Za-z_]\w*|==|!=|<<|>>|<=|>=|&&|\|\||\+\+|--|\+=|-=|\*=|\/=|[(){}\[\].,;!~+\-*/%=<>?:&|^]/y;
     const tokens = [];
     let line = 1,
       pos = 0;
@@ -996,11 +998,13 @@
       '<=': 7,
       '>': 7,
       '>=': 7,
-      '+': 8,
-      '-': 8,
-      '*': 9,
-      '/': 9,
-      '%': 9,
+      '<<': 8,
+      '>>': 8,
+      '+': 9,
+      '-': 9,
+      '*': 10,
+      '/': 10,
+      '%': 10,
     }),
   );
   const arity = new Map(
@@ -1016,6 +1020,13 @@
       millis: 0,
       micros: 0,
       'Serial.begin': 1,
+      'Serial.available': 0,
+      'Serial.read': 0,
+      'Serial.peek': 0,
+      'Serial.write': 1,
+      'Serial.readStringUntil': 1,
+      'Serial.parseInt': 0,
+      'Serial.flush': 0,
       'Serial.print': 1,
       'Serial.println': 1,
       map: 5,
@@ -1054,6 +1065,12 @@
         true: 1,
         false: 0,
         LED_BUILTIN: board.led,
+        SERIAL_8N1: 0x800001c,
+        ...(root.CFPorts.defaults(board)
+          ? Object.fromEntries(
+              ['SCK', 'MISO', 'MOSI', 'SS'].map((key, i) => [key, root.CFPorts.defaults(board)[i]]),
+            )
+          : {}),
         SSD1306_SWITCHCAPVCC: 2,
         SSD1306_WHITE: 1,
         SSD1306_BLACK: 0,
@@ -1073,7 +1090,14 @@
     );
 
   function parse(source, constants) {
-    const instances = new Map([['Wire', 'Wire']]);
+    const instances = new Map([
+      ['Wire', 'Wire'],
+      ['SPI', 'SPI'],
+      ['Serial1', 'HardwareSerial'],
+      ['Serial2', 'HardwareSerial'],
+      ['Serial3', 'HardwareSerial'],
+    ]);
+    const constructors = { ...root.CFBus.constructors, SoftwareSerial: [2], HardwareSerial: [1] };
     const tokens = tokenize(source),
       instructions = [],
       functions = new Map(),
@@ -1118,10 +1142,19 @@
         node = expression();
         expect(')');
       } else if (take('!') || take('-') || take('+') || take('~'))
-        node = { op: 'u' + s, r: expression(10), line: l };
+        node = { op: 'u' + s, r: expression(11), line: l };
       else if (/^\d/.test(s)) {
         pos++;
         node = { op: 'literal', value: Number(s.startsWith('0x') ? s : s.replace(/[uUlLfF]+$/, '')) };
+      } else if (s.startsWith("'")) {
+        pos++;
+        const ch = s.slice(1, -1);
+        const code =
+          ch.length === 1
+            ? ch.charCodeAt(0)
+            : { '\\n': 10, '\\r': 13, '\\t': 9, '\\0': 0, '\\\\': 92, "\\'": 39, '\\"': 34 }[ch];
+        if (!Number.isInteger(code) || code > 255) fail('Expected a byte character.');
+        node = { op: 'literal', value: code };
       } else if (s.startsWith('"')) {
         pos++;
         try {
@@ -1135,7 +1168,7 @@
         if ((name === 'Serial' || instances.has(name)) && take('.')) {
           const method = ident();
           if (name !== 'Serial') {
-            const api = root.CFBus.methods[instances.get(name)];
+            const api = root.CFPorts.methods[instances.get(name)] ?? root.CFBus.methods[instances.get(name)];
             if (!Object.hasOwn(api, method)) fail('Unsupported method ' + name + '.' + method + '.');
             signatures = api[method];
           }
@@ -1261,14 +1294,13 @@
       }
     }
     while (peek() !== '<end>') {
-      if (Object.hasOwn(root.CFBus.constructors, peek())) {
+      if (Object.hasOwn(constructors, peek())) {
         const kind = ident(),
           name = ident();
         if (instances.size > 32 || instances.has(name) || constants.has(name) || name === 'Serial')
           fail('Invalid or duplicate device object.');
         const params = peek() === '(' ? args() : [];
-        if (!root.CFBus.constructors[kind].includes(params.length))
-          fail('Check the ' + kind + ' constructor.');
+        if (!constructors[kind].includes(params.length)) fail('Check the ' + kind + ' constructor.');
         expect(';');
         instances.set(name, kind);
         emit('construct', { kind, name, params });
@@ -1316,6 +1348,8 @@
       constants = boardConstants(board);
     const { instructions, functions, loop } = parse(source, constants);
     const bus = root.CFBus.runtime(board, fail);
+    const ports = root.CFPorts.runtime(board, fail),
+      monitor = root.CFPorts.monitor(fail);
     const globals = new Map(),
       stack = [],
       modes = new Map(),
@@ -1481,9 +1515,22 @@
       advance(Math.min(timeout, elapsed));
       return elapsed <= timeout ? result : 0;
     }
+    function printText(text) {
+      const lines = text.slice(0, 4096).split('\n');
+      for (let i = 0; i < lines.length; i++) {
+        if (i) {
+          if (serial.length === 100) serial.shift();
+          serial.push(partial.replace(/\r$/, ''));
+          partial = '';
+        }
+        partial = (partial + lines[i]).slice(-2048);
+      }
+    }
     function builtin(name, args) {
       const [a, b, c, d, e] = args;
       const [instance, method] = name.split('.');
+      if (method && ports.has(instance))
+        return ports.call(instance, method, args, clock, inputs, outputs, pullups);
       if (method && servos.has(instance)) return servoCall(servos.get(instance), method, args);
       if (name.includes('.') && !name.startsWith('Serial.'))
         return bus.call(name, args, inputs, outputs, pullups);
@@ -1564,6 +1611,7 @@
           else delete outputs[pin];
           return 0;
         case 'digitalWrite':
+          if (b) ports.edge(pin);
           if (modes.get(pin) === 1) {
             outputs[pin] = b ? supply : 0;
             edge(pin, !!b);
@@ -1632,20 +1680,28 @@
           advance(Math.round(a * 1000));
           return 0;
         case 'Serial.begin':
+        case 'Serial.flush':
           return 0;
+        case 'Serial.available':
+        case 'Serial.read':
+        case 'Serial.peek':
+        case 'Serial.parseInt':
+        case 'Serial.readStringUntil':
+          return monitor.read(name, a, clock);
+        case 'Serial.write': {
+          if (typeof a !== 'string' && (!Number.isInteger(a) || a < 0 || a > 255))
+            fail('Serial.write expects one byte or a string.');
+          const text = typeof a === 'string' ? a : String.fromCharCode(a);
+          printText(text);
+          return text.length;
+        }
         case 'Serial.print':
         case 'Serial.println':
-          partial = (
-            partial +
+          printText(
             (typeof a === 'number' && [16, 10, 2].includes(b)
               ? Math.trunc(a).toString(b).toUpperCase()
-              : String(a ?? ''))
-          ).slice(-2048);
-          if (name === 'Serial.println') {
-            if (serial.length === 100) serial.shift();
-            serial.push(partial);
-            partial = '';
-          }
+              : String(a ?? '')) + (name === 'Serial.println' ? '\n' : ''),
+          );
           return 0;
         case 'min':
           return Math.min(a, b);
@@ -1691,6 +1747,10 @@
           return +(a === b);
         case '!=':
           return +(a !== b);
+        case '<<':
+          return a << b;
+        case '>>':
+          return a >> b;
         case '&':
           return a & b;
         case '|':
@@ -1753,6 +1813,8 @@
             case 'construct':
               if (op.kind === 'Servo')
                 servos.set(op.name, { pin: null, index: servos.size, us: 1500, min: 544, max: 2400 });
+              else if (['HardwareSerial', 'SoftwareSerial'].includes(op.kind))
+                ports.create(op.name, op.kind, op.params.map(read));
               else bus.create(op.name, op.kind, op.params.map(read));
               break;
             case 'declare':
@@ -1834,11 +1896,18 @@
       Object.defineProperty(snapshot, '__servos', {
         value: [...pwm.values()].filter((w) => w.servoUs !== undefined),
       });
+      Object.defineProperty(snapshot, '__packets', { value: ports.snapshot() });
       Object.defineProperty(snapshot, '__screens', { value: bus.snapshot() });
       Object.defineProperty(snapshot, '__pullups', { value: new Set(pullups) });
-      return { outputs: snapshot, serial, signals: [...pwm.values(), ...(tone ? [tone] : [])] };
+      return { outputs: snapshot, serial, partial, signals: [...pwm.values(), ...(tone ? [tone] : [])] };
     }
-    return { step };
+    return {
+      step,
+      send: monitor.send,
+      clearPartial() {
+        partial = '';
+      },
+    };
   }
 
   const dynamic = new Set([
@@ -1877,6 +1946,34 @@
     }
     const aliases = (pin) => pins.filter((p) => group(uno, p) === group(uno, pin));
     const shorted = (pin) => ['GND', '5V', '3V3'].some((rail) => group(uno, rail) === group(uno, pin));
+    read.peripheral = (kind, [rx, tx], outputs, pullups) => {
+      read(rx, outputs, pullups);
+      const data = group(uno, rx),
+        other = group(uno, tx),
+        ground = group(uno, 'GND');
+      if (data === other || shorted(rx) || shorted(tx)) return null;
+      const candidates = [];
+      for (const q of net.parts) {
+        const spec = root.CFSmart.specs[q.type],
+          state = frame.states[q.id];
+        if (!spec || spec.kind !== kind || !state?.powered || group(q.id, 'gnd') !== ground) continue;
+        let select;
+        if (kind === 'uart') {
+          if (group(q.id, 'tx') !== data || outputs[rx] !== undefined) continue;
+          if (spec.clock && group(q.id, 'rx') !== other) continue;
+        } else {
+          if (group(q.id, 'sck') !== data || group(q.id, 'miso') !== other || outputs[tx] !== undefined)
+            continue;
+          const cs = group(q.id, 'cs');
+          if (cs === data || cs === other) continue;
+          select = pins.find((p) => group(uno, p) === cs && outputs[p] === 0);
+          if (!select || shorted(select)) continue;
+        }
+        candidates.push({ id: q.id, type: q.type, channels: state.channels, select });
+      }
+      if (candidates.length > 1) throw Error(kind.toUpperCase() + ' conflict. Select one device per input.');
+      return candidates[0] ?? null;
+    };
     read.sourcePin = (pin) => {
       if (shorted(pin)) return undefined;
       const sources = aliases(pin).filter((p) => p !== pin);
@@ -1968,7 +2065,7 @@
         throw Error('Sensor lines are shorted.');
       const candidates = net.parts.filter((q) => {
         const spec = root.CFSmart.specs[q.type];
-        if (!spec || (expected && q.type !== expected)) return false;
+        if (!spec || ['uart', 'spi'].includes(spec.kind) || (expected && q.type !== expected)) return false;
         const wire = (key) => connections.find(q.id + '.' + key);
         return (
           wire(spec.signal) === signal &&

@@ -45,7 +45,7 @@ try {
   await page.selectOption('#labGroup', 'boards');
   assert.equal(await page.locator('#labGrid article').count(), 73);
   await page.selectOption('#labGroup', 'sensors');
-  assert.equal(await page.locator('#labGrid article').count(), 74);
+  assert.equal(await page.locator('#labGrid article').count(), 82);
   await page.click('#open-read_dht22');
   await page.click('#run');
   await page.waitForSelector('#run.stop');

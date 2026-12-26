@@ -3,6 +3,7 @@ const fs = require('node:fs');
 globalThis.window = globalThis;
 for (const file of [
   'controllers',
+  'ports',
   'i2c',
   'smart-sensors',
   'boards',
@@ -20,7 +21,14 @@ for (const file of [
   'audio',
 ])
   require('./web/' + file + '.js');
-const { project, outputs, times, audioSeconds, runSketch } = JSON.parse(fs.readFileSync(0, 'utf8'));
+const {
+  project,
+  outputs,
+  times,
+  audioSeconds,
+  runSketch,
+  events = [],
+} = JSON.parse(fs.readFileSync(0, 'utf8'));
 const net = CFGeometry.expanded(project);
 if (audioSeconds != null) {
   const pcm = CFAudio.render(project, audioSeconds);
@@ -32,6 +40,7 @@ else {
   const memory = {};
   const controller = net.parts.find((q) => CFControllers.has(q.type));
   const chip = runSketch ? CFEngine.compile(net.sketch, controller.type) : null;
+  for (const [at, text] of events) chip?.send(text, at);
   const frames = times.map((timeMs) => {
     const step = chip?.step(timeMs, CFEngine.inputReader(net, controller.id, timeMs, memory));
     return { timeMs, ...step, ...CFEngine.solve(net, step?.outputs ?? outputs, { timeMs, memory }) };

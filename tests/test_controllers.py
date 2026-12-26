@@ -12,8 +12,8 @@ class ControllerTests(unittest.TestCase):
         self.assertIs(Legacy, Circuit)
         catalog = Circuit.catalog()
         self.assertEqual(len([m for m in catalog.values() if "controller" in m]), 73)
-        self.assertEqual(len([m for m in catalog.values() if "sensor" in m]), 74)
-        self.assertEqual(len(Circuit.examples()), 174)
+        self.assertEqual(len([m for m in catalog.values() if "sensor" in m]), 82)
+        self.assertEqual(len(Circuit.examples()), 186)
         c = Circuit()
         c.esp32("U")
         with self.assertRaises(ValueError):
@@ -40,6 +40,25 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(after["serial"], ["5 cm / 90"])
         self.assertEqual(after["states"]["S1"]["echoUs"], 290)
         self.assertEqual(after["states"]["M1"]["value"], 90)
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js required")
+    def test_monitor_and_wire_protocols(self):
+        lamp = Circuit.example("serialLamp")
+        frames = lamp.run_sketch([0, 100, 200], serial_input={200: "0", 100: "1"})
+        self.assertEqual([f["outputs"]["D5"] for f in frames], [0, 5, 0])
+        self.assertEqual([f["serial"][0] for f in frames[1:]], ["LED ON", "LED OFF"])
+        lcd = Circuit.example("serialLCD")
+        frame = lcd.run_sketch([0, 50], serial_input={20: "سلام\n"})[1]
+        self.assertEqual(frame["states"]["M1"]["screen"]["lines"][1].strip(), "سلام")
+        for invalid in ({-1:"1"}, {0:1}, {True:"x"}, ["a"], {0:"a" * 4097}):
+            with self.assertRaises(ValueError):
+                lamp.run_sketch([0], serial_input=invalid)
+        sensor = Circuit.example("read_mhz19b")
+        f = sensor.run_sketch([0, 100])[1]
+        self.assertEqual(f["serial"], ["carbon = 420"])
+        self.assertEqual(f["states"]["S1"]["received"], [255,134,1,164,0,0,0,0,213])
+        probe = Circuit.example("read_max6675")
+        self.assertEqual(probe.run_sketch([0])[0]["serial"], ["probeC = 125"])
 
     def test_every_export(self):
         root = Path(__file__).resolve().parents[1] / "examples"

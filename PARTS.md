@@ -1,4 +1,4 @@
-# Python Circuit 0.8.0 · Python pin reference
+# Python Circuit 0.9.0 · Python pin reference
 
 Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=30)`. All parts also accept x, y and rotation. Pin names are case sensitive. Default coordinates and parameter ranges are available through `Circuit.catalog()`.
 
@@ -96,6 +96,14 @@ Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=3
 | `c.dht11()` | vcc, data, gnd | celsius=24, humidity=50 |
 | `c.dht22()` | vcc, data, gnd | celsius=24, humidity=50 |
 | `c.ds18b20()` | vcc, data, gnd | celsius=24 |
+| `c.us100_uart()` | vcc, gnd, tx, rx | rangeMm=450, celsius=24 |
+| `c.mhz19b()` | vcc, gnd, tx, rx | carbon=420 |
+| `c.a02yyuw()` | vcc, gnd, tx | rangeMm=450 |
+| `c.tfmini_plus()` | vcc, gnd, tx | rangeMm=450, celsius=24 |
+| `c.pms5003()` | vcc, gnd, tx | pm1=8, pm25=15, pm10=22 |
+| `c.sds011()` | vcc, gnd, tx | pm25=15, pm10=22 |
+| `c.max6675()` | vcc, gnd, sck, miso, cs | probeC=125 |
+| `c.max31855()` | vcc, gnd, sck, miso, cs | probeC=125, junctionC=25 |
 | `c.hc_sr04()` | vcc, trig, echo, gnd | rangeMm=450 |
 | `c.jsn_sr04t()` | vcc, trig, echo, gnd | rangeMm=450 |
 | `c.us100()` | vcc, trig, echo, gnd | rangeMm=450 |

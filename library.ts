@@ -22,6 +22,14 @@ export const tasks = {
     'بدّل D4 بين الإرسال والاستقبال لقياس المسافة بحساس PING))) واطبع المسافة بالسنتيمتر.|Switch D4 between output and input for a PING))) sensor and print the distance in cm.|PING))) sensörü için D4 pinini çıkış ve giriş arasında değiştirip mesafeyi cm olarak yazdır.',
   pwmMeter:
     'صل D9 بـ D2 وقس مدد HIGH وLOW بالميكروثانية ثم اعرضها في المراقب التسلسلي.|Wire D9 to D2 and measure the HIGH and LOW durations of PWM in microseconds. Print both values to Serial.|D9 ile D2 pinlerini bağla. PWM sinyalinin HIGH ve LOW sürelerini mikrosaniye olarak ölç ve seri monitöre yazdır.',
+  serialLamp:
+    'شغّل LED على D5 عند إرسال 1 من المراقب التسلسلي وأطفئه عند إرسال 0.|Use an Uno and a 330 Ω resistor. Send 1 or 0 in Serial monitor to turn the LED on D5 on or off.|Uno ve 330 Ω direnç kullan. Seri monitörden 1 veya 0 göndererek D5 üzerindeki LED’i aç veya kapat.',
+  serialArm:
+    'أرسل زاوية بين 0 و180 من المراقب التسلسلي لتدوير المحرك MG996R وعرض الزاوية.|Send an angle from 0 to 180 in Serial monitor to move the MG996R. Print the new angle.|MG996R motorunu döndürmek için seri monitörden 0 ile 180 arasında bir açı gönder ve yeni açıyı yazdır.',
+  serialLCD:
+    'اختر LF وأرسل سطرًا من المراقب التسلسلي لعرضه على شاشة 16×2.|Select LF and send a line in Serial monitor. Show the message on a 16×2 LCD.|Seri monitörde LF seçip bir satır gönder. Mesajı 16×2 LCD ekranda göster.',
+  softRange:
+    'استخدم SoftwareSerial على D10 وD11 في Nano لقراءة المسافة والحرارة من US-100 بوضع UART.|Read US-100 distance and temperature in UART mode using SoftwareSerial on Nano pins D10 and D11.|Nano D10 ve D11 pinlerinde SoftwareSerial ile US-100 uzaklığını ve sıcaklığını UART modunda oku.',
   cooling:
     'شغّل مروحة عند 30 درجة وأوقفها عند 27 باستخدام Uno وTMP36.|Use an Uno and TMP36 to switch a fan on at 30 °C and off at 27 °C.|Uno ve TMP36 ile fanı 30 °C’de aç, 27 °C’de kapat.',
   airDemo:

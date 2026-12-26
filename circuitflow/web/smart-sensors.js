@@ -1,6 +1,11 @@
 // Breakout modules with an ideal, decoded data interface. No wire-level bus emulation.
 (() => {
   const fields = {
+    probeC: ['حرارة المسبار °C|Probe °C|Prob °C', -200, 1350, 0.25, 125, [25, 250, 800]],
+    junctionC: ['حرارة الوصلة °C|Junction °C|Bağlantı °C', -40, 125, 0.0625, 25, [-10, 25, 60]],
+    pm1: ['جسيمات PM1 µg/m³|PM1 µg/m³|PM1 µg/m³', 0, 1000, 1, 8, [2, 15, 125]],
+    pm25: ['جسيمات PM2.5 µg/m³|PM2.5 µg/m³|PM2.5 µg/m³', 0, 999, 1, 15, [5, 40, 150]],
+    pm10: ['جسيمات PM10 µg/m³|PM10 µg/m³|PM10 µg/m³', 0, 999, 1, 22, [10, 55, 180]],
     celsius: ['الحرارة °C|Temperature °C|Sıcaklık °C', -55, 150, 0.1, 24, [5, 24, 40]],
     humidity: ['الرطوبة %|Humidity %|Nem %', 0, 100, 1, 50, [20, 50, 90]],
     pressure: ['الضغط hPa|Pressure hPa|Basınç hPa', 300, 1100, 1, 1013, [650, 950, 1050]],
@@ -37,13 +42,20 @@
     rgb = 'redLevel greenLevel blueLevel';
   function add(type, name, keys, kind = 'i2c', limits = {}) {
     const channels = keys.split(' ');
+    const device = CFPorts.devices[type];
     const connectors =
-      kind === 'i2c'
-        ? ['vcc', 'gnd', 'sda', 'scl']
-        : kind === 'echo'
-          ? ['vcc', 'trig', 'echo', 'gnd']
-          : ['vcc', 'data', 'gnd'];
-    const w = kind === 'echo' || kind === 'ping' ? 150 : 106,
+      kind === 'spi'
+        ? ['vcc', 'gnd', 'sck', 'miso', 'cs']
+        : kind === 'uart'
+          ? device.request
+            ? ['vcc', 'gnd', 'tx', 'rx']
+            : ['vcc', 'gnd', 'tx']
+          : kind === 'i2c'
+            ? ['vcc', 'gnd', 'sda', 'scl']
+            : kind === 'echo'
+              ? ['vcc', 'trig', 'echo', 'gnd']
+              : ['vcc', 'data', 'gnd'];
+    const w = device ? 140 : kind === 'echo' || kind === 'ping' ? 150 : 106,
       h = 106;
     const pins = Object.fromEntries(
       connectors.map((k, i) => [k, [w / 2 + (i - (connectors.length - 1) / 2) * 21, h - 4]]),
@@ -62,8 +74,29 @@
       ...(kind === 'echo' || kind === 'ping'
         ? { triggerUs: type === 'ping' ? 2 : type === 'jsn_sr04t' ? 12 : 10 }
         : {}),
-      signal: kind === 'i2c' ? 'sda' : kind === 'echo' ? 'echo' : 'data',
-      clock: kind === 'i2c' ? 'scl' : kind === 'echo' ? 'trig' : null,
+      ...(device?.baud ? { baud: device.baud } : {}),
+      signal:
+        kind === 'spi'
+          ? 'miso'
+          : kind === 'uart'
+            ? 'tx'
+            : kind === 'i2c'
+              ? 'sda'
+              : kind === 'echo'
+                ? 'echo'
+                : 'data',
+      clock:
+        kind === 'spi'
+          ? 'sck'
+          : kind === 'uart'
+            ? device.request
+              ? 'rx'
+              : null
+            : kind === 'i2c'
+              ? 'scl'
+              : kind === 'echo'
+                ? 'trig'
+                : null,
     };
     models[type] = [w, h, pins, defaults];
     titles[type] = [name, name, name].join('|');
@@ -71,6 +104,8 @@
   add('dht11', 'DHT11', weather, 'digital', { celsius: [0, 50, 1] });
   add('dht22', 'DHT22', weather, 'digital', { celsius: [-40, 80, 0.1] });
   add('ds18b20', 'DS18B20', temp, 'digital', { celsius: [-55, 125, 0.1] });
+  for (const [type, device] of Object.entries(CFPorts.devices))
+    add(type, device.name, device.keys, device.baud ? 'uart' : 'spi', device.limits);
   add('hc_sr04', 'HC-SR04', 'rangeMm', 'echo', { rangeMm: [20, 4000, 1] });
   add('jsn_sr04t', 'JSN-SR04T V3', 'rangeMm', 'echo', { rangeMm: [210, 6000, 1] });
   add('us100', 'US-100', 'rangeMm', 'echo', { rangeMm: [20, 3500, 1] });
@@ -159,7 +194,42 @@
         '" cy="10" r="5" fill="#d7b783"/><circle cx="' +
         x +
         '" cy="10" r="3" fill="#1a2937"/>';
-    if (q.type === 'jsn_sr04t') {
+    if (kind === 'spi') {
+      body +=
+        '<rect x="13" y="19" width="42" height="35" rx="3" fill="#1ba978" stroke="#4acb9d"/><rect x="65" y="18" width="39" height="36" rx="3" fill="#1b2233" stroke="#acb8cf" stroke-width="4" stroke-dasharray="5 4"/><circle cx="72" cy="25" r="2" fill="white"/><text x="113" y="40" fill="white" font-size="8">SPI</text>';
+      for (const x of [24, 44])
+        body +=
+          '<circle cx="' +
+          x +
+          '" cy="36" r="8" fill="#c2c8cf" stroke="#18493c"/><path d="M' +
+          (x - 4) +
+          ' 40l8 -8" stroke="#455668" stroke-width="2"/>';
+    } else if (kind === 'uart') {
+      if (q.type === 'mhz19b')
+        body +=
+          '<rect x="19" y="11" width="102" height="46" rx="5" fill="#dfa744" stroke="#ffe3a4" stroke-width="3"/><rect x="28" y="21" width="28" height="25" rx="3" fill="#c1c7cf"/><circle cx="96" cy="34" r="11" fill="#f6e7c0" stroke="#bf8125"/>';
+      else if (q.type === 'pms5003' || q.type === 'sds011') {
+        body +=
+          '<rect x="17" y="9" width="106" height="49" rx="4" fill="#a1b3c7"/><circle cx="44" cy="33" r="21" fill="#273143"/><circle cx="44" cy="33" r="6" fill="#6d7889"/>';
+        for (let i = 0; i < 6; i++)
+          body +=
+            '<path d="M44 28Q32 16 44 16L50 26Z" fill="#768092" transform="rotate(' +
+            i * 60 +
+            ' 44 33)"/><path d="M' +
+            (75 + i * 7) +
+            ' 18v31" stroke="#394966" stroke-width="3"/>';
+      } else {
+        for (const x of q.type === 'a02yyuw' ? [70] : [43, 97])
+          body +=
+            '<circle cx="' +
+            x +
+            '" cy="34" r="24" fill="#c6d9ea" stroke="#8293a7"/><circle cx="' +
+            x +
+            '" cy="34" r="19" fill="#243245" stroke="#d5e1eb" stroke-width="3"/><circle cx="' +
+            (x - 5) +
+            '" cy="28" r="6" fill="#54627f"/>';
+      }
+    } else if (q.type === 'jsn_sr04t') {
       body +=
         '<rect x="15" y="17" width="39" height="32" rx="3" fill="#1e283e" stroke="#a2aec4" stroke-dasharray="3 2" stroke-width="4"/><path d="M49 34H82" stroke="#131928" stroke-width="5"/><circle cx="108" cy="35" r="28" fill="#687487" stroke="#c6ced8" stroke-width="2"/><circle cx="108" cy="35" r="23" fill="#222e40" stroke="#aebed4"/><circle cx="108" cy="35" r="20" fill="#344057" stroke="#465772"/>';
     } else if (kind === 'echo' || kind === 'ping') {

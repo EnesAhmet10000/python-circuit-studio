@@ -4,6 +4,7 @@ const test = require('node:test'),
 global.window = global;
 for (const file of [
   'controllers',
+  'ports',
   'i2c',
   'smart-sensors',
   'boards',
@@ -371,7 +372,7 @@ test('rotation preserves contact labels and pairwise distances for all models', 
 });
 test('all supplied examples solve without warning and keep distinct identities', () => {
   const examples = require('../circuitflow/web/examples.json');
-  assert.equal(Object.keys(examples).length, 174);
+  assert.equal(Object.keys(examples).length, 186);
   for (const [id, project] of Object.entries(examples)) {
     assert.deepEqual(project, CFGeometry.normal(CFExample(id)));
     const p = CFGeometry.expanded(project);

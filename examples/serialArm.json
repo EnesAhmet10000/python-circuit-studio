@@ -1,0 +1,63 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "uno",
+      "x": 0,
+      "y": 135,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "M1",
+      "type": "mg996r",
+      "x": -245,
+      "y": 0,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "V1",
+      "type": "supply",
+      "x": -255,
+      "y": 238,
+      "props": {
+        "volts": 5,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "V1.pos",
+      "to": "M1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "V1.neg",
+      "to": "M1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "V1.neg",
+      "to": "U1.GND2",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.D9",
+      "to": "M1.sig",
+      "color": "#f1ac16",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "#include <Servo.h>\nServo arm;\nvoid setup() {\n  Serial.begin(9600);\n  arm.attach(9, 1000, 2000);\n  arm.write(90);\n  Serial.println(\"Enter an angle (0-180)\");\n}\nvoid loop() {\n  if (Serial.available()) {\n    int next = Serial.peek();\n    if (next == '-' || (next >= '0' && next <= '9')) {\n      int angle = Serial.parseInt();\n      if (angle >= 0 && angle <= 180) {\n        arm.write(angle);\n        Serial.print(\"Angle = \");\n        Serial.println(arm.read());\n      } else Serial.println(\"Out of range\");\n    } else Serial.read();\n  }\n  delay(10);\n}"
+}

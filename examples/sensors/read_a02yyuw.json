@@ -1,0 +1,47 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "mega",
+      "x": 0,
+      "y": 56,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "a02yyuw",
+      "x": 810,
+      "y": 10,
+      "props": {
+        "rangeMm": 450,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.5V",
+      "to": "S1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.D19",
+      "to": "S1.tx",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "void setup() {\n  Serial.begin(9600);\n  Serial1.begin(9600);\n}\nvoid loop() {\n  if (Serial1.available() >= 4 && Serial1.read() == 0xFF) {\n    int hi = Serial1.read();\n    int lo = Serial1.read();\n    if (((255 + hi + lo) & 255) == Serial1.read()) {\n      Serial.print(\"rangeMm = \");\n      Serial.println((hi << 8) | lo);\n    }\n  }\n  delay(10);\n}"
+}

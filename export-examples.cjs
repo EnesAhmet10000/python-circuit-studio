@@ -3,6 +3,7 @@ globalThis.window = globalThis;
 const fs = require('node:fs');
 for (const file of [
   'controllers',
+  'ports',
   'i2c',
   'smart-sensors',
   'boards',
@@ -33,6 +34,10 @@ for (const name of [
   'sonarLCD',
   'onePinSonar',
   'pwmMeter',
+  'serialLamp',
+  'serialArm',
+  'serialLCD',
+  'softRange',
   'traffic',
   'softLed',
   'switchDemo',
@@ -64,7 +69,7 @@ for (const name of [
   if (project.sketch) fs.writeFileSync(file + '.ino', project.sketch + '\n');
 }
 const rows = [
-  '# Python Circuit 0.8.0 · Python pin reference',
+  '# Python Circuit 0.9.0 · Python pin reference',
   '',
   'Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=30)`. All parts also accept x, y and rotation. Pin names are case sensitive. Default coordinates and parameter ranges are available through `Circuit.catalog()`.',
   '',

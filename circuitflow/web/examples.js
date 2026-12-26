@@ -17,7 +17,34 @@
       progressOLED: ['nano', 'ssd1306_32'],
       scanI2C: ['esp32', 'bh1750', 'bme280'],
     };
-    if (['parkingGate', 'knobServo', 'sonarLCD', 'onePinSonar', 'pwmMeter'].includes(name)) {
+    if (['serialLamp', 'serialArm', 'serialLCD', 'softRange'].includes(name)) {
+      if (name === 'softRange') {
+        add('nano', 'U1', 0, 55);
+        add('us100_uart', 'S1', 425, 24);
+        link('U1.5V', 'S1.vcc', red);
+        link('U1.GND', 'S1.gnd', black);
+        link('U1.D10', 'S1.tx', blue);
+        link('U1.D11', 'S1.rx', green);
+      } else {
+        const base = example(
+          { serialLamp: 'blink_uno', serialLCD: 'climateLCD', serialArm: 'knobServo' }[name],
+        );
+        parts.push(...base.parts.filter((q) => !['P1', 'S1'].includes(q.id)));
+        const ids = new Set(parts.map((q) => q.id));
+        wires.push(...base.wires.filter((w) => [w.from, w.to].every((p) => ids.has(p.split('.')[0]))));
+      }
+      for (const w of wires) w.auto = true;
+      sketch = {
+        serialLamp:
+          "void setup() {\n  pinMode(5, OUTPUT);\n  Serial.begin(9600);\n  Serial.println(\"Send 1 for ON or 0 for OFF\");\n}\nvoid loop() {\n  if (Serial.available()) {\n    int cmd = Serial.read();\n    if (cmd == '1' || cmd == '0') {\n      digitalWrite(5, cmd == '1');\n      if (cmd == '1') Serial.println(\"LED ON\");\n      else Serial.println(\"LED OFF\");\n    }\n  }\n  delay(10);\n}",
+        serialArm:
+          '#include <Servo.h>\nServo arm;\nvoid setup() {\n  Serial.begin(9600);\n  arm.attach(9, 1000, 2000);\n  arm.write(90);\n  Serial.println("Enter an angle (0-180)");\n}\nvoid loop() {\n  if (Serial.available()) {\n    int next = Serial.peek();\n    if (next == \'-\' || (next >= \'0\' && next <= \'9\')) {\n      int angle = Serial.parseInt();\n      if (angle >= 0 && angle <= 180) {\n        arm.write(angle);\n        Serial.print("Angle = ");\n        Serial.println(arm.read());\n      } else Serial.println("Out of range");\n    } else Serial.read();\n  }\n  delay(10);\n}',
+        serialLCD:
+          '#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nvoid setup() {\n  Wire.begin();\n  Serial.begin(9600);\n  lcd.init();\n  lcd.backlight();\n  lcd.print("WAITING FOR TEXT");\n  Serial.println("Select LF and send a message");\n}\nvoid loop() {\n  if (Serial.available()) {\n    String message = Serial.readStringUntil(\'\\n\');\n    lcd.clear();\n    lcd.print("INBOX");\n    lcd.setCursor(0, 1);\n    lcd.print(message);\n    Serial.println(message);\n  }\n  delay(20);\n}',
+        softRange:
+          '#include <SoftwareSerial.h>\nSoftwareSerial sonar(10, 11);\nvoid setup() {\n  Serial.begin(9600);\n  sonar.begin(9600);\n}\nvoid loop() {\n  sonar.write(0x55);\n  delay(100);\n  if (sonar.available() >= 2) {\n    int mm = sonar.read() << 8;\n    mm += sonar.read();\n    Serial.print("rangeMm = ");\n    Serial.println(mm);\n  }\n  sonar.write(0x50);\n  delay(100);\n  if (sonar.available()) {\n    Serial.print("celsius = ");\n    Serial.println(sonar.read() - 45);\n  }\n  delay(300);\n}',
+      }[name];
+    } else if (['parkingGate', 'knobServo', 'sonarLCD', 'onePinSonar', 'pwmMeter'].includes(name)) {
       add('uno', 'U1', 0, 135);
       if (name === 'pwmMeter') link('U1.D9', 'U1.D2', blue);
       else {
@@ -302,6 +329,158 @@ void loop() {
         ', HIGH);\n  delay(500);\n  digitalWrite(' +
         pin +
         ', LOW);\n  delay(500);\n}';
+      for (const w of wires) w.auto = true;
+    } else if (name.startsWith('read_') && Object.hasOwn(CFPorts.devices, name.slice(5))) {
+      const type = name.slice(5),
+        spec = CFSmart.specs[type],
+        spi = spec.kind === 'spi';
+      const board = spi ? 'esp32' : 'mega',
+        info = CFControllers.profiles[board];
+      add(board, 'U1', 0, 56);
+      add(type, 'S1', CFControllers.models[board][0] + 98, 10);
+      link('U1.' + info.rail, 'S1.vcc', red);
+      link('U1.GND', 'S1.gnd', black);
+      if (spi) {
+        link('U1.GPIO18', 'S1.sck', blue);
+        link('U1.GPIO19', 'S1.miso', green);
+        link('U1.GPIO5', 'S1.cs', yellow);
+      } else {
+        link('U1.D19', 'S1.tx', blue);
+        if (spec.clock) link('U1.D18', 'S1.rx', green);
+      }
+      const body = {
+        us100_uart: `  Serial1.write(0x55);
+  delay(100);
+  if (Serial1.available() >= 2) {
+    int mm = Serial1.read() << 8;
+    mm += Serial1.read();
+    Serial.print("rangeMm = ");
+    Serial.println(mm);
+  }
+  Serial1.write(0x50);
+  delay(100);
+  if (Serial1.available()) {
+    Serial.print("celsius = ");
+    Serial.println(Serial1.read() - 45);
+  }
+  delay(300);`,
+        mhz19b: `  Serial1.write(0xFF);
+  Serial1.write(0x01);
+  Serial1.write(0x86);
+  for (int i = 0; i < 5; i++) Serial1.write(0x00);
+  Serial1.write(0x79);
+  delay(100);
+  if (Serial1.available() >= 9 && Serial1.read() == 0xFF) {
+    int cmd = Serial1.read();
+    int hi = Serial1.read();
+    int lo = Serial1.read();
+    int sum = cmd + hi + lo;
+    for (int i = 0; i < 5; i++) sum += Serial1.read();
+    if (cmd == 0x86 && (sum & 255) == 0) {
+      Serial.print("carbon = ");
+      Serial.println((hi << 8) | lo);
+    }
+  }
+  delay(400);`,
+        a02yyuw: `  if (Serial1.available() >= 4 && Serial1.read() == 0xFF) {
+    int hi = Serial1.read();
+    int lo = Serial1.read();
+    if (((255 + hi + lo) & 255) == Serial1.read()) {
+      Serial.print("rangeMm = ");
+      Serial.println((hi << 8) | lo);
+    }
+  }
+  delay(10);`,
+        tfmini_plus: `  if (Serial1.available() >= 9 && Serial1.read() == 0x59 && Serial1.read() == 0x59) {
+    int lo = Serial1.read();
+    int hi = Serial1.read();
+    int sum = 178 + lo + hi;
+    sum += Serial1.read();
+    sum += Serial1.read();
+    int t0 = Serial1.read();
+    int t1 = Serial1.read();
+    if (((sum + t0 + t1) & 255) == Serial1.read()) {
+      Serial.print("rangeMm = ");
+      Serial.println((hi * 256 + lo) * 10);
+      Serial.print("celsius = ");
+      Serial.println((t1 * 256 + t0) / 8.0 - 256);
+    }
+  }
+  delay(10);`,
+        sds011: `  if (Serial1.available() >= 10 && Serial1.read() == 0xAA && Serial1.read() == 0xC0) {
+    int a = Serial1.read();
+    int b = Serial1.read();
+    int c = Serial1.read();
+    int d = Serial1.read();
+    int sum = a + b + c + d;
+    sum += Serial1.read();
+    sum += Serial1.read();
+    if ((sum & 255) == Serial1.read() && Serial1.read() == 0xAB) {
+      Serial.print("pm25 = ");
+      Serial.println((b * 256 + a) / 10.0);
+      Serial.print("pm10 = ");
+      Serial.println((d * 256 + c) / 10.0);
+    }
+  }
+  delay(10);`,
+        pms5003: `  if (Serial1.available() >= 32 && Serial1.read() == 0x42 && Serial1.read() == 0x4D) {
+    int sum = 0x42 + 0x4D;
+    for (int i = 0; i < 8; i++) sum += Serial1.read();
+    int a = Serial1.read();
+    int b = Serial1.read();
+    int c = Serial1.read();
+    int d = Serial1.read();
+    int e = Serial1.read();
+    int f = Serial1.read();
+    sum += a + b + c + d + e + f;
+    for (int j = 0; j < 14; j++) sum += Serial1.read();
+    int check = Serial1.read() << 8;
+    check += Serial1.read();
+    if (sum == check) {
+      Serial.print("pm1 = ");
+      Serial.println(a * 256 + b);
+      Serial.print("pm25 = ");
+      Serial.println(c * 256 + d);
+      Serial.print("pm10 = ");
+      Serial.println(e * 256 + f);
+    }
+  }
+  delay(10);`,
+        max6675: `  digitalWrite(SS, LOW);
+  unsigned int raw = SPI.transfer16(0);
+  digitalWrite(SS, HIGH);
+  if (raw == 65535) Serial.println("No SPI data");
+  else {
+    Serial.print("probeC = ");
+    Serial.println((raw >> 3) * 0.25);
+  }
+  delay(500);`,
+        max31855: `  digitalWrite(SS, LOW);
+  int raw = SPI.transfer16(0);
+  int local = SPI.transfer16(0);
+  digitalWrite(SS, HIGH);
+  if (raw == 65535 && local == 65535) Serial.println("No SPI data");
+  else {
+    int probe = raw >> 2;
+    if (probe >= 8192) probe -= 16384;
+    int cold = local >> 4;
+    if (cold >= 2048) cold -= 4096;
+    Serial.print("probeC = ");
+    Serial.println(probe * 0.25);
+    Serial.print("junctionC = ");
+    Serial.println(cold * 0.0625);
+  }
+  delay(500);`,
+      }[type];
+      sketch =
+        (spi ? '#include <SPI.h>\n' : '') +
+        'void setup() {\n  Serial.begin(9600);\n' +
+        (spi
+          ? '  pinMode(SS, OUTPUT);\n  digitalWrite(SS, HIGH);\n  SPI.begin();'
+          : '  Serial1.begin(' + spec.baud + ');') +
+        '\n}\nvoid loop() {\n' +
+        body +
+        '\n}';
       for (const w of wires) w.auto = true;
     } else if (name.startsWith('read_') && CFSmart.specs[name.slice(5)]) {
       const type = name.slice(5),

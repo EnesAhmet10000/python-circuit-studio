@@ -1,0 +1,48 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "mega",
+      "x": 0,
+      "y": 56,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "tfmini_plus",
+      "x": 810,
+      "y": 10,
+      "props": {
+        "rangeMm": 450,
+        "celsius": 24,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.5V",
+      "to": "S1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.D19",
+      "to": "S1.tx",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "void setup() {\n  Serial.begin(9600);\n  Serial1.begin(115200);\n}\nvoid loop() {\n  if (Serial1.available() >= 9 && Serial1.read() == 0x59 && Serial1.read() == 0x59) {\n    int lo = Serial1.read();\n    int hi = Serial1.read();\n    int sum = 178 + lo + hi;\n    sum += Serial1.read();\n    sum += Serial1.read();\n    int t0 = Serial1.read();\n    int t1 = Serial1.read();\n    if (((sum + t0 + t1) & 255) == Serial1.read()) {\n      Serial.print(\"rangeMm = \");\n      Serial.println((hi * 256 + lo) * 10);\n      Serial.print(\"celsius = \");\n      Serial.println((t1 * 256 + t0) / 8.0 - 256);\n    }\n  }\n  delay(10);\n}"
+}

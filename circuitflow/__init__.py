@@ -317,17 +317,30 @@ class Circuit:
         """Return names accepted by Circuit.example()."""
         return list(json.loads((Path(__file__).with_name("web") / "examples.json").read_text(encoding="utf-8")))
 
-    def run_sketch(self, times_ms) -> list:
+    def run_sketch(self, times_ms, *, serial_input=None) -> list:
         """Run the bounded board interpreter and collect pin levels, serial lines and solver frames."""
         if not self.sketch.strip() or not any(p["type"] in _CONTROLLERS for p in self.parts):
             raise ValueError("Add one programmable board and a non-empty sketch")
-        return self._series(times_ms, None, True)
+        events = []
+        if serial_input is not None:
+            if not isinstance(serial_input, dict):
+                raise ValueError("serial_input maps timestamps in milliseconds to text")
+            size = 0
+            for at, text in serial_input.items():
+                if _number(at) < 0 or not isinstance(text, str):
+                    raise ValueError("Expected a nonnegative time and a serial text string")
+                size += len(text.encode("utf-8"))
+                if size > 4096:
+                    raise ValueError("Use at most 4096 bytes of serial input")
+                if text:
+                    events.append([at, text])
+        return self._series(times_ms, None, True, sorted(events))
 
     def simulate_series(self, times_ms, outputs=None) -> list:
         """Solve at increasing sample times in milliseconds, preserving device memory."""
         return self._series(times_ms, outputs, False)
 
-    def _series(self, times_ms, outputs, run_sketch):
+    def _series(self, times_ms, outputs, run_sketch, events=None):
         times = []
         for value in times_ms:
             if len(times) >= 1000:
@@ -335,9 +348,9 @@ class Circuit:
             if _number(value) < 0 or (times and value <= times[-1]):
                 raise ValueError("Time samples must be non-negative and increasing")
             times.append(value)
-        return self._solve(outputs, times, run_sketch) if times else []
+        return self._solve(outputs, times, run_sketch, events) if times else []
 
-    def _solve(self, outputs, times, run_sketch=False):
+    def _solve(self, outputs, times, run_sketch=False, events=None):
         from shutil import which
         import subprocess
 
@@ -345,7 +358,7 @@ class Circuit:
         if not node:
             raise RuntimeError("Headless simulation requires Node.js on PATH. Use show() for the browser.")
         pins = {} if outputs is None else {pin: _number(v) for pin, v in outputs.items()}
-        data = json.dumps({"project": self.to_dict(), "outputs": pins, "times": times, "runSketch": run_sketch}, allow_nan=False)
+        data = json.dumps({"project": self.to_dict(), "outputs": pins, "times": times, "runSketch": run_sketch, "events": events or []}, allow_nan=False)
         result = subprocess.run(
             [node, str(Path(__file__).with_name("_simulate.cjs"))],
             input=data, capture_output=True, encoding="utf-8", timeout=15,

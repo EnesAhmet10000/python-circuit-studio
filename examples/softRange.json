@@ -1,0 +1,55 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "nano",
+      "x": 0,
+      "y": 55,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "us100_uart",
+      "x": 425,
+      "y": 24,
+      "props": {
+        "rangeMm": 450,
+        "celsius": 24,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.5V",
+      "to": "S1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.D10",
+      "to": "S1.tx",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.D11",
+      "to": "S1.rx",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "#include <SoftwareSerial.h>\nSoftwareSerial sonar(10, 11);\nvoid setup() {\n  Serial.begin(9600);\n  sonar.begin(9600);\n}\nvoid loop() {\n  sonar.write(0x55);\n  delay(100);\n  if (sonar.available() >= 2) {\n    int mm = sonar.read() << 8;\n    mm += sonar.read();\n    Serial.print(\"rangeMm = \");\n    Serial.println(mm);\n  }\n  sonar.write(0x50);\n  delay(100);\n  if (sonar.available()) {\n    Serial.print(\"celsius = \");\n    Serial.println(sonar.read() - 45);\n  }\n  delay(300);\n}"
+}

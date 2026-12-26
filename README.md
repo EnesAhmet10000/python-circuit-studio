@@ -13,6 +13,16 @@ Download the [private release](https://github.com/EnesAhmet10000/python-circuit-
 3. Stop the simulation and drag a wire segment. Select **Route this wire** to recompute just that path. The other routes stay in place.
 4. Select **Try prompts** in the library. Copy a request together with the API guide into your preferred assistant, or open the included example directly. The editor does not send your circuit to an AI service.
 
+### Send a command
+
+Open **Serial LED control** or use `/?demo=serialLamp`. Press **Start simulation**. Type `1` and press Enter to turn the LED on. Send `0` to turn it off. **Serial servo control** accepts angles from 0 to 180. **Serial message board** displays one line of text.
+
+![Serial monitor controlling an LED](docs/serial.png)
+
+To inspect a sensor packet, open **Mega 2560 · MH-Z19B** and start the simulation. Open **Sensor controls** and **Serial monitor**, choose **High**, then compare the hexadecimal response with the CO₂ value. See [UART and SPI examples](docs/boards.md#serial-monitor-and-peripherals).
+
+### Other experiments
+
 Try **Ultrasonic parking gate**. Select **Sensor controls** and change the distance from 450 to 50 mm. The gate opens, and the echo trace shrinks to 290 µs. Select 1500 mm to close it again. [See the five pulse and motion experiments](docs/boards.md#pulse-timing-and-motion).
 
 ![Ultrasonic gate and echo measurement](docs/gate.png)
@@ -21,14 +31,14 @@ Try **OLED weather station** to see the sensor and a display share the same two 
 
 ![Live ESP32 weather station in Python Circuit](docs/weather.png)
 
-The library contains **174 editable examples** with prompts in three languages. The 27 projects include two hands-on wiring exercises. Another 73 examples blink an external LED using different board profiles, and 74 read decoded sensor channels. Use `/#library`, `/#prompts`, `/?demo=read_bme280` or `/?demo=blink_mega` on the local editor.
+The library contains **186 editable examples** with prompts in three languages. The 31 projects include two hands-on wiring exercises. Another 73 examples blink an external LED using different board profiles, 74 read decoded sensor channels and eight decode UART or SPI data. Use `/#library`, `/#prompts`, `/?demo=read_bme280` or `/?demo=blink_mega` on the local editor.
 
 ## Install the Python library
 
 Download the wheel from the private release. Use Python 3.10 or newer in a clean virtual environment. The packaged editor works offline. Headless solving and sketch sampling also require Node.js on PATH.
 
 ```sh
-python -m pip install --no-index python_circuit_studio-0.8.0-py3-none-any.whl
+python -m pip install --no-index python_circuit_studio-0.9.0-py3-none-any.whl
 python -m python_circuit
 ```
 
@@ -67,6 +77,6 @@ For the Windows executable, install PyInstaller and run `./build-desktop.ps1` in
 
 ## What the models cover
 
-The catalog includes 302 components and 112 types with interactive environment controls. A project supports one programmable board, up to 200 parts and 500 wires. Board profiles expose a logical subset of pins, voltages, ADC readings and averaged PWM. They share a bounded sketch interpreter. Pin positions are schematic. Timing, radios, CPU instructions, camera hardware, full peripheral protocols, complete vendor libraries and the complete C++ language are outside this model.
+The catalog includes 310 components and 120 types with interactive environment controls. A project supports one programmable board, up to 200 parts and 500 wires. Board profiles expose a logical subset of pins, voltages, ADC readings and averaged PWM. They share a bounded sketch interpreter. Pin positions are schematic. Timing, radios, CPU instructions, camera hardware, full peripheral protocols, complete vendor libraries and the complete C++ language are outside this model.
 
 The 74 decoded sensor modules require power, common ground and their data connections. Their `sensorRead` function is an editor extension. It does not exist in Arduino firmware. Use the manufacturer's documentation and drivers when moving to real hardware. See [board and sensor notes](docs/boards.md) before adapting examples.

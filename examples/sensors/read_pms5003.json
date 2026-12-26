@@ -1,0 +1,49 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "mega",
+      "x": 0,
+      "y": 56,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "pms5003",
+      "x": 810,
+      "y": 10,
+      "props": {
+        "pm1": 8,
+        "pm25": 15,
+        "pm10": 22,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.5V",
+      "to": "S1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.D19",
+      "to": "S1.tx",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "void setup() {\n  Serial.begin(9600);\n  Serial1.begin(9600);\n}\nvoid loop() {\n  if (Serial1.available() >= 32 && Serial1.read() == 0x42 && Serial1.read() == 0x4D) {\n    int sum = 0x42 + 0x4D;\n    for (int i = 0; i < 8; i++) sum += Serial1.read();\n    int a = Serial1.read();\n    int b = Serial1.read();\n    int c = Serial1.read();\n    int d = Serial1.read();\n    int e = Serial1.read();\n    int f = Serial1.read();\n    sum += a + b + c + d + e + f;\n    for (int j = 0; j < 14; j++) sum += Serial1.read();\n    int check = Serial1.read() << 8;\n    check += Serial1.read();\n    if (sum == check) {\n      Serial.print(\"pm1 = \");\n      Serial.println(a * 256 + b);\n      Serial.print(\"pm25 = \");\n      Serial.println(c * 256 + d);\n      Serial.print(\"pm10 = \");\n      Serial.println(e * 256 + f);\n    }\n  }\n  delay(10);\n}"
+}

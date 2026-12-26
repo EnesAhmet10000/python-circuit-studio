@@ -107,3 +107,7 @@ Pin reads in a sketch probe the current network after pin changes without advanc
 ## Board profiles and decoded inputs
 
 See [the board and sensor reference](docs/boards.md) for the supported virtual connections and channels.
+
+## Byte-oriented peripherals
+
+Six UART and two read-only SPI sensors use virtual data frames. The solver checks connections and power. A separate bounded interpreter models the selected communication operations. [Example frames, limits and wiring](docs/boards.md#serial-monitor-and-peripherals) document the supported paths.

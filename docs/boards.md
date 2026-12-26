@@ -81,6 +81,45 @@ For PWM and tone measurements, connect one generator directly to the measurement
 
 Reference material includes [Arduino pulseIn](https://docs.arduino.cc/language-reference/en/functions/advanced-io/pulseIn/), [Servo API](https://github.com/arduino-libraries/Servo/blob/master/src/Servo.h), [sonar wiring](https://learn.adafruit.com/ultrasonic-sonar-distance-sensors/pinouts), [URM09](https://wiki.dfrobot.com/sen0388/), [Arduino Mini](https://docs.arduino.cc/retired/boards/arduino-mini-05), [Arduino Pro](https://docs.arduino.cc/retired/boards/arduino-pro), [ESP32-H4](https://docs.espressif.com/projects/esp-idf/en/latest/esp32h4/api-reference/peripherals/gpio.html), [ESP32-S31](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s31/schematic-checklist.html) and [Feather V2](https://learn.adafruit.com/adafruit-esp32-feather-v2/pinouts).
 
+## Serial monitor and peripherals
+
+The editor and Python share the same bounded interpreter. These ports exchange simulated bytes inside the circuit. They have no access to physical serial ports.
+
+### Interactive commands
+
+| Demo | Input | Result |
+|---|---|---|
+| `serialLamp` | `1`, then `0` | Switches a resistor-limited LED on D5. |
+| `serialArm` | `45`, then `135` | Sends the MG996R to each angle. |
+| `serialLCD` | A short line, ending in LF | Shows the text on the second row of an I²C LCD. |
+| `softRange` | Change the distance or temperature | A Nano requests both values from US-100 on D10/D11. |
+
+Send text with Enter or the Send button. Choose no line ending, LF, CR or CR+LF. Clear removes visible output. Restarting the simulation creates an empty input queue. The monitor accepts up to 256 characters in each entry and buffers at most 4096 UTF-8 bytes. Sketches can use `Serial.available()`, `peek()`, `read()`, `write()`, `parseInt()`, `readStringUntil()`, `print()` and `println()`. The two parsing methods consume the currently buffered input without blocking. `flush()` is a no-op. Character literals are bytes. The expression parser also accepts left and right shifts.
+
+### UART
+
+Use `Serial1.begin(9600)` on a Mega with sensor TX wired to D19. For requests, connect sensor RX to D18 as well. Mega Serial2 uses D17/D16 and Serial3 uses D15/D14. A `SoftwareSerial` instance takes RX and TX pins in that order. For the ESP teaching model use `HardwareSerial sensor(2);` and `sensor.begin(9600, SERIAL_8N1, 16, 17);` when those pins are available. The sensor and receiver must share ground and baud rate. TX-only sensors expose just their measurement output. Packets are queued as a unit with 10 bits of simulated transmission time per byte. Streaming models produce at most one fresh frame per 100 ms on demand. The UART input queue holds 128 bytes.
+
+| Example | Baud | Response model |
+|---|---|---|
+| [US-100](https://learn.adafruit.com/ultrasonic-sonar-distance-sensors) · `read_us100_uart` | 9600 | 0x55 requests two distance bytes in mm. 0x50 requests one temperature byte with a 45 degree offset. |
+| [MH-Z19B](https://www.winsen-sensor.com/d/files/MH-Z19B.pdf) · `read_mhz19b` | 9600 | 0x86 read command, 9-byte CO₂ response including checksum. |
+| [A02YYUW](https://wiki.dfrobot.com/sen0311/docs/21651) · `read_a02yyuw` | 9600 | Four bytes with distance in mm and checksum. |
+| [TFmini Plus](https://en.benewake.com/uploadfiles/2023/03/20230331102835251.pdf) · `read_tfmini_plus` | 115200 | 9-byte frame containing centimetre distance, fixed strength, temperature and checksum. |
+| [PMS5003](https://cdn-shop.adafruit.com/product-files/3686/plantower-pms5003-manual_v2-3.pdf) · `read_pms5003` | 9600 | 32 bytes. PM1, PM2.5 and PM10 fields repeat for both concentration sets. Particle counts are zero. |
+| [SDS011](https://cdn.sparkfun.com/assets/parts/1/2/2/7/5/Laser_Dust_Sensor_Control_Protocol_V1.3.pdf) · `read_sds011` | 9600 | 10-byte PM2.5 and PM10 frame with a fixed simulated ID. |
+
+![Reading an MH-Z19B packet](uart.png)
+
+### Read-only SPI
+
+Use `SPI.begin()` or `SPI.begin(sck, miso, mosi, ss)`. The ESP32 demos use GPIO18 for SCK, GPIO19 for MISO and GPIO5 for CS. These read-only models have no MOSI input. Select the device by driving CS LOW, use `SPI.transfer(0)` or `SPI.transfer16(0)`, then drive CS HIGH. Each selection latches one measurement. Unselected inputs return all ones. Multiple active devices on one input cause a conflict.
+
+- [MAX6675](https://www.analog.com/media/en/technical-documentation/data-sheets/max6675.pdf) · `read_max6675` uses bits 14–3 of the 16-bit response in multiples of 0.25 °C.
+- [MAX31855K](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX31855.pdf) · `read_max31855` decodes a signed 14-bit probe value and a signed 12-bit cold junction value from two words.
+
+These models cover the measurement paths shown above. Register writes, sensor calibration, fault flags, physical bus waveforms and arbitrary vendor protocols are outside the current model. See [ports.js](../circuitflow/web/ports.js) for the precise framing rules.
+
 ## Controller profiles
 
 | Python helper | Board | Logic | ADC bits | Default virtual SDA / SCL |

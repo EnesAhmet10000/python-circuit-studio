@@ -23,11 +23,13 @@ export const sensors = {
           ? lighting
           : presets(
               key,
-              type === 'jsn_sr04t'
-                ? [250, 900, 4500]
-                : type === 'vl6180x'
-                  ? [25, 100, 220]
-                  : window.CFSmart.fields[key][5],
+              type === 'tfmini_plus'
+                ? [150, 1000, 6500]
+                : type === 'jsn_sr04t'
+                  ? [250, 900, 4500]
+                  : type === 'vl6180x'
+                    ? [25, 100, 220]
+                    : window.CFSmart.fields[key][5],
               key === 'celsius' || key === 'surfaceC' ? [cold, normal, hot] : undefined,
             ),
       ];

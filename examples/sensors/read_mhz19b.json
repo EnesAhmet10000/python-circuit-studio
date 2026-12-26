@@ -1,0 +1,54 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "mega",
+      "x": 0,
+      "y": 56,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "mhz19b",
+      "x": 810,
+      "y": 10,
+      "props": {
+        "carbon": 420,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.5V",
+      "to": "S1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.D19",
+      "to": "S1.tx",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.D18",
+      "to": "S1.rx",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "void setup() {\n  Serial.begin(9600);\n  Serial1.begin(9600);\n}\nvoid loop() {\n  Serial1.write(0xFF);\n  Serial1.write(0x01);\n  Serial1.write(0x86);\n  for (int i = 0; i < 5; i++) Serial1.write(0x00);\n  Serial1.write(0x79);\n  delay(100);\n  if (Serial1.available() >= 9 && Serial1.read() == 0xFF) {\n    int cmd = Serial1.read();\n    int hi = Serial1.read();\n    int lo = Serial1.read();\n    int sum = cmd + hi + lo;\n    for (int i = 0; i < 5; i++) sum += Serial1.read();\n    if (cmd == 0x86 && (sum & 255) == 0) {\n      Serial.print(\"carbon = \");\n      Serial.println((hi << 8) | lo);\n    }\n  }\n  delay(400);\n}"
+}

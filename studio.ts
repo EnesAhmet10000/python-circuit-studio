@@ -1,6 +1,7 @@
 import { tasks } from './library';
 import Wire from './wire-edit.cjs';
 import './circuitflow/web/controllers.js';
+import './circuitflow/web/ports.js';
 import './circuitflow/web/i2c.js';
 import './circuitflow/web/smart-sensors.js';
 import './circuitflow/web/boards.js';
@@ -164,6 +165,11 @@ const dict = {
   servoHint:
     'وصّل التغذية والأرضي المشترك وسلك الإشارة، ثم حدّد الزاوية.|Connect power, common ground and signal, then set the angle.|Beslemeyi, ortak toprağı ve sinyali bağlayın, ardından açıyı ayarlayın.',
   echoWidth: 'عرض نبضة الصدى|Echo pulse width|Yankı darbe genişliği',
+  packetLabel: 'آخر بيانات مستلمة|Last received bytes|Son alınan baytlar',
+  uartHint:
+    'وصّل TX بمدخل RX في اللوحة. طابق سرعة الاتصال.|Connect TX to the board RX pin. Match the baud rate.|TX pinini kartın RX pinine bağlayın. Baud hızını eşleştirin.',
+  spiHint:
+    'وصّل SCK وMISO وCS. اخفض CS لبدء القراءة وارفعه بعد آخر بايت.|Wire SCK, MISO and CS. Pull CS low to read, then high after the last byte.|SCK, MISO ve CS pinlerini bağlayın. Okumadan önce CS pinini LOW, son bayttan sonra HIGH yapın.',
   virtualRead:
     'قراءة افتراضية للمحاكي فقط. استخدم أرقام الأطراف ورقم القناة.|Simulator-only decoded reading. Use pin numbers and a channel index.|Simülatöre özel okuma. Pin numaralarını ve kanal sırasını kullanın.',
   library: 'مكتبة الدوائر|Circuit library|Devre kütüphanesi',
@@ -226,6 +232,10 @@ const dict = {
   sonarLCD: 'قياس المسافة بشاشة LCD|Waterproof sonar display|Su geçirmez sonar ekranı',
   onePinSonar: 'حساس صدى بسلك إشارة واحد|Single-pin sonar|Tek pinli sonar',
   pwmMeter: 'قياس عرض النبضة|PWM pulse meter|PWM darbe ölçer',
+  serialLamp: 'مصباح بالأوامر|Serial LED control|Seri LED kontrolü',
+  serialArm: 'سيرفو بالأوامر|Serial servo control|Seri servo kontrolü',
+  serialLCD: 'رسالة على شاشة LCD|Serial message board|Seri mesaj panosu',
+  softRange: 'قياس المسافة عبر UART|SoftwareSerial sonar|SoftwareSerial sonar',
   traffic: 'إشارة المرور|Traffic lights|Trafik ışıkları',
   divider: 'مقسّم الجهد|Voltage divider|Gerilim bölücü',
   switchDemo: 'دائرة مفتاح ولمبة|Switch & LED|Anahtar ve LED',
@@ -288,6 +298,12 @@ const dict = {
   out: 'تصغير|Zoom out|Uzaklaştır',
   in: 'تكبير|Zoom in|Yakınlaştır',
   fit: 'احتواء الدائرة|Fit to view|Ekrana sığdır',
+  command: 'أدخل أمرًا|Enter a command|Komut girin',
+  startSerial: 'ابدأ محاكاة لوحة|Run a board sketch|Kartı çalıştırın',
+  sendSerial: 'إرسال|Send|Gönder',
+  clearSerial: 'مسح|Clear|Temizle',
+  noEnding: 'بدون|None|Yok',
+  lineEnding: 'نهاية السطر|Line ending|Satır sonu',
   monitor: 'المراقب التسلسلي|Serial monitor|Seri monitör',
   close: 'إغلاق|Close|Kapat',
   download: 'تنزيل|Download|İndir',
@@ -399,6 +415,32 @@ for (const key of boardDemos) {
 for (const key of sensorDemos) {
   const sensor = CFSmart.specs[key.slice(5)];
   const board = sensor.kind === 'i2c' ? 'ESP32' : sensor.kind === 'echo' ? 'Mega 2560' : 'Nano';
+  if (['uart', 'spi'].includes(sensor.kind)) {
+    const target = sensor.kind === 'uart' ? 'Mega 2560' : 'ESP32',
+      protocol = sensor.kind === 'uart' ? 'Serial1 · ' + sensor.baud + ' baud' : 'SPI';
+    dict[key] = target + ' · ' + sensor.name;
+    tasks[key] =
+      'وصّل ' +
+      sensor.name +
+      ' بلوحة ' +
+      target +
+      ' واقرأ البيانات عبر ' +
+      protocol +
+      ' واعرض القياسات في المراقب التسلسلي.|Connect ' +
+      sensor.name +
+      ' to ' +
+      target +
+      ' using ' +
+      protocol +
+      '. Decode the bytes and print the measurements to Serial.|' +
+      sensor.name +
+      ' sensörünü ' +
+      target +
+      ' kartına bağla. ' +
+      protocol +
+      ' ile verileri oku ve ölçümleri seri monitöre yazdır.';
+    continue;
+  }
   dict[key] = board + ' · ' + sensor.name;
   tasks[key] =
     'اعرض قراءات ' +
@@ -436,6 +478,8 @@ let z = 1,
   mode = null,
   frame = null,
   serial = '',
+  serialPartial = '',
+  serialEnding = 'none',
   timer = 0,
   sim = null;
 let editor = null,
@@ -1581,7 +1625,20 @@ function inspect() {
         '<div class="sub">' +
         t('servoHint') +
         '</div><div class="sensor-read" dir="ltr">#include &lt;Servo.h&gt;<br>Servo arm;<br>arm.attach(pin);<br>arm.write(90);</div>';
-    if (smart?.triggerUs) {
+    if (smart?.kind === 'uart' || smart?.kind === 'spi') {
+      const uart = smart.kind === 'uart';
+      const portName =
+        project.sketch.match(/(?:SoftwareSerial|HardwareSerial)\s+([A-Za-z_]\w*)\s*\(/)?.[1] ??
+        project.sketch.match(/\b(Serial[123])\.begin\s*\(/)?.[1] ??
+        'Serial1';
+      html +=
+        '<div class="sub">' +
+        t(uart ? 'uartHint' : 'spiHint') +
+        '</div><div class="sensor-read" dir="ltr">' +
+        (uart ? portName + '.begin(' + smart.baud + ');' : 'SPI.begin();<br>SPI.transfer16(0);') +
+        '</div>';
+      html += '<div id="lastPacket" hidden>' + t('packetLabel') + '<code dir="ltr"></code></div>';
+    } else if (smart?.triggerUs) {
       html +=
         '<div class="sub">' +
         t(smart.clock ? 'sonarTrigger' : 'sonarSingle') +
@@ -1759,6 +1816,14 @@ function readout() {
   const hz = sim?.notes?.find((v) => v.id === q.id && v.source !== 'edge')?.hz;
   if (hz) r.textContent += ' · ' + hz + ' Hz';
   if (state?.pulseUs) r.textContent += ' · ' + state.pulseUs + ' µs';
+  const packet = $('lastPacket');
+  if (packet) {
+    packet.hidden = !state?.received?.length;
+    if (!packet.hidden)
+      packet.querySelector('code').textContent = state.received
+        .map((x) => x.toString(16).padStart(2, '0').toUpperCase())
+        .join(' ');
+  }
   const meter = $('echoMeter');
   if (meter) {
     meter.hidden = !state?.echoUs;
@@ -2139,11 +2204,13 @@ function step() {
       const r = sim.chip.step(time, E.inputReader(sim.net, sim.uno, time, sim.memory));
       outputs = r.outputs;
       signals = r.signals;
+      serialPartial = r.partial;
       if (r.serial.length) serial = (serial + r.serial.join('\n') + '\n').slice(-5000);
     }
     const key = JSON.stringify([
       outputs,
       outputs.__screens,
+      outputs.__packets,
       outputs.__servos,
       outputs.__echoes,
       signals,
@@ -2200,6 +2267,7 @@ function stop() {
   clearInterval(sim.interval);
   mixer?.stop();
   sim = frame = null;
+  if (!$('console').hidden) serialView();
   $('notice').hidden = true;
   paint();
   tools();
@@ -2217,6 +2285,7 @@ function run() {
       uno = controller?.id;
     if (project.sketch.trim() && !uno && tab === 'arduino' && side === 'code') toast(t('noBoard'));
     serial = '';
+    serialPartial = '';
     const audio = project.parts.some(CFAudio.isLoad);
     if (audio) startAudio();
     sim = {
@@ -2232,6 +2301,13 @@ function run() {
       uno,
       interval: setInterval(step, audio ? 10 : 40),
     };
+    if (['serialLamp', 'serialArm', 'serialLCD'].includes(name)) {
+      if (name === 'serialLCD') serialEnding = 'lf';
+      $('console').hidden = false;
+      serialView();
+      $('serialEnding').value = serialEnding;
+      fit();
+    }
     paint();
     header();
     tools();
@@ -2245,19 +2321,64 @@ function run() {
 function serialView() {
   const e = $('console');
   e.dir = dir();
-  if (!e.firstChild)
+  if (!e.firstChild) {
     e.innerHTML =
       '<div class="row">' +
       icon('Terminal') +
       t('monitor') +
       fill +
+      '<button type="button" id="clearSerial">' +
+      t('clearSerial') +
+      '</button>' +
       btn('hideconsole', 'X', 'close', '', 'square') +
-      '</div><pre></pre>';
+      '</div><pre role="log"></pre>' +
+      '<form id="serialForm"><input id="serialCommand" dir="auto" maxlength="256" autocomplete="off" spellcheck="false" aria-label="' +
+      t('command') +
+      '">' +
+      '<select id="serialEnding" aria-label="' +
+      t('lineEnding') +
+      '"><option value="none">' +
+      t('noEnding') +
+      '</option><option value="lf">LF</option><option value="cr">CR</option><option value="both">CR+LF</option></select>' +
+      '<button id="sendSerial" type="submit">' +
+      t('sendSerial') +
+      '</button></form>';
+    $('serialEnding').value = serialEnding;
+    $('serialEnding').onchange = (ev) => {
+      serialEnding = ev.target.value;
+    };
+    $('clearSerial').onclick = () => {
+      serial = '';
+      sim?.chip?.clearPartial();
+      serialPartial = '';
+      serialView();
+    };
+    $('serialForm').onsubmit = (ev) => {
+      ev.preventDefault();
+      const input = $('serialCommand');
+      const text = input.value + { none: '', cr: '\r', lf: '\n', both: '\r\n' }[serialEnding];
+      if (!sim?.chip || !text) return;
+      try {
+        sim.chip.send(text, performance.now() - sim.start);
+        input.value = '';
+        input.focus();
+        step();
+      } catch (err) {
+        toast(err.message);
+      }
+    };
+  }
+  const ready = !!sim?.chip;
+  $('serialCommand').disabled = $('sendSerial').disabled = $('serialEnding').disabled = !ready;
+  $('serialCommand').placeholder = t(ready ? 'command' : 'startSerial');
   const log = e.querySelector('pre');
-  const s = (serial || t('nothing')) + (frame?.warnings.length ? '\n' + frame.warnings.join('\n') : '');
+  const s =
+    (serial + serialPartial || t('nothing')) +
+    (frame?.warnings.length ? '\n' + frame.warnings.join('\n') : '');
   if (log.textContent !== s) {
+    const atEnd = log.scrollHeight - log.scrollTop - log.clientHeight < 20;
     log.textContent = s;
-    log.scrollTop = log.scrollHeight;
+    if (atEnd) log.scrollTop = log.scrollHeight;
   }
 }
 function download(s, ext) {
@@ -2281,19 +2402,24 @@ function instructions() {
       const [w, h, p, d] = M[k];
       const sensor = CFSmart.specs[k],
         board = CFControllers.profiles[k];
-      const detail = sensor
-        ? ' sensorRead(' +
-          sensor.signal +
-          'Pin,channel' +
-          (sensor.clock ? ',' + sensor.clock + 'Pin' : '') +
-          ') channels 0.. ' +
-          sensor.channels.join(',')
-        : board
-          ? ' ' +
-            board.volts +
-            'V ' +
-            (board.adc.length ? board.bits + 'bit ADC ' + board.adc.join(',') : 'digital I/O')
-          : '';
+      const detail =
+        sensor?.kind === 'uart'
+          ? ' UART TX to RX, ' + sensor.baud + ' baud'
+          : sensor?.kind === 'spi'
+            ? ' SPI read-only, active-low cs, MISO and SCK'
+            : sensor
+              ? ' sensorRead(' +
+                sensor.signal +
+                'Pin,channel' +
+                (sensor.clock ? ',' + sensor.clock + 'Pin' : '') +
+                ') channels 0.. ' +
+                sensor.channels.join(',')
+              : board
+                ? ' ' +
+                  board.volts +
+                  'V ' +
+                  (board.adc.length ? board.bits + 'bit ADC ' + board.adc.join(',') : 'digital I/O')
+                : '';
       return (
         k +
         detail +
@@ -2313,7 +2439,7 @@ function instructions() {
       );
     })
     .join('\n');
-  return `I use Python Circuit 0.8.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. Use the examples for exact syntax.
+  return `I use Python Circuit 0.9.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
 Start with:
 from python_circuit import Circuit
 c = Circuit()
@@ -2428,20 +2554,26 @@ function showLibrary(prompts = false) {
     if (!demos.includes(key)) return;
     if (op === 'open' && replace(CFExample(key), key)) box.close();
     if (op === 'prompt') {
-      const reference = [
-        'parkingGate',
-        'knobServo',
-        'sonarLCD',
-        'onePinSonar',
-        'pwmMeter',
-        'weatherOLED',
-        'climateLCD',
-        'megaLCD',
-        'progressOLED',
-        'scanI2C',
-      ].includes(key)
-        ? '\n\nSupported sketch syntax for this example\n' + CFExample(key).sketch
-        : '';
+      const reference =
+        Object.hasOwn(CFPorts.devices, key.slice(5)) ||
+        [
+          'serialLamp',
+          'serialArm',
+          'serialLCD',
+          'softRange',
+          'parkingGate',
+          'knobServo',
+          'sonarLCD',
+          'onePinSonar',
+          'pwmMeter',
+          'weatherOLED',
+          'climateLCD',
+          'megaLCD',
+          'progressOLED',
+          'scanI2C',
+        ].includes(key)
+          ? '\n\nSupported sketch syntax for this example\n' + CFExample(key).sketch
+          : '';
       const request = instructions() + t(tasks[key]) + reference;
       try {
         await navigator.clipboard.writeText(request);
@@ -2545,6 +2677,7 @@ function replace(p, title, filename = '') {
   draft = prior = null;
   dirty = false;
   serial = '';
+  serialPartial = '';
   $('notice').hidden = true;
   serialView();
   refresh();
