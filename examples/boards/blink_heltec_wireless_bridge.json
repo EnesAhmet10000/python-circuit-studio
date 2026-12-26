@@ -1,0 +1,57 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "heltec_wireless_bridge",
+      "x": 0,
+      "y": 55,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "x": 332,
+      "y": 22,
+      "props": {
+        "ohms": 330,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "L1",
+      "type": "led",
+      "x": 437,
+      "y": 85,
+      "props": {
+        "color": "red",
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.GPIO5",
+      "to": "R1.a",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "R1.b",
+      "to": "L1.a",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "L1.k",
+      "to": "U1.GND",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "void setup() { pinMode(5, OUTPUT); }\nvoid loop() {\n  digitalWrite(5, HIGH);\n  delay(500);\n  digitalWrite(5, LOW);\n  delay(500);\n}"
+}

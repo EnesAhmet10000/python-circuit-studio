@@ -180,19 +180,19 @@ These models cover the measurement paths shown above. Register writes, sensor ca
 | `c.esp8266()` | ESP8266 NodeMCU | 3.3 V | 10 | GPIO4 / GPIO5 |
 | `c.esp8266_d1_mini()` | ESP8266 D1 mini | 3.3 V | 10 | GPIO4 / GPIO5 |
 | `c.esp32()` | ESP32 DevKitC | 3.3 V | 12 | GPIO21 / GPIO22 |
-| `c.esp32_cam()` | ESP32-CAM | 3.3 V | 12 | choose pins |
+| `c.esp32_cam()` | ESP32-CAM | 3.3 V | 12 | — |
 | `c.esp32_s2()` | ESP32-S2 | 3.3 V | 12 | GPIO8 / GPIO9 |
 | `c.esp32_s3()` | ESP32-S3 | 3.3 V | 12 | GPIO8 / GPIO9 |
 | `c.esp32_c2()` | ESP32-C2 | 3.3 V | 12 | GPIO8 / GPIO9 |
 | `c.esp32_c3()` | ESP32-C3 | 3.3 V | 12 | GPIO8 / GPIO9 |
 | `c.esp32_c6()` | ESP32-C6 | 3.3 V | 12 | GPIO23 / GPIO22 |
 | `c.esp32_h2()` | ESP32-H2 | 3.3 V | 12 | GPIO12 / GPIO22 |
-| `c.esp8266_esp01()` | ESP8266 ESP-01 | 3.3 V | — | choose pins |
+| `c.esp8266_esp01()` | ESP8266 ESP-01 | 3.3 V | — | — |
 | `c.esp32_pico()` | ESP32-PICO-KIT | 3.3 V | 12 | GPIO21 / GPIO22 |
 | `c.esp32_c5()` | ESP32-C5 | 3.3 V | 12 | GPIO0 / GPIO1 |
 | `c.esp32_c61()` | ESP32-C61 | 3.3 V | 12 | GPIO23 / GPIO22 |
 | `c.esp32_p4()` | ESP32-P4 | 3.3 V | 12 | GPIO7 / GPIO8 |
-| `c.esp32_h4()` | ESP32-H4 | 3.3 V | 12 | choose pins |
+| `c.esp32_h4()` | ESP32-H4 | 3.3 V | 12 | — |
 | `c.esp32_s31()` | ESP32-S31 | 3.3 V | 12 | GPIO2 / GPIO3 |
 | `c.esp8285()` | ESP8285 | 3.3 V | 10 | GPIO4 / GPIO5 |
 | `c.esp32_wrover()` | ESP32-WROVER | 3.3 V | 12 | GPIO21 / GPIO22 |
@@ -242,14 +242,388 @@ These models cover the measurement paths shown above. Register writes, sensor ca
 | `c.um_feathers3()` | UM FeatherS3 | 3.3 V | 12 | GPIO8 / GPIO9 |
 | `c.um_feathers3neo()` | UM FeatherS3 Neo | 3.3 V | 12 | GPIO8 / GPIO9 |
 | `c.um_nanos3()` | UM NanoS3 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.airm2m_core_esp32c3()` | AirM2M_CORE_ESP32C3 | 3.3 V | 12 | GPIO4 / GPIO5 |
+| `c.aventen_s3_sync()` | Aventen S3 Sync | 3.3 V | 12 | GPIO2 / GPIO3 |
+| `c.bee_data_logger()` | Bee Data Logger | 3.3 V | 12 | GPIO37 / GPIO36 |
+| `c.bee_motion()` | Bee Motion | 3.3 V | 12 | GPIO36 / GPIO37 |
+| `c.bee_motion_mini()` | Bee Motion Mini | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.bee_motion_s3()` | Bee Motion S3 | 3.3 V | 12 | GPIO37 / GPIO36 |
+| `c.bee_s3()` | Bee S3 | 3.3 V | 12 | GPIO37 / GPIO36 |
+| `c.bharatpi_a7672s_4g()` | BharatPi A7672S 4G Module | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.bharatpi_lora()` | BharatPi LoRa Module | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.bharatpi_node_wifi()` | BharatPi Node Wifi Module | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.et_board()` | ET-Board | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.edgebox_esp_100()` | Edgebox-ESP-100 | 3.3 V | — | GPIO20 / GPIO19 |
+| `c.geekble_esp32c3()` | Geekble Mini ESP32-C3 | 3.3 V | 12 | GPIO4 / GPIO5 |
+| `c.geekble_nano_esp32s3()` | Geekble nano ESP32-S3 | 3.3 V | 12 | GPIO11 / GPIO12 |
+| `c.microduino_esp32()` | Microduino-CoreESP32 | 3.3 V | 12 | GPIO22 / GPIO21 |
+| `c.nebula_s3()` | Nebula S3 | 3.3 V | 12 | GPIO12 / GPIO13 |
+| `c.pcbcupid_glyph_c3()` | Pcbcupid GLYPH C3 | 3.3 V | 12 | GPIO4 / GPIO5 |
+| `c.pcbcupid_glyph_c6()` | Pcbcupid GLYPH C6 | 3.3 V | 12 | GPIO4 / GPIO5 |
+| `c.pcbcupid_glyph_h2()` | Pcbcupid GLYPH H2 | 3.3 V | 12 | GPIO4 / GPIO5 |
+| `c.s_odi_ultra_v1()` | S.ODI Ultra v1 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.valtrack_v4_mfw_esp32_c3()` | VALTRACK_V4_MFW_ESP32_C3 | 3.3 V | 12 | GPIO5 / GPIO6 |
+| `c.valtrack_v4_vts_esp32_c3()` | VALTRACK_V4_VTS_ESP32_C3 | 3.3 V | 12 | GPIO5 / GPIO6 |
+| `c.viralink_g0_1()` | ViraLink Gate32-0.1 | 3.3 V | — | GPIO4 / GPIO16 |
+| `c.viralink_g1_1()` | ViraLink Gate32-1.1 | 3.3 V | — | GPIO4 / GPIO16 |
+| `c.adafruit_camera_esp32s3()` | Adafruit pyCamera S3 | 3.3 V | 12 | GPIO34 / GPIO33 |
+| `c.adafruit_feather_esp32s3_nopsram()` | Adafruit Feather ESP32-S3 No PSRAM | 3.3 V | 12 | GPIO3 / GPIO4 |
+| `c.adafruit_funhouse_esp32s2()` | Adafruit FunHouse | 3.3 V | 12 | GPIO34 / GPIO33 |
+| `c.adafruit_itsybitsy_esp32()` | Adafruit ItsyBitsy ESP32 | 3.3 V | 12 | GPIO15 / GPIO27 |
+| `c.adafruit_magtag29_esp32s2()` | Adafruit MagTag 2.9" | 3.3 V | 12 | GPIO33 / GPIO34 |
+| `c.adafruit_matrixportal_esp32s3()` | Adafruit MatrixPortal ESP32-S3 | 3.3 V | 12 | GPIO16 / GPIO17 |
+| `c.adafruit_metro_esp32p4()` | Adafruit Metro ESP32-P4 | 3.3 V | 12 | GPIO33 / GPIO32 |
+| `c.adafruit_metro_esp32s2()` | Adafruit Metro ESP32-S2 | 3.3 V | 12 | GPIO33 / GPIO34 |
+| `c.adafruit_metro_esp32s3()` | Adafruit Metro ESP32-S3 | 3.3 V | 12 | GPIO47 / GPIO48 |
+| `c.adafruit_qtpy_esp32s3_nopsram()` | Adafruit QT Py ESP32-S3 No PSRAM | 3.3 V | 12 | GPIO7 / GPIO6 |
+| `c.adafruit_qualia_s3_rgb666()` | Adafruit Qualia ESP32-S3 RGB666 | 3.3 V | 12 | GPIO8 / GPIO18 |
+| `c.adafruit_sparklemotion_esp32()` | Adafruit Sparkle Motion (ESP32) | 3.3 V | 12 | GPIO14 / GPIO13 |
+| `c.adafruit_sparklemotionmini_esp32()` | Adafruit Sparkle Motion Mini (ESP32) | 3.3 V | 12 | GPIO19 / GPIO22 |
+| `c.adafruit_sparklemotionstick_esp32()` | Adafruit Sparkle Motion Stick (ESP32) | 3.3 V | 12 | GPIO13 / GPIO15 |
+| `c.alfredo_nou3()` | Alfredo NoU3 | 3.3 V | — | — |
+| `c.alksesp32()` | ALKS ESP32 | 3.3 V | 12 | GPIO27 / GPIO14 |
+| `c.amyboard()` | AMYboard | 3.3 V | — | GPIO17 / GPIO18 |
+| `c.arduino_nesso_n1()` | Arduino Nesso N1 | 3.3 V | — | GPIO10 / GPIO8 |
+| `c.aslcanx2()` | AutosportLabs ESP-CAN-X2 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.atd147_s3()` | ATD1.47-S3 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.atd35s3()` | ATD3.5-S3 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.atmegazero_esp32s2()` | ATMegaZero ESP32-S2 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.axiometa_genesis_mini()` | Axiometa Genesis Mini | 3.3 V | 12 | GPIO10 / GPIO11 |
+| `c.axiometa_genesis_one()` | Axiometa Genesis One | 3.3 V | 12 | GPIO47 / GPIO48 |
+| `c.axiometa_pixie_m1()` | Axiometa PIXIE M1 | 3.3 V | 12 | GPIO10 / GPIO11 |
+| `c.bpi_bit()` | BPI-BIT | 3.3 V | — | GPIO21 / GPIO22 |
+| `c.bpi_leaf_s3()` | BPI-Leaf-S3 | 3.3 V | 12 | GPIO15 / GPIO16 |
+| `c.canipulator_v1()` | CANipulator V1 (ESP32-C6) | 3.3 V | 12 | GPIO23 / GPIO22 |
+| `c.canipulator_v2()` | CANipulator V2 (ESP32-C5) | 3.3 V | 12 | GPIO0 / GPIO1 |
+| `c.cezerio_dev_esp32c6()` | cezerio dev ESP32C6 | 3.3 V | 12 | GPIO8 / GPIO7 |
+| `c.cezerio_mini_dev_esp32c6()` | cezerio mini dev ESP32C6 | 3.3 V | 12 | GPIO23 / GPIO22 |
+| `c.ch_denky()` | Denky | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.circuitart_zero_s3()` | CircuitART Zero S3 | 3.3 V | 12 | GPIO33 / GPIO34 |
+| `c.cnrs_aw2eth()` | CNRS AW2ETH | 3.3 V | 12 | GPIO9 / GPIO10 |
+| `c.codecell()` | CodeCell C3 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.connaxio_espoir()` | Connaxio's Espoir | 3.3 V | 12 | GPIO23 / GPIO18 |
+| `c.crabik_slot_esp32_s3()` | Crabik Slot ESP32-S3 | 3.3 V | — | GPIO13 / GPIO14 |
+| `c.cyobot_v2_esp32s3()` | CYOBOT V2 ESP32S3 | 3.3 V | — | GPIO17 / GPIO18 |
+| `c.cytron_maker_esp32()` | Cytron Maker ESP32 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.cytron_maker_feather_aiot_s3()` | Cytron Maker Feather AIoT S3 | 3.3 V | 12 | GPIO42 / GPIO41 |
+| `c.d_duino_32()` | D-duino-32 | 3.3 V | 12 | GPIO5 / GPIO4 |
+| `c.d1_mini32()` | WEMOS D1 MINI ESP32 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.d1_uno32()` | WEMOS D1 R32 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.d32()` | LOLIN D32 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.d32_pro()` | LOLIN D32 PRO | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.deneyapkart()` | Deneyap Kart | 3.3 V | 12 | GPIO4 / GPIO15 |
+| `c.deneyapkart1a()` | Deneyap Kart 1A | 3.3 V | 12 | GPIO4 / GPIO15 |
+| `c.deneyapkart1av2()` | Deneyap Kart 1A v2 | 3.3 V | 12 | GPIO47 / GPIO21 |
+| `c.deneyapkartg()` | Deneyap Kart G | 3.3 V | 12 | GPIO8 / GPIO2 |
+| `c.deneyapkartv2()` | Deneyap Kart v2 | 3.3 V | 12 | GPIO47 / GPIO21 |
+| `c.deneyapmini()` | Deneyap Mini | 3.3 V | 12 | GPIO36 / GPIO37 |
+| `c.deneyapminiv2()` | Deneyap Mini v2 | 3.3 V | 12 | GPIO36 / GPIO37 |
+| `c.department_of_alchemy_minimain_esp32s2()` | Department of Alchemy MiniMain ESP32-S2 | 3.3 V | 12 | GPIO3 / GPIO4 |
+| `c.dfrobot_beetle_esp32c3()` | DFRobot Beetle ESP32-C3 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.dfrobot_beetle_esp32c6()` | DFRobot Beetle ESP32-C6 | 3.3 V | — | GPIO19 / GPIO20 |
+| `c.dfrobot_edge101()` | DFRobot Edge101 IOT Controller | 3.3 V | — | GPIO18 / GPIO23 |
+| `c.dfrobot_firebeetle2_esp32c5()` | DFRobot Firebeetle 2 ESP32-C5 | 3.3 V | 12 | GPIO9 / GPIO10 |
+| `c.dfrobot_firebeetle2_esp32c6()` | DFRobot FireBeetle 2 ESP32-C6 | 3.3 V | 12 | GPIO19 / GPIO20 |
+| `c.dfrobot_firebeetle2_esp32e()` | FireBeetle 2 ESP32-E | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.dfrobot_firebeetle2_esp32p4()` | DFRobot FireBeetle 2 ESP32-P4 | 3.3 V | 12 | GPIO7 / GPIO8 |
+| `c.dfrobot_firebeetle2_esp32s3()` | DFRobot Firebeetle 2 ESP32-S3 | 3.3 V | 12 | GPIO1 / GPIO2 |
+| `c.dfrobot_lorawan_esp32s3()` | DFRobot LoRaWAN ESP32-S3 | 3.3 V | — | GPIO8 / GPIO9 |
+| `c.dfrobot_romeo_esp32s3()` | DFRobot Romeo ESP32-S3 | 3.3 V | — | GPIO1 / GPIO2 |
+| `c.doitespduino32()` | DOIT ESPduino32 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.dpu_esp32()` | DPU ESP32 | 3.3 V | 12 | GPIO4 / GPIO5 |
+| `c.edge_dalton()` | Edge Dalton (ESP32C3) | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.elecrow_crowpanel_7()` | Elecrow CrowPanel 7.0P | 3.3 V | — | GPIO19 / GPIO20 |
+| `c.elegoo_esp32c6()` | ELEGOO-ESP32-C6 | 3.3 V | 12 | GPIO6 / GPIO7 |
+| `c.es_developer_es32lab()` | ES Developer ES32Lab | 3.3 V | — | GPIO21 / GPIO22 |
+| `c.esp32_devkit_lipo()` | OLIMEX ESP32-DevKit-LiPo | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.esp32_evb()` | OLIMEX ESP32-EVB | 3.3 V | — | GPIO13 / GPIO16 |
+| `c.esp32_gateway()` | OLIMEX ESP32-GATEWAY | 3.3 V | 12 | GPIO32 / GPIO16 |
+| `c.esp32_poe()` | OLIMEX ESP32-POE | 3.3 V | — | — |
+| `c.esp32_poe_iso()` | OLIMEX ESP32-POE-ISO | 3.3 V | — | — |
+| `c.esp32_sbc_fabgl()` | OLIMEX ESP32-SBC-FABGL | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.esp32_trueverit_iot_driver()` | Trueverit ESP32 Universal IoT Driver | 3.3 V | 12 | GPIO15 / GPIO4 |
+| `c.esp32_trueverit_iot_driver_mkii()` | Trueverit ESP32 Universal IoT Driver MK II | 3.3 V | 12 | GPIO15 / GPIO4 |
+| `c.esp320()` | Electronic SweetPeas - ESP320 | 3.3 V | — | GPIO2 / GPIO14 |
+| `c.esp32_s3r8n16()` | 4D Systems gen4-ESP32 Modules (ESP32-S3) | 3.3 V | — | GPIO17 / GPIO18 |
+| `c.esp32c6_evb()` | OLIMEX ESP32-C6-EVB | 3.3 V | 12 | GPIO6 / GPIO7 |
+| `c.esp32da()` | ESP32-WROOM-DA Module | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.esp32micromod()` | SparkFun ESP32 MicroMod | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.esp32p4_4ds_mipi()` | 4D Systems ESP32-P4 MIPI Displays | 3.3 V | 12 | GPIO2 / GPIO3 |
+| `c.esp32p4_4ds_mipi_round()` | 4D Systems ESP32-P4 Round MIPI Displays | 3.3 V | 12 | GPIO2 / GPIO3 |
+| `c.esp32p4_core_board()` | ESP32P4 Core Board | 3.3 V | 12 | GPIO7 / GPIO8 |
+| `c.esp32s2_devkit_lipo()` | OLIMEX ESP32-S2-DevKit-Lipo | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.esp32s2_devkit_lipo_usb()` | OLIMEX ESP32-S2-DevKit-Lipo-USB | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.esp32s2thing_plus()` | SparkFun ESP32-S2 Thing Plus | 3.3 V | 12 | GPIO1 / GPIO2 |
+| `c.esp32s2usb()` | ESP32S2 Native USB | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.esp32s3_powerfeather()` | ESP32-S3 PowerFeather | 3.3 V | 12 | GPIO35 / GPIO36 |
+| `c.esp32s3box()` | ESP32-S3-Box | 3.3 V | 12 | GPIO41 / GPIO40 |
+| `c.esp32s3camlcd()` | ESP32S3 CAM LCD | 3.3 V | — | GPIO17 / GPIO18 |
+| `c.esp32s3usbotg()` | ESP32-S3-USB-OTG | 3.3 V | 12 | — |
+| `c.esp32thing()` | SparkFun ESP32 Thing | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.esp32thing_plus()` | SparkFun ESP32 Thing Plus | 3.3 V | 12 | GPIO23 / GPIO22 |
+| `c.esp32thing_plus_c()` | SparkFun ESP32 Thing Plus C | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.esp32vn_iot_uno()` | ESP32vn IoT Uno | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.esp_c3_m1_i_kit()` | ESP-C3-M1-I-Kit | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.esp_mosaico()` | Espressif ESP-Mosaico V1.2 | 3.3 V | 12 | GPIO56 / GPIO3 |
+| `c.espea32()` | ESPea32 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.espectro32()` | ESPectro32 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.espino32()` | ThaiEasyElec's ESPino32 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.fed4()` | FED4 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.firebeetle32()` | FireBeetle-ESP32 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.fm_devkit()` | ESP32 FM DevKit | 3.3 V | — | GPIO16 / GPIO17 |
+| `c.fobe_quill_esp32s3_mesh()` | FoBE Quill ESP32S3 Mesh | 3.3 V | 12 | GPIO14 / GPIO13 |
+| `c.franzininho_wifi_esp32s2()` | Franzininho WiFi | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.franzininho_wifi_msc_esp32s2()` | Franzininho WiFi MSC | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.fri3d_2024_esp32s3()` | Fri3d Badge 2024 (ESP32-S3-WROOM-1) | 3.3 V | 12 | GPIO9 / GPIO18 |
+| `c.frog32()` | Frog Board ESP32 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.ftswarmcontrolusbc()` | ftSwarmControlUSBC | 3.3 V | 12 | GPIO4 / GPIO5 |
+| `c.ftswarmcontrolusbmicro()` | ftSwarmControlUSBMicro | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.ftswarmduino()` | ftSwarmDuino | 3.3 V | — | GPIO5 / GPIO4 |
+| `c.ftswarmjst()` | ftSwarmJST | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.ftswarmpwrdrive()` | ftSwarmPwrDrive | 3.3 V | — | GPIO5 / GPIO4 |
+| `c.ftswarmrc()` | ftSwarmRC | 3.3 V | 12 | — |
+| `c.ftswarmrs()` | ftSwarmRS | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.ftswarmxl()` | ftSwarmXL | 3.3 V | 12 | GPIO33 / GPIO21 |
+| `c.gpy()` | Pycom GPy | 3.3 V | 12 | GPIO12 / GPIO13 |
+| `c.healthypi4()` | ProtoCentral HealthyPi 4 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.heltec_capsule_sensor_v3()` | Heltec Capsule Sensor (V3) | 3.3 V | 12 | GPIO41 / GPIO42 |
+| `c.heltec_ht_de01()` | Heltec E-Ink Driver | 3.3 V | 12 | — |
+| `c.heltec_vision_master_e290()` | Heltec Vision Master E290 | 3.3 V | 12 | GPIO39 / GPIO38 |
+| `c.heltec_vision_master_e_213()` | Heltec Vision Master E213 | 3.3 V | 12 | GPIO39 / GPIO38 |
+| `c.heltec_vision_master_t190()` | Heltec Vision Master T190 | 3.3 V | 12 | GPIO2 / GPIO1 |
+| `c.heltec_wifi_kit_32()` | Heltec WiFi Kit 32 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.heltec_wifi_kit_32_v3()` | Heltec WiFi Kit 32(V3) | 3.3 V | 12 | GPIO41 / GPIO42 |
+| `c.heltec_wifi_lora_32()` | Heltec WiFi LoRa 32 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.heltec_wifi_lora_32_v2()` | Heltec WiFi LoRa 32(V2) | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.heltec_wifi_lora_32_v3()` | Heltec WiFi LoRa 32(V3) | 3.3 V | 12 | GPIO41 / GPIO42 |
+| `c.heltec_wifi_lora_32_v4()` | Heltec WiFi LoRa 32(V4) | 3.3 V | 12 | GPIO3 / GPIO4 |
+| `c.heltec_wireless_bridge()` | Heltec Wireless Bridge | 3.3 V | — | GPIO21 / GPIO22 |
+| `c.heltec_wireless_mini_shell()` | Heltec Wireless Mini Shell | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.heltec_wireless_paper()` | Heltec Wireless Paper | 3.3 V | 12 | — |
+| `c.heltec_wireless_shell_v3()` | Heltec Wireless Shell (V3) | 3.3 V | 12 | GPIO2 / GPIO3 |
+| `c.heltec_wireless_stick()` | Heltec Wireless Stick | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.heltec_wireless_stick_lite()` | Heltec Wireless Stick Lite / Wireless Shell | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.heltec_wireless_stick_lite_v3()` | Heltec Wireless Stick Lite(V3) | 3.3 V | 12 | GPIO2 / GPIO3 |
+| `c.heltec_wireless_stick_v3()` | Heltec Wireless Stick(V3) | 3.3 V | 12 | GPIO41 / GPIO42 |
+| `c.heltec_wireless_tracker()` | Heltec Wireless Tracker | 3.3 V | 12 | GPIO41 / GPIO42 |
+| `c.heltec_wireless_tracker_v2()` | Heltec Wireless Tracker(V2) | 3.3 V | 12 | GPIO6 / GPIO17 |
+| `c.honeylemon()` | HONEYLemon | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.hornbill32dev()` | Hornbill ESP32 Dev | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.hornbill32minima()` | Hornbill ESP32 Minima | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.huidu_hd_wf2()` | Huidu HD-WF2 | 3.3 V | — | GPIO41 / GPIO42 |
+| `c.huidu_hd_wf4()` | Huidu HD-WF4 | 3.3 V | — | GPIO41 / GPIO42 |
+| `c.imbrios_logsens_v1p1()` | IMBRIOS LOGSENS_V1P1 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.intorobot_fig()` | IntoRobot Fig | 3.3 V | 12 | GPIO23 / GPIO19 |
+| `c.ioxesp32()` | IOXESP32 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.ioxesp32c6()` | IOXESP32-C6 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.jczn_2432s028r()` | ESP32-2432S028R CYD | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.kodedot()` | Kode Dot | 3.3 V | 12 | GPIO4 / GPIO5 |
+| `c.lilygo_t3_s3_lr1121()` | LilyGO T3-S3 LR1121 | 3.3 V | — | GPIO18 / GPIO17 |
+| `c.lilygo_t3_s3_sx1262()` | LilyGO T3-S3 SX1262 | 3.3 V | — | GPIO18 / GPIO17 |
+| `c.lilygo_t3_s3_sx127x()` | LilyGO T3-S3 SX1276/78 | 3.3 V | — | GPIO18 / GPIO17 |
+| `c.lilygo_t3_s3_sx1280()` | LilyGO T3-S3 SX1280 | 3.3 V | — | GPIO18 / GPIO17 |
+| `c.lilygo_t3_s3_sx1280pa()` | LilyGO T3-S3 SX1280PA | 3.3 V | — | GPIO18 / GPIO17 |
+| `c.lilygo_t_display()` | LilyGo T-Display | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.lilygo_t_display_s3()` | LilyGo T-Display-S3 | 3.3 V | 12 | GPIO18 / GPIO17 |
+| `c.lilygo_t_eth_lite()` | LilyGo T-ETH-Lite | 3.3 V | 12 | GPIO15 / GPIO16 |
+| `c.lilygo_tdeck()` | LilyGo T-Deck | 3.3 V | — | GPIO18 / GPIO8 |
+| `c.lilygo_tlora_pager()` | LilyGo-T-LoRa-Pager | 3.3 V | — | GPIO3 / GPIO2 |
+| `c.lilygo_twatch_s3()` | LilyGo T-Watch-S3 | 3.3 V | — | GPIO10 / GPIO11 |
+| `c.lilygo_twatch_ultra()` | LilyGo T-Watch-Ultra | 3.3 V | — | GPIO3 / GPIO2 |
+| `c.lionbit()` | Lion:Bit Dev Board | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.lionbits3()` | Lion:Bit S3 STEM Dev Board | 3.3 V | 12 | GPIO40 / GPIO41 |
+| `c.lopy()` | LoPy | 3.3 V | 12 | GPIO12 / GPIO13 |
+| `c.lopy4()` | LoPy4 | 3.3 V | 12 | GPIO12 / GPIO13 |
+| `c.m5stack_atom()` | M5Atom | 3.3 V | — | GPIO26 / GPIO32 |
+| `c.m5stack_atoms3()` | M5AtomS3 | 3.3 V | — | GPIO38 / GPIO39 |
+| `c.m5stack_capsule()` | M5Capsule | 3.3 V | — | GPIO13 / GPIO15 |
+| `c.m5stack_cardputer()` | M5Cardputer | 3.3 V | — | GPIO13 / GPIO15 |
+| `c.m5stack_core()` | M5Core | 3.3 V | — | GPIO21 / GPIO22 |
+| `c.m5stack_core2()` | M5Core2 | 3.3 V | — | GPIO32 / GPIO33 |
+| `c.m5stack_coreink()` | M5CoreInk | 3.3 V | — | GPIO32 / GPIO33 |
+| `c.m5stack_cores3()` | M5CoreS3 | 3.3 V | — | GPIO12 / GPIO11 |
+| `c.m5stack_dial()` | M5Dial | 3.3 V | — | GPIO13 / GPIO15 |
+| `c.m5stack_dinmeter()` | M5DinMeter | 3.3 V | — | GPIO13 / GPIO15 |
+| `c.m5stack_fire()` | M5Fire | 3.3 V | — | GPIO21 / GPIO22 |
+| `c.m5stack_nanoc6()` | M5NanoC6 | 3.3 V | 12 | GPIO2 / GPIO1 |
+| `c.m5stack_paper()` | M5Paper | 3.3 V | — | GPIO25 / GPIO32 |
+| `c.m5stack_poe_cam()` | M5PoECAM | 3.3 V | — | GPIO25 / GPIO33 |
+| `c.m5stack_stamp_c3()` | M5StampC3 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.m5stack_stamp_pico()` | M5StampPico | 3.3 V | — | GPIO21 / GPIO22 |
+| `c.m5stack_stamp_s3()` | M5StampS3 | 3.3 V | — | GPIO13 / GPIO15 |
+| `c.m5stack_station()` | M5Station | 3.3 V | — | GPIO32 / GPIO33 |
+| `c.m5stack_stickc()` | M5StickC | 3.3 V | — | GPIO32 / GPIO33 |
+| `c.m5stack_stickc_plus()` | M5StickCPlus | 3.3 V | — | GPIO32 / GPIO33 |
+| `c.m5stack_stickc_plus2()` | M5StickCPlus2 | 3.3 V | — | GPIO32 / GPIO33 |
+| `c.m5stack_tab5()` | M5Tab5 | 3.3 V | 12 | GPIO53 / GPIO54 |
+| `c.m5stack_timer_cam()` | M5TimerCAM | 3.3 V | — | GPIO4 / GPIO13 |
+| `c.m5stack_tough()` | M5Tough | 3.3 V | — | GPIO32 / GPIO33 |
+| `c.m5stack_unit_cam()` | M5UnitCAM | 3.3 V | — | GPIO17 / GPIO16 |
+| `c.m5stack_unit_cams3()` | M5UnitCAMS3 | 3.3 V | — | GPIO13 / GPIO15 |
+| `c.magicbit()` | MagicBit | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.makergo_c3_supermini()` | MakerGO ESP32 C3 SuperMini | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.makergo_c6_supermini()` | MakerGO ESP32 C6 SuperMini | 3.3 V | 12 | GPIO20 / GPIO19 |
+| `c.mannanauta()` | mannaNAUTA | 3.3 V | 12 | GPIO5 / GPIO4 |
+| `c.mant1s()` | Silicognition ManT1S | 3.3 V | 12 | GPIO33 / GPIO32 |
+| `c.metro_esp_32()` | Metro ESP-32 | 3.3 V | — | GPIO21 / GPIO22 |
+| `c.mgbot_iotik32a()` | MGBOT IOTIK 32A | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.mgbot_iotik32b()` | MGBOT IOTIK 32B | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.mhetesp32devkit()` | MH ET LIVE ESP32DevKIT | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.mhetesp32minikit()` | MH ET LIVE ESP32MiniKit | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.micro_s2()` | microS2 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.mpython()` | Labplus mPython | 3.3 V | 12 | GPIO23 / GPIO22 |
+| `c.namino_arancio()` | Namino Arancio | 3.3 V | 12 | GPIO1 / GPIO0 |
+| `c.namino_bianco()` | Namino Bianco | 3.3 V | 12 | GPIO1 / GPIO2 |
+| `c.namino_rosso()` | Namino Rosso | 3.3 V | 12 | GPIO1 / GPIO0 |
+| `c.nano32()` | Nano32 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.nina_w10()` | u-blox NINA-W10 series (ESP32) | 3.3 V | 12 | GPIO12 / GPIO13 |
+| `c.node32s()` | Node32s | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.nodemcu_32s()` | NodeMCU-32S | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.nologo_esp32c3_super_mini()` | Nologo ESP32C3 Super Mini | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.nologo_esp32s3_pico()` | Nologo ESP32S3 Pico | 3.3 V | 12 | — |
+| `c.nora_w10()` | u-blox NORA-W10 series (ESP32-S3) | 3.3 V | 12 | GPIO18 / GPIO17 |
+| `c.odroid_esp32()` | ODROID ESP32 | 3.3 V | — | GPIO15 / GPIO4 |
+| `c.onehorse32dev()` | Onehorse ESP32 Dev Module | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.openkb()` | INEX OpenKB | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.oroca_edubot()` | OROCA EduBot | 3.3 V | 12 | GPIO23 / GPIO22 |
+| `c.ozobot_drvkit()` | Ozobot DRVKit | 3.3 V | 12 | GPIO47 / GPIO48 |
+| `c.pandabyte_x32()` | PandaByte x32 - ESP32 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.pandabyte_xc3m()` | Pandabyte xC3m - ESP32C3 | 3.3 V | 12 | GPIO1 / GPIO0 |
+| `c.pandabyte_xc5()` | Pandabyte xC5 - ESP32C5 | 3.3 V | 12 | GPIO0 / GPIO1 |
+| `c.pandabyte_xc6()` | PandaByte xC6 - ESP32C6 | 3.3 V | 12 | GPIO23 / GPIO22 |
+| `c.pandabyte_xs3()` | PandaByte xS3 - ESP32S3 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.pcbcupid_cypher()` | Pcbcupid Cypher | 3.3 V | 12 | GPIO4 / GPIO5 |
+| `c.pcbcupid_glyph_c5()` | Pcbcupid GLYPH C5 | 3.3 V | 12 | GPIO4 / GPIO5 |
+| `c.pcbcupid_glyph_s3()` | Pcbcupid GLYPH S3 | 3.3 V | 12 | GPIO4 / GPIO5 |
+| `c.pcbcupid_glyph_s3_psram()` | Pcbcupid GLYPH S3 PSRAM | 3.3 V | 12 | GPIO4 / GPIO5 |
+| `c.pcbcupid_s3_lucid()` | Pcbcupid GLYPH S3 Lucid | 3.3 V | 12 | GPIO4 / GPIO5 |
+| `c.piranha_esp_32()` | Piranha ESP-32 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.pocket_32()` | Dongsen Tech Pocket 32 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.quantum()` | Noduino Quantum | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.raiden_s01()` | Raiden S0-1 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.rakwireless_rak3112()` | RAKwireless RAK3112 | 3.3 V | — | GPIO9 / GPIO40 |
+| `c.redpill_esp32s3()` | RedPill(+) ESP32-S3 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.roboheart_hercules()` | RoboHeart Hercules | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.sensebox_eye()` | senseBox MCU Eye | 3.3 V | 12 | GPIO2 / GPIO1 |
+| `c.sensebox_mcu_esp32s2()` | senseBox MCU-S2 ESP32-S2 | 3.3 V | 12 | GPIO39 / GPIO40 |
+| `c.soldered_nula_can_esp32s3()` | Soldered NULA CAN ESP32S3 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.soldered_nula_deepsleep_esp32s3()` | Soldered NULA DeepSleep ESP32S3 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.soldered_nula_dual_esp32c5()` | Soldered NULA Dual ESP32C5 | 3.3 V | 12 | GPIO4 / GPIO5 |
+| `c.soldered_nula_mini_esp32c6()` | Soldered NULA Mini ESP32C6 | 3.3 V | 12 | GPIO6 / GPIO7 |
+| `c.sparkfun_esp32_iot_redboard()` | SparkFun ESP32 IoT RedBoard | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.sparkfun_esp32c5_thing_plus()` | SparkFun ESP32-C5 Thing Plus | 3.3 V | 12 | GPIO23 / GPIO24 |
+| `c.sparkfun_esp32c6_qwiic_pocket()` | SparkFun ESP32-C6 Qwiic Pocket | 3.3 V | 12 | GPIO6 / GPIO7 |
+| `c.sparkfun_esp32c6_thing_plus()` | SparkFun ESP32-C6 Thing Plus | 3.3 V | 12 | GPIO6 / GPIO7 |
+| `c.sparkfun_esp32p4_iot_redboard_poe()` | SparkFun IoT RedBoard - ESP32-P4 (PoE) | 3.3 V | 12 | GPIO26 / GPIO27 |
+| `c.sparkfun_esp32p4_iot_redboard_wifi()` | SparkFun IoT RedBoard - ESP32-P4 (WiFi/BLE) | 3.3 V | 12 | GPIO26 / GPIO27 |
+| `c.sparkfun_esp32s3_thing_plus()` | SparkFun ESP32-S3 Thing Plus | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.sparkfun_lora_gateway_1_channel()` | SparkFun LoRa Gateway 1-Channel | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.sparkfun_pro_micro_esp32c3()` | SparkFun Pro Micro - ESP32C3 | 3.3 V | 12 | GPIO5 / GPIO6 |
+| `c.tamc_termod_s3()` | TAMC Termod S3 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.tbeam()` | T-Beam | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.thingpulse_epulse_feather()` | ThingPulse ePulse Feather | 3.3 V | 12 | GPIO23 / GPIO22 |
+| `c.thingpulse_epulse_feather_c6()` | ThingPulse ePulse Feather C6 | 3.3 V | 12 | GPIO23 / GPIO22 |
+| `c.ttgo_lora32_v1()` | TTGO LoRa32 V1 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.ttgo_lora32_v2()` | TTGO LoRa32 V2 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.ttgo_lora32_v21new()` | TTGO LoRa32 v21new | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.ttgo_t_oi_plus()` | TTGO T-OI PLUS RISC-V ESP32-C3 | 3.3 V | 12 | GPIO19 / GPIO18 |
+| `c.ttgo_t1()` | TTGO T1 | 3.3 V | 12 | GPIO21 / GPIO23 |
+| `c.ttgo_t7_v13_mini32()` | TTGO T7 V1.3 Mini32 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.ttgo_t7_v14_mini32()` | TTGO T7 V1.4 Mini32 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.twatch()` | TTGO T-Watch | 3.3 V | — | GPIO21 / GPIO22 |
+| `c.twinaiot()` | Twin AIoT Module | 3.3 V | — | GPIO39 / GPIO40 |
+| `c.upesy_edu_esp32()` | uPesy EDU ESP32 | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.upesy_esp32_wroom_devkit()` | uPesy ESP32 Wroom DevKit | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.upesy_esp32_wrover_devkit()` | uPesy ESP32 Wrover DevKit | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.upesy_esp32c3_basic()` | uPesy ESP32C3 Basic | 3.3 V | 12 | GPIO3 / GPIO10 |
+| `c.upesy_esp32c3_mini()` | uPesy ESP32C3 Mini | 3.3 V | 12 | GPIO3 / GPIO10 |
+| `c.upesy_esp32s3_basic()` | uPesy ESP32S3 Basic | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.um_bling()` | UM BLING | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.um_edges3_d()` | UM EdgeS3[D] | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.um_omgs3()` | UM OMGS3 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.um_pros3()` | UM PROS3 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.um_squixl()` | UM SQUIXL | 3.3 V | — | GPIO1 / GPIO2 |
+| `c.um_tinyc6()` | UM TinyC6 | 3.3 V | 12 | GPIO6 / GPIO7 |
+| `c.um_tinypico()` | UM TinyPICO | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.um_tinys2()` | UM TinyS2 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.um_tinys3()` | UM TinyS3 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.unphone8()` | unPhone 8 | 3.3 V | 12 | GPIO1 / GPIO2 |
+| `c.unphone9()` | unPhone 9 | 3.3 V | 12 | GPIO3 / GPIO4 |
+| `c.vintlabsdevkitv1()` | VintLabs ESP32 Devkit | 3.3 V | 12 | GPIO21 / GPIO22 |
+| `c.walter()` | DPTechnics Walter | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.watchy()` | Watchy | 3.3 V | — | GPIO21 / GPIO22 |
+| `c.waveshare_esp32_c3_zero()` | Waveshare ESP32-C3-Zero | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.waveshare_esp32_c5_lcd_1_47()` | Waveshare ESP32-C5-LCD-1.47 | 3.3 V | — | — |
+| `c.waveshare_esp32_c5_zero()` | Waveshare ESP32-C5-Zero | 3.3 V | 12 | GPIO0 / GPIO1 |
+| `c.waveshare_esp32_c6_zero()` | Waveshare ESP32-C6-Zero | 3.3 V | 12 | GPIO14 / GPIO15 |
+| `c.waveshare_esp32_s3_lcd_146()` | Waveshare ESP32-S3-LCD-1.46 | 3.3 V | 12 | GPIO11 / GPIO10 |
+| `c.waveshare_esp32_s3_lcd_147()` | Waveshare ESP32-S3-LCD-1.47 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.waveshare_esp32_s3_lcd_169()` | Waveshare ESP32-S3-LCD-1.69 | 3.3 V | 12 | GPIO11 / GPIO10 |
+| `c.waveshare_esp32_s3_lcd_185()` | Waveshare ESP32-S3-LCD-1.85 | 3.3 V | 12 | GPIO11 / GPIO10 |
+| `c.waveshare_esp32_s3_relay_6ch()` | Waveshare ESP32-S3-Relay-6CH | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.waveshare_esp32_s3_rgb_matrix()` | Waveshare ESP32-S3-RGB-Matrix | 3.3 V | — | GPIO47 / GPIO48 |
+| `c.waveshare_esp32_s3_touch_amoled_143()` | Waveshare ESP32-S3-Touch-AMOLED-1.43 | 3.3 V | — | GPIO47 / GPIO48 |
+| `c.waveshare_esp32_s3_touch_amoled_164()` | Waveshare ESP32-S3-Touch-AMOLED-1.64 | 3.3 V | — | GPIO47 / GPIO48 |
+| `c.waveshare_esp32_s3_touch_amoled_18()` | Waveshare ESP32-S3-Touch-AMOLED-1.8 | 3.3 V | 12 | GPIO14 / GPIO15 |
+| `c.waveshare_esp32_s3_touch_amoled_191()` | Waveshare ESP32-S3-Touch-AMOLED-1.91 | 3.3 V | — | GPIO40 / GPIO39 |
+| `c.waveshare_esp32_s3_touch_amoled_206()` | Waveshare ESP32-S3-Touch-AMOLED-2.06 | 3.3 V | — | GPIO15 / GPIO14 |
+| `c.waveshare_esp32_s3_touch_amoled_241()` | Waveshare ESP32-S3-Touch-AMOLED-2.41 | 3.3 V | — | GPIO47 / GPIO48 |
+| `c.waveshare_esp32_s3_touch_lcd_146()` | Waveshare ESP32-S3-Touch-LCD-1.46 | 3.3 V | 12 | GPIO11 / GPIO10 |
+| `c.waveshare_esp32_s3_touch_lcd_169()` | Waveshare ESP32-S3-Touch-LCD-1.69 | 3.3 V | 12 | GPIO11 / GPIO10 |
+| `c.waveshare_esp32_s3_touch_lcd_185()` | Waveshare ESP32-S3-Touch-LCD-1.85 | 3.3 V | 12 | GPIO11 / GPIO10 |
+| `c.waveshare_esp32_s3_touch_lcd_185_box()` | Waveshare ESP32-S3-Touch-LCD-1.85-BOX | 3.3 V | 12 | GPIO15 / GPIO7 |
+| `c.waveshare_esp32_s3_touch_lcd_21()` | Waveshare ESP32-S3-Touch-LCD-2.1 | 3.3 V | 12 | GPIO11 / GPIO10 |
+| `c.waveshare_esp32_s3_touch_lcd_28()` | Waveshare ESP32-S3-Touch-LCD-2.8 | 3.3 V | 12 | GPIO11 / GPIO10 |
+| `c.waveshare_esp32_s3_touch_lcd_4()` | Waveshare ESP32-S3-Touch-LCD-4 | 3.3 V | 12 | — |
+| `c.waveshare_esp32_s3_touch_lcd_43()` | Waveshare ESP32-S3-Touch-LCD-4.3 | 3.3 V | 12 | GPIO11 / GPIO10 |
+| `c.waveshare_esp32_s3_touch_lcd_43b()` | Waveshare ESP32-S3-Touch-LCD-4.3B | 3.3 V | 12 | GPIO11 / GPIO10 |
+| `c.waveshare_esp32_s3_touch_lcd_43c()` | Waveshare ESP32-S3-Touch-LCD-4.3C | 3.3 V | — | GPIO8 / GPIO9 |
+| `c.waveshare_esp32_s3_touch_lcd_5()` | Waveshare ESP32-S3-Touch-LCD-5 | 3.3 V | 12 | GPIO11 / GPIO10 |
+| `c.waveshare_esp32_s3_touch_lcd_5b()` | Waveshare ESP32-S3-Touch-LCD-5B | 3.3 V | 12 | GPIO11 / GPIO10 |
+| `c.waveshare_esp32_s3_touch_lcd_7()` | Waveshare ESP32-S3-Touch-LCD-7 | 3.3 V | 12 | GPIO11 / GPIO10 |
+| `c.waveshare_esp32_s3_touch_lcd_7c()` | Waveshare ESP32-S3-Touch-LCD-7C-BOX | 3.3 V | — | GPIO47 / GPIO48 |
+| `c.waveshare_esp32_s3_zero()` | Waveshare ESP32-S3-Zero | 3.3 V | 12 | — |
+| `c.waveshare_esp32s3_touch_lcd_128()` | Waveshare ESP32S3 Touch LCD 128 | 3.3 V | 12 | GPIO6 / GPIO7 |
+| `c.waveshare_p4_poe_eth()` | Waveshare ESP32-P4-POE-ETH | 3.3 V | 12 | GPIO7 / GPIO8 |
+| `c.weact_studio_esp32c3()` | WeAct Studio ESP32C3 | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.wesp32()` | Silicognition wESP32 | 3.3 V | 12 | GPIO15 / GPIO4 |
+| `c.widora_air()` | Widora AIR | 3.3 V | 12 | GPIO23 / GPIO19 |
+| `c.wifiduino32()` | WiFiduino32 | 3.3 V | 12 | GPIO5 / GPIO16 |
+| `c.wifiduino32s3()` | WiFiduino32S3 | 3.3 V | 12 | GPIO4 / GPIO5 |
+| `c.wifiduinov2()` | WiFiduinoV2 | 3.3 V | 12 | GPIO4 / GPIO5 |
+| `c.wipy3()` | WiPy 3.0 | 3.3 V | 12 | GPIO12 / GPIO13 |
+| `c.ws_esp32_s3_matrix()` | Waveshare ESP32-S3-Matrix | 3.3 V | 12 | GPIO11 / GPIO12 |
+| `c.wt32_eth01()` | WT32-ETH01 Ethernet Module | 3.3 V | — | GPIO33 / GPIO32 |
+| `c.wt32_sc01_plus()` | WT32-SC01 PLUS | 3.3 V | — | GPIO6 / GPIO5 |
+| `c.wt9932c3_tiny()` | Wireless-Tag WT9932C3-TINY | 3.3 V | 12 | GPIO4 / GPIO5 |
+| `c.wt9932c5_tiny()` | Wireless-Tag WT9932C5-TINY | 3.3 V | 12 | GPIO0 / GPIO1 |
+| `c.wt9932p4_tiny()` | Wireless-Tag WT9932P4-TINY | 3.3 V | 12 | GPIO7 / GPIO8 |
+| `c.wt9932p4c61_tiny()` | Wireless-Tag WT9932P4C61-TINY | 3.3 V | 12 | GPIO7 / GPIO8 |
+| `c.wt9932p4x_tiny()` | Wireless-Tag WT9932P4X-TINY | 3.3 V | 12 | GPIO7 / GPIO8 |
+| `c.wt9932s31_tiny()` | Wireless-Tag WT9932S31-TINY | 3.3 V | 12 | GPIO2 / GPIO3 |
+| `c.xinabox()` | XinaBox CW02 | 3.3 V | — | GPIO21 / GPIO22 |
+| `c.xteink_x4()` | Xteink X4 eReader | 3.3 V | 12 | — |
+| `c.yb_esp32s3_amp()` | YelloByte YB-ESP32-S3-AMP | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.yb_esp32s3_amp_v2()` | YelloByte YB-ESP32-S3-AMP (Rev.2) | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.yb_esp32s3_amp_v3()` | YelloByte YB-ESP32-S3-AMP (Rev.3) | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.yb_esp32s3_dac()` | YelloByte YB-ESP32-S3-DAC | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.yb_esp32s3_drv()` | YelloByte YB-ESP32-S3-DRV | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.yb_esp32s3_eth()` | YelloByte YB-ESP32-S3-ETH | 3.3 V | 12 | GPIO8 / GPIO9 |
+| `c.yb_esp32s3_rs485()` | YelloByte YB-ESP32-S3-RS485 | 3.3 V | 12 | GPIO8 / GPIO9 |
 
 ### Selecting a board
 
-In **Circuit library → I²C sensors**, select one of 115 profiles with a default SDA and SCL pair. The template uses the 3V3 rail, common GND and the two bus wires. The example's numeric indices reflect Arduino sketch constants, so on an Uno the wire names A4 and A5 correspond to 18 and 19. The simulator ignores level shifting, physical pull-ups and bus timing. ESP32-CAM, ESP8266 ESP-01 and ESP32-H4 have no preset pair here and stay out of the selector.
+In **Circuit library → I²C sensors**, select one of 471 profiles with a default SDA and SCL pair. The template uses the 3V3 rail, common GND and the two bus wires. The example's numeric indices reflect Arduino sketch constants, so on an Uno the wire names A4 and A5 correspond to 18 and 19. The simulator ignores level shifting, physical pull-ups and bus timing. Profiles with no preset pair stay out of the selector. Type a name, alias or chip in **Find a board**. Clear the field to see every compatible profile again.
 
-The 36 new ESP variants use named functions from [Espressif Arduino core 4.0.0](https://github.com/espressif/arduino-esp32/tree/4.0.0/variants). For a profile with a `variant` field, its source is the corresponding folder's `pins_arduino.h`. The simulator exposes a logical subset of analog, digital, serial and bus signals. It omits GPIOs outside the model, virtual RGB LED numbers, radio peripherals and integrated displays. I²C and SPI defaults can share pins. Configure one function per pin in a given circuit. Check the [ESP32-P4 ADC mapping](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32p4/schematic-checklist-esp32p4.html) and [ESP32-S31 pin table](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s31/api-reference/peripherals/gpio.html) for hardware details. Paired ADC channels are simplified to independent values.
+The index maps 418 distinct variant folders selected by the default and revision entries in [boards.txt](https://github.com/espressif/arduino-esp32/blob/4.0.0/boards.txt) to logical profiles. Board IDs that share a variant are searchable aliases. Generic family entries without a variant do not add profiles. The ESP profiles use named functions from [Espressif Arduino core 4.0.0](https://github.com/espressif/arduino-esp32/tree/4.0.0/variants). For a profile with a `variant` field, its source is the corresponding folder's `pins_arduino.h`. The simulator exposes a logical subset of analog, digital, serial and bus signals. It omits GPIOs outside the model, virtual RGB LED numbers, radio peripherals and integrated displays. I²C and SPI defaults can share pins. Configure one function per pin in a given circuit. Check the [ESP32-P4 ADC mapping](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32p4/schematic-checklist-esp32p4.html) and [ESP32-S31 pin table](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s31/api-reference/peripherals/gpio.html) for hardware details. Paired ADC channels are simplified to independent values.
 
 The Portenta H7 variants use the same logical MKR header. See the [Mbed definitions](https://github.com/arduino/ArduinoCore-mbed/tree/main/variants), [Portenta C33 definitions](https://github.com/arduino/ArduinoCore-renesas/tree/main/variants/PORTENTA_C33), [Arduino AVR boards](https://github.com/arduino/ArduinoCore-avr/blob/master/boards.txt), [Gemma](https://docs.arduino.cc/retired/boards/arduino-gemma/) and [LilyPad Simple](https://docs.arduino.cc/retired/boards/lilypad-arduino-simple). The Gemma model uses D2 as the physical contact for A1 and a virtual serial monitor. The educational models do not run system software, cameras, radios or firmware images.
+
+### Reproducing the ESP32 index
+
+Download `esp32-core-4.0.0.zip` from the [Espressif 4.0.0 release](https://github.com/espressif/arduino-esp32/releases/tag/4.0.0). From the project root run `python tools/esp32_index.py path/to/esp32-core-4.0.0.zip` followed by `npm run build`. The importer checks the release SHA-256 and reads the board and variant files without running upstream code. Existing profiles retain their pin contracts. Nano ESP32 retains Arduino numbering. Ozobot DRVKit uses its hardware GPIO branch.
+
+New profiles use unambiguous named GPIO, A/D, UART, LED and bus constants. Disabled defaults, conflicting definitions and expressions the importer cannot resolve stay unset. ADC access is limited to the modeled analog names. The simulator can route a virtual UART to two available GPIOs independently of the default RX and TX aliases. For example, the Nesso N1 header disables default RX and TX. Selecting the virtual UART still allows a remapped exercise. The ESP32 family category includes ESP-powered Arduino devices. These profiles cannot predict whether a pin is physically exposed, occupied by an accessory or suitable for a particular hardware design.
 
 ### Sensor example coverage
 
@@ -257,16 +631,16 @@ In the library, select the signal category to see its board selector. **Sensors*
 
 | Category | Templates | Available boards | Combinations |
 | --- | ---: | ---: | ---: |
-| I²C | 84 | 115 | 9,660 |
-| Analog | 27 | 117 | 3,159 |
-| AO + DO | 18 | 117 | 2,106 |
-| Digital inputs | 11 | 118 | 1,298 |
-| Single data line | 3 | 118 | 354 |
-| Trigger and echo | 3 | 118 | 354 |
-| One-pin sonar | 2 | 118 | 236 |
-| UART | 6 | 118 | 708 |
-| SPI | 2 | 101 | 202 |
-| Total | 156 | | 18,077 |
+| I²C | 84 | 471 | 39,564 |
+| Analog | 27 | 407 | 10,989 |
+| AO + DO | 18 | 407 | 7,326 |
+| Digital inputs | 11 | 486 | 5,346 |
+| Single data line | 3 | 486 | 1,458 |
+| Trigger and echo | 3 | 485 | 1,455 |
+| One-pin sonar | 2 | 486 | 972 |
+| UART | 6 | 485 | 2,910 |
+| SPI | 2 | 440 | 880 |
+| Total | 156 | | 70,900 |
 
 ESP-01 has no ADC in this profile. SPI targets require a complete set of four distinct default pins. Read-only probes leave MOSI unconnected. UART experiments use Serial1 on supported hardware profiles, explicitly assigned ESP UART pins, or the simulated SoftwareSerial interface. RX on the board connects to TX on the module. Streaming sensors may leave board TX unused.
 

@@ -8,9 +8,22 @@ from circuitflow.web.parse import parse_json
 
 
 class ControllerTests(unittest.TestCase):
+    def test_esp_index(self):
+        boards = {name: item["controller"] for name, item in Circuit.catalog().items() if "controller" in item}
+        self.assertEqual(len({b["variant"] for b in boards.values() if "variant" in b}), 418)
+        self.assertIn("WeMosBat", boards["pocket_32"]["boardNames"])
+        self.assertEqual(boards["arduino_nesso_n1"]["numbers"]["D2"], 2)
+        self.assertNotIn("RX", boards["arduino_nesso_n1"]["numbers"])
+        self.assertNotIn("TX", boards["arduino_nesso_n1"]["numbers"])
+        self.assertNotIn("alfredo_nou3", Circuit.compatible_boards("read_hc_sr04"))
+        self.assertNotIn("esp32_poe", Circuit.compatible_boards("read_bme280"))
+        self.assertNotIn("m5stack_atoms3", Circuit.compatible_boards("read_max31855"))
+        self.assertIn("GPIO38", boards["m5stack_core2"]["readonly"])
+        self.assertEqual(boards["ozobot_drvkit"]["numbers"]["D0"], 35)
+
     def test_i2c_templates(self):
         catalog = Circuit.catalog()
-        for name in ("mega","gemma","xiao_esp32c6","portenta_h7","lolin_s3_mini","uno","esp32_c6","nicla_vision"):
+        for name in ("m5stack_core2","arduino_nesso_n1","lilygo_t3_s3_sx1262","mega","gemma","xiao_esp32c6","portenta_h7","lolin_s3_mini","uno","esp32_c6","nicla_vision"):
             board = catalog[name]["controller"]
             c = Circuit.example("read_bme280", board=name)
             self.assertEqual(c.parts[0]["type"], name)
@@ -45,9 +58,9 @@ class ControllerTests(unittest.TestCase):
     def test_catalog(self):
         self.assertIs(Legacy, Circuit)
         catalog = Circuit.catalog()
-        self.assertEqual(len([m for m in catalog.values() if "controller" in m]), 118)
+        self.assertEqual(len([m for m in catalog.values() if "controller" in m]), 486)
         self.assertEqual(len([m for m in catalog.values() if "sensor" in m]), 100)
-        self.assertEqual(len(Circuit.examples()), 318)
+        self.assertEqual(len(Circuit.examples()), 686)
         c = Circuit()
         c.esp32("U")
         with self.assertRaises(ValueError):

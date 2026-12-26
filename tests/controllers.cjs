@@ -142,7 +142,7 @@ test('every selectable I2C board runs every sensor template on the correct pin p
       type,
     );
   }
-  assert.equal(pairs, 9660);
+  assert.equal(pairs, 39564);
   assert.throws(() => CFExample('read_max31855', { board: 'gemma' }), /compatible/);
   assert.throws(() => CFExample('read_bme280', { board: '__proto__' }), /compatible/);
 });
@@ -225,9 +225,9 @@ test('all selectable non-I2C sensor templates run against the target board pins'
       groups[kind] = (groups[kind] || 0) + 1;
     }
   }
-  assert.equal(pairs, 8417);
-  assert.equal(groups.uart, 708);
-  assert.equal(groups.spi, 202);
+  assert.equal(pairs, 31336);
+  assert.equal(groups.uart, 2910);
+  assert.equal(groups.spi, 880);
 });
 test('changing the trip point leaves AO unchanged and cutting power releases both outputs', () => {
   const net = CFGeometry.expanded(CFGeometry.normal(CFExample('read_mq2')));

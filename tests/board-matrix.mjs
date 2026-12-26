@@ -30,7 +30,7 @@ try {
     await page.click('#library');
     await page.click('#prompts');
     await page.selectOption('#labGroup', 'i2cLab');
-    assert.equal(await page.locator('#labBoard option').count(), 115);
+    assert.equal(await page.locator('#labBoard option').count(), 471);
     assert.equal(await page.locator('#labGrid article').count(), 84);
     await page.selectOption('#labBoard', 'xiao_esp32c6');
     assert.ok((await page.locator('#labIntro').textContent()).includes('GPIO22'));

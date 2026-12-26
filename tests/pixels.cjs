@@ -172,5 +172,5 @@ test('all controller profiles drive each RGB package and the full matrix load tr
     }
   }
 
-  assert.equal(runs, 944);
+  assert.equal(runs, 3888);
 });

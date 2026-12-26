@@ -2,7 +2,11 @@
 
 İlk açılışta arayüz İngilizcedir. Üst çubuktaki **EN** düğmesine basıp Türkçe seçin. Dil tercihi bu tarayıcıda saklanır.
 
-Kütüphanede 409 bileşen, 118 kart profili ve 318 düzenlenebilir örnek var. **OLED hava istasyonu** örneğinde BME280 sıcaklığını değiştirin. OLED ekranı yarım saniyede bir güncellenir. **I²C cihaz tarayıcı** örneğinde bağlı cihazların adreslerini seri monitörde görebilirsiniz.
+Kütüphanede 777 bileşen, 486 kart profili ve 686 düzenlenebilir örnek var. **OLED hava istasyonu** örneğinde BME280 sıcaklığını değiştirin. OLED ekranı yarım saniyede bir güncellenir. **I²C cihaz tarayıcı** örneğinde bağlı cihazların adreslerini seri monitörde görebilirsiniz.
+
+### Kart arayın
+
+Devre kütüphanesinde I²C sensörlerini seçin. Kart arama alanına `LilyGO T3 S3 SX1262`, örnek arama alanına `BME280` yazın. Bağlantılar GPIO18 ve GPIO17 olarak güncellenir. İstemi kopyalayabilir veya devreyi açıp seri monitörü çalıştırabilirsiniz. Çip ailesine göre aramak için `ESP32-S3` yazın.
 
 ### Renk çarkını çalıştırın
 
@@ -14,7 +18,7 @@ Dokuz örnek basitleştirilmiş bir eğitim modeli kullanır. Gerçek veri hatt�
 
 Devre kütüphanesinden **AO + DO modülleri** ve **XIAO ESP32-C6** kartını seçin. MQ-2 örneğini açın ve simülasyonu başlatın. Sensör yanıtını %85, eşiği %55 yapın. AO yaklaşık 2,8 V olur ve DO, LOW durumuna geçer. Eşiği %90 yapınca DO tekrar HIGH olur. Bu yüzdelik değer yalnızca simülasyon içindir ve gaz yoğunluğu ölçmez.
 
-156 sensör örneği için toplam 18.077 kart ve sensör birleşimi desteklenir. Aşağıdaki örneği Python sekmesine yapıştırıp uygulayabilirsiniz.
+156 sensör örneği için toplam 70.900 kart ve sensör birleşimi desteklenir. Aşağıdaki örneği Python sekmesine yapıştırıp uygulayabilirsiniz.
 
 ```python
 from python_circuit import Circuit
@@ -26,7 +30,7 @@ c.show()
 
 Devre kütüphanesinde **I²C sensörleri** seçeneğini açın. Kartı seçip BME280 arayın. XIAO ESP32-C6 ve Arduino Uno R3 arasında geçiş yaptığınızda SDA ve SCL uçları, bağlantılar, kod ve kopyalanan istek değişir. Bağlantı uçlarını ve tanımlı pin adlarını görmek için devredeki karta tıklayın.
 
-118 kart modelinden 115'i bu listede 84 sensörle kullanılabilir. Her sensör örneği yalnızca bir kez sayılır.
+486 kart modelinden 471'i bu listede 84 sensörle kullanılabilir. Her sensör örneği yalnızca bir kez sayılır.
 
 ### Adım motorunu deneyin
 

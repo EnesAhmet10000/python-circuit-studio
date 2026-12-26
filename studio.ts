@@ -891,7 +891,42 @@ function art(q, prefix) {
 }
 const normalizeSearch = (text) =>
   text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[_-]/g, ' ');
+const boardKeywords = (k) => {
+  const b = CFControllers.profiles[k];
+  return b ? [b.type, b.name, b.variant, b.chip, ...(b.boardNames ?? [])].filter(Boolean).join(' ') : '';
+};
+const boardMatch = (k, query) => {
+  const terms = normalizeSearch(boardKeywords(k)).replace(/[^a-z0-9]/g, '');
+  const compact = normalizeSearch(query).replace(/[^a-z0-9]/g, '');
+  return !!terms && !!compact && terms.includes(compact);
+};
+// Avoid creating thousands of SVG nodes outside the scroll viewport.
+function previewObserver(container, id) {
+  const mount = (node) => {
+    const type = node.dataset.preview;
+    node.innerHTML = art({ type, id, props: M[type][3] }, node.dataset.prefix);
+  };
+  const nodes = container.querySelectorAll('svg[data-preview]');
+  if (!('IntersectionObserver' in window)) {
+    nodes.forEach(mount);
+    return null;
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting || !target.isConnected) continue;
+        mount(target);
+        observer.unobserve(target);
+      }
+    },
+    { root: container, rootMargin: '320px 0px' },
+  );
+  for (const node of nodes) observer.observe(node);
+  return observer;
+}
+let thumbnails = null;
 function shelf() {
+  thumbnails?.disconnect();
   const list = $('catalog'),
     query = normalizeSearch($('search').value.trim());
   list.scrollTop = 0;
@@ -900,18 +935,22 @@ function shelf() {
       .filter(
         (k) =>
           (category === 'all' || C.groups[category]?.includes(k)) &&
-          normalizeSearch(k + ' ' + dict[k].replaceAll('₂', '2') + ' ' + dict[k]).includes(query),
+          (normalizeSearch(k + ' ' + dict[k].replaceAll('₂', '2') + ' ' + dict[k]).includes(query) ||
+            boardMatch(k, query)),
       )
       .map((k, i) => {
         const [w, h, , props] = M[k],
           margin = k === 'uno' || k === 'breadboard' ? 8 : Math.max(4, h * 0.11);
         const viewBox =
           k === 'led' ? '3 24 42 46' : `${-margin} ${-margin} ${w + 2 * margin} ${h + 2 * margin}`;
-        return `<button class="card" aria-label="${esc(t(k))}" title="c.${k}()" draggable="true" data-kind="${k}"><span class="add">${icon('Plus')}</span><span class="grabPart" aria-hidden="true"></span><svg class="art" viewBox="${viewBox}">${art({ type: k, id: 'thumb', props }, 'tm' + i)}</svg><span>${t(k)}</span></button>`;
+        return `<button class="card" aria-label="${esc(t(k))}" title="c.${k}()" draggable="true" data-kind="${k}"><span class="add">${icon('Plus')}</span><span class="grabPart" aria-hidden="true"></span><svg class="art" viewBox="${viewBox}" data-preview="${k}" data-prefix="tm${i}"></svg><span>${t(k)}</span></button>`;
       })
       .join('') || '<div class="empty">' + t('none') + '</div>';
+  thumbnails = previewObserver(list, 'thumb');
 }
 function panel() {
+  thumbnails?.disconnect();
+  thumbnails = null;
   const e = $('side');
   e.dir = dir();
   e.className = side === 'code' ? 'coding' : '';
@@ -1692,6 +1731,10 @@ function inspect() {
           ['SCK', 'MISO', 'MOSI', 'SS'].map((k, i) => k + ' ' + b.pins[spi[i]]).join(' · ') +
           '</div>';
       if (b.variant) {
+        html +=
+          '<div class="sub" dir="ltr" style="overflow-wrap:anywhere">' +
+          esc(b.chip.toUpperCase() + ' · ' + b.variant) +
+          '</div>';
         const aliases = Object.entries(b.numbers).filter(([k]) => /^(?:A\d+|D\d+|RX|TX)$/.test(k));
         if (aliases.length)
           html +=
@@ -2562,7 +2605,7 @@ function instructions() {
       );
     })
     .join('\n');
-  return `I use Python Circuit 0.13.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Adafruit_NeoPixel (RGB, GRB, begin, show, clear, fill, Color, setPixelColor, getPixelColor, numPixels, setBrightness, getBrightness), Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
+  return `I use Python Circuit 0.14.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Adafruit_NeoPixel (RGB, GRB, begin, show, clear, fill, Color, setPixelColor, getPixelColor, numPixels, setBrightness, getBrightness), Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
 Start with:
 from python_circuit import Circuit
 c = Circuit()
@@ -2605,10 +2648,13 @@ function showLibrary(prompts = false) {
     ['all', 'projects', 'boards', 'sensors', ...Object.keys(sensorGroups)]
       .map((k) => '<option value="' + k + '">' + t(k) + '</option>')
       .join('') +
-    '</select><label id="labTarget" hidden>' +
+    '</select><div id="labTarget" hidden><input type="search" id="boardLookup" autocomplete="off" aria-label="' +
+    local('ابحث عن لوحة|Find a board|Kart ara') +
+    '" placeholder="' +
+    local('ابحث عن لوحة|Find a board|Kart ara') +
+    '"><label for="labBoard">' +
     local('اللوحة|Board|Kart') +
-    ' <select id="labBoard" dir="ltr">' +
-    '</select></label>' +
+    '</label><select id="labBoard" dir="ltr"></select></div>' +
     '<label class="search row">' +
     icon('Search') +
     '<input id="labQuery" type="search" aria-label="' +
@@ -2617,7 +2663,8 @@ function showLibrary(prompts = false) {
     t('labFind') +
     '"></label></div><p id="labIntro"></p></div><div id="labGrid"></div>';
   document.body.append(box);
-  const target = $('labBoard');
+  const target = $('labBoard'),
+    lookup = $('boardLookup');
   const chosenKind = () => sensorGroups[$('labGroup').value];
   const boardOf = (key) =>
     chosenKind() && CFSensorLab.supports(key, target.value) ? target.value : undefined;
@@ -2638,33 +2685,62 @@ function showLibrary(prompts = false) {
     const kinds = [...new Set(doc.parts.map((q) => q.type))];
     const hint = adapt(key, t(tasks[key]));
     const terms = normalizeSearch(
-      [adapt(key, dict[key]), adapt(key, tasks[key]), ...kinds, ...kinds.map((k) => dict[k])].join(' '),
+      [
+        adapt(key, dict[key]),
+        adapt(key, tasks[key]),
+        ...kinds,
+        ...kinds.map(boardKeywords),
+        ...kinds.map((k) => dict[k]),
+      ].join(' '),
     );
     const visual = kinds
       .slice(0, 4)
       .map((kind, j) => {
-        const [w, h, , props] = M[kind];
-        const svg = art({ type: kind, props, id: 'labPreview' }, 'lab' + i + '_' + j + '_');
-        return '<svg aria-hidden="true" viewBox="-6 -6 ' + (w + 12) + ' ' + (h + 12) + '">' + svg + '</svg>';
+        const [w, h] = M[kind];
+        return (
+          '<svg aria-hidden="true" data-preview="' +
+          kind +
+          '" data-prefix="lab' +
+          i +
+          '_' +
+          j +
+          '_" viewBox="-6 -6 ' +
+          (w + 12) +
+          ' ' +
+          (h + 12) +
+          '"></svg>'
+        );
       })
       .join('');
     const group = key.startsWith('read_') ? 'sensors' : key.startsWith('blink_') ? 'boards' : 'projects';
     return { key, terms, hint, visual, group, sketch: !!doc.sketch };
   }
   const cards = demos.map(card);
+  let previews = null;
   let filteredCards = [];
   function updateTarget() {
     const kind = chosenKind();
     if (kind) {
       const keys = sensorDemos.filter((key) => CFSensorLab.kindFor(key) === kind);
       const boards = Object.values(CFControllers.profiles)
-        .filter((b) => CFSensorLab.supports(keys[0], b.type))
+        .filter(
+          (b) =>
+            CFSensorLab.supports(keys[0], b.type) &&
+            (!lookup.value.trim() || boardMatch(b.type, lookup.value)),
+        )
         .sort((a, b) => a.name.localeCompare(b.name));
       target.innerHTML = boards
         .map((b) => '<option value="' + b.type + '">' + esc(b.name) + '</option>')
         .join('');
+      target.disabled = boards.length === 0;
+      if (!boards.length) {
+        filteredCards = [];
+        draw();
+        return;
+      }
       const fallback = CFExample(keys[0]).parts[0].type;
-      target.value = boards.some((b) => b.type === previousTarget) ? previousTarget : fallback;
+      target.value =
+        [previousTarget, fallback].find((k) => boards.some((b) => b.type === k)) ?? boards[0].type;
       filteredCards = keys.map(card);
     }
     draw();
@@ -2677,7 +2753,11 @@ function showLibrary(prompts = false) {
     $('labIntro').textContent = t(prompts ? 'taskIntro' : 'labIntro');
     const useTarget = !!chosenKind();
     $('labTarget').hidden = !useTarget;
-    if (useTarget) {
+    if (useTarget && target.disabled) {
+      $('labIntro').textContent = local(
+        'لا توجد لوحة مطابقة لهذا النوع من الإشارات.|No matching board supports this signal.|Bu sinyali destekleyen bir kart bulunamadı.',
+      );
+    } else if (useTarget) {
       const kind = chosenKind();
       const map = CFSensorLab.targets[target.value][kind].wires;
       const pins = {
@@ -2720,7 +2800,7 @@ function showLibrary(prompts = false) {
         .filter(
           (c) =>
             (useTarget || $('labGroup').value === 'all' || $('labGroup').value === c.group) &&
-            c.terms.includes(filter),
+            (c.terms.includes(filter) || (c.group === 'boards' && boardMatch(c.key.slice(6), filter))),
         )
         .map(
           ({ key, hint, visual, sketch }) =>
@@ -2739,14 +2819,23 @@ function showLibrary(prompts = false) {
         )
         .join('') || '<p class="empty">' + t('none') + '</p>';
     grid.scrollTop = 0;
+    previews?.disconnect();
+    previews = previewObserver(grid, 'labPreview');
   }
   search.oninput = draw;
-  $('labGroup').onchange = updateTarget;
+  lookup.oninput = updateTarget;
+  $('labGroup').onchange = () => {
+    lookup.value = '';
+    updateTarget();
+  };
   target.onchange = () => {
     previousTarget = target.value;
     updateTarget();
   };
-  box.onclose = () => box.remove();
+  box.onclose = () => {
+    previews?.disconnect();
+    box.remove();
+  };
   box.onclick = async (e) => {
     const b = e.target.closest('button');
     if (!b) return;

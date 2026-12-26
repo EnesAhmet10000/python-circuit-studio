@@ -17,7 +17,7 @@ Dragging a segment now moves both bends at right angles. Editing a route by hand
 Install the local wheel from the project folder:
 
 ```sh
-python -m pip install --no-index dist/python_circuit_studio-0.13.0-py3-none-any.whl
+python -m pip install --no-index dist/python_circuit_studio-0.14.0-py3-none-any.whl
 python -m python_circuit
 ```
 
@@ -87,7 +87,7 @@ c.show()
 
 Use `Circuit.example("airDemo").show()` for the CO₂ indicator, `Circuit.example("driveDemo").show()` for the H-bridge or `Circuit.example("wavesDemo").show()` for the oscilloscope. The local API loads the corresponding sketch when present. With Node.js installed, `Circuit.example("wavesDemo").simulate_series([0,125,250,375,500])` exposes both channels in each frame under `frame["states"]["OSC"]["channels"]`.
 
-## Explore all 409 components
+## Explore all 777 components
 
 `Circuit.catalog()` returns a copy of the model definitions. Each entry includes
 dimensions, a mapping of pin names to local coordinates, default properties and
@@ -318,3 +318,20 @@ for frame in c.run_sketch([0, 1200]):
 At 0 ms each module has one lit pixel. At 1200 ms both lights are on the ring. Each `pixels` list contains packed RGB integers, including zeros for dark positions. The `value` field counts lit pixels. Use `powered` and `receiving` to distinguish an all-black frame from missing power or missing data.
 
 Try `pixelPulse`, `pixelMeter`, `pixelWave`, `pixelChase`, `pixelClock`, `pixelOrbit`, `pixelWheel` and `pixelGrid` for the other eight examples.
+
+## Look up ESP32 profiles by chip and sensor
+
+```python
+from python_circuit import Circuit
+
+catalog = Circuit.catalog()
+for name in Circuit.compatible_boards("read_bme280"):
+    profile = catalog[name]["controller"]
+    if profile.get("chip") == "esp32s3":
+        print(name, profile["variant"], profile["i2c"])
+
+c = Circuit.example("read_bme280", board="m5stack_core2")
+print(c.run_sketch([0])[0]["serial"])
+```
+
+Use the Python helper ID for the `board` argument. Profiles linked to the Espressif board index also expose the release's variant name, chip and searchable `boardNames`. The model covers selected logical signals. Consult [the board reference](docs/boards.md) for exclusions.

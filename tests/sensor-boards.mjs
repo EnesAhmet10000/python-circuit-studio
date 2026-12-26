@@ -5,14 +5,14 @@ const browser = await chromium.launch({ headless: true, executablePath: process.
 const url = process.env.CF_URL || 'http://127.0.0.1:48173/';
 try {
   for (const [group, key, board, lang, width, count, expected, fragment] of [
-    ['dualLab', 'mq2', 'xiao_esp32c6', 'en', 1440, 117, 'DO = 1', 'analogRead(GPIO0)'],
-    ['uartLab', 'mhz19b', 'uno', 'ar', 390, 118, 'carbon = 420', 'SoftwareSerial probe'],
-    ['spiLab', 'max31855', 'portenta_h7', 'tr', 320, 101, 'probeC = 125', 'SPI.begin()'],
-    ['analogLab', 'thermocouple', 'uno', 'en', 1340, 117, 'ADC = 189', 'analogRead(A0)'],
-    ['inputLab', 'reed', 'esp8266_esp01', 'en', 1280, 118, 'Digital = 0', 'digitalRead(2)'],
-    ['digitalLab', 'dht22', 'gemma', 'tr', 390, 118, 'humidity = 50', 'sensorRead(2,'],
-    ['echoLab', 'hc_sr04', 'lilypad_simple', 'en', 1290, 118, 'rangeMm = 450', 'sensorRead(5,'],
-    ['pingLab', 'ping', 'xiao_esp32c3', 'ar', 390, 118, 'rangeMm = 450', 'sensorRead(4,'],
+    ['dualLab', 'mq2', 'xiao_esp32c6', 'en', 1440, 407, 'DO = 1', 'analogRead(GPIO0)'],
+    ['uartLab', 'mhz19b', 'uno', 'ar', 390, 485, 'carbon = 420', 'SoftwareSerial probe'],
+    ['spiLab', 'max31855', 'portenta_h7', 'tr', 320, 440, 'probeC = 125', 'SPI.begin()'],
+    ['analogLab', 'thermocouple', 'uno', 'en', 1340, 407, 'ADC = 189', 'analogRead(A0)'],
+    ['inputLab', 'reed', 'esp8266_esp01', 'en', 1280, 486, 'Digital = 0', 'digitalRead(2)'],
+    ['digitalLab', 'dht22', 'gemma', 'tr', 390, 486, 'humidity = 50', 'sensorRead(2,'],
+    ['echoLab', 'hc_sr04', 'lilypad_simple', 'en', 1290, 485, 'rangeMm = 450', 'sensorRead(5,'],
+    ['pingLab', 'ping', 'xiao_esp32c3', 'ar', 390, 486, 'rangeMm = 450', 'sensorRead(4,'],
   ]) {
     const page = await browser.newPage({
       viewport: { width, height: 860 },

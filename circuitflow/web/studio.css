@@ -1538,7 +1538,7 @@ pre {
   min-width: 0;
   max-width: 100%;
 }
-#labBoard {
+#boardLookup, #labBoard {
   font: inherit;
   color: #2c2379;
   background: #f4f2ff;
@@ -1558,4 +1558,24 @@ pre {
 @media (max-width:670px){
   #labTarget:not([hidden]){width:100%;order:3;}
   #labBoard{flex:1;}
+}
+
+#boardLookup { width: 130px; background: white; font-weight: 500; }
+#labTarget { flex-wrap: wrap; }
+#labBoard { flex: 1; min-width: 130px; max-width: 220px; }
+#labTarget label { white-space: nowrap; }
+@media (max-width: 670px) {
+  #labTarget label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #boardLookup { width: 38%; }
+  #labBoard { max-width: none; min-width: 0; }
+}
+
+@media (min-width: 1080px) {
+  .labSwitch:has(#labTarget:not([hidden])) .search { min-width: 0; width: 160px; flex: 1; }
+  .labSwitch .search input { min-width: 0; width: 100%; }
+}
+@media (max-width: 510px) {
+  .labSwitch button { flex: 1 0 45%; }
+  #labGroup { flex: 1 1 45%; min-width: 0; }
+  .labSwitch .search { flex: 1 1 45%; min-width: 0; width: auto; }
 }
