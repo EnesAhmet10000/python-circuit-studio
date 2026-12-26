@@ -4,6 +4,14 @@ Build circuits with Python, edit their wiring visually and run educational Ardui
 
 [العربية](README.ar.md) · [Türkçe](README.tr.md) · [Python API](PYTHON.md) · [Pin reference](PARTS.md) · [Simulation models](MODELS.md)
 
+## Try the air quality station
+
+Open **Circuit library → Air quality station**, start the simulation and open **Sensor controls**. Select **PM2.5** in the chart, then press **Dust**. Within the next sample the OLED shows 95 µg/m³, the red LED lights and the graph steps up. Press **Clear** to return to 4 µg/m³. The switch point of 50 is an arbitrary example for learning conditional logic.
+
+![ESP32 with a SEN66, an OLED and the live particle concentration graph](docs/air.png)
+
+The [environmental sensor guide](docs/boards.md#environmental-sensors) covers 38 models with byte-level Wire commands. **Humidity indicator** compares the SHT41 sample with a knob on A0. **Two-room thermometer** reads two sensors with different addresses. **CO₂ monitor** takes its first sample after five seconds.
+
 ## Read four voltages over SPI
 
 Open **Circuit library → Four-channel SPI mixer**. Start the simulation and choose **Sensor controls**. Drag P1 from 20% to 75%. The first OLED bar grows as CH0 goes from 205 to 768. Switch the graph to CH1 and check that P2 still reads 819. **Differential servo gauge** uses two knobs instead. Set both to 75% to center the arm at 90°.
@@ -44,7 +52,7 @@ Open **Circuit library → I²C sensors**, choose **Arduino Uno R3** and search 
 
 ![A rising and falling current trace on an Arduino Uno circuit](docs/current-trace.png)
 
-The graph shows the last ten seconds for any of the 181 decoded devices. Try **ADS1115** to compare the voltage at P1 with the signed digital code, or **INA228** to watch energy accumulate. See the [measurement model](docs/boards.md#electrical-measurements).
+The graph shows the last ten seconds for any of the 212 decoded devices. Try **ADS1115** to compare the voltage at P1 with the signed digital code, or **INA228** to watch energy accumulate. See the [measurement model](docs/boards.md#electrical-measurements).
 
 ## Locate a pin
 
@@ -82,7 +90,7 @@ c = Circuit.example("read_mq2", board="xiao_esp32c6")
 c.show()
 ```
 
-All 237 interactive sensor experiments have a board selector under the corresponding signal or bus category. The 119,628 supported combinations reuse those templates. Each template counts once. These are educational readings. MQ response is a simulated percentage with no calibration for gas concentration.
+All 268 interactive sensor experiments have a board selector under the corresponding signal or bus category. The 135,655 supported combinations reuse those templates. Each template counts once. These are educational readings. MQ response is a simulated percentage with no calibration for gas concentration.
 
 ## Choose the board for an I²C sensor
 
@@ -90,7 +98,7 @@ Open **Circuit library**, choose **I²C sensors** and select a board. Search for
 
 ![Choosing an I²C board in Try prompts](docs/board-picker.png)
 
-The selector supports 154 I²C templates across 517 of 536 logical board profiles. The 79,618 combinations reuse those templates. The example files count each template once. See the [board table](docs/boards.md#controller-profiles) for available pins and limitations.
+The selector supports 185 I²C templates across 517 of 536 logical board profiles. The 95,645 combinations reuse those templates. The example files count each template once. See the [board table](docs/boards.md#controller-profiles) for available pins and limitations.
 
 ## Try a moving axis
 
@@ -127,14 +135,14 @@ Try **OLED weather station** to see the sensor and a display share the same two 
 
 ![Live ESP32 weather station in Python Circuit](docs/weather.png)
 
-The library contains **830 editable examples** with prompts in three languages. The 57 projects include two hands-on wiring exercises. Another 536 examples blink an external LED using different board profiles, 162 read decoded sensor channels, 19 decode UART or SPI data and 56 measure electrical signals. Use `/#library`, `/#prompts`, `/?demo=read_bme280` or `/?demo=blink_mega` on the local editor.
+The library contains **865 editable examples** with prompts in three languages. The 61 projects include two hands-on wiring exercises. Another 536 examples blink an external LED using different board profiles, 193 read decoded sensor channels, 19 decode UART or SPI data and 56 measure electrical signals. Use `/#library`, `/#prompts`, `/?demo=read_bme280` or `/?demo=blink_mega` on the local editor.
 
 ## Install the Python library
 
 Download the wheel from the private release. Use Python 3.10 or newer in a clean virtual environment. The packaged editor works offline. Headless solving and sketch sampling also require Node.js on PATH.
 
 ```sh
-python -m pip install --no-index python_circuit_studio-0.20.0-py3-none-any.whl
+python -m pip install --no-index python_circuit_studio-0.21.0-py3-none-any.whl
 python -m python_circuit
 ```
 
@@ -173,6 +181,6 @@ For the Windows executable, install PyInstaller and run `./build-desktop.ps1` in
 
 ## What the models cover
 
-The catalog includes 921 components and 237 types with interactive environment controls. A project supports one programmable board, up to 200 parts and 500 wires. Board profiles expose a logical subset of pins, voltages, ADC readings and averaged PWM. They share a bounded sketch interpreter. Pin positions are schematic. Timing, radios, CPU instructions, camera hardware, full peripheral protocols, complete vendor libraries and the complete C++ language are outside this model.
+The catalog includes 952 components and 268 types with interactive environment controls. A project supports one programmable board, up to 200 parts and 500 wires. Board profiles expose a logical subset of pins, voltages, ADC readings and averaged PWM. They share a bounded sketch interpreter. Pin positions are schematic. Timing, radios, CPU instructions, camera hardware, full peripheral protocols, complete vendor libraries and the complete C++ language are outside this model.
 
-The 162 decoded sensor modules require power, common ground and their data connections. Their `sensorRead` function is an editor extension. It does not exist in Arduino firmware. Use the manufacturer's documentation and drivers when moving to real hardware. See [board and sensor notes](docs/boards.md) before adapting examples.
+The 193 decoded sensor modules require power, common ground and their data connections. Their `sensorRead` function is an editor extension. It does not exist in Arduino firmware. Use the manufacturer's documentation and drivers when moving to real hardware. See [board and sensor notes](docs/boards.md) before adapting examples.

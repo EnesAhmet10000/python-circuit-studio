@@ -1,0 +1,134 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "esp32",
+      "x": 0,
+      "y": 106,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "sht35",
+      "x": 450,
+      "y": 24,
+      "props": {
+        "celsius": 24,
+        "humidity": 50,
+        "address": 69,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S2",
+      "type": "sht45",
+      "x": 675,
+      "y": 24,
+      "props": {
+        "celsius": 18,
+        "humidity": 50,
+        "address": 68,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "M1",
+      "type": "lcd1602",
+      "x": 448,
+      "y": 252,
+      "props": {
+        "address": 39,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.3V3",
+      "to": "S1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO21",
+      "to": "S1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO22",
+      "to": "S1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.3V3",
+      "to": "S2.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S2.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO21",
+      "to": "S2.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO22",
+      "to": "S2.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.3V3",
+      "to": "M1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "M1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO21",
+      "to": "M1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO22",
+      "to": "M1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\nLiquidCrystal_I2C lcd(0x27,16,2);\nvoid setup(){\n  Wire.begin(21,22);\n  Serial.begin(9600);\n  lcd.init();\n  lcd.backlight();\n}\nvoid loop(){\n  Wire.beginTransmission(0x45);\n  Wire.write(0x24);\n  Wire.write(0x00);\n  Wire.endTransmission();\n  Wire.beginTransmission(0x44);\n  Wire.write(0xFD);\n  Wire.endTransmission();\n  delay(16);\n  lcd.clear();\n  int first = 0;\n  for(int i=0; i<2; i++){\n    if(Wire.requestFrom(0x45-i,3)!=3){\n      lcd.print(\"Check wiring\");\n      delay(500);\n      return;\n    }\n    unsigned int word = Wire.read() << 8;\n    word += Wire.read();\n    int checksum = Wire.read();\n    int crc = 255;\n    for (int j=0; j<2; j++) {\n      if (j==0) crc = crc ^ (word >> 8);\n      else crc = crc ^ (word & 255);\n      for (int k=0; k<8; k++) {\n        if (crc & 128) crc = ((crc << 1) ^ 49) & 255;\n        else crc = (crc << 1) & 255;\n      }\n    }\n    if (checksum != crc) {\n      Serial.println(\"CRC error\");\n      delay(500);\n      return;\n    }\n    int temp = round(-45.0 + word*175.0/65535.0);\n    lcd.setCursor(0,i);\n    if(i==0){\n      first=temp;\n      lcd.print(\"Room A: \");\n    }else{\n      lcd.print(\"Room B: \");\n      Serial.print(\"A - B = \");\n      Serial.println(first-temp);\n    }\n    lcd.print(temp);\n    lcd.print(\" C\");\n  }\n  delay(484);\n}"
+}

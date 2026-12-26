@@ -21,6 +21,10 @@
     vocIndex: ['مؤشر المركبات المتطايرة|VOC index|VOC indeksi', 1, 500, 1, 100, [20, 100, 300]],
     probeC: ['حرارة المسبار °C|Probe °C|Prob °C', -200, 1350, 0.25, 125, [25, 250, 800]],
     junctionC: ['حرارة الوصلة °C|Junction °C|Bağlantı °C', -40, 125, 0.0625, 25, [-10, 25, 60]],
+    pm4: ['جسيمات PM4 µg/m³|PM4 µg/m³|PM4 µg/m³', 0, 1000, 1, 18, [3, 45, 160]],
+    noxIndex: ['مؤشر أكاسيد النيتروجين|NOx index|NOx indeksi', 1, 500, 1, 5, [1, 50, 225]],
+    hchoPpb: ['فورمالديهايد ppb|Formaldehyde ppb|Formaldehit ppb', 0, 1000, 0.1, 18, [5, 25, 90]],
+    sizeNm: ['حجم الجسيم nm|Particle size nm|Parçacık boyutu nm', 1, 10000, 1, 520, [200, 500, 900]],
     pm1: ['جسيمات PM1 µg/m³|PM1 µg/m³|PM1 µg/m³', 0, 1000, 1, 8, [2, 15, 125]],
     pm25: ['جسيمات PM2.5 µg/m³|PM2.5 µg/m³|PM2.5 µg/m³', 0, 999, 1, 15, [5, 40, 150]],
     pm10: ['جسيمات PM10 µg/m³|PM10 µg/m³|PM10 µg/m³', 0, 999, 1, 22, [10, 55, 180]],
@@ -48,6 +52,16 @@
     gasKohm: ['مقاومة الغاز kΩ|Gas resistance kΩ|Gaz direnci kΩ', 0, 1000, 1, 100, [5, 100, 500]],
     proxValue: ['القرب|Proximity|Yakınlık', 0, 255, 1, 50, [5, 50, 240]],
   };
+  for (const [k, diameter, n] of [
+    ['nc05', '0.5', 90],
+    ['nc1', '1', 110],
+    ['nc25', '2.5', 118],
+    ['nc4', '4', 120],
+    ['nc10', '10', 121],
+  ]) {
+    const label = 'PM' + diameter + ' / cm³';
+    fields[k] = [[label, label, label].join('|'), 0, 3000, 1, n, [20, 150, 500]];
+  }
   const specs = Object.create(null),
     models = {},
     titles = {};
@@ -276,6 +290,18 @@
   add('dps310', 'DPS310', 'celsius pressure');
   add('ms5607', 'MS5607', 'celsius pressure');
   add('ms5611', 'MS5611', 'celsius pressure');
+  for (const [type, profile] of Object.entries(CFBus.ambient)) {
+    if (!specs[type]) {
+      const limits = profile.channels.includes('celsius')
+        ? {
+            celsius:
+              profile.kind === 'scd' || profile.kind.startsWith('sen') ? [-10, 60, 0.1] : [-40, 125, 0.1],
+          }
+        : {};
+      add(type, type.toUpperCase(), profile.channels, 'i2c', limits);
+    }
+    specs[type].ambient = profile;
+  }
   // The virtual IMUs stream immediately. Register reads use the same channels
   // as sensorRead. Wire does not synthesize magnetometer sub-bus traffic.
   const inertialGroups = [
@@ -645,6 +671,24 @@
             '" cy="34" r="19" fill="#243245" stroke="#d5e1eb" stroke-width="3"/><circle cx="' +
             (x - 5) +
             '" cy="28" r="6" fill="#54627f"/>';
+      }
+    } else if (specs[q.type].ambient) {
+      const { kind } = specs[q.type].ambient;
+      if (kind.startsWith('sen') || kind === 'sps') {
+        body +=
+          '<rect x="12" y="12" width="82" height="46" rx="6" fill="#cedde7" stroke="#8ba5bd"/><circle cx="39" cy="35" r="19" fill="#20334b" stroke="#8c9fae" stroke-width="2"/>';
+        for (let i = 0; i < 6; i++)
+          body +=
+            '<path d="M40 34q-6 -12 6 -13l-2 12Z" fill="#709fc3" transform="rotate(' + i * 60 + ' 39 35)"/>';
+        body += '<circle cx="39" cy="35" r="5" fill="#c5dbe8"/>';
+        for (let i = 0; i < 5; i++)
+          body += '<rect x="67" y="' + (21 + 6 * i) + '" width="19" height="3" rx="1" fill="#334862"/>';
+      } else if (kind === 'scd') {
+        body +=
+          '<rect x="22" y="10" width="62" height="48" rx="7" fill="#0e3442"/><rect x="28" y="14" width="50" height="40" rx="6" fill="#bf934a"/><circle cx="53" cy="34" r="16" fill="#f8db99"/><circle cx="53" cy="34" r="11" fill="#645239"/><text x="53" y="37" font-size="9" fill="white" text-anchor="middle">CO₂</text>';
+      } else {
+        body +=
+          '<path d="M26 15V48H43M80 14V49H64" fill="none" stroke="#98d6ff" stroke-width="2"/><rect x="34" y="12" width="38" height="43" rx="4" fill="#183147" stroke="#b5c6d2" stroke-width="3" stroke-dasharray="6 4"/><rect x="41" y="18" width="24" height="31" rx="2" fill="#455b73"/><circle cx="53" cy="33" r="9" fill="#141c27"/><circle cx="53" cy="33" r="5" fill="#7cc7d7"/>';
       }
     } else if (specs[q.type].imu) {
       const { ax, ay, az } = q.props,

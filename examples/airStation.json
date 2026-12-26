@@ -1,0 +1,142 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "esp32",
+      "x": 0,
+      "y": 106,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "sen66",
+      "x": 450,
+      "y": 24,
+      "props": {
+        "pm1": 8,
+        "pm25": 15,
+        "pm4": 18,
+        "pm10": 22,
+        "humidity": 50,
+        "celsius": 24,
+        "vocIndex": 100,
+        "noxIndex": 5,
+        "carbon": 420,
+        "address": 107,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "x": 665,
+      "y": 78,
+      "props": {
+        "ohms": 330,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "L1",
+      "type": "led",
+      "x": 835,
+      "y": 38,
+      "props": {
+        "color": "red",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "M1",
+      "type": "ssd1306",
+      "x": 448,
+      "y": 252,
+      "props": {
+        "address": 60,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.3V3",
+      "to": "S1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO21",
+      "to": "S1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO22",
+      "to": "S1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO25",
+      "to": "R1.a",
+      "color": "#f1ac16",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "R1.b",
+      "to": "L1.a",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "L1.k",
+      "to": "U1.GND",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.3V3",
+      "to": "M1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "M1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO21",
+      "to": "M1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO22",
+      "to": "M1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\nAdafruit_SSD1306 display(128,64,&Wire,-1);\nvoid setup(){\n  Serial.begin(115200);\n  Wire.begin(21,22);\n  pinMode(25,OUTPUT);\n  display.begin(SSD1306_SWITCHCAPVCC,0x3C);\n  display.setTextColor(WHITE);\n  Wire.beginTransmission(0x6B);\n  Wire.write(0x00);\n  Wire.write(0x21);\n  Wire.endTransmission();\n  delay(1000);\n}\nvoid loop(){\n  Wire.beginTransmission(0x6B);\n  Wire.write(0x03);\n  Wire.write(0x00);\n  Wire.endTransmission();\n  delay(20);\n  if(Wire.requestFrom(0x6B,27)!=27){\n    Serial.println(\"No SEN66 data\");\n    delay(1000);\n    return;\n  }\n  int dust = 0;\n  int voc = 0;\n  int ppm = 0;\n  for(int i=0; i<9; i++){\n    unsigned int word = Wire.read() << 8;\n    word += Wire.read();\n    int checksum = Wire.read();\n    int crc = 255;\n    for (int j=0; j<2; j++) {\n      if (j==0) crc = crc ^ (word >> 8);\n      else crc = crc ^ (word & 255);\n      for (int k=0; k<8; k++) {\n        if (crc & 128) crc = ((crc << 1) ^ 49) & 255;\n        else crc = (crc << 1) & 255;\n      }\n    }\n    if (checksum != crc) {\n      Serial.println(\"CRC error\");\n      delay(500);\n      return;\n    }\n    if(i==1) dust=word/10;\n    if(i==6) voc=word/10;\n    if(i==8) ppm=word;\n  }\n  display.clearDisplay();\n  display.setCursor(0,0);\n  display.print(\"PM2.5  \");\n  display.print(dust);\n  display.print(\" ug/m3\");\n  display.setCursor(0,20);\n  display.print(\"VOC    \");\n  display.print(voc);\n  display.setCursor(0,40);\n  display.print(\"CO2    \");\n  display.print(ppm);\n  display.print(\" ppm\");\n  display.drawRect(0,10,128,6,WHITE);\n  display.drawRect(0,30,128,6,WHITE);\n  display.drawRect(0,50,128,6,WHITE);\n  if(dust>0) display.fillRect(2,12,constrain(dust,1,124),2,WHITE);\n  display.fillRect(2,32,constrain(voc/4,1,124),2,WHITE);\n  if(ppm>0) display.fillRect(2,52,constrain(ppm/25,1,124),2,WHITE);\n  display.display();\n  // Demonstration set point.\n  digitalWrite(25,dust>50);\n  Serial.print(\"PM2.5 = \");\n  Serial.print(dust);\n  Serial.print(\" / VOC = \");\n  Serial.print(voc);\n  Serial.print(\" / CO2 = \");\n  Serial.println(ppm);\n  delay(980);\n}"
+}

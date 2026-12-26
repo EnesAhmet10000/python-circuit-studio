@@ -13,12 +13,14 @@ def verify(server):
     """Check resources and the actual embedded server from a frozen distribution."""
     import http.client
     catalog = Circuit.catalog()
-    assert len(catalog) == 921
-    assert len(Circuit.examples()) == 830
+    assert len(catalog) == 952
+    assert len(Circuit.examples()) == 865
     assert sum("controller" in spec for spec in catalog.values()) == 536
     assert sum("imu" in spec.get("sensor", {}) for spec in catalog.values()) == 51
     assert Circuit.resolve_board("arduino:sam:arduino_due_x") == "due"
     assert sum("adc" in spec.get("sensor", {}) for spec in catalog.values()) == 11
+    assert sum("ambient" in spec.get("sensor", {}) for spec in catalog.values()) == 38
+    assert "Wire.requestFrom" in Circuit.example("airStation").sketch
     assert "SPI.transfer" in Circuit.example("spiMixer").sketch
     assert "Wire.requestFrom" in Circuit.example("imuLevel").sketch
     assert "Adafruit_NeoPixel" in Circuit.example("pixelWheel").sketch
@@ -60,7 +62,7 @@ def run():
         window.option_add("*Font", "{Segoe UI} 10")
         tk.Label(window, text="Python Circuit", font=("Segoe UI", 17, "bold"),
                  bg="#f6f7fc", fg="#31043f").pack(padx=48, pady=(22, 4))
-        tk.Label(window, text="●  Local   ·   v0.20.0", fg="#008367", bg="#f6f7fc").pack()
+        tk.Label(window, text="●  Local   ·   v0.21.0", fg="#008367", bg="#f6f7fc").pack()
         tk.Label(window, text="Keep this window open while using the editor.",
                  bg="#f6f7fc", fg="#505478").pack(padx=28, pady=(14, 10))
         for label, route, primary in [("Open editor", "", True),

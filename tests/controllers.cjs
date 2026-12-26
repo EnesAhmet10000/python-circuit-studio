@@ -226,7 +226,7 @@ test('every selectable I2C board runs every sensor template on the correct pin p
       type,
     );
   }
-  assert.equal(pairs, 79618);
+  assert.equal(pairs, 95645);
   assert.throws(() => CFExample('read_max31855', { board: 'gemma' }), /compatible/);
   assert.throws(() => CFExample('read_bme280', { board: '__proto__' }), /compatible/);
 });

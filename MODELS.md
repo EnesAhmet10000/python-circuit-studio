@@ -110,6 +110,8 @@ See [the board and sensor reference](docs/boards.md) for the supported virtual c
 
 ## Byte-oriented peripherals
 
+The [environmental models](docs/boards.md#environmental-sensors) support selected Wire frames on 38 devices. Presets apply a fixed set of independent readings. Neither sensor noise nor gas chemistry is simulated. The air station threshold is an arbitrary programming example.
+
 Six UART sensors, two SPI temperature probes and eleven SPI converters use virtual data frames. The converters quantize voltages from the solver. Their digital model samples once per CS assertion at the first transfer. [SPI converter limits](docs/boards.md#spi-converters) describe the idealizations. The solver checks connections and power. A separate bounded interpreter models the selected communication operations. [Example frames, limits and wiring](docs/boards.md#serial-monitor-and-peripherals) document the supported paths.
 
 ## Stepper motion

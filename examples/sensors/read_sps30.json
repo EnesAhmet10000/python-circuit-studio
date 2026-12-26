@@ -1,0 +1,64 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "esp32",
+      "x": 0,
+      "y": 60,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "sps30",
+      "x": 410,
+      "y": 20,
+      "props": {
+        "pm1": 8,
+        "pm25": 15,
+        "pm4": 18,
+        "pm10": 22,
+        "nc05": 90,
+        "nc1": 110,
+        "nc25": 118,
+        "nc4": 120,
+        "nc10": 121,
+        "sizeNm": 520,
+        "address": 105,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.3V3",
+      "to": "S1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO21",
+      "to": "S1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO22",
+      "to": "S1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "// sensorRead is a simulator extension for decoded readings.\nvoid setup() { Serial.begin(9600); }\nvoid loop() {\n  Serial.print(\"pm1 = \");\n  Serial.println(sensorRead(21, 0, 22));\n  Serial.print(\"pm25 = \");\n  Serial.println(sensorRead(21, 1, 22));\n  Serial.print(\"pm4 = \");\n  Serial.println(sensorRead(21, 2, 22));\n  Serial.print(\"pm10 = \");\n  Serial.println(sensorRead(21, 3, 22));\n  Serial.print(\"nc05 = \");\n  Serial.println(sensorRead(21, 4, 22));\n  Serial.print(\"nc1 = \");\n  Serial.println(sensorRead(21, 5, 22));\n  Serial.print(\"nc25 = \");\n  Serial.println(sensorRead(21, 6, 22));\n  Serial.print(\"nc4 = \");\n  Serial.println(sensorRead(21, 7, 22));\n  Serial.print(\"nc10 = \");\n  Serial.println(sensorRead(21, 8, 22));\n  Serial.print(\"sizeNm = \");\n  Serial.println(sensorRead(21, 9, 22));\n  delay(500);\n}"
+}

@@ -222502,7 +222502,13 @@
       ],
       "limits": {},
       "signal": "sda",
-      "clock": "scl"
+      "clock": "scl",
+      "ambient": {
+        "kind": "sht3",
+        "channels": "celsius humidity",
+        "command": 9216,
+        "period": 0
+      }
     },
     "experiment": "i2c",
     "width": 106,
@@ -222555,7 +222561,13 @@
       ],
       "limits": {},
       "signal": "sda",
-      "clock": "scl"
+      "clock": "scl",
+      "ambient": {
+        "kind": "sht3",
+        "channels": "celsius humidity",
+        "command": 9216,
+        "period": 0
+      }
     },
     "experiment": "i2c",
     "width": 106,
@@ -222608,7 +222620,13 @@
       ],
       "limits": {},
       "signal": "sda",
-      "clock": "scl"
+      "clock": "scl",
+      "ambient": {
+        "kind": "sht4",
+        "channels": "celsius humidity",
+        "command": 253,
+        "period": 0
+      }
     },
     "experiment": "i2c",
     "width": 106,
@@ -223869,7 +223887,13 @@
       ],
       "limits": {},
       "signal": "sda",
-      "clock": "scl"
+      "clock": "scl",
+      "ambient": {
+        "kind": "scd",
+        "channels": "carbon celsius humidity",
+        "command": 60421,
+        "period": 5000
+      }
     },
     "experiment": "i2c",
     "width": 106,
@@ -224380,7 +224404,13 @@
       ],
       "limits": {},
       "signal": "sda",
-      "clock": "scl"
+      "clock": "scl",
+      "ambient": {
+        "kind": "sht4",
+        "channels": "celsius humidity",
+        "command": 253,
+        "period": 0
+      }
     },
     "experiment": "i2c",
     "width": 106,
@@ -225931,7 +225961,13 @@
       ],
       "limits": {},
       "signal": "sda",
-      "clock": "scl"
+      "clock": "scl",
+      "ambient": {
+        "kind": "scd",
+        "channels": "carbon celsius humidity",
+        "command": 60421,
+        "period": 5000
+      }
     },
     "experiment": "i2c",
     "width": 106,
@@ -226807,7 +226843,13 @@
       ],
       "limits": {},
       "signal": "sda",
-      "clock": "scl"
+      "clock": "scl",
+      "ambient": {
+        "kind": "shtc",
+        "channels": "celsius humidity",
+        "command": 30822,
+        "period": 0
+      }
     },
     "experiment": "i2c",
     "width": 106,
@@ -227002,6 +227044,2315 @@
       "pressure": [
         300,
         1100
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sht20": {
+    "sensor": {
+      "name": "SHT20",
+      "kind": "i2c",
+      "channels": [
+        "celsius",
+        "humidity"
+      ],
+      "limits": {
+        "celsius": [
+          -40,
+          125,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sht2",
+        "channels": "celsius humidity",
+        "command": 243,
+        "period": 0
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "humidity": 50,
+      "address": 64
+    },
+    "ranges": {
+      "celsius": [
+        -40,
+        125
+      ],
+      "humidity": [
+        0,
+        100
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sht21": {
+    "sensor": {
+      "name": "SHT21",
+      "kind": "i2c",
+      "channels": [
+        "celsius",
+        "humidity"
+      ],
+      "limits": {
+        "celsius": [
+          -40,
+          125,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sht2",
+        "channels": "celsius humidity",
+        "command": 243,
+        "period": 0
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "humidity": 50,
+      "address": 64
+    },
+    "ranges": {
+      "celsius": [
+        -40,
+        125
+      ],
+      "humidity": [
+        0,
+        100
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sht25": {
+    "sensor": {
+      "name": "SHT25",
+      "kind": "i2c",
+      "channels": [
+        "celsius",
+        "humidity"
+      ],
+      "limits": {
+        "celsius": [
+          -40,
+          125,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sht2",
+        "channels": "celsius humidity",
+        "command": 243,
+        "period": 0
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "humidity": 50,
+      "address": 64
+    },
+    "ranges": {
+      "celsius": [
+        -40,
+        125
+      ],
+      "humidity": [
+        0,
+        100
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sts21": {
+    "sensor": {
+      "name": "STS21",
+      "kind": "i2c",
+      "channels": [
+        "celsius"
+      ],
+      "limits": {
+        "celsius": [
+          -40,
+          125,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sht2",
+        "channels": "celsius",
+        "command": 243,
+        "period": 0
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "address": 64
+    },
+    "ranges": {
+      "celsius": [
+        -40,
+        125
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sht33": {
+    "sensor": {
+      "name": "SHT33",
+      "kind": "i2c",
+      "channels": [
+        "celsius",
+        "humidity"
+      ],
+      "limits": {
+        "celsius": [
+          -40,
+          125,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sht3",
+        "channels": "celsius humidity",
+        "command": 9216,
+        "period": 0
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "humidity": 50,
+      "address": 68
+    },
+    "ranges": {
+      "celsius": [
+        -40,
+        125
+      ],
+      "humidity": [
+        0,
+        100
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sht35": {
+    "sensor": {
+      "name": "SHT35",
+      "kind": "i2c",
+      "channels": [
+        "celsius",
+        "humidity"
+      ],
+      "limits": {
+        "celsius": [
+          -40,
+          125,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sht3",
+        "channels": "celsius humidity",
+        "command": 9216,
+        "period": 0
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "humidity": 50,
+      "address": 68
+    },
+    "ranges": {
+      "celsius": [
+        -40,
+        125
+      ],
+      "humidity": [
+        0,
+        100
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sht85": {
+    "sensor": {
+      "name": "SHT85",
+      "kind": "i2c",
+      "channels": [
+        "celsius",
+        "humidity"
+      ],
+      "limits": {
+        "celsius": [
+          -40,
+          125,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sht3",
+        "channels": "celsius humidity",
+        "command": 9216,
+        "period": 0
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "humidity": 50,
+      "address": 68
+    },
+    "ranges": {
+      "celsius": [
+        -40,
+        125
+      ],
+      "humidity": [
+        0,
+        100
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sts30": {
+    "sensor": {
+      "name": "STS30",
+      "kind": "i2c",
+      "channels": [
+        "celsius"
+      ],
+      "limits": {
+        "celsius": [
+          -40,
+          125,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sht3",
+        "channels": "celsius",
+        "command": 9216,
+        "period": 0
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "address": 74
+    },
+    "ranges": {
+      "celsius": [
+        -40,
+        125
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sts31": {
+    "sensor": {
+      "name": "STS31",
+      "kind": "i2c",
+      "channels": [
+        "celsius"
+      ],
+      "limits": {
+        "celsius": [
+          -40,
+          125,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sht3",
+        "channels": "celsius",
+        "command": 9216,
+        "period": 0
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "address": 74
+    },
+    "ranges": {
+      "celsius": [
+        -40,
+        125
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sts32": {
+    "sensor": {
+      "name": "STS32",
+      "kind": "i2c",
+      "channels": [
+        "celsius"
+      ],
+      "limits": {
+        "celsius": [
+          -40,
+          125,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sht3",
+        "channels": "celsius",
+        "command": 9216,
+        "period": 0
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "address": 74
+    },
+    "ranges": {
+      "celsius": [
+        -40,
+        125
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sts33": {
+    "sensor": {
+      "name": "STS33",
+      "kind": "i2c",
+      "channels": [
+        "celsius"
+      ],
+      "limits": {
+        "celsius": [
+          -40,
+          125,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sht3",
+        "channels": "celsius",
+        "command": 9216,
+        "period": 0
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "address": 74
+    },
+    "ranges": {
+      "celsius": [
+        -40,
+        125
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sts35": {
+    "sensor": {
+      "name": "STS35",
+      "kind": "i2c",
+      "channels": [
+        "celsius"
+      ],
+      "limits": {
+        "celsius": [
+          -40,
+          125,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sht3",
+        "channels": "celsius",
+        "command": 9216,
+        "period": 0
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "address": 74
+    },
+    "ranges": {
+      "celsius": [
+        -40,
+        125
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sht41": {
+    "sensor": {
+      "name": "SHT41",
+      "kind": "i2c",
+      "channels": [
+        "celsius",
+        "humidity"
+      ],
+      "limits": {
+        "celsius": [
+          -40,
+          125,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sht4",
+        "channels": "celsius humidity",
+        "command": 253,
+        "period": 0
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "humidity": 50,
+      "address": 68
+    },
+    "ranges": {
+      "celsius": [
+        -40,
+        125
+      ],
+      "humidity": [
+        0,
+        100
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sht43": {
+    "sensor": {
+      "name": "SHT43",
+      "kind": "i2c",
+      "channels": [
+        "celsius",
+        "humidity"
+      ],
+      "limits": {
+        "celsius": [
+          -40,
+          125,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sht4",
+        "channels": "celsius humidity",
+        "command": 253,
+        "period": 0
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "humidity": 50,
+      "address": 68
+    },
+    "ranges": {
+      "celsius": [
+        -40,
+        125
+      ],
+      "humidity": [
+        0,
+        100
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sts4l": {
+    "sensor": {
+      "name": "STS4L",
+      "kind": "i2c",
+      "channels": [
+        "celsius"
+      ],
+      "limits": {
+        "celsius": [
+          -40,
+          125,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sht4",
+        "channels": "celsius",
+        "command": 253,
+        "period": 0
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "address": 68
+    },
+    "ranges": {
+      "celsius": [
+        -40,
+        125
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sts40": {
+    "sensor": {
+      "name": "STS40",
+      "kind": "i2c",
+      "channels": [
+        "celsius"
+      ],
+      "limits": {
+        "celsius": [
+          -40,
+          125,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sht4",
+        "channels": "celsius",
+        "command": 253,
+        "period": 0
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "address": 68
+    },
+    "ranges": {
+      "celsius": [
+        -40,
+        125
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sts41": {
+    "sensor": {
+      "name": "STS41",
+      "kind": "i2c",
+      "channels": [
+        "celsius"
+      ],
+      "limits": {
+        "celsius": [
+          -40,
+          125,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sht4",
+        "channels": "celsius",
+        "command": 253,
+        "period": 0
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "address": 68
+    },
+    "ranges": {
+      "celsius": [
+        -40,
+        125
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "shtc1": {
+    "sensor": {
+      "name": "SHTC1",
+      "kind": "i2c",
+      "channels": [
+        "celsius",
+        "humidity"
+      ],
+      "limits": {
+        "celsius": [
+          -40,
+          125,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "shtc",
+        "channels": "celsius humidity",
+        "command": 30822,
+        "period": 0
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "humidity": 50,
+      "address": 112
+    },
+    "ranges": {
+      "celsius": [
+        -40,
+        125
+      ],
+      "humidity": [
+        0,
+        100
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "shtw2": {
+    "sensor": {
+      "name": "SHTW2",
+      "kind": "i2c",
+      "channels": [
+        "celsius",
+        "humidity"
+      ],
+      "limits": {
+        "celsius": [
+          -40,
+          125,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "shtc",
+        "channels": "celsius humidity",
+        "command": 30822,
+        "period": 0
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "celsius": 24,
+      "humidity": 50,
+      "address": 112
+    },
+    "ranges": {
+      "celsius": [
+        -40,
+        125
+      ],
+      "humidity": [
+        0,
+        100
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "scd42": {
+    "sensor": {
+      "name": "SCD42",
+      "kind": "i2c",
+      "channels": [
+        "carbon",
+        "celsius",
+        "humidity"
+      ],
+      "limits": {
+        "celsius": [
+          -10,
+          60,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "scd",
+        "channels": "carbon celsius humidity",
+        "command": 60421,
+        "period": 5000
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "carbon": 420,
+      "celsius": 24,
+      "humidity": 50,
+      "address": 98
+    },
+    "ranges": {
+      "carbon": [
+        0,
+        5000
+      ],
+      "celsius": [
+        -10,
+        60
+      ],
+      "humidity": [
+        0,
+        100
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "scd43": {
+    "sensor": {
+      "name": "SCD43",
+      "kind": "i2c",
+      "channels": [
+        "carbon",
+        "celsius",
+        "humidity"
+      ],
+      "limits": {
+        "celsius": [
+          -10,
+          60,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "scd",
+        "channels": "carbon celsius humidity",
+        "command": 60421,
+        "period": 5000
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "carbon": 420,
+      "celsius": 24,
+      "humidity": 50,
+      "address": 98
+    },
+    "ranges": {
+      "carbon": [
+        0,
+        5000
+      ],
+      "celsius": [
+        -10,
+        60
+      ],
+      "humidity": [
+        0,
+        100
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sen50": {
+    "sensor": {
+      "name": "SEN50",
+      "kind": "i2c",
+      "channels": [
+        "pm1",
+        "pm25",
+        "pm4",
+        "pm10"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sen5",
+        "channels": "pm1 pm25 pm4 pm10",
+        "command": 964,
+        "period": 1000
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "pm1": 8,
+      "pm25": 15,
+      "pm4": 18,
+      "pm10": 22,
+      "address": 105
+    },
+    "ranges": {
+      "pm1": [
+        0,
+        1000
+      ],
+      "pm25": [
+        0,
+        999
+      ],
+      "pm4": [
+        0,
+        1000
+      ],
+      "pm10": [
+        0,
+        999
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sen54": {
+    "sensor": {
+      "name": "SEN54",
+      "kind": "i2c",
+      "channels": [
+        "pm1",
+        "pm25",
+        "pm4",
+        "pm10",
+        "humidity",
+        "celsius",
+        "vocIndex"
+      ],
+      "limits": {
+        "celsius": [
+          -10,
+          60,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sen5",
+        "channels": "pm1 pm25 pm4 pm10 humidity celsius vocIndex",
+        "command": 964,
+        "period": 1000
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "pm1": 8,
+      "pm25": 15,
+      "pm4": 18,
+      "pm10": 22,
+      "humidity": 50,
+      "celsius": 24,
+      "vocIndex": 100,
+      "address": 105
+    },
+    "ranges": {
+      "pm1": [
+        0,
+        1000
+      ],
+      "pm25": [
+        0,
+        999
+      ],
+      "pm4": [
+        0,
+        1000
+      ],
+      "pm10": [
+        0,
+        999
+      ],
+      "humidity": [
+        0,
+        100
+      ],
+      "celsius": [
+        -10,
+        60
+      ],
+      "vocIndex": [
+        1,
+        500
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sen55": {
+    "sensor": {
+      "name": "SEN55",
+      "kind": "i2c",
+      "channels": [
+        "pm1",
+        "pm25",
+        "pm4",
+        "pm10",
+        "humidity",
+        "celsius",
+        "vocIndex",
+        "noxIndex"
+      ],
+      "limits": {
+        "celsius": [
+          -10,
+          60,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sen5",
+        "channels": "pm1 pm25 pm4 pm10 humidity celsius vocIndex noxIndex",
+        "command": 964,
+        "period": 1000
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "pm1": 8,
+      "pm25": 15,
+      "pm4": 18,
+      "pm10": 22,
+      "humidity": 50,
+      "celsius": 24,
+      "vocIndex": 100,
+      "noxIndex": 5,
+      "address": 105
+    },
+    "ranges": {
+      "pm1": [
+        0,
+        1000
+      ],
+      "pm25": [
+        0,
+        999
+      ],
+      "pm4": [
+        0,
+        1000
+      ],
+      "pm10": [
+        0,
+        999
+      ],
+      "humidity": [
+        0,
+        100
+      ],
+      "celsius": [
+        -10,
+        60
+      ],
+      "vocIndex": [
+        1,
+        500
+      ],
+      "noxIndex": [
+        1,
+        500
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sen62": {
+    "sensor": {
+      "name": "SEN62",
+      "kind": "i2c",
+      "channels": [
+        "pm1",
+        "pm25",
+        "pm4",
+        "pm10",
+        "humidity",
+        "celsius"
+      ],
+      "limits": {
+        "celsius": [
+          -10,
+          60,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sen6",
+        "channels": "pm1 pm25 pm4 pm10 humidity celsius",
+        "command": 1187,
+        "period": 1000
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "pm1": 8,
+      "pm25": 15,
+      "pm4": 18,
+      "pm10": 22,
+      "humidity": 50,
+      "celsius": 24,
+      "address": 107
+    },
+    "ranges": {
+      "pm1": [
+        0,
+        1000
+      ],
+      "pm25": [
+        0,
+        999
+      ],
+      "pm4": [
+        0,
+        1000
+      ],
+      "pm10": [
+        0,
+        999
+      ],
+      "humidity": [
+        0,
+        100
+      ],
+      "celsius": [
+        -10,
+        60
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sen63c": {
+    "sensor": {
+      "name": "SEN63C",
+      "kind": "i2c",
+      "channels": [
+        "pm1",
+        "pm25",
+        "pm4",
+        "pm10",
+        "humidity",
+        "celsius",
+        "carbon"
+      ],
+      "limits": {
+        "celsius": [
+          -10,
+          60,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sen6",
+        "channels": "pm1 pm25 pm4 pm10 humidity celsius carbon",
+        "command": 1137,
+        "period": 1000
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "pm1": 8,
+      "pm25": 15,
+      "pm4": 18,
+      "pm10": 22,
+      "humidity": 50,
+      "celsius": 24,
+      "carbon": 420,
+      "address": 107
+    },
+    "ranges": {
+      "pm1": [
+        0,
+        1000
+      ],
+      "pm25": [
+        0,
+        999
+      ],
+      "pm4": [
+        0,
+        1000
+      ],
+      "pm10": [
+        0,
+        999
+      ],
+      "humidity": [
+        0,
+        100
+      ],
+      "celsius": [
+        -10,
+        60
+      ],
+      "carbon": [
+        0,
+        5000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sen65": {
+    "sensor": {
+      "name": "SEN65",
+      "kind": "i2c",
+      "channels": [
+        "pm1",
+        "pm25",
+        "pm4",
+        "pm10",
+        "humidity",
+        "celsius",
+        "vocIndex",
+        "noxIndex"
+      ],
+      "limits": {
+        "celsius": [
+          -10,
+          60,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sen6",
+        "channels": "pm1 pm25 pm4 pm10 humidity celsius vocIndex noxIndex",
+        "command": 1094,
+        "period": 1000
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "pm1": 8,
+      "pm25": 15,
+      "pm4": 18,
+      "pm10": 22,
+      "humidity": 50,
+      "celsius": 24,
+      "vocIndex": 100,
+      "noxIndex": 5,
+      "address": 107
+    },
+    "ranges": {
+      "pm1": [
+        0,
+        1000
+      ],
+      "pm25": [
+        0,
+        999
+      ],
+      "pm4": [
+        0,
+        1000
+      ],
+      "pm10": [
+        0,
+        999
+      ],
+      "humidity": [
+        0,
+        100
+      ],
+      "celsius": [
+        -10,
+        60
+      ],
+      "vocIndex": [
+        1,
+        500
+      ],
+      "noxIndex": [
+        1,
+        500
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sen66": {
+    "sensor": {
+      "name": "SEN66",
+      "kind": "i2c",
+      "channels": [
+        "pm1",
+        "pm25",
+        "pm4",
+        "pm10",
+        "humidity",
+        "celsius",
+        "vocIndex",
+        "noxIndex",
+        "carbon"
+      ],
+      "limits": {
+        "celsius": [
+          -10,
+          60,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sen6",
+        "channels": "pm1 pm25 pm4 pm10 humidity celsius vocIndex noxIndex carbon",
+        "command": 768,
+        "period": 1000
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "pm1": 8,
+      "pm25": 15,
+      "pm4": 18,
+      "pm10": 22,
+      "humidity": 50,
+      "celsius": 24,
+      "vocIndex": 100,
+      "noxIndex": 5,
+      "carbon": 420,
+      "address": 107
+    },
+    "ranges": {
+      "pm1": [
+        0,
+        1000
+      ],
+      "pm25": [
+        0,
+        999
+      ],
+      "pm4": [
+        0,
+        1000
+      ],
+      "pm10": [
+        0,
+        999
+      ],
+      "humidity": [
+        0,
+        100
+      ],
+      "celsius": [
+        -10,
+        60
+      ],
+      "vocIndex": [
+        1,
+        500
+      ],
+      "noxIndex": [
+        1,
+        500
+      ],
+      "carbon": [
+        0,
+        5000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sen68": {
+    "sensor": {
+      "name": "SEN68",
+      "kind": "i2c",
+      "channels": [
+        "pm1",
+        "pm25",
+        "pm4",
+        "pm10",
+        "humidity",
+        "celsius",
+        "vocIndex",
+        "noxIndex",
+        "hchoPpb"
+      ],
+      "limits": {
+        "celsius": [
+          -10,
+          60,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sen6",
+        "channels": "pm1 pm25 pm4 pm10 humidity celsius vocIndex noxIndex hchoPpb",
+        "command": 1127,
+        "period": 1000
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "pm1": 8,
+      "pm25": 15,
+      "pm4": 18,
+      "pm10": 22,
+      "humidity": 50,
+      "celsius": 24,
+      "vocIndex": 100,
+      "noxIndex": 5,
+      "hchoPpb": 18,
+      "address": 107
+    },
+    "ranges": {
+      "pm1": [
+        0,
+        1000
+      ],
+      "pm25": [
+        0,
+        999
+      ],
+      "pm4": [
+        0,
+        1000
+      ],
+      "pm10": [
+        0,
+        999
+      ],
+      "humidity": [
+        0,
+        100
+      ],
+      "celsius": [
+        -10,
+        60
+      ],
+      "vocIndex": [
+        1,
+        500
+      ],
+      "noxIndex": [
+        1,
+        500
+      ],
+      "hchoPpb": [
+        0,
+        1000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sen69c": {
+    "sensor": {
+      "name": "SEN69C",
+      "kind": "i2c",
+      "channels": [
+        "pm1",
+        "pm25",
+        "pm4",
+        "pm10",
+        "humidity",
+        "celsius",
+        "vocIndex",
+        "noxIndex",
+        "hchoPpb",
+        "carbon"
+      ],
+      "limits": {
+        "celsius": [
+          -10,
+          60,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sen6",
+        "channels": "pm1 pm25 pm4 pm10 humidity celsius vocIndex noxIndex hchoPpb carbon",
+        "command": 1205,
+        "period": 1000
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "pm1": 8,
+      "pm25": 15,
+      "pm4": 18,
+      "pm10": 22,
+      "humidity": 50,
+      "celsius": 24,
+      "vocIndex": 100,
+      "noxIndex": 5,
+      "hchoPpb": 18,
+      "carbon": 420,
+      "address": 107
+    },
+    "ranges": {
+      "pm1": [
+        0,
+        1000
+      ],
+      "pm25": [
+        0,
+        999
+      ],
+      "pm4": [
+        0,
+        1000
+      ],
+      "pm10": [
+        0,
+        999
+      ],
+      "humidity": [
+        0,
+        100
+      ],
+      "celsius": [
+        -10,
+        60
+      ],
+      "vocIndex": [
+        1,
+        500
+      ],
+      "noxIndex": [
+        1,
+        500
+      ],
+      "hchoPpb": [
+        0,
+        1000
+      ],
+      "carbon": [
+        0,
+        5000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "sps30": {
+    "sensor": {
+      "name": "SPS30",
+      "kind": "i2c",
+      "channels": [
+        "pm1",
+        "pm25",
+        "pm4",
+        "pm10",
+        "nc05",
+        "nc1",
+        "nc25",
+        "nc4",
+        "nc10",
+        "sizeNm"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "ambient": {
+        "kind": "sps",
+        "channels": "pm1 pm25 pm4 pm10 nc05 nc1 nc25 nc4 nc10 sizeNm",
+        "command": 768,
+        "period": 1000
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "pm1": 8,
+      "pm25": 15,
+      "pm4": 18,
+      "pm10": 22,
+      "nc05": 90,
+      "nc1": 110,
+      "nc25": 118,
+      "nc4": 120,
+      "nc10": 121,
+      "sizeNm": 520,
+      "address": 105
+    },
+    "ranges": {
+      "pm1": [
+        0,
+        1000
+      ],
+      "pm25": [
+        0,
+        999
+      ],
+      "pm4": [
+        0,
+        1000
+      ],
+      "pm10": [
+        0,
+        999
+      ],
+      "nc05": [
+        0,
+        3000
+      ],
+      "nc1": [
+        0,
+        3000
+      ],
+      "nc25": [
+        0,
+        3000
+      ],
+      "nc4": [
+        0,
+        3000
+      ],
+      "nc10": [
+        0,
+        3000
+      ],
+      "sizeNm": [
+        1,
+        10000
       ],
       "address": [
         8,

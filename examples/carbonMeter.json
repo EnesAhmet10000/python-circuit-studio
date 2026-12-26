@@ -1,0 +1,95 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "esp32",
+      "x": 0,
+      "y": 106,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "scd43",
+      "x": 450,
+      "y": 24,
+      "props": {
+        "carbon": 420,
+        "celsius": 24,
+        "humidity": 50,
+        "address": 98,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "M1",
+      "type": "lcd1602",
+      "x": 448,
+      "y": 252,
+      "props": {
+        "address": 39,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.3V3",
+      "to": "S1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO21",
+      "to": "S1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO22",
+      "to": "S1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.3V3",
+      "to": "M1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "M1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO21",
+      "to": "M1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO22",
+      "to": "M1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\nLiquidCrystal_I2C lcd(0x27,16,2);\nvoid setup(){\n  Wire.begin(21,22);\n  Serial.begin(9600);\n  lcd.init();\n  lcd.backlight();\n  lcd.print(\"Sampling...\");\n  Wire.beginTransmission(0x62);\n  Wire.write(0x21);\n  Wire.write(0xB1);\n  Wire.endTransmission();\n  delay(5000);\n}\nvoid loop(){\n  Wire.beginTransmission(0x62);\n  Wire.write(0xEC);\n  Wire.write(0x05);\n  Wire.endTransmission();\n  delay(1);\n  if(Wire.requestFrom(0x62,9)!=9){\n    delay(5000);\n    return;\n  }\n  lcd.clear();\n  for(int i=0;i<3;i++){\n    unsigned int word = Wire.read() << 8;\n    word += Wire.read();\n    int checksum = Wire.read();\n    int crc = 255;\n    for (int j=0; j<2; j++) {\n      if (j==0) crc = crc ^ (word >> 8);\n      else crc = crc ^ (word & 255);\n      for (int k=0; k<8; k++) {\n        if (crc & 128) crc = ((crc << 1) ^ 49) & 255;\n        else crc = (crc << 1) & 255;\n      }\n    }\n    if (checksum != crc) {\n      Serial.println(\"CRC error\");\n      delay(500);\n      return;\n    }\n    if(i==0){\n      lcd.print(\"CO2 \");\n      lcd.print(word);\n      lcd.print(\" ppm\");\n      Serial.print(\"CO2 = \");\n      Serial.println(word);\n    }\n    if(i==1){\n      lcd.setCursor(0,1);\n      lcd.print(round(-45.0+175.0*word/65535.0));\n      lcd.print(\" C / \");\n    }\n    if(i==2){\n      lcd.print(round(100.0*word/65535.0));\n      lcd.print(\"% RH\");\n    }\n  }\n  delay(4999);\n}"
+}

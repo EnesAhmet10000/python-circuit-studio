@@ -245,6 +245,10 @@ const dict = {
   climateLCD: 'مقياس الحرارة والرطوبة|DHT22 climate monitor|DHT22 iklim ekranı',
   megaLCD: 'عداد وقت التشغيل|Mega uptime counter|Mega çalışma süresi',
   progressOLED: 'شريط تقدّم OLED|OLED progress bar|OLED ilerleme çubuğu',
+  airStation: 'محطة جودة الهواء|Air quality station|Hava kalitesi istasyonu',
+  humidityAlert: 'مؤشّر الرطوبة|Humidity indicator|Nem göstergesi',
+  roomCompare: 'حرارة غرفتين|Two-room thermometer|İki odalı termometre',
+  carbonMeter: 'قياس ثاني أكسيد الكربون|CO₂ monitor|CO₂ ölçer',
   spiMixer: 'مستويات أربع قنوات|Four-channel SPI mixer|Dört kanallı SPI mikser',
   bridgeMeter: 'ذراع فرق الجهد|Differential servo gauge|Diferansiyel servo göstergesi',
   imuLevel: 'ميزان ميل رقمي|Digital spirit level|Dijital su terazisi',
@@ -938,7 +942,12 @@ function presetButtons(q) {
     );
   });
   return (
-    '<div class="presets" role="group" aria-label="' + esc(t(q.type)) + '">' + options.join('') + '</div>'
+    (CFSmart.specs[q.type]?.ambient ? '<div class="sub">' + esc(traceTitle(key)) + '</div>' : '') +
+    '<div class="presets" role="group" aria-label="' +
+    esc(t(q.type)) +
+    '">' +
+    options.join('') +
+    '</div>'
   );
 }
 function sensorHeader(q) {
@@ -1944,10 +1953,102 @@ function traceTitle(k) {
     ? local(CFSmart.fields[k][0])
     : k.replace('Mv', ' mV').toUpperCase().replace(' MV', ' mV');
 }
+const airSamples = [
+  {
+    pm1: 2,
+    pm25: 4,
+    pm4: 6,
+    pm10: 8,
+    celsius: 20,
+    humidity: 42,
+    carbon: 420,
+    vocIndex: 25,
+    noxIndex: 1,
+    hchoPpb: 6,
+    nc05: 30,
+    nc1: 36,
+    nc25: 40,
+    nc4: 42,
+    nc10: 43,
+    sizeNm: 400,
+  },
+  {
+    pm1: 8,
+    pm25: 15,
+    pm4: 18,
+    pm10: 22,
+    celsius: 24,
+    humidity: 50,
+    carbon: 1150,
+    vocIndex: 100,
+    noxIndex: 5,
+    hchoPpb: 18,
+    nc05: 90,
+    nc1: 110,
+    nc25: 118,
+    nc4: 120,
+    nc10: 121,
+    sizeNm: 520,
+  },
+  {
+    pm1: 40,
+    pm25: 95,
+    pm4: 138,
+    pm10: 180,
+    celsius: 29,
+    humidity: 68,
+    carbon: 1850,
+    vocIndex: 320,
+    noxIndex: 80,
+    hchoPpb: 52,
+    nc05: 506,
+    nc1: 530,
+    nc25: 580,
+    nc4: 635,
+    nc10: 679,
+    sizeNm: 875,
+  },
+];
+function ambientPanel(q, smart) {
+  const samples = smart.channels.includes('pm25') || smart.channels.includes('carbon');
+  const labels = smart.channels.includes('pm25')
+    ? ['هواء نقي|Clear|Temiz', 'غرفة|Indoor|İç ortam', 'غبار|Dust|Toz']
+    : ['منخفض|Low|Düşük', 'متوسط|Medium|Orta', 'مرتفع|High|Yüksek'];
+  const hex = (v) =>
+    '0x' +
+    v
+      .toString(16)
+      .toUpperCase()
+      .padStart(v > 255 ? 4 : 2, '0');
+  return (
+    '<div class="ambientBox">' +
+    (samples
+      ? '<div id="airSamples">' +
+        labels
+          .map((label, i) => '<button type="button" data-air="' + i + '">' + local(label) + '</button>')
+          .join('') +
+        '</div>'
+      : '') +
+    '<div class="airHeader" dir="ltr"><b>Wire · ' +
+    local('قراءة|Read|Oku') +
+    '</b><span>' +
+    hex(smart.ambient.command) +
+    '</span><span>' +
+    (smart.ambient.period ? smart.ambient.period / 1000 + ' s' : 'CRC-8') +
+    '</span></div>' +
+    '<div id="airFrame" hidden><div id="airPacket" dir="ltr"></div><div class="sub">' +
+    local(
+      'كل مجموعة تعرض بايتين للقراءة ثم بايت التحقق CRC.|Each group shows two data bytes followed by a CRC byte.|Her grupta iki veri baytı ve bir CRC baytı var.',
+    ) +
+    '</div></div></div>'
+  );
+}
 function tracePanel(q, spec) {
   const selected = spec.grid ? zoneOf(q) : (sim.traceChoices.get(q.id) ?? (spec.meter?.lanes ? 1 : 0));
   const inputs =
-    spec.adc || spec.meter ? project.parts.filter((p) => ['pot', 'rheostat', 'slider'].includes(p.type)) : [];
+    spec.adc || spec.meter || q.type === 'sht41'
+      ? project.parts.filter((p) => ['pot', 'rheostat', 'slider'].includes(p.type))
+      : [];
   return (
     '<div class="sensorTrend"><div><select id="traceSelect" aria-label="' +
     local('قناة القياس|Measurement channel|Ölçüm kanalı') +
@@ -2175,6 +2276,7 @@ function inspect() {
         '</div><div class="sub" dir="ltr" id="pwmStatus"></div>';
     }
     if (smart?.encoder) html += '<div class="sub" dir="ltr" id="shaftCount"></div>';
+    if (sim && smart?.ambient) html += ambientPanel(q, smart);
     if (smart?.imu) html += motionPanel(q);
     if (smart?.grid) html += zonePanel(q, smart);
     if (smart && sim && !smart.grid) html += tracePanel(q, smart);
@@ -2254,6 +2356,13 @@ function inspect() {
         '<div id="echoMeter" hidden><div>' +
         t('echoWidth') +
         ' <b dir="ltr"></b></div><svg viewBox="0 0 200 32" aria-hidden="true"><path stroke="#c5c8e1" stroke-dasharray="2 4" d="M0 26H200M0 5H200"/><path class="echoWave" fill="none" stroke="#5745d5" stroke-linejoin="round" stroke-width="2.3"/></svg></div>';
+    } else if (smart?.ambient && sim && project.sketch.includes('Wire.requestFrom')) {
+      html +=
+        '<div class="sub">' +
+        local(
+          'اختر قناة لمتابعتها على الرسم.|Choose a channel to plot its readings.|Grafikte izlemek için bir kanal seçin.',
+        ) +
+        '</div>';
     } else if (smart && !smart.grid)
       html +=
         '<div class="sub">' +
@@ -2392,6 +2501,19 @@ function inspect() {
         '</div><div class="port-values" id="pinlist" dir="ltr"></div>';
   }
   e.innerHTML = html;
+  if ($('airSamples'))
+    $('airSamples').onclick = (ev) => {
+      const key = ev.target.closest('[data-air]')?.dataset.air;
+      if (key == null) return;
+      const prior = snapshot();
+      const sample = airSamples[Number(key)];
+      for (const k of CFSmart.specs[q.type].channels) if (Object.hasOwn(sample, k)) q.props[k] = sample[k];
+      update(prior);
+      if (sim) step();
+      $('airSamples')
+        ?.querySelector('[data-air="' + key + '"]')
+        ?.focus({ preventScroll: true });
+    };
   if ($('imuPose')) {
     refreshPose(q.props);
     $('imuPose').onclick = (ev) => {
@@ -2574,6 +2696,24 @@ function readout() {
     r.textContent = state.powered
       ? 'AO ' + state.analog.toFixed(2) + ' V · DO ' + (state.tripped ? 'LOW' : 'HIGH')
       : local('بلا تغذية|No power|Güç yok');
+  if ($('airPacket')) {
+    const node = $('airPacket'),
+      bytes = state?.received;
+    $('airFrame').hidden = !bytes?.length;
+    const text =
+      bytes
+        ?.map((v, i) => (i % 3 === 0 && i ? '  ' : '') + v.toString(16).padStart(2, '0').toUpperCase())
+        .join(' ') ?? '';
+    if (text !== node.dataset.packet) {
+      node.dataset.packet = text;
+      node.replaceChildren();
+      for (const item of text.split('   ')) {
+        const part = document.createElement('span');
+        part.textContent = item;
+        node.appendChild(part);
+      }
+    }
+  }
   if ($('adcLevels')) {
     const box = $('adcLevels');
     box.firstElementChild.textContent = state?.referenceMv
@@ -3245,7 +3385,7 @@ function instructions() {
       );
     })
     .join('\n');
-  return `I use Python Circuit 0.20.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Adafruit_NeoPixel (RGB, GRB, begin, show, clear, fill, Color, setPixelColor, getPixelColor, numPixels, setBrightness, getBrightness), Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
+  return `I use Python Circuit 0.21.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Adafruit_NeoPixel (RGB, GRB, begin, show, clear, fill, Color, setPixelColor, getPixelColor, numPixels, setBrightness, getBrightness), Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
 Start with:
 from python_circuit import Circuit
 c = Circuit()
@@ -3523,6 +3663,10 @@ function showLibrary(prompts = false) {
           'megaLCD',
           'progressOLED',
           'scanI2C',
+          'airStation',
+          'humidityAlert',
+          'roomCompare',
+          'carbonMeter',
           'spiMixer',
           'bridgeMeter',
           'imuLevel',

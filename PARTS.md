@@ -1,4 +1,4 @@
-# Python Circuit 0.20.0 · Python pin reference
+# Python Circuit 0.21.0 · Python pin reference
 
 Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=30)`. All parts also accept x, y and rotation. Pin names are case sensitive. Default coordinates and parameter ranges are available through `Circuit.catalog()`.
 
@@ -701,6 +701,37 @@ Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=3
 | `c.dps310()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=119 |
 | `c.ms5607()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=119 |
 | `c.ms5611()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=119 |
+| `c.sht20()` | vcc, gnd, sda, scl | celsius=24, humidity=50, address=64 |
+| `c.sht21()` | vcc, gnd, sda, scl | celsius=24, humidity=50, address=64 |
+| `c.sht25()` | vcc, gnd, sda, scl | celsius=24, humidity=50, address=64 |
+| `c.sts21()` | vcc, gnd, sda, scl | celsius=24, address=64 |
+| `c.sht33()` | vcc, gnd, sda, scl | celsius=24, humidity=50, address=68 |
+| `c.sht35()` | vcc, gnd, sda, scl | celsius=24, humidity=50, address=68 |
+| `c.sht85()` | vcc, gnd, sda, scl | celsius=24, humidity=50, address=68 |
+| `c.sts30()` | vcc, gnd, sda, scl | celsius=24, address=74 |
+| `c.sts31()` | vcc, gnd, sda, scl | celsius=24, address=74 |
+| `c.sts32()` | vcc, gnd, sda, scl | celsius=24, address=74 |
+| `c.sts33()` | vcc, gnd, sda, scl | celsius=24, address=74 |
+| `c.sts35()` | vcc, gnd, sda, scl | celsius=24, address=74 |
+| `c.sht41()` | vcc, gnd, sda, scl | celsius=24, humidity=50, address=68 |
+| `c.sht43()` | vcc, gnd, sda, scl | celsius=24, humidity=50, address=68 |
+| `c.sts4l()` | vcc, gnd, sda, scl | celsius=24, address=68 |
+| `c.sts40()` | vcc, gnd, sda, scl | celsius=24, address=68 |
+| `c.sts41()` | vcc, gnd, sda, scl | celsius=24, address=68 |
+| `c.shtc1()` | vcc, gnd, sda, scl | celsius=24, humidity=50, address=112 |
+| `c.shtw2()` | vcc, gnd, sda, scl | celsius=24, humidity=50, address=112 |
+| `c.scd42()` | vcc, gnd, sda, scl | carbon=420, celsius=24, humidity=50, address=98 |
+| `c.scd43()` | vcc, gnd, sda, scl | carbon=420, celsius=24, humidity=50, address=98 |
+| `c.sen50()` | vcc, gnd, sda, scl | pm1=8, pm25=15, pm4=18, pm10=22, address=105 |
+| `c.sen54()` | vcc, gnd, sda, scl | pm1=8, pm25=15, pm4=18, pm10=22, humidity=50, celsius=24, vocIndex=100, address=105 |
+| `c.sen55()` | vcc, gnd, sda, scl | pm1=8, pm25=15, pm4=18, pm10=22, humidity=50, celsius=24, vocIndex=100, noxIndex=5, address=105 |
+| `c.sen62()` | vcc, gnd, sda, scl | pm1=8, pm25=15, pm4=18, pm10=22, humidity=50, celsius=24, address=107 |
+| `c.sen63c()` | vcc, gnd, sda, scl | pm1=8, pm25=15, pm4=18, pm10=22, humidity=50, celsius=24, carbon=420, address=107 |
+| `c.sen65()` | vcc, gnd, sda, scl | pm1=8, pm25=15, pm4=18, pm10=22, humidity=50, celsius=24, vocIndex=100, noxIndex=5, address=107 |
+| `c.sen66()` | vcc, gnd, sda, scl | pm1=8, pm25=15, pm4=18, pm10=22, humidity=50, celsius=24, vocIndex=100, noxIndex=5, carbon=420, address=107 |
+| `c.sen68()` | vcc, gnd, sda, scl | pm1=8, pm25=15, pm4=18, pm10=22, humidity=50, celsius=24, vocIndex=100, noxIndex=5, hchoPpb=18, address=107 |
+| `c.sen69c()` | vcc, gnd, sda, scl | pm1=8, pm25=15, pm4=18, pm10=22, humidity=50, celsius=24, vocIndex=100, noxIndex=5, hchoPpb=18, carbon=420, address=107 |
+| `c.sps30()` | vcc, gnd, sda, scl | pm1=8, pm25=15, pm4=18, pm10=22, nc05=90, nc1=110, nc25=118, nc4=120, nc10=121, sizeNm=520, address=105 |
 | `c.mpu6000()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=104 |
 | `c.mpu6500()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=104 |
 | `c.mpu6515()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=104 |

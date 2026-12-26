@@ -1995,3 +1995,50 @@ pre {
   display: block;
   text-align: left;
 }
+
+.ambientBox {
+  margin: 6px 0 10px;
+}
+#airSamples,
+.airHeader,
+#airPacket:not([hidden]) {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+#airSamples button {
+  flex: 1;
+  padding: 6px 3px;
+  background: #edf2ff;
+  color: #2d4090;
+  border: 1px solid #d3dcfe;
+  border-radius: 7px;
+  font: inherit;
+}
+#airSamples button:hover,
+#airSamples button:focus-visible {
+  background: #5344d8;
+  color: #fff;
+}
+.airHeader {
+  font:
+    12px/2.5 Consolas,
+    monospace;
+  color: #375078;
+}
+#airPacket:not([hidden]) {
+  padding: 6px 7px;
+  background: #122640;
+  color: #91efde;
+  font:
+    11px/1.35 Consolas,
+    monospace;
+  border-radius: 8px;
+  justify-content: flex-start;
+  column-gap: 10px;
+}
+#airPacket span {
+  white-space: nowrap;
+}

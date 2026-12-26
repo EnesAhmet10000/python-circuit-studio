@@ -732,7 +732,7 @@ In the library, select the signal category to see its board selector. **Sensors*
 
 | Category | Templates | Available boards | Combinations |
 | --- | ---: | ---: | ---: |
-| I²C | 154 | 517 | 79,618 |
+| I²C | 185 | 517 | 95,645 |
 | Analog | 27 | 452 | 12,204 |
 | AO + DO | 18 | 452 | 8,136 |
 | Digital inputs | 11 | 536 | 5,896 |
@@ -741,9 +741,26 @@ In the library, select the signal category to see its board selector. **Sensors*
 | One-pin sonar | 2 | 536 | 1,072 |
 | UART | 6 | 535 | 3,210 |
 | SPI | 13 | 483 | 6,279 |
-| Total | 237 | | 119,628 |
+| Total | 268 | | 135,655 |
 
 ESP-01 has no ADC in this profile. SPI targets require a complete set of four distinct default pins. Read-only probes leave MOSI unconnected. UART experiments use Serial1 on supported hardware profiles, explicitly assigned ESP UART pins, or the simulated SoftwareSerial interface. RX on the board connects to TX on the module. Streaming sensors may leave board TX unused.
+
+## Environmental sensors
+
+For an instant reading, open any `read_` template below. For bus-level practice, open `airStation`, `humidityAlert`, `roomCompare` or `carbonMeter`. The sketches send commands using `Wire.write`, wait with `delay` and read the reply with `Wire.requestFrom`. The inspector shows each received 16-bit word, high byte first, followed by CRC-8. Each word starts with an independent CRC seed of 0xFF, except SHT2x and STS21 which start at zero. The polynomial is 0x31.
+
+| Models and references | Commands in the simulator |
+| --- | --- |
+| [SHT20](https://sensirion.com/en/media/documents/CCDE1377/635000A2/Sensirion_Datasheet_Humidity_Sensor_SHT20.pdf), [SHT21](https://sensirion.com/media/documents/120BBE4C/63500094/Sensirion_Datasheet_Humidity_Sensor_SHT21.pdf), [SHT25](https://sensirion.com/media/documents/66189A49/6350F979/Sensirion_Datasheet_Humidity_Sensor_SHT25.pdf), [STS21](https://sensirion.com/en/media/documents/6FFB0A36/616420C1/Sensirion_Temperature_Sensors_STS21_Datasheet.pdf) | Send `F3` for temperature and wait 85 ms. Humidity models also accept `F5` with a 29 ms delay. Clear the two status bits before converting to physical units. |
+| SHT30, SHT31, [SHT33](https://sensirion.com/media/documents/051DF50B/65537B73/Sensirion_Humidity_and_Temperature_Sensors_Datasheet_SHT33.pdf), SHT35, [SHT85](https://sensirion.com/media/documents/4B40CEF3/640B2346/Sensirion_Humidity_Sensors_SHT85_Datasheet.pdf), [STS30/31/35](https://sensirion.com/media/documents/1DA31AFD/65D613A8/Datasheet_STS3x_DIS.pdf) and [STS32/33](https://sensirion.com/media/documents/292A335C/65D6134E/HT_Datasheet_STS3233.pdf) | Send `24 00` and wait 16 ms. Read three bytes for temperature, six for temperature and humidity. |
+| [SHT40/41/43/45](https://sensirion.com/media/documents/33FD6951/6A7C10A0/HT_DS_Datasheet_SHT4x_V7.3.pdf) and [STS4L/40/41](https://sensirion.com/media/documents/D2D0B4A9/67AA0F30/HT_DS_Datasheet_STS4x.pdf) | Send `FD` and wait 10 ms. SHT4x uses the humidity conversion `−6 + 125 × ticks / 65535`. |
+| [SHTC1](https://sensirion.com/media/documents/21BF77EA/63A5A411/Datasheet_SHTC1.pdf), [SHTC3](https://sensirion.com/media/documents/643F9C8E/63A5A436/Datasheet_SHTC3.pdf) and [SHTW2](https://sensirion.com/media/documents/8EEAC3AB/63A5A8F5/Datasheet_SHTW2.pdf) | Send `78 66` or `58 E0` and wait 15 ms for temperature first or humidity first. The virtual sensor starts awake. |
+| [SCD40/41/43](https://sensirion.com/media/documents/48C4B7FB/67FE0194/CD_DS_SCD4x_Datasheet_D1.pdf) and [SCD42](https://sensirion.com/media/documents/BD775C74/623DE486/CD_DS_SCD42_Datasheet_D1.pdf) | Start with `21 B1`, then read `EC 05` every five seconds. Allow 1 ms for the response. Use `E4 B8` to check readiness and `3F 86` to stop. |
+| [SEN50/54/55](https://sensirion.com/media/documents/6791EFA0/62A1F68F/Sensirion_Datasheet_Environmental_Node_SEN5x.pdf) | Start with `00 21`, then read `03 C4` every second. Allow 1 ms for the response. The [driver](https://github.com/Sensirion/arduino-i2c-sen5x/blob/master/src/SensirionI2CSen5x.h) uses 0x7FFF for missing signed channels. |
+| [SEN62/63C/65/66/68/69C](https://sensirion.com/media/documents/FAFC548D/6AC50BC5/PS_DS_SEN6x.pdf) | Start with `00 21` and wait one second. The respective read commands are `04 A3`, `04 71`, `04 46`, `03 00`, `04 67` and `04 B5`. Wait 20 ms before reading. |
+| [SPS30](https://sensirion.com/media/documents/8600FF88/64A3B8D6/Sensirion_PM_Sensors_Datasheet_SPS30.pdf) | Send `00 10 05 00 F6` for unsigned integer mode. Read `03 00` every second with a 1 ms response delay. |
+
+The SEN and SPS models accept `02 02` for readiness and `01 04` to stop. SEN mass, VOC, NOx and formaldehyde words represent tenths. Divide the signed temperature by 200 and humidity by 100. CO₂ is in ppm. The simulated sensor captures the sliders at the measurement command and releases one reply after the wait. Reading early gives an empty buffer. Only the commands modeled in [i2c.js](../circuitflow/web/i2c.js) are available. Waits are educational approximations. Conditioning, calibration, temperature compensation, hardware error handling and electrical limits are omitted. Use the manufacturer's wiring and electrical requirements before building any physical circuit.
 
 ## Decoded sensor modules
 
@@ -899,6 +916,37 @@ ESP-01 has no ADC in this profile. SPI targets require a complete set of four di
 | `c.lsm9ds1()` | LSM9DS1 | ax, ay, az, gx, gy, gz, mx, my, mz | 0x6A |
 | `c.bmi160()` | BMI160 | ax, ay, az, gx, gy, gz | 0x68 |
 | `c.bmi270()` | BMI270 | ax, ay, az, gx, gy, gz | 0x68 |
+| `c.sht20()` | SHT20 | celsius, humidity | 0x40 |
+| `c.sht21()` | SHT21 | celsius, humidity | 0x40 |
+| `c.sht25()` | SHT25 | celsius, humidity | 0x40 |
+| `c.sts21()` | STS21 | celsius | 0x40 |
+| `c.sht33()` | SHT33 | celsius, humidity | 0x44 |
+| `c.sht35()` | SHT35 | celsius, humidity | 0x44 |
+| `c.sht85()` | SHT85 | celsius, humidity | 0x44 |
+| `c.sts30()` | STS30 | celsius | 0x4A |
+| `c.sts31()` | STS31 | celsius | 0x4A |
+| `c.sts32()` | STS32 | celsius | 0x4A |
+| `c.sts33()` | STS33 | celsius | 0x4A |
+| `c.sts35()` | STS35 | celsius | 0x4A |
+| `c.sht41()` | SHT41 | celsius, humidity | 0x44 |
+| `c.sht43()` | SHT43 | celsius, humidity | 0x44 |
+| `c.sts4l()` | STS4L | celsius | 0x44 |
+| `c.sts40()` | STS40 | celsius | 0x44 |
+| `c.sts41()` | STS41 | celsius | 0x44 |
+| `c.shtc1()` | SHTC1 | celsius, humidity | 0x70 |
+| `c.shtw2()` | SHTW2 | celsius, humidity | 0x70 |
+| `c.scd42()` | SCD42 | carbon, celsius, humidity | 0x62 |
+| `c.scd43()` | SCD43 | carbon, celsius, humidity | 0x62 |
+| `c.sen50()` | SEN50 | pm1, pm25, pm4, pm10 | 0x69 |
+| `c.sen54()` | SEN54 | pm1, pm25, pm4, pm10, humidity, celsius, vocIndex | 0x69 |
+| `c.sen55()` | SEN55 | pm1, pm25, pm4, pm10, humidity, celsius, vocIndex, noxIndex | 0x69 |
+| `c.sen62()` | SEN62 | pm1, pm25, pm4, pm10, humidity, celsius | 0x6B |
+| `c.sen63c()` | SEN63C | pm1, pm25, pm4, pm10, humidity, celsius, carbon | 0x6B |
+| `c.sen65()` | SEN65 | pm1, pm25, pm4, pm10, humidity, celsius, vocIndex, noxIndex | 0x6B |
+| `c.sen66()` | SEN66 | pm1, pm25, pm4, pm10, humidity, celsius, vocIndex, noxIndex, carbon | 0x6B |
+| `c.sen68()` | SEN68 | pm1, pm25, pm4, pm10, humidity, celsius, vocIndex, noxIndex, hchoPpb | 0x6B |
+| `c.sen69c()` | SEN69C | pm1, pm25, pm4, pm10, humidity, celsius, vocIndex, noxIndex, hchoPpb, carbon | 0x6B |
+| `c.sps30()` | SPS30 | pm1, pm25, pm4, pm10, nc05, nc1, nc25, nc4, nc10, sizeNm | 0x69 |
 
 ## Motion and orientation
 

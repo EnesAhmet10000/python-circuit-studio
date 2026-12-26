@@ -512,6 +512,238 @@ void loop() {
   delay(500);
 }`,
       }[name];
+    } else if (['airStation', 'humidityAlert', 'roomCompare', 'carbonMeter'].includes(name)) {
+      const air = name === 'airStation',
+        humidity = name === 'humidityAlert',
+        rooms = name === 'roomCompare';
+      const board = humidity ? 'uno' : 'esp32';
+      add(board, 'U1', 0, 106);
+      const [sda, scl] = CFControllers.profiles[board].i2c;
+      function connect(type, id, x, y, props = {}) {
+        add(type, id, x, y, props);
+        link('U1.3V3', id + '.vcc', red);
+        link('U1.GND', id + '.gnd', black);
+        link('U1.' + sda, id + '.sda', green);
+        link('U1.' + scl, id + '.scl', blue);
+      }
+      connect(
+        air ? 'sen66' : humidity ? 'sht41' : rooms ? 'sht35' : 'scd43',
+        'S1',
+        450,
+        24,
+        rooms ? { address: 0x45 } : {},
+      );
+      if (rooms) connect('sht45', 'S2', 675, 24, { celsius: 18 });
+      if (humidity || air) {
+        add('resistor', 'R1', 665, 78, { ohms: 330 });
+        add('led', 'L1', 835, 38, { color: 'red' });
+        link(humidity ? 'U1.D6' : 'U1.GPIO25', 'R1.a', yellow);
+        link('R1.b', 'L1.a', red);
+        link('L1.k', 'U1.GND', black);
+      }
+      if (humidity) {
+        add('pot', 'P1', 480, 265, { value: 60 });
+        link('U1.5V', 'P1.a', red);
+        link('U1.GND', 'P1.b', black);
+        link('P1.w', 'U1.A0', '#9366d3');
+      } else connect(air ? 'ssd1306' : 'lcd1602', 'M1', 448, 252);
+      const lcd = `#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+LiquidCrystal_I2C lcd(0x27,16,2);
+void setup(){
+  Wire.begin(21,22);
+  Serial.begin(9600);
+  lcd.init();
+  lcd.backlight();`;
+      const readWord = `  unsigned int word = Wire.read() << 8;
+  word += Wire.read();
+  int checksum = Wire.read();
+  int crc = 255;
+  for (int j=0; j<2; j++) {
+    if (j==0) crc = crc ^ (word >> 8);
+    else crc = crc ^ (word & 255);
+    for (int k=0; k<8; k++) {
+      if (crc & 128) crc = ((crc << 1) ^ 49) & 255;
+      else crc = (crc << 1) & 255;
+    }
+  }
+  if (checksum != crc) {
+    Serial.println("CRC error");
+    delay(500);
+    return;
+  }`;
+      sketch = {
+        airStation: `#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+Adafruit_SSD1306 display(128,64,&Wire,-1);
+void setup(){
+  Serial.begin(115200);
+  Wire.begin(21,22);
+  pinMode(25,OUTPUT);
+  display.begin(SSD1306_SWITCHCAPVCC,0x3C);
+  display.setTextColor(WHITE);
+  Wire.beginTransmission(0x6B);
+  Wire.write(0x00);
+  Wire.write(0x21);
+  Wire.endTransmission();
+  delay(1000);
+}
+void loop(){
+  Wire.beginTransmission(0x6B);
+  Wire.write(0x03);
+  Wire.write(0x00);
+  Wire.endTransmission();
+  delay(20);
+  if(Wire.requestFrom(0x6B,27)!=27){
+    Serial.println("No SEN66 data");
+    delay(1000);
+    return;
+  }
+  int dust = 0;
+  int voc = 0;
+  int ppm = 0;
+  for(int i=0; i<9; i++){
+  ${readWord.replaceAll('\n', '\n  ')}
+    if(i==1) dust=word/10;
+    if(i==6) voc=word/10;
+    if(i==8) ppm=word;
+  }
+  display.clearDisplay();
+  display.setCursor(0,0);
+  display.print("PM2.5  ");
+  display.print(dust);
+  display.print(" ug/m3");
+  display.setCursor(0,20);
+  display.print("VOC    ");
+  display.print(voc);
+  display.setCursor(0,40);
+  display.print("CO2    ");
+  display.print(ppm);
+  display.print(" ppm");
+  display.drawRect(0,10,128,6,WHITE);
+  display.drawRect(0,30,128,6,WHITE);
+  display.drawRect(0,50,128,6,WHITE);
+  if(dust>0) display.fillRect(2,12,constrain(dust,1,124),2,WHITE);
+  display.fillRect(2,32,constrain(voc/4,1,124),2,WHITE);
+  if(ppm>0) display.fillRect(2,52,constrain(ppm/25,1,124),2,WHITE);
+  display.display();
+  // Demonstration set point.
+  digitalWrite(25,dust>50);
+  Serial.print("PM2.5 = ");
+  Serial.print(dust);
+  Serial.print(" / VOC = ");
+  Serial.print(voc);
+  Serial.print(" / CO2 = ");
+  Serial.println(ppm);
+  delay(980);
+}`,
+        humidityAlert: `#include <Wire.h>
+void setup(){
+  Serial.begin(9600);
+  Wire.begin();
+  pinMode(6,OUTPUT);
+}
+void loop(){
+  Wire.beginTransmission(0x44);
+  Wire.write(0xFD);
+  Wire.endTransmission();
+  delay(10);
+  if(Wire.requestFrom(0x44,6)!=6){
+    digitalWrite(6,LOW);
+    delay(500);
+    return;
+  }
+  Wire.read();
+  Wire.read();
+  Wire.read();
+${readWord}
+  int rh = constrain(round(-6.0 + word*125.0/65535.0),0,100);
+  int limit = round(analogRead(A0)*100.0/1023.0);
+  digitalWrite(6,rh>limit);
+  Serial.print("RH = ");
+  Serial.print(rh);
+  Serial.print(" / Limit = ");
+  Serial.println(limit);
+  delay(240);
+}`,
+        roomCompare: `${lcd}
+}
+void loop(){
+  Wire.beginTransmission(0x45);
+  Wire.write(0x24);
+  Wire.write(0x00);
+  Wire.endTransmission();
+  Wire.beginTransmission(0x44);
+  Wire.write(0xFD);
+  Wire.endTransmission();
+  delay(16);
+  lcd.clear();
+  int first = 0;
+  for(int i=0; i<2; i++){
+    if(Wire.requestFrom(0x45-i,3)!=3){
+      lcd.print("Check wiring");
+      delay(500);
+      return;
+    }
+  ${readWord.replaceAll('\n', '\n  ')}
+    int temp = round(-45.0 + word*175.0/65535.0);
+    lcd.setCursor(0,i);
+    if(i==0){
+      first=temp;
+      lcd.print("Room A: ");
+    }else{
+      lcd.print("Room B: ");
+      Serial.print("A - B = ");
+      Serial.println(first-temp);
+    }
+    lcd.print(temp);
+    lcd.print(" C");
+  }
+  delay(484);
+}`,
+        carbonMeter: `${lcd}
+  lcd.print("Sampling...");
+  Wire.beginTransmission(0x62);
+  Wire.write(0x21);
+  Wire.write(0xB1);
+  Wire.endTransmission();
+  delay(5000);
+}
+void loop(){
+  Wire.beginTransmission(0x62);
+  Wire.write(0xEC);
+  Wire.write(0x05);
+  Wire.endTransmission();
+  delay(1);
+  if(Wire.requestFrom(0x62,9)!=9){
+    delay(5000);
+    return;
+  }
+  lcd.clear();
+  for(int i=0;i<3;i++){
+  ${readWord.replaceAll('\n', '\n  ')}
+    if(i==0){
+      lcd.print("CO2 ");
+      lcd.print(word);
+      lcd.print(" ppm");
+      Serial.print("CO2 = ");
+      Serial.println(word);
+    }
+    if(i==1){
+      lcd.setCursor(0,1);
+      lcd.print(round(-45.0+175.0*word/65535.0));
+      lcd.print(" C / ");
+    }
+    if(i==2){
+      lcd.print(round(100.0*word/65535.0));
+      lcd.print("% RH");
+    }
+  }
+  delay(4999);
+}`,
+      }[name];
+      for (const w of wires) w.auto = true;
     } else if (name === 'spiMixer' || name === 'bridgeMeter') {
       const mixer = name === 'spiMixer',
         board = mixer ? 'esp32' : 'uno',

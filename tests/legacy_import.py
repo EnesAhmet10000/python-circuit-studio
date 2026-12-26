@@ -3,6 +3,10 @@ from circuitflow import Circuit as Legacy
 from python_circuit import Circuit
 
 assert Legacy is Circuit
+assert Circuit.example("airStation").run_sketch([1020])[0]["serial"]==["PM2.5 = 15 / VOC = 100 / CO2 = 420"]
+assert Circuit.example("roomCompare").run_sketch([16])[0]["serial"]==["A - B = 6"]
+assert Circuit.example("carbonMeter").run_sketch([5001])[0]["serial"]==["CO2 = 420"]
+assert Circuit.example("humidityAlert").run_sketch([10])[0]["serial"]==["RH = 50 / Limit = 60"]
 assert Circuit.example("spiMixer").run_sketch([0])[0]["serial"]==["CH0 = 205","CH1 = 819","CH2 = 614","CH3 = 410"]
 assert Circuit.example("bridgeMeter").run_sketch([0])[0]["serial"]==["CH0 - CH1 = -2048"]
 assert Circuit.example("read_mcp3202",board="uno").run_sketch([0])[0]["serial"]==["ch0 = 2048","ch1 = 0"]
@@ -22,8 +26,8 @@ assert Circuit.example("pixelChain").run_sketch([1200])[0]["states"]["P2"]["valu
 assert Circuit.example("read_mq2",board="xiao_esp32c6").run_sketch([0])[0]["serial"][-1] == "DO = 1"
 assert Circuit.example("read_bme280",board="xiao_esp32c6").run_sketch([0])[0]["serial"][0] == "celsius = 24"
 assert Circuit.example("stepperDrive").run_sketch([550])[0]["states"]["M1"]["angle"] == 90
-assert len(Circuit.catalog()) == 921
-assert len(Circuit.examples()) == 830
+assert len(Circuit.catalog()) == 952
+assert len(Circuit.examples()) == 865
 assert Circuit.example("read_dht22").run_sketch([0])[0]["serial"] == ["celsius = 24","humidity = 50"]
 assert Circuit.example("scanI2C").run_sketch([0])[0]["serial"] == ["0x23", "0x76"]
 assert Circuit.example("parkingGate").run_sketch([0, 50])[1]["serial"] == ["45 cm / 0"]

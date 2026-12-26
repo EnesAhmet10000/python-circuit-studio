@@ -52,7 +52,7 @@ Dragging a segment now moves both bends at right angles. Editing a route by hand
 Install the local wheel from the project folder:
 
 ```sh
-python -m pip install --no-index dist/python_circuit_studio-0.20.0-py3-none-any.whl
+python -m pip install --no-index dist/python_circuit_studio-0.21.0-py3-none-any.whl
 python -m python_circuit
 ```
 
@@ -168,6 +168,20 @@ print(Circuit.board_pins("esp8266_thing", "SDA"))
 
 Omit the signal to see all contacts. The filter accepts an exact pin name, alias or role and ignores case. An unavailable function returns an empty dictionary. See the [board reference](docs/boards.md) for profile limits.
 
+## Inspect environmental sensor frames
+
+```python
+from python_circuit import Circuit
+
+c = Circuit.example("airStation")
+frame = c.run_sketch([1020])[0]
+print(frame["serial"])
+assert len(frame["states"]["S1"]["received"]) == 27
+assert Circuit.example("roomCompare").run_sketch([16])[0]["serial"] == ["A - B = 6"]
+```
+
+The sample time is expressed in milliseconds. The first SEN66 frame arrives after a one-second sampling period and a 20 ms read delay. The 27 bytes contain nine words with a CRC after each pair of bytes. For a quick decoded reading, use `Circuit.example("read_sen66", board="uno")`. The [sensor table](docs/boards.md#decoded-sensor-modules) lists channel order.
+
 ## Sample SPI inputs
 
 ```python
@@ -182,7 +196,7 @@ print(Circuit.example("bridgeMeter").run_sketch([0])[0]["serial"])
 
 The last line reports a signed difference of −2048. Open `spiMixer` to compare four channels on the OLED. Each example uses an editable SPI sketch. See [SPI converters](docs/boards.md#spi-converters) for the input and command conventions.
 
-## Explore all 921 components
+## Explore all 952 components
 
 `Circuit.catalog()` returns a copy of the model definitions. Each entry includes
 dimensions, a mapping of pin names to local coordinates, default properties and
@@ -384,7 +398,7 @@ c = Circuit.example("read_mq2", board="xiao_esp32c6")
 c.show()
 ```
 
-The editor accepts one `Circuit.example(name, board=...)` or `Circuit()` per project. The name is a bundled example ID. You can append components, connect pins, or assign a new sketch. Omit the optional board to use the original template. Selecting a board is supported for all 237 sensor templates. Unsupported selections raise `ValueError`. Use `/?demo=read_mq2&board=xiao_esp32c6` to share a local editor link with its own saved state.
+The editor accepts one `Circuit.example(name, board=...)` or `Circuit()` per project. The name is a bundled example ID. You can append components, connect pins, or assign a new sketch. Omit the optional board to use the original template. Selecting a board is supported for all 268 sensor templates. Unsupported selections raise `ValueError`. Use `/?demo=read_mq2&board=xiao_esp32c6` to share a local editor link with its own saved state.
 
 ### Explore boards in installed Python
 

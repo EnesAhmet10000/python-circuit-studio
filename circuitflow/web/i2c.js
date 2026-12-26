@@ -34,9 +34,6 @@
     bmp388: 0x77,
     bme280: 0x76,
     bme680: 0x77,
-    sht30: 0x44,
-    sht31: 0x44,
-    sht40: 0x44,
     aht10: 0x38,
     aht20: 0x38,
     si7021: 0x40,
@@ -57,8 +54,6 @@
     sgp30: 0x58,
     ccs811: 0x5a,
     scd30: 0x61,
-    scd40: 0x62,
-    scd41: 0x62,
     mlx90393: 0x0c,
     mag3110: 0x0e,
     veml6075: 0x10,
@@ -73,7 +68,6 @@
     mcp9600: 0x60,
     mpl115a2: 0x60,
     mpl3115a2: 0x60,
-    shtc3: 0x70,
     dps310: 0x77,
     ms5607: 0x77,
     ms5611: 0x77,
@@ -86,7 +80,6 @@
     hdc1008: 0x40,
     htu21d_f: 0x40,
     htu31d: 0x40,
-    sht45: 0x44,
     am2315: 0x5c,
     am2320: 0x5c,
     hts221: 0x5f,
@@ -116,6 +109,124 @@
     ssd1306: 0x3c,
     ssd1306_32: 0x3c,
   };
+  // Sensor protocols are shared by the wired bus, catalog and inspector.
+  const ambient = Object.create(null);
+  function family(keys, kind, address, channels, command, period = 0) {
+    for (const key of keys.split(' ')) {
+      addresses[key] = address;
+      ambient[key] = { kind, channels, command, period };
+    }
+  }
+  const climate = 'celsius humidity',
+    particles = 'pm1 pm25 pm4 pm10',
+    air = particles + ' humidity celsius',
+    gases = air + ' vocIndex noxIndex';
+  family('sht20 sht21 sht25', 'sht2', 0x40, climate, 0xf3);
+  family('sts21', 'sht2', 0x40, 'celsius', 0xf3);
+  family('sht30 sht31 sht33 sht35 sht85', 'sht3', 0x44, climate, 0x2400);
+  family('sts30 sts31 sts32 sts33 sts35', 'sht3', 0x4a, 'celsius', 0x2400);
+  family('sht40 sht41 sht43 sht45', 'sht4', 0x44, climate, 0xfd);
+  family('sts4l sts40 sts41', 'sht4', 0x44, 'celsius', 0xfd);
+  family('shtc1 shtc3 shtw2', 'shtc', 0x70, climate, 0x7866);
+  family('scd40 scd41 scd42 scd43', 'scd', 0x62, 'carbon ' + climate, 0xec05, 5000);
+  family('sen50', 'sen5', 0x69, particles, 0x03c4, 1000);
+  family('sen54', 'sen5', 0x69, air + ' vocIndex', 0x03c4, 1000);
+  family('sen55', 'sen5', 0x69, gases, 0x03c4, 1000);
+  family('sen62', 'sen6', 0x6b, air, 0x04a3, 1000);
+  family('sen63c', 'sen6', 0x6b, air + ' carbon', 0x0471, 1000);
+  family('sen65', 'sen6', 0x6b, gases, 0x0446, 1000);
+  family('sen66', 'sen6', 0x6b, gases + ' carbon', 0x0300, 1000);
+  family('sen68', 'sen6', 0x6b, gases + ' hchoPpb', 0x0467, 1000);
+  family('sen69c', 'sen6', 0x6b, gases + ' hchoPpb carbon', 0x04b5, 1000);
+  family('sps30', 'sps', 0x69, particles + ' nc05 nc1 nc25 nc4 nc10 sizeNm', 0x0300, 1000);
+
+  function crc8(word, initial = 255) {
+    let crc = initial;
+    for (const byte of [word >> 8, word & 255]) {
+      crc ^= byte;
+      for (let i = 0; i < 8; i++) crc = ((crc << 1) ^ (crc & 128 ? 0x31 : 0)) & 255;
+    }
+    return crc;
+  }
+  const scaled = (value, max = 65535) => Math.min(max, Math.max(0, Math.round(value)));
+  function environmentWords(spec, values, command) {
+    const { kind } = spec;
+    if (kind === 'scd') {
+      const [ppm, temp, humidity] = values;
+      return [ppm, scaled(((temp + 45) * 65535) / 175), scaled((humidity * 65535) / 100)];
+    }
+    const [t, rh] = values;
+    if (kind === 'sht2') {
+      const humidity = command === 0xf5 || command === 0xe5;
+      return [
+        humidity
+          ? (scaled(((rh + 6) * 65536) / 125) & 0xfffc) | 2
+          : scaled(((t + 46.85) * 65536) / 175.72) & 0xfffc,
+      ];
+    }
+    if (kind === 'sps') return values;
+    if (kind === 'sen5' || kind === 'sen6') {
+      const keys = spec.channels.split(' ');
+      const words = values.map(
+        (v, i) => Math.round(v * ({ humidity: 100, celsius: 200, carbon: 1 }[keys[i]] ?? 10)) & 65535,
+      );
+      if (kind === 'sen5') while (words.length < 8) words.push(0x7fff);
+      return words;
+    }
+    const full = kind === 'shtc' ? 65536 : 65535;
+    const result = [scaled(((t + 45) * full) / 175)];
+    if (rh != null) result.push(scaled(kind === 'sht4' ? ((rh + 6) * 65535) / 125 : (rh * full) / 100));
+    if (kind === 'shtc' && [0x5c24, 0x58e0, 0x44de, 0x401a].includes(command)) result.reverse();
+    return result;
+  }
+  // Per physical device, including equal addresses on different switch ports.
+  function environmentCommand(spec, state, device, bytes, now) {
+    const { kind, period } = spec;
+    const narrow = kind === 'sht4' || kind === 'sht2';
+    const cmd = narrow ? bytes[0] : (bytes[0] << 8) | bytes[1];
+    state.pending = null;
+    if (kind === 'sps' && cmd === 0x10) {
+      if (bytes.length !== 5 || bytes[2] !== 5 || bytes[3] !== 0 || bytes[4] !== crc8(0x0500)) return 3;
+    } else if (bytes.length !== (narrow ? 1 : 2)) return 3;
+    const prepare = (words, delay, consume = false) => {
+      state.pending = { words, ready: now + delay, consume };
+      return 0;
+    };
+    if (period) {
+      const co2 = kind === 'scd';
+      if (cmd === (co2 ? 0x21b1 : kind === 'sps' ? 0x10 : 0x21)) {
+        state.next = now + period;
+        return 0;
+      }
+      if (cmd === (co2 ? 0x3f86 : 0x104)) {
+        delete state.next;
+        return 0;
+      }
+      if (state.next == null) return 3;
+      if (cmd === (co2 ? 0xe4b8 : 0x0202))
+        return prepare([Number(now >= state.next)], kind === 'sen6' ? 20 : 1);
+      if (cmd !== spec.command) return 3;
+      if (now >= state.next)
+        return prepare(environmentWords(spec, device.channels, cmd), kind === 'sen6' ? 20 : 1, true);
+      return 0;
+    }
+    if (kind === 'shtc') {
+      if (cmd === 0x3517 || cmd === 0xb098) {
+        state.asleep = cmd === 0xb098;
+        return 0;
+      }
+      if (state.asleep) return 3;
+    }
+    const duration = {
+      sht2: { 0xf3: 85, 0xe3: 0, 0xf5: 29, 0xe5: 0 },
+      sht3: { 0x2400: 16, 0x240b: 7, 0x2416: 5, 0x2c06: 0, 0x2c0d: 0, 0x2c10: 0 },
+      sht4: { 0xfd: 10, 0xf6: 5, 0xe0: 2 },
+      shtc: { 0x7866: 15, 0x58e0: 15, 0x7ca2: 0, 0x5c24: 0, 0x609c: 1, 0x401a: 1, 0x6458: 0, 0x44de: 0 },
+    }[kind][cmd];
+    if (duration == null || (kind === 'sht2' && device.channels.length < 2 && [0xe5, 0xf5].includes(cmd)))
+      return 3;
+    return prepare(environmentWords(spec, device.channels, cmd), duration);
+  }
   const screens = {
     lcd1602: [16, 2, false],
     lcd2004: [20, 4, false],
@@ -564,7 +675,10 @@
     return {};
   }
   function runtime(board, fail) {
-    const configs = new Map();
+    const configs = new Map(),
+      sampling = new Map(),
+      packets = new Map();
+    const environmentPackets = () => Object.fromEntries([...packets].map(([id, data]) => [id, data.slice()]));
     function imuConfig(device, imu) {
       if (!configs.has(device.id)) configs.set(device.id, imuDefaults(imu, device.type));
       return configs.get(device.id);
@@ -617,7 +731,7 @@
       if (kind === 'Adafruit_BME280' || kind === 'Adafruit_BMP280') obj.type = kind.slice(9).toLowerCase();
       objects.set(name, obj);
     }
-    function call(name, args, inputs, outputs, pullups) {
+    function call(name, args, inputs, outputs, pullups, now = 0) {
       const [key, method] = name.split('.');
       let obj = objects.get(key);
       if (!obj) fail('Initialize ' + key + ' before use.');
@@ -709,6 +823,13 @@
             const device = find(address, true);
             const spec = switches[device?.type];
             const imu = device && rootSmart(device.type)?.imu;
+            const sensor = ambient[device?.type];
+            if (sensor && bytes.length) {
+              if (!sampling.has(device.id)) sampling.set(device.id, {});
+              const status = environmentCommand(sensor, sampling.get(device.id), device, bytes, now);
+              if (a === undefined || a) stopCondition();
+              return status;
+            }
             if (imu && bytes.length) {
               let p = bytes[0];
               const cfg = imuConfig(device, imu);
@@ -746,6 +867,24 @@
             if (spec && count) rx = Array(count).fill(controls[device.id] ?? spec.reset);
             if (c === undefined || c) stopCondition();
             if (!device || spec) return rx.length;
+            const sensor = ambient[device.type];
+            if (sensor) {
+              const state = sampling.get(device.id),
+                pending = state?.pending;
+              if (!count || !pending || now < pending.ready) return 0;
+              state.pending = null;
+              if (pending.consume)
+                state.next += sensor.period * (1 + Math.floor((now - state.next) / sensor.period));
+              rx = pending.words
+                .flatMap((word) => [
+                  (word >> 8) & 255,
+                  word & 255,
+                  crc8(word, sensor.kind === 'sht2' ? 0 : 255),
+                ])
+                .slice(0, count);
+              packets.set(device.id, rx.slice());
+              return rx.length;
+            }
             const imu = rootSmart(device.type)?.imu;
             if (imu) {
               let p = pointers.get(device.id) ?? 0;
@@ -948,10 +1087,12 @@
       pointers.delete(id);
       pending.delete(id);
     }
-    return { create, call, snapshot, controls, drivers, resetSwitch };
+    return { create, call, snapshot, controls, drivers, resetSwitch, environmentPackets };
   }
   const rootSmart = (type) => window.CFSmart.specs[type];
   window.CFBus = {
+    ambient,
+    crc8,
     decodePwm,
     switches,
     selectedMask,

@@ -28,6 +28,14 @@ export const tasks = {
     'اعرض عدد الثواني منذ تشغيل Mega على شاشة 20×4 موصولة بالمنفذين 20 و21.|Connect a 20×4 LCD to Mega pins 20 and 21. Show elapsed seconds since startup.|20×4 LCD ekranı Mega kartının 20 ve 21 numaralı pinlerine bağla. Geçen saniyeleri göster.',
   progressOLED:
     'ارسم شريط تقدّم متحركًا على شاشة 128×32 باستخدام Nano.|Animate a progress bar on a 128×32 OLED with a Nano.|Nano ile 128×32 OLED üzerinde hareketli bir ilerleme çubuğu çiz.',
+  airStation:
+    'اقرأ 27 بايت من SEN66 عبر Wire على ESP32 وتحقق من CRC لكل كلمة. اعرض الجسيمات ومؤشر VOC وثاني أكسيد الكربون على OLED وأضئ المؤشر إذا تجاوزت قراءة PM2.5 الرقم 50.|Read 27 bytes from SEN66 on ESP32 over Wire. Check each CRC and show PM2.5, VOC and CO₂ on an OLED. Light an LED above a demo PM2.5 value of 50.|ESP32 ile SEN66 üzerinden 27 bayt oku. Her CRC değerini denetle. OLED üzerinde PM2.5, VOC ve CO₂ göster. PM2.5 örnek eşiği 50’yi geçince LED yak.',
+  humidityAlert:
+    'اقرأ رطوبة SHT41 باستخدام الأمر 0xFD على Uno واضبط العتبة من المقاومة A0 وأضئ LED على D6 عند تجاوزها.|Read SHT41 humidity using command 0xFD on Uno. Set the threshold with an A0 knob and light the LED on D6 above it.|Uno ile SHT41 nemini 0xFD komutuyla oku. Eşiği A0 üzerinden ayarla ve aşılırsa D6 üzerindeki LED’i yak.',
+  roomCompare:
+    'قارن درجة الحرارة من SHT35 وSHT45 بعنوانين مختلفين على ESP32. اعرضهما على LCD واطبع الفرق.|Use SHT35 and SHT45 with separate I²C addresses on ESP32. Show both temperatures on an LCD and print their difference.|ESP32 ile farklı adreslerde SHT35 ve SHT45 kullan. Sıcaklıkları LCD üzerinde göster ve farkı yazdır.',
+  carbonMeter:
+    'ابدأ القياس الدوري على SCD43 واعرض ثاني أكسيد الكربون والحرارة والرطوبة كل خمس ثوانٍ على LCD.|Start periodic measurements on SCD43 and display CO₂, temperature and humidity every five seconds on an LCD.|SCD43 ile sürekli ölçümü başlat. LCD üzerinde beş saniyede bir CO₂, sıcaklık ve nemi göster.',
   spiMixer:
     'اقرأ أربع مقاومات متغيّرة عبر MCP3008 باستخدام SPI.transfer على ESP32 وارسم أربعة أشرطة على OLED.|Read four potentiometers with an ESP32 and MCP3008 using SPI.transfer. Plot four independent bars on an OLED.|ESP32 ve MCP3008 ile dört potansiyometreyi SPI.transfer kullanarak oku. OLED üzerinde dört ayrı çubuk göster.',
   bridgeMeter:

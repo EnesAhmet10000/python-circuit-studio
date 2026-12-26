@@ -1789,7 +1789,7 @@
       if (method && pixels.has(instance)) return pixels.call(instance, method, args);
       if (method && servos.has(instance)) return servoCall(servos.get(instance), method, args);
       if (name.includes('.') && !name.startsWith('Serial.'))
-        return bus.call(name, args, inputs, outputs, pullups);
+        return bus.call(name, args, inputs, outputs, pullups, clock);
       const pin = pins[a];
       if (
         [
@@ -2194,7 +2194,9 @@
       });
       Object.defineProperty(snapshot, '__steps', { value: history });
       Object.defineProperty(snapshot, '__sent', { value: ports.sent() });
-      Object.defineProperty(snapshot, '__packets', { value: ports.snapshot() });
+      Object.defineProperty(snapshot, '__packets', {
+        value: { ...ports.snapshot(), ...bus.environmentPackets() },
+      });
       Object.defineProperty(snapshot, '__pixels', { value: pixels.snapshot() });
       Object.defineProperty(snapshot, '__drivers', {
         value: Object.fromEntries(Object.entries(bus.drivers).map(([id, regs]) => [id, regs.slice()])),
