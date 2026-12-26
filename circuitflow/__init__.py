@@ -103,7 +103,7 @@ class Circuit:
                 lower, upper = model["ranges"].get(key, (-math.inf, math.inf))
                 if key in ("ohms", "volts", "lux"):
                     lower, upper = max(lower, 0), min(upper, 1e10)
-                if key in ("key", "position", "address") and value != int(value):
+                if key in ("key", "position", "address", "gainIndex") and value != int(value):
                     raise ValueError(f"{id}: integer required")
                 if not lower <= value <= upper or (key == "ohms" and not value):
                     raise ValueError(f"{id}: invalid {key} ({lower} to {upper})")

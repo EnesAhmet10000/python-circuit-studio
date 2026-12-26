@@ -786,6 +786,29 @@ void loop() {
       link('U1.GND', 'S1.gnd', black);
       link('U1.' + info.pins[signal], 'S1.' + spec.signal, green);
       if (spec.clock) link('U1.' + info.pins[clock], 'S1.' + spec.clock, blue);
+      if (spec.meter?.bits) {
+        for (let n = 0; n < (spec.meter.mux ? 2 : 1); n++) {
+          const id = 'P' + (n + 1);
+          add('pot', id, x + 248, 20 + n * 160, { value: n ? 25 : 50 });
+          link('U1.3V3', id + '.a', red);
+          link('U1.GND', id + '.b', black);
+          link(id + '.w', 'S1.' + (spec.meter.mux ? 'a' + 2 * n : 'p'), n ? yellow : green);
+          link('U1.GND', 'S1.' + (spec.meter.mux ? 'a' + (2 * n + 1) : 'n'), black);
+        }
+      } else if (spec.meter) {
+        for (let i = 1; i <= spec.meter.lanes; i++) {
+          const id = 'R' + i,
+            y = 32 + (i - 1) * 110;
+          add('resistor', id, x + 320, y, { ohms: i === 1 ? 100 : i === 2 ? 220 : 470 });
+          link('U1.3V3', 'S1.p' + i, red);
+          link('S1.n' + i, id + '.a', yellow);
+          if (i === 1) {
+            add('rheostat', 'RV1', x + 510, y, { ohms: 400, value: 50 });
+            link(id + '.b', 'RV1.a', blue);
+            link('RV1.b', 'U1.GND', black);
+          } else link(id + '.b', 'U1.GND', black);
+        }
+      }
       const lines = spec.channels.map(
         (key, i) =>
           '  Serial.print("' +

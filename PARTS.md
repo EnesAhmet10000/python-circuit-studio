@@ -1,4 +1,4 @@
-# Python Circuit 0.15.0 · Python pin reference
+# Python Circuit 0.16.0 · Python pin reference
 
 Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=30)`. All parts also accept x, y and rotation. Pin names are case sensitive. Default coordinates and parameter ranges are available through `Circuit.catalog()`.
 
@@ -663,6 +663,19 @@ Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=3
 | `c.dps310()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=119 |
 | `c.ms5607()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=119 |
 | `c.ms5611()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=119 |
+| `c.ina219()` | vcc, gnd, sda, scl, p1, n1 | zeroMa=0, address=64 |
+| `c.ina226()` | vcc, gnd, sda, scl, p1, n1 | zeroMa=0, address=64 |
+| `c.ina260()` | vcc, gnd, sda, scl, p1, n1 | zeroMa=0, address=64 |
+| `c.ina3221()` | vcc, gnd, sda, scl, p1, n1, p2, n2, p3, n3 | zeroMa=0, address=64 |
+| `c.ina228()` | vcc, gnd, sda, scl, p1, n1 | zeroMa=0, address=64 |
+| `c.ina237()` | vcc, gnd, sda, scl, p1, n1 | zeroMa=0, address=64 |
+| `c.ina238()` | vcc, gnd, sda, scl, p1, n1 | zeroMa=0, address=64 |
+| `c.ads1013()` | vcc, gnd, sda, scl, p, n | zeroMv=0, address=72 |
+| `c.ads1014()` | vcc, gnd, sda, scl, p, n | zeroMv=0, gainIndex=2, address=72 |
+| `c.ads1015()` | vcc, gnd, sda, scl, a0, a1, a2, a3 | zeroMv=0, gainIndex=2, address=72 |
+| `c.ads1113()` | vcc, gnd, sda, scl, p, n | zeroMv=0, address=72 |
+| `c.ads1114()` | vcc, gnd, sda, scl, p, n | zeroMv=0, gainIndex=2, address=72 |
+| `c.ads1115()` | vcc, gnd, sda, scl, a0, a1, a2, a3 | zeroMv=0, gainIndex=2, address=72 |
 | `c.mq2()` | vcc, gnd, ao, do | responsePct=30, tripPct=55 |
 | `c.mq3()` | vcc, gnd, ao, do | responsePct=30, tripPct=55 |
 | `c.mq4()` | vcc, gnd, ao, do | responsePct=30, tripPct=55 |

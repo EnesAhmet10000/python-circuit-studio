@@ -1,6 +1,9 @@
 // Breakout modules with an ideal, decoded data interface. No wire-level bus emulation.
 (() => {
   const fields = {
+    zeroMa: ['تصحيح الصفر mA|Zero offset mA|Sıfır düzeltmesi mA', -5, 5, 0.1, 0, [-1, 0, 1]],
+    zeroMv: ['تصحيح الصفر mV|Zero offset mV|Sıfır düzeltmesi mV', -10, 10, 0.1, 0, [-5, 0, 5]],
+    gainIndex: ['اختيار المدى|Range index|Aralık indeksi', 0, 5, 1, 2, [0, 2, 5]],
     violetLevel: ['بنفسجي|Violet|Mor', 0, 65535, 1, 100, [0, 100, 4000]],
     yellowLevel: ['أصفر|Yellow|Sarı', 0, 65535, 1, 570, [0, 570, 4000]],
     orangeLevel: ['برتقالي|Orange|Turuncu', 0, 65535, 1, 690, [0, 690, 4000]],
@@ -213,10 +216,124 @@
   add('dps310', 'DPS310', 'celsius pressure');
   add('ms5607', 'MS5607', 'celsius pressure');
   add('ms5611', 'MS5611', 'celsius pressure');
+  // Logical breakouts. Sensor outputs come from the circuit, never from editable channel values.
+  function instrument(type, meter, inputs, channels, settings) {
+    const w = Math.max(158, (4 + inputs.length) * 22 + 12);
+    const pins = Object.fromEntries(
+      ['vcc', 'gnd', 'sda', 'scl', ...inputs].map((k, i) => [k, [18 + i * 22, 102]]),
+    );
+    const name = type.toUpperCase();
+    const control = Object.keys(settings)[0];
+    specs[type] = {
+      name,
+      kind: 'i2c',
+      channels,
+      limits: {},
+      signal: 'sda',
+      clock: 'scl',
+      meter: { ...meter, inputs, control },
+    };
+    models[type] = [w, 106, pins, { ...settings, address: CFBus.addresses[type] }];
+    const label = meter.bits
+      ? 'محول تناظري رقمي|ADC|ADC'
+      : 'قياس التيار والجهد|Current and voltage|Akım ve gerilim';
+    titles[type] = label
+      .split('|')
+      .map((s) => name + ' · ' + s)
+      .join('|');
+  }
+  // Bus resolution in mV, shunt resolution in µV and virtual shunt in ohms.
+  for (const [type, busStep, shuntStep, resistance, maxBus, maxShunt] of [
+    ['ina219', 4, 10, 0.1, 26, 320],
+    ['ina226', 1.25, 2.5, 0.1, 36, 81.92],
+    ['ina260', 1.25, 2.5, 0.002, 36, 30],
+    ['ina3221', 8, 40, 0.1, 26, 163.84],
+    ['ina228', 0.1953125, 0.3125, 0.1, 85, 163.84],
+    ['ina237', 3.125, 5, 0.1, 85, 163.84],
+    ['ina238', 3.125, 5, 0.1, 85, 163.84],
+  ]) {
+    const lanes = type === 'ina3221' ? 3 : 1;
+    const inputs = [],
+      channels = [];
+    for (let n = 1; n <= lanes; n++) {
+      const suffix = lanes === 1 ? '' : n;
+      inputs.push('p' + n, 'n' + n);
+      channels.push('busV' + suffix, 'currentMa' + suffix, 'powerMw' + suffix);
+    }
+    if (type === 'ina228') channels.push('energyMj', 'chargeMc');
+    instrument(type, { busStep, shuntStep, resistance, maxBus, maxShunt, lanes }, inputs, channels, {
+      zeroMa: 0,
+    });
+  }
+  for (const bits of [12, 16])
+    for (const version of [3, 4, 5]) {
+      const type = (bits === 12 ? 'ads101' : 'ads111') + version;
+      const mux = version === 5,
+        inputs = mux ? ['a0', 'a1', 'a2', 'a3'] : ['p', 'n'];
+      const channels = mux
+        ? ['a0Mv', 'a1Mv', 'a2Mv', 'a3Mv', 'diff01Mv', 'diff23Mv', 'code01', 'code23']
+        : ['diffMv', 'code'];
+      instrument(
+        type,
+        { bits, mux },
+        inputs,
+        channels,
+        version === 3 ? { zeroMv: 0 } : { zeroMv: 0, gainIndex: 2 },
+      );
+    }
+  // Stamp the sensing path even if the digital side has no power.
+  function meterReader(m, p, branch, voltsAt, amps, report) {
+    if (m.bits) {
+      for (const pin of m.inputs) branch(pin, 'gnd', 1e9);
+      return () => {
+        const ground = voltsAt('gnd'),
+          supply = voltsAt('vcc') - ground;
+        const full = [6144, 4096, 2048, 1024, 512, 256][Math.round(p.gainIndex ?? 2)] ?? 2048;
+        const limit = 2 ** (m.bits - 1),
+          lsb = full / limit;
+        const code = (mv) => Math.max(-limit, Math.min(limit - 1, Math.round((mv - (p.zeroMv ?? 0)) / lsb)));
+        const input = m.inputs.map((pin) => {
+          const v = voltsAt(pin) - ground;
+          if (v < -0.001 || v > supply + 0.001) report('ADC input outside supply rails.');
+          return Math.min(supply, Math.max(0, v)) * 1000;
+        });
+        const a = code(input[0] - input[1]);
+        if (!m.mux) return [a * lsb, a];
+        const b = code(input[2] - input[3]);
+        return [...input.map((v) => code(v) * lsb), a * lsb, b * lsb, a, b];
+      };
+    }
+    const edges = Array.from({ length: m.lanes }, (_, i) => {
+      branch('n' + (i + 1), 'gnd', 1e9);
+      return branch('p' + (i + 1), 'n' + (i + 1), m.resistance);
+    });
+    return () => {
+      const data = [];
+      for (const [i, edge] of edges.entries()) {
+        const rawV = voltsAt('n' + (i + 1)) - voltsAt('gnd');
+        const rawMv = amps(edge) * m.resistance * 1000;
+        if (rawV < -0.001 || rawV > m.maxBus || Math.abs(rawMv) > m.maxShunt)
+          report('Monitor range exceeded on channel ' + (i + 1) + '.');
+        const bus =
+          (Math.round((Math.max(0, Math.min(m.maxBus, rawV)) * 1000) / m.busStep) * m.busStep) / 1000;
+        const uv =
+          Math.round((Math.max(-m.maxShunt, Math.min(m.maxShunt, rawMv)) * 1000) / m.shuntStep) * m.shuntStep;
+        const ma = uv / (1000 * m.resistance) - (p.zeroMa ?? 0);
+        data.push(bus, ma, bus * ma);
+      }
+      return data.map((v) => Number(v.toFixed(8)));
+    };
+  }
   for (const [k, [text]] of Object.entries(fields))
     if (!['pressure', 'humidity'].includes(k)) titles[k] = text;
   const range = (type, key) =>
-    specs[type]?.channels.includes(key) ? specs[type].limits[key] || fields[key].slice(1, 4) : null;
+    specs[type]?.meter
+      ? Object.hasOwn(models[type][3], key) && fields[key]
+        ? fields[key].slice(1, 4)
+        : null
+      : specs[type]?.channels.includes(key)
+        ? specs[type].limits[key] || fields[key].slice(1, 4)
+        : null;
   function art(q, id, state = {}) {
     const { name, kind } = specs[q.type],
       [w, h, pins] = models[q.type];
@@ -230,7 +347,51 @@
         '" cy="10" r="5" fill="#d7b783"/><circle cx="' +
         x +
         '" cy="10" r="3" fill="#1a2937"/>';
-    if (kind === 'spi') {
+    if (specs[q.type].meter) {
+      const adc = specs[q.type].meter.bits;
+      const accent = adc ? '#7bd4ff' : '#68f6c3';
+      body =
+        '<rect x="1" y="1" width="' +
+        (w - 2) +
+        '" height="86" rx="8" fill="' +
+        (adc ? '#163a6b' : '#07554e') +
+        '" stroke="#182940"/>';
+      for (const x of [10, w - 10])
+        body +=
+          '<circle cx="' +
+          x +
+          '" cy="10" r="5" fill="#eec278"/><circle cx="' +
+          x +
+          '" cy="10" r="3" fill="#112331"/>';
+      body +=
+        '<path d="M15 74V26H40M22 74V38H40M75 23H102V60M75 31H93V72" fill="none" stroke="' +
+        accent +
+        '" opacity=".35" stroke-width="2"/><rect x="36" y="15" width="38" height="32" rx="2" fill="#111e2b" stroke="#adc6d4" stroke-width="4" stroke-dasharray="4 3"/><circle cx="42" cy="21" r="2" fill="white"/><text x="55" y="35" fill="white" font-size="9" text-anchor="middle">' +
+        (adc ? adc + ' bit' : 'I²C') +
+        '</text>';
+      if (adc) {
+        const path = 'M90 47V40H101V32H112V24H123V16H139';
+        body +=
+          '<path d="' +
+          path +
+          '" fill="none" stroke="' +
+          accent +
+          '" stroke-width="3" stroke-linejoin="round"/>';
+      } else {
+        for (let i = 0; i < specs[q.type].meter.lanes; i++) {
+          const x = 94 + 45 * i;
+          body +=
+            '<rect x="' + x + '" y="14" width="43" height="38" rx="3" fill="#12a477" stroke="#154635"/>';
+          for (let j = 0; j < 2; j++)
+            body +=
+              '<circle cx="' +
+              (x + 11 + 21 * j) +
+              '" cy="30" r="8" fill="#d2dbe4" stroke="#304d59"/><path d="M' +
+              (x + 6 + 21 * j) +
+              ' 35l10 -10" stroke="#334658" stroke-width="2"/>';
+        }
+      }
+    } else if (kind === 'spi') {
       body +=
         '<rect x="13" y="19" width="42" height="35" rx="3" fill="#1ba978" stroke="#4acb9d"/><rect x="65" y="18" width="39" height="36" rx="3" fill="#1b2233" stroke="#acb8cf" stroke-width="4" stroke-dasharray="5 4"/><circle cx="72" cy="25" r="2" fill="white"/><text x="113" y="40" fill="white" font-size="8">SPI</text>';
       for (const x of [24, 44])
@@ -332,7 +493,7 @@
         '</text>';
     return body;
   }
-  window.CFSmart = { specs, fields, models, titles, range, art };
+  window.CFSmart = { meterReader, specs, fields, models, titles, range, art };
 })();
 
 // Educational conditioned sensors. The AO transfer curves are defined here,

@@ -21,7 +21,7 @@ const assert = require('node:assert/strict');
       await p.waitForSelector('#run');
     };
     await visit('airDemo');
-    const cardCount = async () => assert.equal(await p.locator('#catalog .card').count(), 825);
+    const cardCount = async () => assert.equal(await p.locator('#catalog .card').count(), 838);
     for (const lang of ['en', 'tr', 'ar']) {
       await p.click('#lang');
       await p.click('#l-' + lang);

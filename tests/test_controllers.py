@@ -63,6 +63,9 @@ class ControllerTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which("node"), "Node.js required")
     def test_sensor_board_routes(self):
         for sensor, board, at, expected in [
+            ("ina219", "nano_xl_link", 0, "currentMa = 11"),
+            ("ads1115", "esp8266_thing", 0, "code01 = 26400"),
+            ("ina3221", "uno", 0, "currentMa3 = 7.2"),
             ("mq2", "xiao_esp32c6", 0, "DO = 1"),
             ("dht22", "gemma", 0, "humidity = 50"),
             ("thermocouple", "uno", 0, "ADC = 189"),
@@ -83,8 +86,8 @@ class ControllerTests(unittest.TestCase):
         self.assertIs(Legacy, Circuit)
         catalog = Circuit.catalog()
         self.assertEqual(len([m for m in catalog.values() if "controller" in m]), 534)
-        self.assertEqual(len([m for m in catalog.values() if "sensor" in m]), 100)
-        self.assertEqual(len(Circuit.examples()), 734)
+        self.assertEqual(len([m for m in catalog.values() if "sensor" in m]), 113)
+        self.assertEqual(len(Circuit.examples()), 747)
         c = Circuit()
         c.esp32("U")
         with self.assertRaises(ValueError):

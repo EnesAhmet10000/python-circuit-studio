@@ -480,6 +480,25 @@ for (const key of sensorDemos) {
     continue;
   }
   dict[key] = board + ' · ' + sensor.name;
+  if (sensor.meter) {
+    const pair = board + ' · ' + sensor.name;
+    tasks[key] = sensor.meter.bits
+      ? 'وصّل ' +
+        pair +
+        ' وراقب أثر تدوير P1 على الجهد والقراءة الرقمية كل نصف ثانية.|Connect ' +
+        pair +
+        '. Turn P1 and compare the input millivolts and ADC code every 500 ms.|' +
+        pair +
+        ' bağlantısını kur. P1 değiştikçe giriş gerilimini ve ADC kodunu 500 ms aralıklarla karşılaştır.'
+      : 'وصّل ' +
+        pair +
+        ' وغيّر المقاومة RV1. اعرض التيار والجهد والقدرة كل نصف ثانية.|Connect ' +
+        pair +
+        '. Vary RV1 and print current, voltage and power every 500 ms.|' +
+        pair +
+        ' bağlantısını kur. RV1 direncini değiştirerek akım, gerilim ve gücü 500 ms aralıklarla yazdır.';
+    continue;
+  }
   tasks[key] =
     'اعرض قراءات ' +
     sensor.name +
@@ -1681,6 +1700,103 @@ function del() {
   clear();
   update(null, true, true);
 }
+// Retain a short sample history per decoded device, including while switching inspectors.
+function updateSensorTraces(time) {
+  if (sim.traceVersion === version && time - (sim.lastSample ?? -Infinity) < 96) return;
+  sim.traceVersion = version;
+  sim.lastSample = time;
+  for (const q of project.parts) {
+    if (!CFSmart.specs[q.type]) continue;
+    const ch = frame.states[q.id]?.channels;
+    if (!ch?.length) sim.traces.delete(q.id);
+    else sim.traces.set(q.id, CFInstruments.record(sim.traces.get(q.id), time, ch));
+  }
+  const q = active();
+  if (q && $('traceSelect')) drawSensorTrace(q);
+}
+function traceTitle(k) {
+  const match = /^(busV|currentMa|powerMw)(\d*)$/.exec(k);
+  if (match)
+    return (
+      local(
+        {
+          busV: 'الجهد V|Voltage V|Gerilim V',
+          currentMa: 'التيار mA|Current mA|Akım mA',
+          powerMw: 'القدرة mW|Power mW|Güç mW',
+        }[match[1]],
+      ) + (match[2] ? ' · ' + match[2] : '')
+    );
+  if (k === 'energyMj') return local('الطاقة mJ|Energy mJ|Enerji mJ');
+  if (k === 'chargeMc') return local('الشحنة mC|Charge mC|Yük mC');
+  return CFSmart.fields[k]
+    ? local(CFSmart.fields[k][0])
+    : k.replace('Mv', ' mV').toUpperCase().replace(' MV', ' mV');
+}
+function tracePanel(q, spec) {
+  const selected = sim.traceChoices.get(q.id) ?? (spec.meter?.lanes ? 1 : 0);
+  const inputs = spec.meter
+    ? project.parts.filter((p) => ['pot', 'rheostat', 'slider'].includes(p.type))
+    : [];
+  return (
+    '<div class="sensorTrend"><div><select id="traceSelect" aria-label="' +
+    local('قناة القياس|Measurement channel|Ölçüm kanalı') +
+    '">' +
+    spec.channels
+      .map(
+        (k, i) =>
+          '<option value="' +
+          i +
+          '" ' +
+          (selected === i ? 'selected' : '') +
+          '>' +
+          esc(traceTitle(k)) +
+          '</option>',
+      )
+      .join('') +
+    '</select><output dir="ltr" id="traceValue"></output></div>' +
+    '<svg viewBox="0 0 210 54" aria-hidden="true"><path d="M1 9H209M1 27H209M1 45H209M53 0V54M105 0V54M157 0V54" stroke="#344960" fill="none"/><path id="traceLine" fill="none" stroke="#71e6c4" stroke-width="2" stroke-linejoin="round"/></svg>' +
+    '<div class="traceLimits" dir="ltr"><span id="traceMin"></span><span>−10 s → 0</span><span id="traceMax"></span></div></div>' +
+    inputs
+      .map(
+        (p) =>
+          '<label class="meterInput" dir="ltr">' +
+          esc(p.id) +
+          '<input type="range" min="0" max="100" value="' +
+          p.props.value +
+          '" data-drive="' +
+          esc(p.id) +
+          '"><output>' +
+          p.props.value +
+          '%</output></label>',
+      )
+      .join('')
+  );
+}
+function drawSensorTrace(q) {
+  if (!sim || !$('traceSelect')) return;
+  const n = Number($('traceSelect').value);
+  const history = sim.traces.get(q.id) ?? [],
+    end = sim.time ?? 0;
+  const samples = history.filter((row) => row[0] >= end - 10000);
+  const values = samples.map((row) => row[n + 1]);
+  const pretty = (x) => Number(x.toFixed(4)).toString();
+  const lo = Math.min(...values),
+    hi = Math.max(...values);
+  const value = frame?.states[q.id]?.channels?.[n];
+  $('traceValue').textContent = value == null ? '—' : pretty(value);
+  $('traceMin').textContent = values.length ? '↓ ' + pretty(lo) : '';
+  $('traceMax').textContent = values.length ? '↑ ' + pretty(hi) : '';
+  $('traceLine').setAttribute(
+    'd',
+    samples
+      .map((row, i) => {
+        const x = 208 - (206 * (end - row[0])) / 10000,
+          y = hi === lo ? 27 : 48 - (42 * (values[i] - lo)) / (hi - lo);
+        return (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+      })
+      .join(' '),
+  );
+}
 function markPin() {
   const pin = $('pinExplorer')?.querySelector('[aria-pressed="true"]')?.dataset.locate;
   const xy = pin && endpoints.get(active()?.id + '.' + pin);
@@ -1824,6 +1940,19 @@ function inspect() {
     if (q.props.address !== undefined)
       html += '<div class="sub" dir="ltr">I²C · 0x' + q.props.address.toString(16).toUpperCase() + '</div>';
     const smart = CFSmart.specs[q.type];
+    if (smart && sim) html += tracePanel(q, smart);
+    if (smart?.meter) {
+      const m = smart.meter;
+      html +=
+        '<div class="sub" dir="ltr">' +
+        (m.bits
+          ? m.bits +
+            ' bit · ±' +
+            ([6144, 4096, 2048, 1024, 512, 256][Math.round(q.props.gainIndex ?? 2)] ?? 2048) +
+            ' mV'
+          : 'P → N · ' + m.resistance * 1000 + ' mΩ · ' + m.lanes + ' CH') +
+        '</div>';
+    }
     if (Object.hasOwn(CFDisplays.pixels, q.type)) {
       const count = CFDisplays.pixels[q.type][0];
       html +=
@@ -1969,9 +2098,21 @@ function inspect() {
   }
   e.innerHTML = html;
   if ($('pinExplorer')) bindPinGuide();
+  if ($('traceSelect')) drawSensorTrace(q);
   readout();
   let original = null;
   e.oninput = (ev) => {
+    if (ev.target.dataset.drive) {
+      const input = project.parts.find((p) => p.id === ev.target.dataset.drive);
+      if (!input) return;
+      original ??= snapshot();
+      input.props.value = ev.target.valueAsNumber;
+      ev.target.nextElementSibling.textContent = input.props.value + '%';
+      version++;
+      paint();
+      if (sim) step();
+      return;
+    }
     const k = ev.target.dataset.prop;
     if (!q || !k) return;
     original ??= snapshot();
@@ -1992,6 +2133,14 @@ function inspect() {
     if (sim) step();
   };
   e.onchange = (ev) => {
+    if (ev.target.id === 'traceSelect') {
+      sim.traceChoices.set(q.id, Number(ev.target.value));
+      return drawSensorTrace(q);
+    }
+    if (ev.target.dataset.drive) {
+      if (original && original !== snapshot()) update(original);
+      return;
+    }
     if (ev.target.id === 'sensorPick')
       return chooseSensor(project.parts.find((p) => p.id === ev.target.value));
     if (ev.target.dataset.prop) {
@@ -2023,6 +2172,9 @@ function readout() {
     ps = Object.keys(M[q.type][2]);
   r.textContent = amps == null ? '' : (amps * 1000).toFixed(2) + ' mA';
   const state = frame?.states?.[q.id];
+  if (CFSmart.specs[q.type]?.meter && amps != null) {
+    r.textContent = local('تيار تغذية الحساس|Sensor supply|Sensör beslemesi') + ' · ' + r.textContent;
+  }
   if (state && Number.isFinite(state.steps))
     r.textContent =
       (state.angle == null ? '1/' + state.divisor : Number(state.angle.toFixed(3)) + '°') +
@@ -2413,7 +2565,15 @@ $('sheet').ondrop = (e) => {
   if (sorts.includes(k)) add(k, pos(e));
 };
 function localWarning(s) {
+  if (lang !== 'en')
+    s = s.replace(/Monitor range exceeded on channel (\d+)\./, (_, n) =>
+      lang === 'ar' ? 'تجاوز القياس مدى القناة ' + n + '.' : n + '. kanalda ölçüm aralığı aşıldı.',
+    );
   const labels = {
+    'ADC input outside supply rails.': [
+      'جهد دخل المحوّل خارج نطاق التغذية.',
+      'ADC girişi besleme aralığının dışında.',
+    ],
     'Fuse open. Lower the load and restart the simulation.': [
       'انصهر الفيوز. خفّض الحمل وأعد تشغيل المحاكاة.',
       'Sigorta attı. Yükü azaltıp simülasyonu yeniden başlatın.',
@@ -2486,6 +2646,7 @@ function step() {
       if (warning && warning !== sim.warning) toast(warning);
       sim.warning = warning;
     }
+    updateSensorTraces(time);
     for (const q of project.parts) {
       const scope = q.type === 'scope';
       if (scope)
@@ -2547,6 +2708,7 @@ function run() {
       memory: {},
       last: new Map(),
       traces: new Map(),
+      traceChoices: new Map(),
       transient: project.parts.some(E.isTransient),
       chip: uno && project.sketch.trim() ? E.compile(project.sketch, controller.type) : null,
       uno,
@@ -2690,7 +2852,7 @@ function instructions() {
       );
     })
     .join('\n');
-  return `I use Python Circuit 0.15.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Adafruit_NeoPixel (RGB, GRB, begin, show, clear, fill, Color, setPixelColor, getPixelColor, numPixels, setBrightness, getBrightness), Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
+  return `I use Python Circuit 0.16.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Adafruit_NeoPixel (RGB, GRB, begin, show, clear, fill, Color, setPixelColor, getPixelColor, numPixels, setBrightness, getBrightness), Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
 Start with:
 from python_circuit import Circuit
 c = Circuit()

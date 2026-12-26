@@ -687,7 +687,7 @@ In the library, select the signal category to see its board selector. **Sensors*
 
 | Category | Templates | Available boards | Combinations |
 | --- | ---: | ---: | ---: |
-| I²C | 84 | 517 | 43,428 |
+| I²C | 97 | 517 | 50,149 |
 | Analog | 27 | 450 | 12,150 |
 | AO + DO | 18 | 450 | 8,100 |
 | Digital inputs | 11 | 534 | 5,874 |
@@ -696,7 +696,7 @@ In the library, select the signal category to see its board selector. **Sensors*
 | One-pin sonar | 2 | 534 | 1,068 |
 | UART | 6 | 533 | 3,198 |
 | SPI | 2 | 481 | 962 |
-| Total | 156 | | 77,981 |
+| Total | 169 | | 84,702 |
 
 ESP-01 has no ADC in this profile. SPI targets require a complete set of four distinct default pins. Read-only probes leave MOSI unconnected. UART experiments use Serial1 on supported hardware profiles, explicitly assigned ESP UART pins, or the simulated SoftwareSerial interface. RX on the board connects to TX on the module. Streaming sensors may leave board TX unused.
 
@@ -796,6 +796,35 @@ ESP-01 has no ADC in this profile. SPI targets require a complete set of four di
 | `c.dps310()` | DPS310 | celsius, pressure | 0x77 |
 | `c.ms5607()` | MS5607 | celsius, pressure | 0x77 |
 | `c.ms5611()` | MS5611 | celsius, pressure | 0x77 |
+| `c.ina219()` | INA219 | busV, currentMa, powerMw | 0x40 |
+| `c.ina226()` | INA226 | busV, currentMa, powerMw | 0x40 |
+| `c.ina260()` | INA260 | busV, currentMa, powerMw | 0x40 |
+| `c.ina3221()` | INA3221 | busV1, currentMa1, powerMw1, busV2, currentMa2, powerMw2, busV3, currentMa3, powerMw3 | 0x40 |
+| `c.ina228()` | INA228 | busV, currentMa, powerMw, energyMj, chargeMc | 0x40 |
+| `c.ina237()` | INA237 | busV, currentMa, powerMw | 0x40 |
+| `c.ina238()` | INA238 | busV, currentMa, powerMw | 0x40 |
+| `c.ads1013()` | ADS1013 | diffMv, code | 0x48 |
+| `c.ads1014()` | ADS1014 | diffMv, code | 0x48 |
+| `c.ads1015()` | ADS1015 | a0Mv, a1Mv, a2Mv, a3Mv, diff01Mv, diff23Mv, code01, code23 | 0x48 |
+| `c.ads1113()` | ADS1113 | diffMv, code | 0x48 |
+| `c.ads1114()` | ADS1114 | diffMv, code | 0x48 |
+| `c.ads1115()` | ADS1115 | a0Mv, a1Mv, a2Mv, a3Mv, diff01Mv, diff23Mv, code01, code23 | 0x48 |
+
+## Electrical measurements
+
+These thirteen logical breakouts read the solved circuit. Each reports indexed channels via `sensorRead`. The plot uses the solved channels and keeps a ten-second window for display. The serial program samples every 500 ms. Calibration controls subtract a simulated zero error in mA or mV. Each chart resets on stop.
+
+**INA family.** A shunt between P1 and N1 measures signed current. The model measures bus voltage at N1 relative to module ground. It rounds the voltage and shunt drop before multiplying volts by mA for signed mW. The example uses a 100 Ω resistor in series with a 400 Ω adjustable load. INA3221 models three independent paths. INA228 sums the previous sample's power and current times elapsed seconds for mJ and mC. Disconnecting module power clears those accumulators. Other variants with the same resolution can give identical results.
+
+The virtual breakouts use 100 mΩ shunts except for INA260, which models a 2 mΩ sensing element. The circuits omit PCB resistance, timing, alerts, device registers and thermal drift. The power and energy channels are calculated in the simulation. The supply current in the inspector comes from a separate 2.5 kΩ supply load.
+
+**ADS family.** ADS101x uses 12 signed bits and ADS111x uses 16. Versions ending in 3 or 4 read P minus N. Versions ending in 5 expose four single-ended readings and two differences. Their codes correspond to A0 minus A1 and A2 minus A3. The simulated input leakage uses 1 GΩ to ground for each pin. Inputs clip to the simulated supply rails. Signed codes saturate at the selected full scale.
+
+The default range is ±2048 mV. On versions ending in 4 or 5, set `gainIndex` from 0 through 5 to select ±6144, 4096, 2048, 1024, 512 or 256 mV. This is a range selector in the simulator. There is no conversion delay, multiplexing delay or digital filter.
+
+Texas Instruments reference sheets for measurement steps, input configurations and ranges
+
+[INA219](https://www.ti.com/lit/ds/symlink/ina219.pdf) · [INA226](https://www.ti.com/lit/ds/symlink/ina226.pdf) · [INA228](https://www.ti.com/lit/ds/symlink/ina228.pdf) · [INA237](https://www.ti.com/lit/ds/symlink/ina237.pdf) · [INA238](https://www.ti.com/lit/ds/symlink/ina238.pdf) · [INA260](https://www.ti.com/lit/ds/symlink/ina260.pdf) · [INA3221](https://www.ti.com/lit/ds/symlink/ina3221.pdf) · [ADS1015](https://www.ti.com/lit/ds/symlink/ads1015.pdf) · [ADS1115](https://www.ti.com/lit/ds/symlink/ads1115.pdf)
 
 ## Stepper sketches
 
@@ -803,4 +832,4 @@ The interpreter implements a subset of [Arduino Stepper](https://docs.arduino.cc
 
 ## Reading the added I²C profiles
 
-Addresses in the table are simulated defaults. See the [I²C address list](https://learn.adafruit.com/i2c-addresses/the-list), [AS7262 spectral sensor](https://learn.adafruit.com/adafruit-as7262-6-channel-visible-light-sensor), [PMSA003I](https://learn.adafruit.com/pmsa003i/wippersnapper-setup), [SGP40](https://learn.adafruit.com/adafruit-sgp40) and [LTR390](https://learn.adafruit.com/adafruit-ltr390-uv-sensor/overview-2). Values are independent experiment inputs. For example, the SGP40 supplies an editable VOC index without running the vendor algorithm, and the AS7262 uses six uncalibrated levels. Preset ranges define classroom exercises. Check the datasheet for the specific hardware.
+Addresses in the table are simulated defaults. See the [I²C address list](https://learn.adafruit.com/i2c-addresses/the-list), [AS7262 spectral sensor](https://learn.adafruit.com/adafruit-as7262-6-channel-visible-light-sensor), [PMSA003I](https://learn.adafruit.com/pmsa003i/wippersnapper-setup), [SGP40](https://learn.adafruit.com/adafruit-sgp40) and [LTR390](https://learn.adafruit.com/adafruit-ltr390-uv-sensor/overview-2). Environmental readings are independent experiment inputs. For example, the SGP40 supplies an editable VOC index without running the vendor algorithm, and the AS7262 uses six uncalibrated levels. Preset ranges define classroom exercises. Check the datasheet for the specific hardware.

@@ -767,12 +767,24 @@
       const smart = root.CFSmart.specs[type];
       if (smart) {
         const supply = branch('vcc', 'gnd', 2500);
+        const sample = smart.meter && root.CFSmart.meterReader(smart.meter, p, branch, voltsAt, amps, report);
         if (smart.kind === 'spi') branch('cs', 'vcc', 10000);
         branch(smart.signal, smart.triggerUs ? 'gnd' : 'vcc', 10000);
         if (smart.clock) branch(smart.clock, smart.triggerUs ? 'gnd' : 'vcc', 10000);
         measurements.push(() => {
           const powered = drop(supply) >= 2;
-          const channels = powered ? smart.channels.map((k) => p[k] ?? root.CFSmart.models[type][3][k]) : [];
+          const channels = powered
+            ? sample
+              ? sample()
+              : smart.channels.map((k) => p[k] ?? root.CFSmart.models[type][3][k])
+            : [];
+          if (type === 'ina228' && powered) {
+            const seconds = transient ? Math.max(0, timeMs - (memory?.timeMs ?? timeMs)) / 1000 : 0;
+            const energy = (prev.energy ?? 0) + (prev.mw ?? 0) * seconds;
+            const charge = (prev.charge ?? 0) + (prev.ma ?? 0) * seconds;
+            next[id] = { energy, charge, mw: channels[2], ma: channels[1] };
+            channels.push(Number(energy.toFixed(6)), Number(charge.toFixed(6)));
+          }
           const echoUs = smart.triggerUs && powered ? outputs.__echoes?.[id] : undefined;
           write(channels[0] ?? 0, powered, amps(supply), +powered, {
             powered,
@@ -2029,6 +2041,7 @@
   }
 
   const dynamic = new Set([
+    'ina228',
     ...Object.keys(root.CFSteppers.models),
     'capacitor',
     'inductor',

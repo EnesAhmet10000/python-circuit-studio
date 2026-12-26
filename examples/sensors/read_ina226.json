@@ -1,0 +1,104 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "esp32",
+      "x": 0,
+      "y": 60,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "ina226",
+      "x": 410,
+      "y": 20,
+      "props": {
+        "zeroMa": 0,
+        "address": 64,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "x": 730,
+      "y": 32,
+      "props": {
+        "ohms": 100,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "RV1",
+      "type": "rheostat",
+      "x": 920,
+      "y": 32,
+      "props": {
+        "ohms": 400,
+        "value": 50,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.3V3",
+      "to": "S1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO21",
+      "to": "S1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO22",
+      "to": "S1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.3V3",
+      "to": "S1.p1",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "S1.n1",
+      "to": "R1.a",
+      "color": "#f1ac16",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "R1.b",
+      "to": "RV1.a",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "RV1.b",
+      "to": "U1.GND",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "// sensorRead is a simulator extension for decoded readings.\nvoid setup() { Serial.begin(9600); }\nvoid loop() {\n  Serial.print(\"busV = \");\n  Serial.println(sensorRead(21, 0, 22));\n  Serial.print(\"currentMa = \");\n  Serial.println(sensorRead(21, 1, 22));\n  Serial.print(\"powerMw = \");\n  Serial.println(sensorRead(21, 2, 22));\n  delay(500);\n}"
+}

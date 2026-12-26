@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class CatalogTests(unittest.TestCase):
     def test_every_model_with_defaults_and_pins(self):
         catalog = Circuit.catalog()
-        self.assertEqual(len(catalog), 825)
+        self.assertEqual(len(catalog), 838)
         embedded = runpy.run_path(str(ROOT / "circuitflow/web/api.py"))["Circuit"]
         self.assertEqual(catalog, embedded.catalog())
         for name, meta in catalog.items():
@@ -70,6 +70,8 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             c.connect("G.gnd", "M.bad")
         self.assertFalse(c.wires)
+        with self.assertRaisesRegex(ValueError, "integer"):
+            c.ads1115("ADC", gainIndex=1.2)
         c.tmp36("T", celsius=-10)
 
     @unittest.skipUnless(shutil.which("node"), "Node.js required for exporting")

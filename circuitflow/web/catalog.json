@@ -218969,6 +218969,966 @@
       ]
     }
   },
+  "ina219": {
+    "sensor": {
+      "name": "INA219",
+      "kind": "i2c",
+      "channels": [
+        "busV",
+        "currentMa",
+        "powerMw"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "meter": {
+        "busStep": 4,
+        "shuntStep": 10,
+        "resistance": 0.1,
+        "maxBus": 26,
+        "maxShunt": 320,
+        "lanes": 1,
+        "inputs": [
+          "p1",
+          "n1"
+        ],
+        "control": "zeroMa"
+      }
+    },
+    "experiment": "i2c",
+    "width": 158,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        18,
+        102
+      ],
+      "gnd": [
+        40,
+        102
+      ],
+      "sda": [
+        62,
+        102
+      ],
+      "scl": [
+        84,
+        102
+      ],
+      "p1": [
+        106,
+        102
+      ],
+      "n1": [
+        128,
+        102
+      ]
+    },
+    "defaults": {
+      "zeroMa": 0,
+      "address": 64
+    },
+    "ranges": {
+      "zeroMa": [
+        -5,
+        5
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "ina226": {
+    "sensor": {
+      "name": "INA226",
+      "kind": "i2c",
+      "channels": [
+        "busV",
+        "currentMa",
+        "powerMw"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "meter": {
+        "busStep": 1.25,
+        "shuntStep": 2.5,
+        "resistance": 0.1,
+        "maxBus": 36,
+        "maxShunt": 81.92,
+        "lanes": 1,
+        "inputs": [
+          "p1",
+          "n1"
+        ],
+        "control": "zeroMa"
+      }
+    },
+    "experiment": "i2c",
+    "width": 158,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        18,
+        102
+      ],
+      "gnd": [
+        40,
+        102
+      ],
+      "sda": [
+        62,
+        102
+      ],
+      "scl": [
+        84,
+        102
+      ],
+      "p1": [
+        106,
+        102
+      ],
+      "n1": [
+        128,
+        102
+      ]
+    },
+    "defaults": {
+      "zeroMa": 0,
+      "address": 64
+    },
+    "ranges": {
+      "zeroMa": [
+        -5,
+        5
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "ina260": {
+    "sensor": {
+      "name": "INA260",
+      "kind": "i2c",
+      "channels": [
+        "busV",
+        "currentMa",
+        "powerMw"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "meter": {
+        "busStep": 1.25,
+        "shuntStep": 2.5,
+        "resistance": 0.002,
+        "maxBus": 36,
+        "maxShunt": 30,
+        "lanes": 1,
+        "inputs": [
+          "p1",
+          "n1"
+        ],
+        "control": "zeroMa"
+      }
+    },
+    "experiment": "i2c",
+    "width": 158,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        18,
+        102
+      ],
+      "gnd": [
+        40,
+        102
+      ],
+      "sda": [
+        62,
+        102
+      ],
+      "scl": [
+        84,
+        102
+      ],
+      "p1": [
+        106,
+        102
+      ],
+      "n1": [
+        128,
+        102
+      ]
+    },
+    "defaults": {
+      "zeroMa": 0,
+      "address": 64
+    },
+    "ranges": {
+      "zeroMa": [
+        -5,
+        5
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "ina3221": {
+    "sensor": {
+      "name": "INA3221",
+      "kind": "i2c",
+      "channels": [
+        "busV1",
+        "currentMa1",
+        "powerMw1",
+        "busV2",
+        "currentMa2",
+        "powerMw2",
+        "busV3",
+        "currentMa3",
+        "powerMw3"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "meter": {
+        "busStep": 8,
+        "shuntStep": 40,
+        "resistance": 0.1,
+        "maxBus": 26,
+        "maxShunt": 163.84,
+        "lanes": 3,
+        "inputs": [
+          "p1",
+          "n1",
+          "p2",
+          "n2",
+          "p3",
+          "n3"
+        ],
+        "control": "zeroMa"
+      }
+    },
+    "experiment": "i2c",
+    "width": 232,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        18,
+        102
+      ],
+      "gnd": [
+        40,
+        102
+      ],
+      "sda": [
+        62,
+        102
+      ],
+      "scl": [
+        84,
+        102
+      ],
+      "p1": [
+        106,
+        102
+      ],
+      "n1": [
+        128,
+        102
+      ],
+      "p2": [
+        150,
+        102
+      ],
+      "n2": [
+        172,
+        102
+      ],
+      "p3": [
+        194,
+        102
+      ],
+      "n3": [
+        216,
+        102
+      ]
+    },
+    "defaults": {
+      "zeroMa": 0,
+      "address": 64
+    },
+    "ranges": {
+      "zeroMa": [
+        -5,
+        5
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "ina228": {
+    "sensor": {
+      "name": "INA228",
+      "kind": "i2c",
+      "channels": [
+        "busV",
+        "currentMa",
+        "powerMw",
+        "energyMj",
+        "chargeMc"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "meter": {
+        "busStep": 0.1953125,
+        "shuntStep": 0.3125,
+        "resistance": 0.1,
+        "maxBus": 85,
+        "maxShunt": 163.84,
+        "lanes": 1,
+        "inputs": [
+          "p1",
+          "n1"
+        ],
+        "control": "zeroMa"
+      }
+    },
+    "experiment": "i2c",
+    "width": 158,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        18,
+        102
+      ],
+      "gnd": [
+        40,
+        102
+      ],
+      "sda": [
+        62,
+        102
+      ],
+      "scl": [
+        84,
+        102
+      ],
+      "p1": [
+        106,
+        102
+      ],
+      "n1": [
+        128,
+        102
+      ]
+    },
+    "defaults": {
+      "zeroMa": 0,
+      "address": 64
+    },
+    "ranges": {
+      "zeroMa": [
+        -5,
+        5
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "ina237": {
+    "sensor": {
+      "name": "INA237",
+      "kind": "i2c",
+      "channels": [
+        "busV",
+        "currentMa",
+        "powerMw"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "meter": {
+        "busStep": 3.125,
+        "shuntStep": 5,
+        "resistance": 0.1,
+        "maxBus": 85,
+        "maxShunt": 163.84,
+        "lanes": 1,
+        "inputs": [
+          "p1",
+          "n1"
+        ],
+        "control": "zeroMa"
+      }
+    },
+    "experiment": "i2c",
+    "width": 158,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        18,
+        102
+      ],
+      "gnd": [
+        40,
+        102
+      ],
+      "sda": [
+        62,
+        102
+      ],
+      "scl": [
+        84,
+        102
+      ],
+      "p1": [
+        106,
+        102
+      ],
+      "n1": [
+        128,
+        102
+      ]
+    },
+    "defaults": {
+      "zeroMa": 0,
+      "address": 64
+    },
+    "ranges": {
+      "zeroMa": [
+        -5,
+        5
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "ina238": {
+    "sensor": {
+      "name": "INA238",
+      "kind": "i2c",
+      "channels": [
+        "busV",
+        "currentMa",
+        "powerMw"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "meter": {
+        "busStep": 3.125,
+        "shuntStep": 5,
+        "resistance": 0.1,
+        "maxBus": 85,
+        "maxShunt": 163.84,
+        "lanes": 1,
+        "inputs": [
+          "p1",
+          "n1"
+        ],
+        "control": "zeroMa"
+      }
+    },
+    "experiment": "i2c",
+    "width": 158,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        18,
+        102
+      ],
+      "gnd": [
+        40,
+        102
+      ],
+      "sda": [
+        62,
+        102
+      ],
+      "scl": [
+        84,
+        102
+      ],
+      "p1": [
+        106,
+        102
+      ],
+      "n1": [
+        128,
+        102
+      ]
+    },
+    "defaults": {
+      "zeroMa": 0,
+      "address": 64
+    },
+    "ranges": {
+      "zeroMa": [
+        -5,
+        5
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "ads1013": {
+    "sensor": {
+      "name": "ADS1013",
+      "kind": "i2c",
+      "channels": [
+        "diffMv",
+        "code"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "meter": {
+        "bits": 12,
+        "mux": false,
+        "inputs": [
+          "p",
+          "n"
+        ],
+        "control": "zeroMv"
+      }
+    },
+    "experiment": "i2c",
+    "width": 158,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        18,
+        102
+      ],
+      "gnd": [
+        40,
+        102
+      ],
+      "sda": [
+        62,
+        102
+      ],
+      "scl": [
+        84,
+        102
+      ],
+      "p": [
+        106,
+        102
+      ],
+      "n": [
+        128,
+        102
+      ]
+    },
+    "defaults": {
+      "zeroMv": 0,
+      "address": 72
+    },
+    "ranges": {
+      "zeroMv": [
+        -10,
+        10
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "ads1014": {
+    "sensor": {
+      "name": "ADS1014",
+      "kind": "i2c",
+      "channels": [
+        "diffMv",
+        "code"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "meter": {
+        "bits": 12,
+        "mux": false,
+        "inputs": [
+          "p",
+          "n"
+        ],
+        "control": "zeroMv"
+      }
+    },
+    "experiment": "i2c",
+    "width": 158,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        18,
+        102
+      ],
+      "gnd": [
+        40,
+        102
+      ],
+      "sda": [
+        62,
+        102
+      ],
+      "scl": [
+        84,
+        102
+      ],
+      "p": [
+        106,
+        102
+      ],
+      "n": [
+        128,
+        102
+      ]
+    },
+    "defaults": {
+      "zeroMv": 0,
+      "gainIndex": 2,
+      "address": 72
+    },
+    "ranges": {
+      "zeroMv": [
+        -10,
+        10
+      ],
+      "gainIndex": [
+        0,
+        5
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "ads1015": {
+    "sensor": {
+      "name": "ADS1015",
+      "kind": "i2c",
+      "channels": [
+        "a0Mv",
+        "a1Mv",
+        "a2Mv",
+        "a3Mv",
+        "diff01Mv",
+        "diff23Mv",
+        "code01",
+        "code23"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "meter": {
+        "bits": 12,
+        "mux": true,
+        "inputs": [
+          "a0",
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "control": "zeroMv"
+      }
+    },
+    "experiment": "i2c",
+    "width": 188,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        18,
+        102
+      ],
+      "gnd": [
+        40,
+        102
+      ],
+      "sda": [
+        62,
+        102
+      ],
+      "scl": [
+        84,
+        102
+      ],
+      "a0": [
+        106,
+        102
+      ],
+      "a1": [
+        128,
+        102
+      ],
+      "a2": [
+        150,
+        102
+      ],
+      "a3": [
+        172,
+        102
+      ]
+    },
+    "defaults": {
+      "zeroMv": 0,
+      "gainIndex": 2,
+      "address": 72
+    },
+    "ranges": {
+      "zeroMv": [
+        -10,
+        10
+      ],
+      "gainIndex": [
+        0,
+        5
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "ads1113": {
+    "sensor": {
+      "name": "ADS1113",
+      "kind": "i2c",
+      "channels": [
+        "diffMv",
+        "code"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "meter": {
+        "bits": 16,
+        "mux": false,
+        "inputs": [
+          "p",
+          "n"
+        ],
+        "control": "zeroMv"
+      }
+    },
+    "experiment": "i2c",
+    "width": 158,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        18,
+        102
+      ],
+      "gnd": [
+        40,
+        102
+      ],
+      "sda": [
+        62,
+        102
+      ],
+      "scl": [
+        84,
+        102
+      ],
+      "p": [
+        106,
+        102
+      ],
+      "n": [
+        128,
+        102
+      ]
+    },
+    "defaults": {
+      "zeroMv": 0,
+      "address": 72
+    },
+    "ranges": {
+      "zeroMv": [
+        -10,
+        10
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "ads1114": {
+    "sensor": {
+      "name": "ADS1114",
+      "kind": "i2c",
+      "channels": [
+        "diffMv",
+        "code"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "meter": {
+        "bits": 16,
+        "mux": false,
+        "inputs": [
+          "p",
+          "n"
+        ],
+        "control": "zeroMv"
+      }
+    },
+    "experiment": "i2c",
+    "width": 158,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        18,
+        102
+      ],
+      "gnd": [
+        40,
+        102
+      ],
+      "sda": [
+        62,
+        102
+      ],
+      "scl": [
+        84,
+        102
+      ],
+      "p": [
+        106,
+        102
+      ],
+      "n": [
+        128,
+        102
+      ]
+    },
+    "defaults": {
+      "zeroMv": 0,
+      "gainIndex": 2,
+      "address": 72
+    },
+    "ranges": {
+      "zeroMv": [
+        -10,
+        10
+      ],
+      "gainIndex": [
+        0,
+        5
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "ads1115": {
+    "sensor": {
+      "name": "ADS1115",
+      "kind": "i2c",
+      "channels": [
+        "a0Mv",
+        "a1Mv",
+        "a2Mv",
+        "a3Mv",
+        "diff01Mv",
+        "diff23Mv",
+        "code01",
+        "code23"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "meter": {
+        "bits": 16,
+        "mux": true,
+        "inputs": [
+          "a0",
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "control": "zeroMv"
+      }
+    },
+    "experiment": "i2c",
+    "width": 188,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        18,
+        102
+      ],
+      "gnd": [
+        40,
+        102
+      ],
+      "sda": [
+        62,
+        102
+      ],
+      "scl": [
+        84,
+        102
+      ],
+      "a0": [
+        106,
+        102
+      ],
+      "a1": [
+        128,
+        102
+      ],
+      "a2": [
+        150,
+        102
+      ],
+      "a3": [
+        172,
+        102
+      ]
+    },
+    "defaults": {
+      "zeroMv": 0,
+      "gainIndex": 2,
+      "address": 72
+    },
+    "ranges": {
+      "zeroMv": [
+        -10,
+        10
+      ],
+      "gainIndex": [
+        0,
+        5
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
   "mq2": {
     "experiment": "dual",
     "width": 138,

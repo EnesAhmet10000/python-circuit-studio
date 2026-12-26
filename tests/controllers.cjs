@@ -58,7 +58,71 @@ for (const [type, board] of Object.entries(CFControllers.profiles)) {
     assert.ok(Math.abs(pwmVm.step(0).outputs[board.pins[pwm]] - (board.volts * 127) / 255) < 1e-6);
   });
 }
+function electricalExpected(type) {
+  const meter = CFSmart.specs[type].meter;
+  if (meter.bits) {
+    const code = meter.bits === 12 ? 1650 : 26400;
+    return meter.mux ? [1650, 0, 825, 0, 1650, 825, code, code / 2] : [1650, code];
+  }
+  return {
+    ina219: [3.3, 11, 36.3],
+    ina226: [3.29875, 11, 36.28625],
+    ina260: [3.3, 11.25, 37.125],
+    ina228: [3.29863281, 10.996875, 36.27465271, 0, 0],
+    ina237: [3.3, 11, 36.3],
+    ina238: [3.3, 11, 36.3],
+    ina3221: [3.296, 10.8, 35.5968, 3.296, 14.8, 48.7808, 3.296, 7.2, 23.7312],
+  }[type];
+}
 for (const [type, spec] of Object.entries(CFSmart.specs)) {
+  if (spec.meter) {
+    test(type + ' senses wired inputs, signed readings, calibration and open connections', () => {
+      const { net, step } = demo('read_' + type);
+      const meter = spec.meter;
+      const values = (ms) => step(ms).states.S1.channels;
+      const input = net.parts.find((q) => q.id === (meter.bits ? 'P1' : 'RV1'));
+      const props = net.parts[1].props;
+      const init = values(0);
+      assert.deepEqual(init, electricalExpected(type));
+      input.props.value = 25;
+      const changed = values(500);
+      if (meter.bits) {
+        assert.equal(changed[0], 825);
+        if (meter.mux) assert.equal(changed[2], init[2]);
+        if ('gainIndex' in props) {
+          props.gainIndex = 5;
+          assert.equal(values(600)[meter.mux ? 6 : 1], 2 ** (meter.bits - 1) - 1);
+          props.gainIndex = 2;
+        }
+      } else {
+        assert.ok(changed[1] > init[1] * 1.4);
+        if (meter.lanes === 3) assert.deepEqual(changed.slice(3), init.slice(3));
+        if (type === 'ina228') {
+          assert.ok(Math.abs(changed[3] - init[2] * 0.5) < 1e-5);
+          assert.ok(Math.abs(changed[4] - init[1] * 0.5) < 1e-5);
+          assert.deepEqual(values(500), changed);
+        }
+      }
+      props[meter.control] = 1;
+      assert.ok(Math.abs(values(650)[meter.bits ? 0 : 1] - (changed[meter.bits ? 0 : 1] - 1)) < 1e-9);
+      props[meter.control] = 0;
+      const pair = meter.inputs.slice(0, 2).map((pin) => 'S1.' + pin);
+      for (const wire of net.wires)
+        for (const end of ['from', 'to']) {
+          const i = pair.indexOf(wire[end]);
+          if (i >= 0) wire[end] = pair[1 - i];
+        }
+      assert.equal(values(700)[meter.mux ? 4 : meter.bits ? 0 : 1], -changed[meter.bits ? 0 : 1]);
+      net.wires = net.wires.filter((w) => w.from !== pair[1] && w.to !== pair[1]);
+      assert.equal(values(900)[meter.mux ? 4 : meter.bits ? 0 : 1], 0);
+      for (const pin of ['vcc', 'gnd', 'sda', 'scl']) {
+        const cut = demo('read_' + type);
+        cut.net.wires = cut.net.wires.filter((w) => w.to !== 'S1.' + pin);
+        assert.throws(() => cut.step(0), /sensor/i);
+      }
+    });
+    continue;
+  }
   test(type + ' serial readings follow all channels and require connected power and data', () => {
     const { net, step } = demo('read_' + type);
     const props = net.parts.find((q) => q.id === 'S1').props;
@@ -126,7 +190,7 @@ test('every selectable I2C board runs every sensor template on the correct pin p
       const out = vm.step(0, inputReader(net, 'U1', 0, {}));
       assert.deepEqual(
         out.serial,
-        sensor.channels.map((k) => k + ' = ' + props[k]),
+        sensor.channels.map((k, i) => k + ' = ' + (sensor.meter ? electricalExpected(key)[i] : props[k])),
         type + ' ' + key,
       );
       pairs++;
@@ -142,7 +206,7 @@ test('every selectable I2C board runs every sensor template on the correct pin p
       type,
     );
   }
-  assert.equal(pairs, 43428);
+  assert.equal(pairs, 50149);
   assert.throws(() => CFExample('read_max31855', { board: 'gemma' }), /compatible/);
   assert.throws(() => CFExample('read_bme280', { board: '__proto__' }), /compatible/);
 });

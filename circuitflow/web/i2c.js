@@ -1,6 +1,19 @@
 // High-level I2C transactions and display state. No host APIs or user code execution.
 (() => {
   const addresses = {
+    ina219: 0x40,
+    ina226: 0x40,
+    ina228: 0x40,
+    ina237: 0x40,
+    ina238: 0x40,
+    ina260: 0x40,
+    ina3221: 0x40,
+    ads1013: 0x48,
+    ads1014: 0x48,
+    ads1015: 0x48,
+    ads1113: 0x48,
+    ads1114: 0x48,
+    ads1115: 0x48,
     vl53l0x: 0x29,
     vl53l1x: 0x29,
     bmp180: 0x77,

@@ -73,7 +73,7 @@
         const bounds = window.CFCatalog?.range(type, k);
         if (bounds && (v < bounds[0] || v > bounds[1]))
           throw Error(id + ': ' + k + ' (' + bounds[0] + ' … ' + bounds[1] + ')');
-        if (['key', 'position', 'address'].includes(k) && !Number.isInteger(v))
+        if (['key', 'position', 'address', 'gainIndex'].includes(k) && !Number.isInteger(v))
           throw Error(id + ': integer required');
         o[k] = v;
       }

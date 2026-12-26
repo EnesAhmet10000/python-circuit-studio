@@ -1728,3 +1728,54 @@ pre {
     text-align: right;
   }
 }
+
+.sensorTrend {
+  background: #13253a;
+  border-radius: 10px;
+  margin: 9px 0 4px;
+  padding: 8px 9px;
+  color: #e5f2ff;
+  font-variant-numeric: tabular-nums;
+}
+.sensorTrend div {
+  display: flex;
+  gap: 4px;
+  justify-content: space-between;
+  align-items: center;
+}
+.sensorTrend svg {
+  display: block;
+  width: 100%;
+  margin: 6px 0 2px;
+}
+#inspector #traceSelect {
+  font-size: 12px;
+  max-width: 62%;
+  background: #223c59;
+  color: white;
+  padding: 4px;
+  border: 1px solid #486483;
+}
+#traceSelect option {
+  color: white;
+  background: #223c59;
+}
+.sensorTrend output {
+  color: #71e6c4;
+  font-weight: bold;
+  font-size: 14px;
+}
+.traceLimits {
+  font-size: 10px;
+  color: #cadcf2;
+}
+#inspector .meterInput input {
+  flex: 1;
+  min-width: 0;
+  max-width: 140px;
+  accent-color: #00765e;
+}
+.meterInput output {
+  min-width: 36px;
+  text-align: right;
+}

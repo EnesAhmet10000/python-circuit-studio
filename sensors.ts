@@ -19,7 +19,16 @@ export const sensors = {
   ),
   ...Object.fromEntries(
     Object.entries(window.CFSmart.specs).map(([type, spec]) => {
-      const key = spec.channels[0];
+      const key = spec.meter?.control ?? spec.channels[0];
+      if (spec.meter)
+        return [
+          type,
+          presets(key, window.CFSmart.fields[key][5], [
+            'سالب|Negative|Negatif',
+            'صفر|Zero|Sıfır',
+            'موجب|Positive|Pozitif',
+          ]),
+        ];
       return [
         type,
         key === 'lux'
