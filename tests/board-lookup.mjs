@@ -27,10 +27,17 @@ try {
     await tail.locator('svg[data-preview] > *').first().waitFor({ state: 'attached' });
     assert.ok((await page.locator('#labGrid svg[data-preview]:empty').count()) > 100);
     await page.selectOption('#labGroup', 'boards');
+    await page.fill('#labQuery', 'arduino:sam:arduino_due_x');
+    assert.equal(await page.locator('#labGrid article').count(), 1);
+    assert.equal(await page.locator('#open-blink_due').count(), 1);
     await page.fill('#labQuery', term);
     assert.equal(await page.locator('#open-blink_' + id).count(), 1);
     await page.fill('#labQuery', '');
     await page.selectOption('#labGroup', 'i2cLab');
+    await page.fill('#boardLookup', 'esp32:esp32:lilygo_t3s3:Revision=Radio_SX1262');
+    assert.equal(await page.locator('#labBoard').inputValue(), 'lilygo_t3_s3_sx1262');
+    await page.fill('#boardLookup', 'esp8266:esp8266:sonoff:BoardModel=sonoffTH');
+    assert.equal(await page.locator('#labBoard').inputValue(), 'esp8266_sonoff_th');
     await page.fill('#boardLookup', 'ESP32-S3');
     assert.ok((await page.locator('#labBoard option').count()) > 100);
     await page.fill('#boardLookup', 'alfredo-nou3');

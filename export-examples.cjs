@@ -39,6 +39,10 @@ for (const name of [
   'megaLCD',
   'progressOLED',
   'scanI2C',
+  'imuLevel',
+  'tiltGuard',
+  'imuCompass',
+  'balanceArm',
   'servoBank',
   'shaftFollow',
   'pwmFader',
@@ -90,7 +94,7 @@ for (const name of [
   if (project.sketch) fs.writeFileSync(file + '.ino', project.sketch + '\n');
 }
 const rows = [
-  '# Python Circuit 0.18.0 · Python pin reference',
+  '# Python Circuit 0.19.0 · Python pin reference',
   '',
   'Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=30)`. All parts also accept x, y and rotation. Pin names are case sensitive. Default coordinates and parameter ranges are available through `Circuit.catalog()`.',
   '',

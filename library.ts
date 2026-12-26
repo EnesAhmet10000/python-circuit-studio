@@ -28,6 +28,14 @@ export const tasks = {
     'اعرض عدد الثواني منذ تشغيل Mega على شاشة 20×4 موصولة بالمنفذين 20 و21.|Connect a 20×4 LCD to Mega pins 20 and 21. Show elapsed seconds since startup.|20×4 LCD ekranı Mega kartının 20 ve 21 numaralı pinlerine bağla. Geçen saniyeleri göster.',
   progressOLED:
     'ارسم شريط تقدّم متحركًا على شاشة 128×32 باستخدام Nano.|Animate a progress bar on a 128×32 OLED with a Nano.|Nano ile 128×32 OLED üzerinde hareketli bir ilerleme çubuğu çiz.',
+  imuLevel:
+    'اقرأ تسارع MPU6886 عبر Wire على ESP32 وارسم خط الأفق وزاويتي الميل على شاشة OLED.|Read MPU6886 acceleration over Wire with an ESP32. Draw the horizon and show pitch and roll on an OLED.|ESP32 ile Wire üzerinden MPU6886 ivme verilerini oku. OLED ekrana ufuk çizgisi ile yunuslama ve yatış açılarını çiz.',
+  tiltGuard:
+    'استخدم LSM6DSO مع Nano 33 BLE Sense Rev2 لإضاءة مؤشر أحمر عندما يتجاوز الميل 25 درجة.|Use an external LSM6DSO with Nano 33 BLE Sense Rev2. Light a red LED when tilt exceeds 25 degrees.|Nano 33 BLE Sense Rev2 ve harici LSM6DSO ile eğim 25 dereceyi aştığında kırmızı LED yak.',
+  imuCompass:
+    'احسب الاتجاه من مركبتي المجال المغناطيسي في ICM20948 واعرضه على شاشة LCD.|Compute a flat compass heading from ICM20948 magnetic X and Y values. Show the heading on an LCD.|ICM20948 manyetik X ve Y değerlerinden yatay pusula açısını hesapla. Yönü LCD ekranda göster.',
+  balanceArm:
+    'حرّك ذراع سيرفو باستخدام ميل حساس BMI160 على أردوينو أونو.|Use BMI160 pitch to position a servo arm with Arduino Uno.|Arduino Uno ile BMI160 eğimine göre servo kolunu konumlandır.',
   servoBank:
     'حرّك سيرفوين باتجاهين متعاكسين على القناتين 0 و15 من PCA9685 بواسطة ESP32.|Use an ESP32 and PCA9685 to sweep two servos in opposite directions on channels 0 and 15.|ESP32 ve PCA9685 ile 0 ve 15 numaralı kanallarda iki servoyu zıt yönde hareket ettir.',
   shaftFollow:

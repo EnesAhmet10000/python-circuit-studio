@@ -8,7 +8,7 @@ Use `D5` for Arduino wire names and `GPIO4` for ESP wire names. Sketches use num
 
 ## Reading decoded sensor modules
 
-Use a dedicated line for single-wire sensors. For shared I²C lines, specify the address in each read. Connect vcc and gnd to the supplies in the corresponding example. Select the sensor to see the channel indices. The interpreter verifies connectivity before returning values. Each module stores input properties rather than reproducing raw device registers.
+Use a dedicated line for single-wire sensors. For shared I²C lines, specify the address in each read. Connect vcc and gnd to the supplies in the corresponding example. Select the sensor to see the channel indices. The interpreter verifies connectivity before returning values. Most modules use editable channel values. The motion and angle sensors also expose selected raw registers.
 
 | Example | Sketch expression | Result |
 | --- | --- | --- |
@@ -36,6 +36,10 @@ Open a demo by name with `Circuit.example(name)` or append `?demo=weatherOLED` t
 |---|---|---|
 | `depthOLED` | ESP32, VL53L5CX at 0x29 and SSD1306 at 0x3C | Change a zone. Filled cells indicate readings below 1000 mm. |
 | `twinWeather` | ESP32, TCA9548A and two BME280 modules at 0x76 | Select X1 to see ports 0 and 1 alternate. |
+| `imuLevel` | ESP32, MPU-6886 and SSD1306 | Use Left and Right to compare the horizon with the roll reading. |
+| `tiltGuard` | Nano 33 BLE Sense Rev2 and external LSM6DSO | Check the LED above and below 25°. |
+| `imuCompass` | ESP32, ICM-20948 and LCD | Compare 0°, 90°, 180° and 270° with a flat board. |
+| `balanceArm` | Uno, BMI160 and SG90 | Change pitch to turn the servo. |
 | `servoBank` | ESP32, PCA9685, SG90, MG996R | Watch channels 0 and 15 move in opposite directions. |
 | `shaftFollow` | ESP32, PCA9685, SG90, AS5600 | Compare the shaft reading with the serial monitor. |
 | `pwmFader` | ESP32, PCA9685, LED | Change the LED0 register values. |
@@ -50,7 +54,7 @@ Open a demo by name with `Circuit.example(name)` or append `?demo=weatherOLED` t
 The interpreter recognizes a fixed set of library calls. Header names act as syntax markers. No third-party drivers are loaded. Consult the sketches for constructor syntax and the method tables in [i2c.js](../circuitflow/web/i2c.js) for supported argument counts.
 
 - `Wire.begin()` uses the default pair below. Use `Wire.begin(dataPin, clockPin)` to choose two writable pins. A matching device needs power, common ground, both lines and a unique address. A scan returns 0 for an acknowledgement or 2 for a missing device. Duplicate addresses visible on the same active bus raise an error.
-- `beginTransmission`, `write` and `endTransmission` can select one register. Multiple bytes return 3 for ordinary devices. The switches below retain the last control byte. `requestFrom`, `available` and `read` expose a single identity byte on BME280, BMP280, BMP180, MPU6050, MPU9250, ADXL345, LIS3DH or LSM6DS3. Other registers return no bytes.
+- `beginTransmission`, `write` and `endTransmission` can select one register. Multiple bytes return 3 for ordinary devices. The switches below retain the last control byte. `requestFrom`, `available` and `read` expose a single identity byte on BME280, BMP280, BMP180, MPU6050, MPU9250, ADXL345, LIS3DH or LSM6DS3. The [motion sensors](#motion-and-orientation), [shaft encoders](#servos-and-shaft-angles) and PCA9685 additionally implement the register subsets below. Unmodeled motion registers end the read.
 - `LiquidCrystal_I2C` supports initialization, backlight, visibility, clear, home, cursor and text. `Adafruit_SSD1306` buffers up to 256 operations between clears. Use `display()` to commit text, lines, pixels and rectangles. Font rendering and clipping are approximate.
 - DHT11 and DHT22 use `DHT`. BME280 and BMP280 use their Adafruit-style classes. Temperature defaults to Celsius and humidity is a percentage. Measurement inputs are editable.
 - The simulator models high-level transactions. Bus timing, arbitration, radio stacks, camera data, onboard Linux, calibration, physical packaging and manufacturer firmware are outside its scope. All headers are teaching subsets. Verify physical pinouts independently.
@@ -244,6 +248,8 @@ These models cover the measurement paths shown above. Register writes, sensor ca
 | `c.esp8266_espinotee()` | ThaiEasyElec's ESPino | 3.3 V | 10 | GPIO4 / GPIO5 |
 | `c.esp8266_espresso_lite_v1()` | ESPresso Lite 1.0 | 3.3 V | 10 | GPIO4 / GPIO5 |
 | `c.esp8266_espresso_lite_v2()` | ESPresso Lite 2.0 | 3.3 V | 10 | GPIO4 / GPIO5 |
+| `c.esp8266_arduino_spi()` | Arduino Primo · ESP8266 | 3.3 V | 10 | — |
+| `c.esp8266_arduino_uart()` | Arduino Star OTTO / Uno WiFi · ESP8266 | 3.3 V | 10 | — |
 | `c.esp8266_generic()` | Generic ESP8266 Module | 3.3 V | 10 | GPIO4 / GPIO5 |
 | `c.esp8266_inventone()` | Invent One | 3.3 V | 10 | GPIO2 / GPIO14 |
 | `c.esp8266_sonoff_basic()` | ITEAD Sonoff Basic | 3.3 V | — | — |
@@ -676,15 +682,31 @@ The Portenta H7 variants use the same logical MKR header. See the [Mbed definiti
 
 ### Arduino and ESP8266 profiles
 
-The [Arduino index](board-index.md) maps 79 target IDs from six pinned core revisions. Download the linked raw boards.txt files as avr.txt, megaavr.txt, mbed.txt, renesas.txt, samd.txt and zephyr.txt into one directory. Run `python tools/arduino_index.py DIRECTORY` to regenerate the mapping. Board names and aliases are searchable. Linux hosts, proprietary expansion buses and onboard peripherals are outside the simulation.
+The [Arduino index](board-index.md) maps 82 target IDs from eight pinned core revisions. Download the linked raw boards.txt files as sam.txt, arc32.txt, avr.txt, megaavr.txt, mbed.txt, renesas.txt, samd.txt and zephyr.txt into one directory. Run `python tools/arduino_index.py DIRECTORY` to regenerate the mapping. Board names and aliases are searchable. Linux hosts, proprietary expansion buses and onboard peripherals are outside the simulation.
 
-The [ESP8266 3.1.2 archive](https://codeload.github.com/esp8266/Arduino/zip/refs/tags/3.1.2) supplies 38 board IDs across 27 variant headers. Run `python tools/esp8266_index.py ARCHIVE.zip` then `npm run build`. Four Sonoff choices share a header. Only SV and TH have a preset I²C pair in this group. Use the models for virtual logic exercises only. ESP-01 remains a separate reduced profile. XinaBox has distinct ESP32 and ESP8266 models.
+The [ESP8266 3.1.2 archive](https://codeload.github.com/esp8266/Arduino/zip/refs/tags/3.1.2) supplies 38 board IDs across 29 variant headers including menu choices. Run `python tools/esp8266_index.py ARCHIVE.zip` then `npm run build`. Four Sonoff choices share a header. Only SV and TH have a preset I²C pair in this group. Use the models for virtual logic exercises only. ESP-01 remains a separate reduced profile. XinaBox has distinct ESP32 and ESP8266 models.
 
 Select the controller in a circuit, then use the pin search. An exact alias takes priority over a prefix. Choose a row to highlight its contact. Available tags reflect the simulation. ADC readings prefer the matching analog pin before falling back to an indexed channel.
 
+### Search by board identifier
+
+The editor and Python understand 585 exact target strings, including aliases and board options. Model keys also work. In **Find a board**, partial identifiers filter the choices. Select the matching hardware revision before opening a project. A Python call or a direct link needs a complete indexed identifier. See the [Arduino CLI board identifier format](https://docs.arduino.cc/arduino-cli/commands-reference/arduino-cli_board_details). Only the catalogued strings are implemented. The simulator does not run a compiler or apply build menu settings.
+
+| Identifier | Model |
+|---|---|
+| `arduino:sam:arduino_due_x_dbg` | `due` |
+| `Intel:arc32:arduino_101` | `arduino101` |
+| `arduino:renesas_uno:unor4wifi` | `uno_r4_wifi` |
+| `esp32:esp32:lilygo_t3s3:Revision=Radio_SX1262` | `lilygo_t3_s3_sx1262` |
+| `esp8266:esp8266:arduino-esp8266:BoardModel=primo` | `esp8266_arduino_spi` |
+| `esp8266:esp8266:arduino-esp8266:BoardModel=starottodeved` | `esp8266_arduino_uart` |
+| `esp8266:esp8266:arduino-esp8266:BoardModel=unowifideved` | `esp8266_arduino_uart` |
+
+The [Primo](https://github.com/esp8266/Arduino/blob/3.1.2/variants/arduino_spi/pins_arduino.h) and [Star OTTO / Uno WiFi](https://github.com/esp8266/Arduino/blob/3.1.2/variants/arduino_uart/pins_arduino.h) models describe the ESP8266 coprocessor. They expose a logical ESP header with the [shared SPI constants](https://github.com/esp8266/Arduino/blob/3.1.2/variants/generic/common.h) and no preset I²C pair. The host microcontroller and the host-to-radio link are omitted.
+
 ### Reproducing the ESP32 index
 
-Download `esp32-core-4.0.0.zip` from the [Espressif 4.0.0 release](https://github.com/espressif/arduino-esp32/releases/tag/4.0.0). From the project root run `python tools/esp32_index.py path/to/esp32-core-4.0.0.zip` followed by `npm run build`. The importer checks the release SHA-256 and reads the board and variant files without running upstream code. Existing profiles retain their pin contracts. Nano ESP32 retains Arduino numbering. Ozobot DRVKit uses its hardware GPIO branch.
+Download `esp32-core-4.0.0.zip` from the [Espressif 4.0.0 release](https://github.com/espressif/arduino-esp32/releases/tag/4.0.0). From the project root run `python tools/esp32_index.py path/to/esp32-core-4.0.0.zip` and `python tools/esp32_targets.py path/to/boards.txt` using the [4.0.0 board file](https://raw.githubusercontent.com/espressif/arduino-esp32/4.0.0/boards.txt), followed by `npm run build`. The importer checks the release SHA-256 and reads the board and variant files without running upstream code. Existing profiles retain their pin contracts. Nano ESP32 retains Arduino numbering. Ozobot DRVKit uses its hardware GPIO branch.
 
 New profiles use unambiguous named GPIO, A/D, UART, LED and bus constants. Disabled defaults, conflicting definitions and expressions the importer cannot resolve stay unset. ADC access is limited to the modeled analog names. The simulator can route a virtual UART to two available GPIOs independently of the default RX and TX aliases. For example, the Nesso N1 header disables default RX and TX. Selecting the virtual UART still allows a remapped exercise. The ESP32 family category includes ESP-powered Arduino devices. These profiles cannot predict whether a pin is physically exposed, occupied by an accessory or suitable for a particular hardware design.
 
@@ -694,16 +716,16 @@ In the library, select the signal category to see its board selector. **Sensors*
 
 | Category | Templates | Available boards | Combinations |
 | --- | ---: | ---: | ---: |
-| I²C | 109 | 517 | 56,353 |
-| Analog | 27 | 450 | 12,150 |
-| AO + DO | 18 | 450 | 8,100 |
-| Digital inputs | 11 | 534 | 5,874 |
-| Single data line | 3 | 534 | 1,602 |
-| Trigger and echo | 3 | 533 | 1,599 |
-| One-pin sonar | 2 | 534 | 1,068 |
-| UART | 6 | 533 | 3,198 |
-| SPI | 2 | 481 | 962 |
-| Total | 181 | | 90,906 |
+| I²C | 154 | 517 | 79,618 |
+| Analog | 27 | 452 | 12,204 |
+| AO + DO | 18 | 452 | 8,136 |
+| Digital inputs | 11 | 536 | 5,896 |
+| Single data line | 3 | 536 | 1,608 |
+| Trigger and echo | 3 | 535 | 1,605 |
+| One-pin sonar | 2 | 536 | 1,072 |
+| UART | 6 | 535 | 3,210 |
+| SPI | 2 | 483 | 966 |
+| Total | 226 | | 114,315 |
 
 ESP-01 has no ADC in this profile. SPI targets require a complete set of four distinct default pins. Read-only probes leave MOSI unconnected. UART experiments use Serial1 on supported hardware profiles, explicitly assigned ESP UART pins, or the simulated SoftwareSerial interface. RX on the board connects to TX on the module. Streaming sensors may leave board TX unused.
 
@@ -816,6 +838,115 @@ ESP-01 has no ADC in this profile. SPI targets require a complete set of four di
 | `c.ads1113()` | ADS1113 | diffMv, code | 0x48 |
 | `c.ads1114()` | ADS1114 | diffMv, code | 0x48 |
 | `c.ads1115()` | ADS1115 | a0Mv, a1Mv, a2Mv, a3Mv, diff01Mv, diff23Mv, code01, code23 | 0x48 |
+| `c.mpu6000()` | MPU-6000 | ax, ay, az, gx, gy, gz | 0x68 |
+| `c.mpu6500()` | MPU-6500 | ax, ay, az, gx, gy, gz | 0x68 |
+| `c.mpu6515()` | MPU-6515 | ax, ay, az, gx, gy, gz | 0x68 |
+| `c.mpu6880()` | MPU-6880 | ax, ay, az, gx, gy, gz | 0x68 |
+| `c.mpu6886()` | MPU-6886 | ax, ay, az, gx, gy, gz | 0x68 |
+| `c.mpu9150()` | MPU-9150 | ax, ay, az, gx, gy, gz, mx, my, mz | 0x68 |
+| `c.mpu9255()` | MPU-9255 | ax, ay, az, gx, gy, gz, mx, my, mz | 0x68 |
+| `c.icm20600()` | ICM-20600 | ax, ay, az, gx, gy, gz | 0x68 |
+| `c.icm20602()` | ICM-20602 | ax, ay, az, gx, gy, gz | 0x68 |
+| `c.icm20608()` | ICM-20608 | ax, ay, az, gx, gy, gz | 0x68 |
+| `c.icm20608d()` | ICM-20608D | ax, ay, az, gx, gy, gz | 0x68 |
+| `c.icm20609()` | ICM-20609 | ax, ay, az, gx, gy, gz | 0x68 |
+| `c.icm20689()` | ICM-20689 | ax, ay, az, gx, gy, gz | 0x68 |
+| `c.icm20690()` | ICM-20690 | ax, ay, az, gx, gy, gz | 0x68 |
+| `c.iam20680()` | IAM-20680 | ax, ay, az, gx, gy, gz | 0x68 |
+| `c.iam20680hp()` | IAM-20680HP | ax, ay, az, gx, gy, gz | 0x68 |
+| `c.iam20680ht()` | IAM-20680HT | ax, ay, az, gx, gy, gz | 0x68 |
+| `c.icm20948()` | ICM-20948 | ax, ay, az, gx, gy, gz, mx, my, mz | 0x69 |
+| `c.lsm6ds3trc()` | LSM6DS3TR-C | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.lsm6dsl()` | LSM6DSL | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.lsm6dsm()` | LSM6DSM | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.ism330dlc()` | ISM330DLC | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.lsm6dsr()` | LSM6DSR | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.ism330dhcx()` | ISM330DHCX | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.lsm6dsrx()` | LSM6DSRX | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.lsm6dso()` | LSM6DSO | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.lsm6dst()` | LSM6DST | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.asm330lhhx()` | ASM330LHHX | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.asm330lhhxg1()` | ASM330LHHXG1 | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.lsm6dstx()` | LSM6DSTX | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.asm330lhh()` | ASM330LHH | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.lsm6dsop()` | LSM6DSOP | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.asm330lhb()` | ASM330LHB | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.lsm6dso32()` | LSM6DSO32 | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.lsm6dso32x()` | LSM6DSO32X | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.lsm6dsv()` | LSM6DSV | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.lsm6dsv16x()` | LSM6DSV16X | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.lsm6dsv16bx()` | LSM6DSV16BX | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.lsm6dsv32x()` | LSM6DSV32X | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.lsm6dso16is()` | LSM6DSO16IS | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.ism330is()` | ISM330IS | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.lsm6ds0()` | LSM6DS0 | ax, ay, az, gx, gy, gz | 0x6A |
+| `c.lsm9ds1()` | LSM9DS1 | ax, ay, az, gx, gy, gz, mx, my, mz | 0x6A |
+| `c.bmi160()` | BMI160 | ax, ay, az, gx, gy, gz | 0x68 |
+| `c.bmi270()` | BMI270 | ax, ay, az, gx, gy, gz | 0x68 |
+
+## Motion and orientation
+
+Select a powered IMU and open Sensor controls. Left and Right apply ±30° roll. Level and Flip set vertical acceleration to +1 g and −1 g. Moving either angle control replaces X, Y and Z with a unit gravity vector. Editing the individual axes allows arbitrary linear acceleration. At zero acceleration the indicated angles are undefined. Tilt inferred from acceleration assumes a stationary sensor. The gyroscope is an independent input. Nine-axis models use an additional horizontal field control. The compass example uses atan2(Y, X) without declination or tilt compensation.
+
+The 51 models below expose a WHO_AM_I or chip ID byte and signed X, Y, Z acceleration and angular velocity samples. The table uses hexadecimal addresses. Write a starting register, end the transmission and request six bytes. Each sample is a signed 16-bit word. Byte order and scale depend on the model. See the [Linux motion sensor identities](https://codebrowser.dev/linux/linux/drivers/iio/imu/inv_mpu6050/inv_mpu_iio.h.html), [ST sensor groups](https://codebrowser.dev/linux/linux/drivers/iio/imu/st_lsm6dsx/st_lsm6dsx_core.c.html), [ICM registers](https://github.com/adafruit/Adafruit_ICM20X/blob/master/Adafruit_ICM20X.h), [BMI160 definitions](https://github.com/boschsensortec/BMI160_SensorAPI/blob/master/bmi160_defs.h) and [BMI270 definitions](https://github.com/boschsensortec/BMI270_SensorAPI/blob/master/bmi2_defs.h).
+
+| Model | ID register | ID | Acceleration | Gyroscope | First byte |
+|---|---|---|---|---|---|
+| `mpu6050` | 75 | 68 | 3B | 43 | High |
+| `mpu9250` | 75 | 71 | 3B | 43 | High |
+| `lsm6ds3` | 0F | 69 | 28 | 22 | Low |
+| `lsm6ds33` | 0F | 69 | 28 | 22 | Low |
+| `lsm6dsox` | 0F | 6C | 28 | 22 | Low |
+| `icm_20649` | 00 | E1 | 2D | 33 | High |
+| `mpu6000` | 75 | 68 | 3B | 43 | High |
+| `mpu6500` | 75 | 70 | 3B | 43 | High |
+| `mpu6515` | 75 | 74 | 3B | 43 | High |
+| `mpu6880` | 75 | 78 | 3B | 43 | High |
+| `mpu6886` | 75 | 19 | 3B | 43 | High |
+| `mpu9150` | 75 | 68 | 3B | 43 | High |
+| `mpu9255` | 75 | 73 | 3B | 43 | High |
+| `icm20600` | 75 | 11 | 3B | 43 | High |
+| `icm20602` | 75 | 12 | 3B | 43 | High |
+| `icm20608` | 75 | AF | 3B | 43 | High |
+| `icm20608d` | 75 | AE | 3B | 43 | High |
+| `icm20609` | 75 | A6 | 3B | 43 | High |
+| `icm20689` | 75 | 98 | 3B | 43 | High |
+| `icm20690` | 75 | 20 | 3B | 43 | High |
+| `iam20680` | 75 | A9 | 3B | 43 | High |
+| `iam20680hp` | 75 | F8 | 3B | 43 | High |
+| `iam20680ht` | 75 | FA | 3B | 43 | High |
+| `icm20948` | 00 | EA | 2D | 33 | High |
+| `lsm6ds3trc` | 0F | 6A | 28 | 22 | Low |
+| `lsm6dsl` | 0F | 6A | 28 | 22 | Low |
+| `lsm6dsm` | 0F | 6A | 28 | 22 | Low |
+| `ism330dlc` | 0F | 6A | 28 | 22 | Low |
+| `lsm6dsr` | 0F | 6B | 28 | 22 | Low |
+| `ism330dhcx` | 0F | 6B | 28 | 22 | Low |
+| `lsm6dsrx` | 0F | 6B | 28 | 22 | Low |
+| `lsm6dso` | 0F | 6C | 28 | 22 | Low |
+| `lsm6dst` | 0F | 6D | 28 | 22 | Low |
+| `asm330lhhx` | 0F | 6B | 28 | 22 | Low |
+| `asm330lhhxg1` | 0F | 6B | 28 | 22 | Low |
+| `lsm6dstx` | 0F | 6D | 28 | 22 | Low |
+| `asm330lhh` | 0F | 6B | 28 | 22 | Low |
+| `lsm6dsop` | 0F | 6C | 28 | 22 | Low |
+| `asm330lhb` | 0F | 6B | 28 | 22 | Low |
+| `lsm6dso32` | 0F | 6C | 28 | 22 | Low |
+| `lsm6dso32x` | 0F | 6C | 28 | 22 | Low |
+| `lsm6dsv` | 0F | 70 | 28 | 22 | Low |
+| `lsm6dsv16x` | 0F | 70 | 28 | 22 | Low |
+| `lsm6dsv16bx` | 0F | 71 | 2C | 22 | Low |
+| `lsm6dsv32x` | 0F | 70 | 28 | 22 | Low |
+| `lsm6dso16is` | 0F | 22 | 28 | 22 | Low |
+| `ism330is` | 0F | 22 | 28 | 22 | Low |
+| `lsm6ds0` | 0F | 68 | 28 | 18 | Low |
+| `lsm9ds1` | 0F | 68 | 28 | 18 | Low |
+| `bmi160` | 00 | D1 | 12 | 0C | Low |
+| `bmi270` | 00 | 24 | 0C | 12 | Low |
+
+The virtual sensors start streaming immediately. Power loss resets range settings. The MPU group accepts 0x1B and 0x1C range bits. Its default scales are 131 counts per degree per second and 16384 counts per g. Only MPU6050 maps a temperature channel to the intermediate temperature pair. Other MPU models return zero for that pair. The BMI models accept range registers 0x41 and 0x43. The ST group uses nominal 0.061 mg and 8.75 mdps per count. The wider 32 g models start at 0.122 mg. In the catalog, only family `st` decodes the shared CTRL1 and CTRL2 range bits. These are simplified teaching settings. Device initialization, banks, sampling schedules, internal filters, auxiliary magnetometer buses and FIFO behavior are omitted. Unsupported writes return status 3.
+
+The sketch interpreter accepts signed `int16_t` and unsigned `uint16_t` words, angle conversion, trigonometric functions, `sqrt`, `sq` and `round`. Raw acceleration saturates at the configured range. The simulator-only `sensorRead` returns the edited physical quantity directly.
 
 ## Servos and shaft angles
 

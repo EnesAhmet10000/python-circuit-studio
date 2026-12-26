@@ -1,0 +1,101 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "esp32",
+      "x": 0,
+      "y": 130,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "icm20948",
+      "x": 480,
+      "y": 16,
+      "props": {
+        "ax": 0,
+        "ay": 0,
+        "az": 1,
+        "gx": 0,
+        "gy": 0,
+        "gz": 0,
+        "mx": 30,
+        "my": 30,
+        "mz": 0,
+        "address": 105,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "M1",
+      "type": "lcd1602",
+      "x": 423,
+      "y": 251,
+      "props": {
+        "address": 39,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.3V3",
+      "to": "S1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO21",
+      "to": "S1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO22",
+      "to": "S1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.3V3",
+      "to": "M1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "M1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO21",
+      "to": "M1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO22",
+      "to": "M1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n// sensorRead supplies decoded magnetic field components in microteslas.\n// Keep the board flat. This heading uses the horizontal field only.\nLiquidCrystal_I2C lcd(0x27,16,2);\nvoid setup(){\n  Serial.begin(9600);\n  Wire.begin(21,22);\n  lcd.init();\n  lcd.backlight();\n}\nvoid loop(){\n  float mx=sensorRead(21,6,22,0x69);\n  float my=sensorRead(21,7,22,0x69);\n  lcd.clear();\n  lcd.setCursor(0,0);\n  lcd.print(\"Heading\");\n  lcd.setCursor(0,1);\n  if(mx==0 && my==0){\n    lcd.print(\"No field\");\n    Serial.println(\"No field\");\n  }else{\n    int angle=(round(degrees(atan2(my,mx)))+360)%360;\n    lcd.print(angle);\n    lcd.print(\" deg\");\n    Serial.println(angle);\n  }\n  delay(200);\n}"
+}

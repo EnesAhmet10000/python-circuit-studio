@@ -85,6 +85,9 @@
       "arduinoIds": [
         "avr:uno"
       ],
+      "targets": [
+        "arduino:avr:uno"
+      ],
       "boardNames": [
         "uno",
         "Arduino UNO"
@@ -2394,6 +2397,9 @@
       "arduinoIds": [
         "zephyr:unoq"
       ],
+      "targets": [
+        "arduino:zephyr:unoq"
+      ],
       "boardNames": [
         "unoq",
         "Arduino UNO Q"
@@ -3100,6 +3106,9 @@
       "arduinoIds": [
         "avr:unomini"
       ],
+      "targets": [
+        "arduino:avr:unomini"
+      ],
       "boardNames": [
         "unomini",
         "Arduino UNO Mini"
@@ -3459,6 +3468,9 @@
       ],
       "arduinoIds": [
         "avr:unowifi"
+      ],
+      "targets": [
+        "arduino:avr:unowifi"
       ],
       "boardNames": [
         "unowifi",
@@ -3825,6 +3837,10 @@
       ],
       "arduinoIds": [
         "renesas:nanor4"
+      ],
+      "targets": [
+        "arduino:renesas:nanor4",
+        "arduino:renesas_uno:nanor4"
       ],
       "boardNames": [
         "nanor4",
@@ -4213,6 +4229,10 @@
       "arduinoIds": [
         "zephyr:nano_matter"
       ],
+      "targets": [
+        "arduino:zephyr:nano_matter",
+        "arduino:zephyr_main:nano_matter"
+      ],
       "boardNames": [
         "nano_matter",
         "Arduino Nano Matter"
@@ -4587,6 +4607,16 @@
         "GND",
         "GND2",
         "RESET"
+      ],
+      "arduinoIds": [
+        "arc32:arduino_101"
+      ],
+      "targets": [
+        "Intel:arc32:arduino_101"
+      ],
+      "boardNames": [
+        "arduino_101",
+        "Arduino/Genuino 101"
       ]
     },
     "pinRoles": {
@@ -4932,6 +4962,9 @@
       ],
       "arduinoIds": [
         "avr:ethernet"
+      ],
+      "targets": [
+        "arduino:avr:ethernet"
       ],
       "boardNames": [
         "ethernet",
@@ -5290,6 +5323,9 @@
       ],
       "arduinoIds": [
         "avr:diecimila"
+      ],
+      "targets": [
+        "arduino:avr:diecimila"
       ],
       "boardNames": [
         "diecimila",
@@ -6122,6 +6158,9 @@
       ],
       "arduinoIds": [
         "avr:megaADK"
+      ],
+      "targets": [
+        "arduino:avr:megaADK"
       ],
       "boardNames": [
         "megaADK",
@@ -7096,6 +7135,9 @@
       "arduinoIds": [
         "avr:leonardoeth"
       ],
+      "targets": [
+        "arduino:avr:leonardoeth"
+      ],
       "boardNames": [
         "leonardoeth",
         "Arduino Leonardo ETH"
@@ -7435,6 +7477,9 @@
       ],
       "arduinoIds": [
         "samd:mzero_bl"
+      ],
+      "targets": [
+        "arduino:samd:mzero_bl"
       ],
       "boardNames": [
         "mzero_bl",
@@ -7804,6 +7849,10 @@
       "arduinoIds": [
         "samd:mzero_pro_bl_dbg",
         "samd:mzero_pro_bl"
+      ],
+      "targets": [
+        "arduino:samd:mzero_pro_bl_dbg",
+        "arduino:samd:mzero_pro_bl"
       ],
       "boardNames": [
         "mzero_pro_bl_dbg",
@@ -8178,6 +8227,9 @@
       "arduinoIds": [
         "avr:fio"
       ],
+      "targets": [
+        "arduino:avr:fio"
+      ],
       "boardNames": [
         "fio",
         "Arduino Fio"
@@ -8546,6 +8598,9 @@
       ],
       "arduinoIds": [
         "avr:pro"
+      ],
+      "targets": [
+        "arduino:avr:pro"
       ],
       "boardNames": [
         "pro",
@@ -9261,6 +9316,9 @@
       "arduinoIds": [
         "avr:mini"
       ],
+      "targets": [
+        "arduino:avr:mini"
+      ],
       "boardNames": [
         "mini",
         "Arduino Mini"
@@ -9637,6 +9695,9 @@
       "arduinoIds": [
         "avr:bt"
       ],
+      "targets": [
+        "arduino:avr:bt"
+      ],
       "boardNames": [
         "bt",
         "Arduino BT"
@@ -9996,6 +10057,9 @@
       "arduinoIds": [
         "avr:lilypad"
       ],
+      "targets": [
+        "arduino:avr:lilypad"
+      ],
       "boardNames": [
         "lilypad",
         "LilyPad Arduino"
@@ -10348,6 +10412,10 @@
       ],
       "arduinoIds": [
         "renesas:minima"
+      ],
+      "targets": [
+        "arduino:renesas:minima",
+        "arduino:renesas_uno:minima"
       ],
       "boardNames": [
         "minima",
@@ -10709,6 +10777,10 @@
       "arduinoIds": [
         "renesas:unor4wifi"
       ],
+      "targets": [
+        "arduino:renesas:unor4wifi",
+        "arduino:renesas_uno:unor4wifi"
+      ],
       "boardNames": [
         "unor4wifi",
         "Arduino UNO R4 WiFi"
@@ -11067,6 +11139,9 @@
       ],
       "arduinoIds": [
         "megaavr:uno2018"
+      ],
+      "targets": [
+        "arduino:megaavr:uno2018"
       ],
       "boardNames": [
         "uno2018",
@@ -11435,6 +11510,9 @@
       ],
       "arduinoIds": [
         "avr:nano"
+      ],
+      "targets": [
+        "arduino:avr:nano"
       ],
       "boardNames": [
         "nano",
@@ -11817,6 +11895,9 @@
       "arduinoIds": [
         "megaavr:nona4809"
       ],
+      "targets": [
+        "arduino:megaavr:nona4809"
+      ],
       "boardNames": [
         "nona4809",
         "Arduino Nano Every"
@@ -12196,6 +12277,9 @@
       ],
       "arduinoIds": [
         "samd:nano_33_iot"
+      ],
+      "targets": [
+        "arduino:samd:nano_33_iot"
       ],
       "boardNames": [
         "nano_33_iot",
@@ -12580,6 +12664,12 @@
       "arduinoIds": [
         "mbed:nano33ble",
         "zephyr:nano33ble"
+      ],
+      "targets": [
+        "arduino:mbed:nano33ble",
+        "arduino:mbed_nano:nano33ble",
+        "arduino:zephyr:nano33ble",
+        "arduino:zephyr_main:nano33ble"
       ],
       "boardNames": [
         "nano33ble",
@@ -14139,6 +14229,12 @@
         "mbed:nanorp2040connect",
         "zephyr:nano_connect"
       ],
+      "targets": [
+        "arduino:mbed:nanorp2040connect",
+        "arduino:mbed_nano:nanorp2040connect",
+        "arduino:zephyr:nano_connect",
+        "arduino:zephyr_main:nano_connect"
+      ],
       "boardNames": [
         "nanorp2040connect",
         "Arduino Nano RP2040 Connect",
@@ -14546,6 +14642,9 @@
       "boardNames": [
         "Arduino Nano ESP32",
         "nano_nora"
+      ],
+      "targets": [
+        "esp32:esp32:nano_nora"
       ]
     },
     "pinRoles": {
@@ -15050,6 +15149,9 @@
       ],
       "arduinoIds": [
         "avr:mega"
+      ],
+      "targets": [
+        "arduino:avr:mega"
       ],
       "boardNames": [
         "mega",
@@ -16548,6 +16650,20 @@
         "GND",
         "GND2",
         "RESET"
+      ],
+      "arduinoIds": [
+        "sam:arduino_due_x_dbg",
+        "sam:arduino_due_x"
+      ],
+      "targets": [
+        "arduino:sam:arduino_due_x_dbg",
+        "arduino:sam:arduino_due_x"
+      ],
+      "boardNames": [
+        "arduino_due_x_dbg",
+        "Arduino Due (Programming Port)",
+        "arduino_due_x",
+        "Arduino Due (Native USB Port)"
       ]
     },
     "pinRoles": {
@@ -17251,6 +17367,12 @@
         "mbed:giga",
         "zephyr:giga"
       ],
+      "targets": [
+        "arduino:mbed:giga",
+        "arduino:mbed_giga:giga",
+        "arduino:zephyr:giga",
+        "arduino:zephyr_main:giga"
+      ],
       "boardNames": [
         "giga",
         "Arduino Giga R1",
@@ -17856,6 +17978,9 @@
       "arduinoIds": [
         "avr:leonardo"
       ],
+      "targets": [
+        "arduino:avr:leonardo"
+      ],
       "boardNames": [
         "leonardo",
         "Arduino Leonardo"
@@ -18191,6 +18316,9 @@
       ],
       "arduinoIds": [
         "avr:micro"
+      ],
+      "targets": [
+        "arduino:avr:micro"
       ],
       "boardNames": [
         "micro",
@@ -18532,6 +18660,10 @@
       "arduinoIds": [
         "samd:arduino_zero_edbg",
         "samd:arduino_zero_native"
+      ],
+      "targets": [
+        "arduino:samd:arduino_zero_edbg",
+        "arduino:samd:arduino_zero_native"
       ],
       "boardNames": [
         "arduino_zero_edbg",
@@ -18898,6 +19030,9 @@
       ],
       "arduinoIds": [
         "avr:yun"
+      ],
+      "targets": [
+        "arduino:avr:yun"
       ],
       "boardNames": [
         "yun",
@@ -19992,6 +20127,9 @@
       "arduinoIds": [
         "samd:mkrfox1200"
       ],
+      "targets": [
+        "arduino:samd:mkrfox1200"
+      ],
       "boardNames": [
         "mkrfox1200",
         "Arduino MKR FOX 1200"
@@ -20377,6 +20515,9 @@
       ],
       "arduinoIds": [
         "samd:mkrzero"
+      ],
+      "targets": [
+        "arduino:samd:mkrzero"
       ],
       "boardNames": [
         "mkrzero",
@@ -20764,6 +20905,9 @@
       "arduinoIds": [
         "samd:mkr1000"
       ],
+      "targets": [
+        "arduino:samd:mkr1000"
+      ],
       "boardNames": [
         "mkr1000",
         "Arduino MKR 1000 WiFi"
@@ -21149,6 +21293,9 @@
       ],
       "arduinoIds": [
         "samd:mkrwifi1010"
+      ],
+      "targets": [
+        "arduino:samd:mkrwifi1010"
       ],
       "boardNames": [
         "mkrwifi1010",
@@ -21536,6 +21683,9 @@
       "arduinoIds": [
         "samd:mkrwan1300"
       ],
+      "targets": [
+        "arduino:samd:mkrwan1300"
+      ],
       "boardNames": [
         "mkrwan1300",
         "Arduino MKR WAN 1300"
@@ -21921,6 +22071,9 @@
       ],
       "arduinoIds": [
         "samd:mkrwan1310"
+      ],
+      "targets": [
+        "arduino:samd:mkrwan1310"
       ],
       "boardNames": [
         "mkrwan1310",
@@ -22308,6 +22461,9 @@
       "arduinoIds": [
         "samd:mkrgsm1400"
       ],
+      "targets": [
+        "arduino:samd:mkrgsm1400"
+      ],
       "boardNames": [
         "mkrgsm1400",
         "Arduino MKR GSM 1400"
@@ -22693,6 +22849,9 @@
       ],
       "arduinoIds": [
         "samd:mkrnb1500"
+      ],
+      "targets": [
+        "arduino:samd:mkrnb1500"
       ],
       "boardNames": [
         "mkrnb1500",
@@ -23080,6 +23239,9 @@
       "arduinoIds": [
         "samd:mkrvidor4000"
       ],
+      "targets": [
+        "arduino:samd:mkrvidor4000"
+      ],
       "boardNames": [
         "mkrvidor4000",
         "Arduino MKR Vidor 4000"
@@ -23460,6 +23622,10 @@
       "variant": "nodemcu",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:nodemcu",
+        "esp8266:esp8266:nodemcuv2"
+      ],
       "boardNames": [
         "nodemcu",
         "nodemcuv2",
@@ -23790,6 +23956,13 @@
       "variant": "d1_mini",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:d1_wroom_02",
+        "esp8266:esp8266:d1_mini",
+        "esp8266:esp8266:d1_mini_clone",
+        "esp8266:esp8266:d1_mini_lite",
+        "esp8266:esp8266:d1_mini_pro"
+      ],
       "boardNames": [
         "d1_wroom_02",
         "d1_mini",
@@ -24203,6 +24376,15 @@
         "Senses's WEIZEN",
         "KB32-FT",
         "Sonoff DUALR3"
+      ],
+      "targets": [
+        "esp32:esp32:esp32",
+        "esp32:esp32:esp32wrover",
+        "esp32:esp32:esp32wroverkit",
+        "esp32:esp32:esp32cam",
+        "esp32:esp32:sensesiot_weizen",
+        "esp32:esp32:kb32",
+        "esp32:esp32:sonoff_dualr3"
       ]
     },
     "pinRoles": {
@@ -25006,6 +25188,9 @@
       "boardNames": [
         "ESP32S2 Dev Module",
         "esp32s2"
+      ],
+      "targets": [
+        "esp32:esp32:esp32s2"
       ]
     },
     "pinRoles": {
@@ -25636,6 +25821,11 @@
         "rootmaker",
         "ESP32S3 Dev Module Octal (WROOM2)",
         "Root Maker"
+      ],
+      "targets": [
+        "esp32:esp32:esp32s3",
+        "esp32:esp32:esp32s3-octal",
+        "esp32:esp32:rootmaker"
       ]
     },
     "pinRoles": {
@@ -26152,6 +26342,9 @@
       "boardNames": [
         "ESP32C2 Dev Module",
         "esp32c2"
+      ],
+      "targets": [
+        "esp32:esp32:esp32c2"
       ]
     },
     "pinRoles": {
@@ -26510,6 +26703,9 @@
       "boardNames": [
         "ESP32C3 Dev Module",
         "esp32c3"
+      ],
+      "targets": [
+        "esp32:esp32:esp32c3"
       ]
     },
     "pinRoles": {
@@ -26901,6 +27097,9 @@
       "boardNames": [
         "ESP32C6 Dev Module",
         "esp32c6"
+      ],
+      "targets": [
+        "esp32:esp32:esp32c6"
       ]
     },
     "pinRoles": {
@@ -27326,6 +27525,9 @@
       "boardNames": [
         "ESP32H2 Dev Module",
         "esp32h2"
+      ],
+      "targets": [
+        "esp32:esp32:esp32h2"
       ]
     },
     "pinRoles": {
@@ -27926,6 +28128,11 @@
         "kits-edu",
         "Turta IoT Node",
         "KITS ESP32 EDU"
+      ],
+      "targets": [
+        "esp32:esp32:pico32",
+        "esp32:esp32:turta_iot_node",
+        "esp32:esp32:kits-edu"
       ]
     },
     "pinRoles": {
@@ -28356,6 +28563,9 @@
       "boardNames": [
         "ESP32C5 Dev Module",
         "esp32c5"
+      ],
+      "targets": [
+        "esp32:esp32:esp32c5"
       ]
     },
     "pinRoles": {
@@ -28694,6 +28904,9 @@
       "boardNames": [
         "ESP32C61 Dev Module",
         "esp32c61"
+      ],
+      "targets": [
+        "esp32:esp32:esp32c61"
       ]
     },
     "pinRoles": {
@@ -29093,6 +29306,9 @@
       "boardNames": [
         "ESP32P4 Dev Module",
         "esp32p4"
+      ],
+      "targets": [
+        "esp32:esp32:esp32p4"
       ]
     },
     "pinRoles": {
@@ -30094,6 +30310,9 @@
       "boardNames": [
         "ESP32S31 Dev Module",
         "esp32s31"
+      ],
+      "targets": [
+        "esp32:esp32:esp32s31"
       ]
     },
     "pinRoles": {
@@ -30588,6 +30807,10 @@
       "variant": "esp8285",
       "chip": "esp8285",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:esp8285",
+        "esp8266:esp8266:espmxdevkit"
+      ],
       "boardNames": [
         "esp8285",
         "espmxdevkit",
@@ -31372,6 +31595,9 @@
       "boardNames": [
         "Adafruit Feather ESP32 V2",
         "adafruit_feather_esp32_v2"
+      ],
+      "targets": [
+        "esp32:esp32:adafruit_feather_esp32_v2"
       ]
     },
     "pinRoles": {
@@ -31750,6 +31976,14 @@
         "mbed:envie_m7",
         "mbed:envie_m7_thread_debug",
         "zephyr:portentah7"
+      ],
+      "targets": [
+        "arduino:mbed:envie_m7",
+        "arduino:mbed_portenta:envie_m7",
+        "arduino:mbed:envie_m7_thread_debug",
+        "arduino:mbed_portenta:envie_m7_thread_debug",
+        "arduino:zephyr:portentah7",
+        "arduino:zephyr_main:portentah7"
       ],
       "boardNames": [
         "envie_m7",
@@ -32894,6 +33128,12 @@
         "renesas:portenta_c33",
         "zephyr:portentac33"
       ],
+      "targets": [
+        "arduino:renesas:portenta_c33",
+        "arduino:renesas_portenta:portenta_c33",
+        "arduino:zephyr:portentac33",
+        "arduino:zephyr_main:portentac33"
+      ],
       "boardNames": [
         "portenta_c33",
         "Arduino Portenta C33",
@@ -33267,6 +33507,12 @@
         "mbed:nicla_vision",
         "zephyr:nicla_vision"
       ],
+      "targets": [
+        "arduino:mbed:nicla_vision",
+        "arduino:mbed_nicla:nicla_vision",
+        "arduino:zephyr:nicla_vision",
+        "arduino:zephyr_main:nicla_vision"
+      ],
       "boardNames": [
         "nicla_vision",
         "Arduino Nicla Vision",
@@ -33596,6 +33842,9 @@
       ],
       "arduinoIds": [
         "avr:yunmini"
+      ],
+      "targets": [
+        "arduino:avr:yunmini"
       ],
       "boardNames": [
         "yunmini",
@@ -33931,6 +34180,9 @@
       ],
       "arduinoIds": [
         "avr:atmegang"
+      ],
+      "targets": [
+        "arduino:avr:atmegang"
       ],
       "boardNames": [
         "atmegang",
@@ -34528,6 +34780,9 @@
       "arduinoIds": [
         "avr:gemma"
       ],
+      "targets": [
+        "arduino:avr:gemma"
+      ],
       "boardNames": [
         "gemma",
         "Arduino Gemma"
@@ -34814,6 +35069,9 @@
       ],
       "arduinoIds": [
         "avr:esplora"
+      ],
+      "targets": [
+        "arduino:avr:esplora"
       ],
       "boardNames": [
         "esplora",
@@ -35221,6 +35479,9 @@
       "arduinoIds": [
         "avr:robotControl"
       ],
+      "targets": [
+        "arduino:avr:robotControl"
+      ],
       "boardNames": [
         "robotControl",
         "Arduino Robot Control"
@@ -35626,6 +35887,9 @@
       "arduinoIds": [
         "avr:robotMotor"
       ],
+      "targets": [
+        "arduino:avr:robotMotor"
+      ],
       "boardNames": [
         "robotMotor",
         "Arduino Robot Motor"
@@ -36030,6 +36294,9 @@
       ],
       "arduinoIds": [
         "avr:chiwawa"
+      ],
+      "targets": [
+        "arduino:avr:chiwawa"
       ],
       "boardNames": [
         "chiwawa",
@@ -36437,6 +36704,9 @@
       "arduinoIds": [
         "avr:one"
       ],
+      "targets": [
+        "arduino:avr:one"
+      ],
       "boardNames": [
         "one",
         "Linino One"
@@ -36842,6 +37112,9 @@
       "arduinoIds": [
         "avr:circuitplay32u4cat"
       ],
+      "targets": [
+        "arduino:avr:circuitplay32u4cat"
+      ],
       "boardNames": [
         "circuitplay32u4cat",
         "Adafruit Circuit Playground"
@@ -37201,6 +37474,9 @@
       "arduinoIds": [
         "avr:LilyPadUSB"
       ],
+      "targets": [
+        "arduino:avr:LilyPadUSB"
+      ],
       "boardNames": [
         "LilyPadUSB",
         "LilyPad Arduino USB"
@@ -37519,6 +37795,10 @@
       "arduinoIds": [
         "samd:tian",
         "samd:tian_cons"
+      ],
+      "targets": [
+        "arduino:samd:tian",
+        "arduino:samd:tian_cons"
       ],
       "boardNames": [
         "tian",
@@ -37890,6 +38170,9 @@
       "arduinoIds": [
         "samd:adafruit_circuitplayground_m0"
       ],
+      "targets": [
+        "arduino:samd:adafruit_circuitplayground_m0"
+      ],
       "boardNames": [
         "adafruit_circuitplayground_m0",
         "Adafruit Circuit Playground Express"
@@ -38230,6 +38513,12 @@
         "mbed:nicla_sense",
         "zephyr:nicla_sense"
       ],
+      "targets": [
+        "arduino:mbed:nicla_sense",
+        "arduino:mbed_nicla:nicla_sense",
+        "arduino:zephyr:nicla_sense",
+        "arduino:zephyr_main:nicla_sense"
+      ],
       "boardNames": [
         "nicla_sense",
         "Arduino Nicla Sense ME",
@@ -38530,6 +38819,10 @@
       ],
       "arduinoIds": [
         "mbed:nicla_voice"
+      ],
+      "targets": [
+        "arduino:mbed:nicla_voice",
+        "arduino:mbed_nicla:nicla_voice"
       ],
       "boardNames": [
         "nicla_voice",
@@ -38859,6 +39152,10 @@
       ],
       "arduinoIds": [
         "mbed:edge_control"
+      ],
+      "targets": [
+        "arduino:mbed:edge_control",
+        "arduino:mbed_edge:edge_control"
       ],
       "boardNames": [
         "edge_control",
@@ -39253,6 +39550,10 @@
       "arduinoIds": [
         "mbed:portenta_x8"
       ],
+      "targets": [
+        "arduino:mbed:portenta_x8",
+        "arduino:mbed_portenta:portenta_x8"
+      ],
       "boardNames": [
         "portenta_x8",
         "Arduino Portenta X8"
@@ -39614,6 +39915,12 @@
       "arduinoIds": [
         "mbed:opta",
         "zephyr:opta"
+      ],
+      "targets": [
+        "arduino:mbed:opta",
+        "arduino:mbed_opta:opta",
+        "arduino:zephyr:opta",
+        "arduino:zephyr_main:opta"
       ],
       "boardNames": [
         "opta",
@@ -40024,6 +40331,9 @@
       ],
       "arduinoIds": [
         "renesas:opta_digital"
+      ],
+      "targets": [
+        "arduino:renesas:opta_digital"
       ],
       "boardNames": [
         "opta_digital",
@@ -40451,6 +40761,9 @@
       "arduinoIds": [
         "renesas:opta_analog"
       ],
+      "targets": [
+        "arduino:renesas:opta_analog"
+      ],
       "boardNames": [
         "opta_analog",
         "Arduino OPTA ANALOG"
@@ -40769,6 +41082,9 @@
       ],
       "arduinoIds": [
         "renesas:muxto"
+      ],
+      "targets": [
+        "arduino:renesas:muxto"
       ],
       "boardNames": [
         "muxto",
@@ -41135,6 +41451,10 @@
       ],
       "arduinoIds": [
         "mbed:stella"
+      ],
+      "targets": [
+        "arduino:mbed:stella",
+        "arduino:mbed_stella:stella"
       ],
       "boardNames": [
         "stella",
@@ -41553,6 +41873,10 @@
       ],
       "arduinoIds": [
         "mbed:pico"
+      ],
+      "targets": [
+        "arduino:mbed:pico",
+        "arduino:mbed_rp2040:pico"
       ],
       "boardNames": [
         "pico",
@@ -41979,6 +42303,9 @@
       "arduinoIds": [
         "zephyr:ventunoq"
       ],
+      "targets": [
+        "arduino:zephyr:ventunoq"
+      ],
       "boardNames": [
         "ventunoq",
         "Arduino Ventuno Q"
@@ -42374,6 +42701,10 @@
       ],
       "arduinoIds": [
         "zephyr:nanoxllink"
+      ],
+      "targets": [
+        "arduino:zephyr:nanoxllink",
+        "arduino:zephyr_main:nanoxllink"
       ],
       "boardNames": [
         "nanoxllink",
@@ -42804,6 +43135,9 @@
       "variant": "ESPDuino",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:espduino"
+      ],
       "boardNames": [
         "espduino",
         "ESPDuino (ESP-13 Module)",
@@ -43123,6 +43457,9 @@
       "variant": "adafruit",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:huzzah"
+      ],
       "boardNames": [
         "huzzah",
         "Adafruit Feather HUZZAH ESP8266",
@@ -43432,6 +43769,9 @@
       "variant": "agruminolemonv4",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:agruminolemon"
+      ],
       "boardNames": [
         "agruminolemon",
         "Lifely Agrumino Lemon v4",
@@ -43757,6 +44097,9 @@
       "variant": "d1",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:d1"
+      ],
       "boardNames": [
         "d1",
         "LOLIN(WeMos) D1 R1",
@@ -44097,6 +44440,9 @@
       "variant": "eduinowifi",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:eduinowifi"
+      ],
       "boardNames": [
         "eduinowifi",
         "Schirmilabs Eduino WiFi",
@@ -44421,6 +44767,9 @@
       "variant": "espectro",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:espectro"
+      ],
       "boardNames": [
         "espectro",
         "ESPectro Core",
@@ -44729,6 +45078,9 @@
       "variant": "espino",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:espino"
+      ],
       "boardNames": [
         "espino",
         "ESPino (ESP-12 Module)",
@@ -45037,6 +45389,9 @@
       "variant": "espinotee",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:espinotee"
+      ],
       "boardNames": [
         "espinotee",
         "ThaiEasyElec's ESPino",
@@ -45345,6 +45700,9 @@
       "variant": "espresso_lite_v1",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:espresso_lite_v1"
+      ],
       "boardNames": [
         "espresso_lite_v1",
         "ESPresso Lite 1.0",
@@ -45653,6 +46011,9 @@
       "variant": "espresso_lite_v2",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:espresso_lite_v2"
+      ],
       "boardNames": [
         "espresso_lite_v2",
         "ESPresso Lite 2.0",
@@ -45961,6 +46322,12 @@
       "variant": "generic",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:generic",
+        "esp8266:esp8266:gen4iod",
+        "esp8266:esp8266:arduino-esp8266",
+        "esp8266:esp8266:esp210"
+      ],
       "boardNames": [
         "generic",
         "gen4iod",
@@ -46289,6 +46656,9 @@
       "variant": "inventone",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:inventone"
+      ],
       "boardNames": [
         "inventone",
         "Invent One",
@@ -46588,6 +46958,9 @@
       "variant": "itead",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:sonoff:BoardModel=sonoffBasic"
+      ],
       "boardNames": [
         "sonoff",
         "ITEAD Sonoff",
@@ -46793,6 +47166,9 @@
       "variant": "itead",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:sonoff:BoardModel=sonoffS20"
+      ],
       "boardNames": [
         "sonoff",
         "ITEAD Sonoff",
@@ -47001,6 +47377,9 @@
       "variant": "itead",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:sonoff:BoardModel=sonoffSV"
+      ],
       "boardNames": [
         "sonoff",
         "ITEAD Sonoff",
@@ -47219,6 +47598,9 @@
       "variant": "itead",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:sonoff:BoardModel=sonoffTH"
+      ],
       "boardNames": [
         "sonoff",
         "ITEAD Sonoff",
@@ -47465,6 +47847,9 @@
       "variant": "modwifi",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:modwifi"
+      ],
       "boardNames": [
         "modwifi",
         "Olimex MOD-WIFI-ESP8266(-DEV)",
@@ -47785,6 +48170,9 @@
       "variant": "oak",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:oak"
+      ],
       "boardNames": [
         "oak",
         "Digistump Oak",
@@ -48105,6 +48493,9 @@
       "variant": "phoenix_v1",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:phoenix_v1"
+      ],
       "boardNames": [
         "phoenix_v1",
         "Phoenix 1.0",
@@ -48413,6 +48804,9 @@
       "variant": "phoenix_v2",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:phoenix_v2"
+      ],
       "boardNames": [
         "phoenix_v2",
         "Phoenix 2.0",
@@ -48721,6 +49115,11 @@
       "variant": "thing",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:blynk",
+        "esp8266:esp8266:thing",
+        "esp8266:esp8266:thingdev"
+      ],
       "boardNames": [
         "blynk",
         "thing",
@@ -49040,6 +49439,9 @@
       "variant": "wifi_kit_8",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:wifi_kit_8"
+      ],
       "boardNames": [
         "wifi_kit_8",
         "WiFi Kit 8",
@@ -49365,6 +49767,9 @@
       "variant": "wifi_slot",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:wifi_slot"
+      ],
       "boardNames": [
         "wifi_slot",
         "Amperka WiFi Slot",
@@ -49705,6 +50110,9 @@
       "variant": "wifiduino",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:wifiduino"
+      ],
       "boardNames": [
         "wifiduino",
         "WiFiduino",
@@ -50038,6 +50446,9 @@
       "variant": "wifinfo",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:wifinfo"
+      ],
       "boardNames": [
         "wifinfo",
         "WifInfo",
@@ -50357,6 +50768,9 @@
       "variant": "wiolink",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:wiolink"
+      ],
       "boardNames": [
         "wiolink",
         "Seeed Wio Link",
@@ -50665,6 +51079,9 @@
       "variant": "xinabox",
       "chip": "esp8266",
       "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:cw01"
+      ],
       "boardNames": [
         "cw01",
         "XinaBox CW01",
@@ -50752,6 +51169,582 @@
           ]
         ]
       },
+      "input": {
+        "wires": {
+          "5V": "3V3",
+          "D4": "GPIO4"
+        },
+        "changes": []
+      },
+      "digital": {
+        "wires": {
+          "5V": "3V3",
+          "D4": "GPIO4"
+        },
+        "changes": []
+      },
+      "ping": {
+        "wires": {
+          "5V": "3V3",
+          "D4": "GPIO4"
+        },
+        "changes": []
+      },
+      "echo": {
+        "wires": {
+          "5V": "3V3",
+          "D4": "GPIO4",
+          "D5": "GPIO5"
+        },
+        "changes": []
+      },
+      "analog": {
+        "wires": {
+          "5V": "3V3",
+          "A0": "A0"
+        },
+        "changes": []
+      },
+      "dual": {
+        "wires": {
+          "5V": "3V3",
+          "A0": "A0",
+          "D4": "GPIO4"
+        },
+        "changes": []
+      },
+      "spi": {
+        "wires": {
+          "3V3": "3V3",
+          "GPIO18": "GPIO14",
+          "GPIO19": "GPIO12",
+          "GPIO5": "GPIO15"
+        },
+        "changes": []
+      },
+      "uart": {
+        "wires": {
+          "5V": "3V3",
+          "D19": "GPIO4",
+          "D18": "GPIO5"
+        },
+        "changes": [
+          [
+            "void setup()",
+            "#include <SoftwareSerial.h>\nSoftwareSerial probe(4, 5);\nvoid setup()"
+          ],
+          [
+            "Serial1.",
+            "probe."
+          ]
+        ]
+      }
+    },
+    "width": 236,
+    "height": 154,
+    "pins": {
+      "GPIO0": [
+        14,
+        7
+      ],
+      "GPIO1": [
+        32,
+        7
+      ],
+      "GPIO2": [
+        50,
+        7
+      ],
+      "GPIO3": [
+        68,
+        7
+      ],
+      "GPIO4": [
+        86,
+        7
+      ],
+      "GPIO5": [
+        104,
+        7
+      ],
+      "GPIO12": [
+        122,
+        7
+      ],
+      "GPIO13": [
+        140,
+        7
+      ],
+      "GPIO14": [
+        14,
+        147
+      ],
+      "GPIO15": [
+        32,
+        147
+      ],
+      "GPIO16": [
+        50,
+        147
+      ],
+      "A0": [
+        68,
+        147
+      ],
+      "3V3": [
+        86,
+        147
+      ],
+      "GND": [
+        104,
+        147
+      ],
+      "GND2": [
+        122,
+        147
+      ],
+      "RESET": [
+        140,
+        147
+      ]
+    },
+    "defaults": {},
+    "ranges": {}
+  },
+  "esp8266_arduino_spi": {
+    "controller": {
+      "type": "esp8266_arduino_spi",
+      "blink": 4,
+      "spi": [
+        14,
+        12,
+        13,
+        15
+      ],
+      "name": "Arduino Primo · ESP8266",
+      "volts": 3.3,
+      "pins": {
+        "0": "GPIO0",
+        "1": "GPIO1",
+        "2": "GPIO2",
+        "3": "GPIO3",
+        "4": "GPIO4",
+        "5": "GPIO5",
+        "12": "GPIO12",
+        "13": "GPIO13",
+        "14": "GPIO14",
+        "15": "GPIO15",
+        "16": "GPIO16",
+        "17": "A0"
+      },
+      "adc": [
+        "A0"
+      ],
+      "pwm": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "led": 2,
+      "numbers": {
+        "GPIO0": 0,
+        "GPIO1": 1,
+        "GPIO2": 2,
+        "GPIO3": 3,
+        "GPIO4": 4,
+        "GPIO5": 5,
+        "GPIO12": 12,
+        "GPIO13": 13,
+        "GPIO14": 14,
+        "GPIO15": 15,
+        "GPIO16": 16,
+        "A0": 17,
+        "RX": 3,
+        "TX": 1
+      },
+      "readonly": [],
+      "adcOnly": [
+        "A0"
+      ],
+      "bits": 10,
+      "esp": true,
+      "rail": "3V3",
+      "power": [
+        "3V3",
+        "GND",
+        "GND2",
+        "RESET"
+      ],
+      "variant": "arduino_spi",
+      "chip": "esp8266",
+      "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:arduino-esp8266:BoardModel=primo"
+      ],
+      "boardNames": [
+        "arduino-esp8266",
+        "primo",
+        "Arduino Primo · ESP8266"
+      ]
+    },
+    "pinRoles": {
+      "GPIO0": [
+        "PWM"
+      ],
+      "GPIO1": [
+        "PWM",
+        "TX"
+      ],
+      "GPIO2": [
+        "PWM",
+        "LED_BUILTIN"
+      ],
+      "GPIO3": [
+        "PWM",
+        "RX"
+      ],
+      "GPIO4": [
+        "PWM"
+      ],
+      "GPIO5": [
+        "PWM"
+      ],
+      "GPIO12": [
+        "PWM",
+        "SPI",
+        "MISO"
+      ],
+      "GPIO13": [
+        "PWM",
+        "SPI",
+        "MOSI"
+      ],
+      "GPIO14": [
+        "PWM",
+        "SPI",
+        "SCK"
+      ],
+      "GPIO15": [
+        "PWM",
+        "SPI",
+        "SS"
+      ],
+      "GPIO16": [
+        "PWM"
+      ],
+      "A0": [
+        "ADC",
+        "INPUT_ONLY"
+      ],
+      "3V3": [
+        "POWER"
+      ],
+      "GND": [
+        "POWER"
+      ],
+      "GND2": [
+        "POWER"
+      ],
+      "RESET": []
+    },
+    "routes": {
+      "input": {
+        "wires": {
+          "5V": "3V3",
+          "D4": "GPIO4"
+        },
+        "changes": []
+      },
+      "digital": {
+        "wires": {
+          "5V": "3V3",
+          "D4": "GPIO4"
+        },
+        "changes": []
+      },
+      "ping": {
+        "wires": {
+          "5V": "3V3",
+          "D4": "GPIO4"
+        },
+        "changes": []
+      },
+      "echo": {
+        "wires": {
+          "5V": "3V3",
+          "D4": "GPIO4",
+          "D5": "GPIO5"
+        },
+        "changes": []
+      },
+      "analog": {
+        "wires": {
+          "5V": "3V3",
+          "A0": "A0"
+        },
+        "changes": []
+      },
+      "dual": {
+        "wires": {
+          "5V": "3V3",
+          "A0": "A0",
+          "D4": "GPIO4"
+        },
+        "changes": []
+      },
+      "spi": {
+        "wires": {
+          "3V3": "3V3",
+          "GPIO18": "GPIO14",
+          "GPIO19": "GPIO12",
+          "GPIO5": "GPIO15"
+        },
+        "changes": []
+      },
+      "uart": {
+        "wires": {
+          "5V": "3V3",
+          "D19": "GPIO4",
+          "D18": "GPIO5"
+        },
+        "changes": [
+          [
+            "void setup()",
+            "#include <SoftwareSerial.h>\nSoftwareSerial probe(4, 5);\nvoid setup()"
+          ],
+          [
+            "Serial1.",
+            "probe."
+          ]
+        ]
+      }
+    },
+    "width": 236,
+    "height": 154,
+    "pins": {
+      "GPIO0": [
+        14,
+        7
+      ],
+      "GPIO1": [
+        32,
+        7
+      ],
+      "GPIO2": [
+        50,
+        7
+      ],
+      "GPIO3": [
+        68,
+        7
+      ],
+      "GPIO4": [
+        86,
+        7
+      ],
+      "GPIO5": [
+        104,
+        7
+      ],
+      "GPIO12": [
+        122,
+        7
+      ],
+      "GPIO13": [
+        140,
+        7
+      ],
+      "GPIO14": [
+        14,
+        147
+      ],
+      "GPIO15": [
+        32,
+        147
+      ],
+      "GPIO16": [
+        50,
+        147
+      ],
+      "A0": [
+        68,
+        147
+      ],
+      "3V3": [
+        86,
+        147
+      ],
+      "GND": [
+        104,
+        147
+      ],
+      "GND2": [
+        122,
+        147
+      ],
+      "RESET": [
+        140,
+        147
+      ]
+    },
+    "defaults": {},
+    "ranges": {}
+  },
+  "esp8266_arduino_uart": {
+    "controller": {
+      "type": "esp8266_arduino_uart",
+      "blink": 4,
+      "spi": [
+        14,
+        12,
+        13,
+        15
+      ],
+      "name": "Arduino Star OTTO / Uno WiFi · ESP8266",
+      "volts": 3.3,
+      "pins": {
+        "0": "GPIO0",
+        "1": "GPIO1",
+        "2": "GPIO2",
+        "3": "GPIO3",
+        "4": "GPIO4",
+        "5": "GPIO5",
+        "12": "GPIO12",
+        "13": "GPIO13",
+        "14": "GPIO14",
+        "15": "GPIO15",
+        "16": "GPIO16",
+        "17": "A0"
+      },
+      "adc": [
+        "A0"
+      ],
+      "pwm": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "led": 14,
+      "numbers": {
+        "GPIO0": 0,
+        "GPIO1": 1,
+        "GPIO2": 2,
+        "GPIO3": 3,
+        "GPIO4": 4,
+        "GPIO5": 5,
+        "GPIO12": 12,
+        "GPIO13": 13,
+        "GPIO14": 14,
+        "GPIO15": 15,
+        "GPIO16": 16,
+        "A0": 17,
+        "RX": 3,
+        "TX": 1
+      },
+      "readonly": [],
+      "adcOnly": [
+        "A0"
+      ],
+      "bits": 10,
+      "esp": true,
+      "rail": "3V3",
+      "power": [
+        "3V3",
+        "GND",
+        "GND2",
+        "RESET"
+      ],
+      "variant": "arduino_uart",
+      "chip": "esp8266",
+      "core": "esp8266",
+      "targets": [
+        "esp8266:esp8266:arduino-esp8266:BoardModel=starottodeved",
+        "esp8266:esp8266:arduino-esp8266:BoardModel=unowifideved"
+      ],
+      "boardNames": [
+        "arduino-esp8266",
+        "starottodeved",
+        "unowifideved",
+        "Arduino Star OTTO / Uno WiFi · ESP8266"
+      ]
+    },
+    "pinRoles": {
+      "GPIO0": [
+        "PWM"
+      ],
+      "GPIO1": [
+        "PWM",
+        "TX"
+      ],
+      "GPIO2": [
+        "PWM"
+      ],
+      "GPIO3": [
+        "PWM",
+        "RX"
+      ],
+      "GPIO4": [
+        "PWM"
+      ],
+      "GPIO5": [
+        "PWM"
+      ],
+      "GPIO12": [
+        "PWM",
+        "SPI",
+        "MISO"
+      ],
+      "GPIO13": [
+        "PWM",
+        "SPI",
+        "MOSI"
+      ],
+      "GPIO14": [
+        "PWM",
+        "LED_BUILTIN",
+        "SPI",
+        "SCK"
+      ],
+      "GPIO15": [
+        "PWM",
+        "SPI",
+        "SS"
+      ],
+      "GPIO16": [
+        "PWM"
+      ],
+      "A0": [
+        "ADC",
+        "INPUT_ONLY"
+      ],
+      "3V3": [
+        "POWER"
+      ],
+      "GND": [
+        "POWER"
+      ],
+      "GND2": [
+        "POWER"
+      ],
+      "RESET": []
+    },
+    "routes": {
       "input": {
         "wires": {
           "5V": "3V3",
@@ -50987,6 +51980,9 @@
       "core": "esp32",
       "boardNames": [
         "XIAO_ESP32C3"
+      ],
+      "targets": [
+        "esp32:esp32:XIAO_ESP32C3"
       ]
     },
     "pinRoles": {
@@ -51342,6 +52338,9 @@
       "core": "esp32",
       "boardNames": [
         "XIAO_ESP32C5"
+      ],
+      "targets": [
+        "esp32:esp32:XIAO_ESP32C5"
       ]
     },
     "pinRoles": {
@@ -51721,6 +52720,9 @@
       "core": "esp32",
       "boardNames": [
         "XIAO_ESP32C6"
+      ],
+      "targets": [
+        "esp32:esp32:XIAO_ESP32C6"
       ]
     },
     "pinRoles": {
@@ -52108,6 +53110,9 @@
       "core": "esp32",
       "boardNames": [
         "XIAO_ESP32S3"
+      ],
+      "targets": [
+        "esp32:esp32:XIAO_ESP32S3"
       ]
     },
     "pinRoles": {
@@ -52516,6 +53521,9 @@
       "boardNames": [
         "XIAO_ESP32S3_PLUS",
         "XIAO_ESP32S3_Plus"
+      ],
+      "targets": [
+        "esp32:esp32:XIAO_ESP32S3_Plus"
       ]
     },
     "pinRoles": {
@@ -52954,6 +53962,9 @@
       "boardNames": [
         "Adafruit Feather ESP32-C6",
         "adafruit_feather_esp32c6"
+      ],
+      "targets": [
+        "esp32:esp32:adafruit_feather_esp32c6"
       ]
     },
     "pinRoles": {
@@ -53324,6 +54335,9 @@
       "boardNames": [
         "Adafruit Feather ESP32-S2",
         "adafruit_feather_esp32s2"
+      ],
+      "targets": [
+        "esp32:esp32:adafruit_feather_esp32s2"
       ]
     },
     "pinRoles": {
@@ -53697,6 +54711,9 @@
       "boardNames": [
         "Adafruit Feather ESP32-S2 Reverse TFT",
         "adafruit_feather_esp32s2_reversetft"
+      ],
+      "targets": [
+        "esp32:esp32:adafruit_feather_esp32s2_reversetft"
       ]
     },
     "pinRoles": {
@@ -54070,6 +55087,9 @@
       "boardNames": [
         "Adafruit Feather ESP32-S2 TFT",
         "adafruit_feather_esp32s2_tft"
+      ],
+      "targets": [
+        "esp32:esp32:adafruit_feather_esp32s2_tft"
       ]
     },
     "pinRoles": {
@@ -54502,6 +55522,9 @@
       "boardNames": [
         "Adafruit Feather ESP32-S3 2MB PSRAM",
         "adafruit_feather_esp32s3"
+      ],
+      "targets": [
+        "esp32:esp32:adafruit_feather_esp32s3"
       ]
     },
     "pinRoles": {
@@ -54930,6 +55953,9 @@
       "boardNames": [
         "Adafruit Feather ESP32-S3 Reverse TFT",
         "adafruit_feather_esp32s3_reversetft"
+      ],
+      "targets": [
+        "esp32:esp32:adafruit_feather_esp32s3_reversetft"
       ]
     },
     "pinRoles": {
@@ -55303,6 +56329,9 @@
       "boardNames": [
         "Adafruit Feather ESP32-S3 TFT",
         "adafruit_feather_esp32s3_tft"
+      ],
+      "targets": [
+        "esp32:esp32:adafruit_feather_esp32s3_tft"
       ]
     },
     "pinRoles": {
@@ -55697,6 +56726,9 @@
       "boardNames": [
         "Adafruit QT Py ESP32",
         "adafruit_qtpy_esp32_pico"
+      ],
+      "targets": [
+        "esp32:esp32:adafruit_qtpy_esp32_pico"
       ]
     },
     "pinRoles": {
@@ -56037,6 +57069,9 @@
       "boardNames": [
         "Adafruit QT Py ESP32-C3",
         "adafruit_qtpy_esp32c3"
+      ],
+      "targets": [
+        "esp32:esp32:adafruit_qtpy_esp32c3"
       ]
     },
     "pinRoles": {
@@ -56373,6 +57408,9 @@
       "boardNames": [
         "Adafruit QT Py ESP32-S2",
         "adafruit_qtpy_esp32s2"
+      ],
+      "targets": [
+        "esp32:esp32:adafruit_qtpy_esp32s2"
       ]
     },
     "pinRoles": {
@@ -56746,6 +57784,9 @@
       "boardNames": [
         "Adafruit QT Py ESP32-S3 (4M Flash 2M PSRAM)",
         "adafruit_qtpy_esp32s3_n4r2"
+      ],
+      "targets": [
+        "esp32:esp32:adafruit_qtpy_esp32s3_n4r2"
       ]
     },
     "pinRoles": {
@@ -57172,6 +58213,9 @@
       "boardNames": [
         "DOIT ESP32 DEVKIT V1",
         "esp32doit-devkit-v1"
+      ],
+      "targets": [
+        "esp32:esp32:esp32doit-devkit-v1"
       ]
     },
     "pinRoles": {
@@ -57672,6 +58716,9 @@
       "boardNames": [
         "OLIMEX ESP32-S3-DevKit-Lipo",
         "esp32s3-devkitlipo"
+      ],
+      "targets": [
+        "esp32:esp32:esp32s3-devkitlipo"
       ]
     },
     "pinRoles": {
@@ -58130,6 +59177,9 @@
       "boardNames": [
         "OLIMEX ESP32-H2-DevKit-LiPo",
         "esp32h2-devkitlipo"
+      ],
+      "targets": [
+        "esp32:esp32:esp32h2-devkitlipo"
       ]
     },
     "pinRoles": {
@@ -58468,6 +59518,9 @@
       "boardNames": [
         "OLIMEX ESP32-C3-DevKit-Lipo",
         "esp32c3-devkitlipo"
+      ],
+      "targets": [
+        "esp32:esp32:esp32c3-devkitlipo"
       ]
     },
     "pinRoles": {
@@ -58852,6 +59905,10 @@
         "featheresp32",
         "unphone7",
         "unPhone 7"
+      ],
+      "targets": [
+        "esp32:esp32:featheresp32",
+        "esp32:esp32:unphone7"
       ]
     },
     "pinRoles": {
@@ -59319,6 +60376,9 @@
       "boardNames": [
         "WEMOS LOLIN32 Lite",
         "lolin32-lite"
+      ],
+      "targets": [
+        "esp32:esp32:lolin32-lite"
       ]
     },
     "pinRoles": {
@@ -59811,6 +60871,9 @@
       "boardNames": [
         "WEMOS LOLIN32",
         "lolin32"
+      ],
+      "targets": [
+        "esp32:esp32:lolin32"
       ]
     },
     "pinRoles": {
@@ -60238,6 +61301,9 @@
       "boardNames": [
         "LOLIN C3 Mini",
         "lolin_c3_mini"
+      ],
+      "targets": [
+        "esp32:esp32:lolin_c3_mini"
       ]
     },
     "pinRoles": {
@@ -60555,6 +61621,9 @@
       "boardNames": [
         "LOLIN C3 Pico",
         "lolin_c3_pico"
+      ],
+      "targets": [
+        "esp32:esp32:lolin_c3_pico"
       ]
     },
     "pinRoles": {
@@ -60942,6 +62011,9 @@
       "boardNames": [
         "LOLIN S2 Mini",
         "lolin_s2_mini"
+      ],
+      "targets": [
+        "esp32:esp32:lolin_s2_mini"
       ]
     },
     "pinRoles": {
@@ -61462,6 +62534,9 @@
       "boardNames": [
         "LOLIN S2 PICO",
         "lolin_s2_pico"
+      ],
+      "targets": [
+        "esp32:esp32:lolin_s2_pico"
       ]
     },
     "pinRoles": {
@@ -61980,6 +63055,9 @@
       "boardNames": [
         "LOLIN S3",
         "lolin_s3"
+      ],
+      "targets": [
+        "esp32:esp32:lolin_s3"
       ]
     },
     "pinRoles": {
@@ -62465,6 +63543,9 @@
       "boardNames": [
         "LOLIN S3 Mini",
         "lolin_s3_mini"
+      ],
+      "targets": [
+        "esp32:esp32:lolin_s3_mini"
       ]
     },
     "pinRoles": {
@@ -62956,6 +64037,9 @@
       "boardNames": [
         "LOLIN S3 Mini Pro",
         "lolin_s3_mini_pro"
+      ],
+      "targets": [
+        "esp32:esp32:lolin_s3_mini_pro"
       ]
     },
     "pinRoles": {
@@ -63452,6 +64536,9 @@
       "boardNames": [
         "LOLIN S3 Pro",
         "lolin_s3_pro"
+      ],
+      "targets": [
+        "esp32:esp32:lolin_s3_pro"
       ]
     },
     "pinRoles": {
@@ -63946,6 +65033,9 @@
       "boardNames": [
         "UM FeatherS2",
         "um_feathers2"
+      ],
+      "targets": [
+        "esp32:esp32:um_feathers2"
       ]
     },
     "pinRoles": {
@@ -64440,6 +65530,9 @@
       "boardNames": [
         "UM FeatherS2 Neo",
         "um_feathers2neo"
+      ],
+      "targets": [
+        "esp32:esp32:um_feathers2neo"
       ]
     },
     "pinRoles": {
@@ -64896,6 +65989,9 @@
       "boardNames": [
         "UM FeatherS3",
         "um_feathers3"
+      ],
+      "targets": [
+        "esp32:esp32:um_feathers3"
       ]
     },
     "pinRoles": {
@@ -65325,6 +66421,9 @@
       "boardNames": [
         "UM FeatherS3 Neo",
         "um_feathers3neo"
+      ],
+      "targets": [
+        "esp32:esp32:um_feathers3neo"
       ]
     },
     "pinRoles": {
@@ -65769,6 +66868,9 @@
       "boardNames": [
         "UM NanoS3",
         "um_nanos3"
+      ],
+      "targets": [
+        "esp32:esp32:um_nanos3"
       ]
     },
     "pinRoles": {
@@ -66129,6 +67231,9 @@
       "core": "esp32",
       "boardNames": [
         "AirM2M_CORE_ESP32C3"
+      ],
+      "targets": [
+        "esp32:esp32:AirM2M_CORE_ESP32C3"
       ]
     },
     "pinRoles": {
@@ -66498,6 +67603,9 @@
       "boardNames": [
         "Aventen S3 Sync",
         "aventen_s3_sync"
+      ],
+      "targets": [
+        "esp32:esp32:aventen_s3_sync"
       ]
     },
     "pinRoles": {
@@ -66929,6 +68037,9 @@
       "boardNames": [
         "Bee Data Logger",
         "Bee_Data_Logger"
+      ],
+      "targets": [
+        "esp32:esp32:Bee_Data_Logger"
       ]
     },
     "pinRoles": {
@@ -67346,6 +68457,9 @@
       "boardNames": [
         "Bee Motion",
         "Bee_Motion"
+      ],
+      "targets": [
+        "esp32:esp32:Bee_Motion"
       ]
     },
     "pinRoles": {
@@ -67772,6 +68886,9 @@
       "boardNames": [
         "Bee Motion Mini",
         "Bee_Motion_Mini"
+      ],
+      "targets": [
+        "esp32:esp32:Bee_Motion_Mini"
       ]
     },
     "pinRoles": {
@@ -68154,6 +69271,9 @@
       "boardNames": [
         "Bee Motion S3",
         "Bee_Motion_S3"
+      ],
+      "targets": [
+        "esp32:esp32:Bee_Motion_S3"
       ]
     },
     "pinRoles": {
@@ -68616,6 +69736,9 @@
       "boardNames": [
         "Bee S3",
         "Bee_S3"
+      ],
+      "targets": [
+        "esp32:esp32:Bee_S3"
       ]
     },
     "pinRoles": {
@@ -68999,6 +70122,9 @@
       "boardNames": [
         "BharatPi A7672S 4G Module",
         "BharatPi-A7672S-4G"
+      ],
+      "targets": [
+        "esp32:esp32:BharatPi-A7672S-4G"
       ]
     },
     "pinRoles": {
@@ -69348,6 +70474,9 @@
       "boardNames": [
         "BharatPi LoRa Module",
         "BharatPi-LoRa"
+      ],
+      "targets": [
+        "esp32:esp32:BharatPi-LoRa"
       ]
     },
     "pinRoles": {
@@ -69697,6 +70826,9 @@
       "boardNames": [
         "BharatPi Node Wifi Module",
         "BharatPi-Node-Wifi"
+      ],
+      "targets": [
+        "esp32:esp32:BharatPi-Node-Wifi"
       ]
     },
     "pinRoles": {
@@ -70070,6 +71202,9 @@
       "core": "esp32",
       "boardNames": [
         "ET-Board"
+      ],
+      "targets": [
+        "esp32:esp32:ET-Board"
       ]
     },
     "pinRoles": {
@@ -70415,6 +71550,9 @@
       "core": "esp32",
       "boardNames": [
         "Edgebox-ESP-100"
+      ],
+      "targets": [
+        "esp32:esp32:Edgebox-ESP-100"
       ]
     },
     "pinRoles": {
@@ -70702,6 +71840,9 @@
       "boardNames": [
         "Geekble Mini ESP32-C3",
         "Geekble_ESP32C3"
+      ],
+      "targets": [
+        "esp32:esp32:Geekble_ESP32C3"
       ]
     },
     "pinRoles": {
@@ -71099,6 +72240,9 @@
       "boardNames": [
         "Geekble nano ESP32-S3",
         "Geekble_Nano_ESP32S3"
+      ],
+      "targets": [
+        "esp32:esp32:Geekble_Nano_ESP32S3"
       ]
     },
     "pinRoles": {
@@ -71590,6 +72734,9 @@
       "boardNames": [
         "Microduino-CoreESP32",
         "CoreESP32"
+      ],
+      "targets": [
+        "esp32:esp32:CoreESP32"
       ]
     },
     "pinRoles": {
@@ -72077,6 +73224,9 @@
       "boardNames": [
         "Nebula S3",
         "nebulas3"
+      ],
+      "targets": [
+        "esp32:esp32:nebulas3"
       ]
     },
     "pinRoles": {
@@ -72510,6 +73660,9 @@
       "boardNames": [
         "Pcbcupid GLYPH C3",
         "Pcbcupid_GLYPH_C3"
+      ],
+      "targets": [
+        "esp32:esp32:Pcbcupid_GLYPH_C3"
       ]
     },
     "pinRoles": {
@@ -72902,6 +74055,9 @@
       "boardNames": [
         "Pcbcupid GLYPH C6",
         "Pcbcupid_GLYPH_C6"
+      ],
+      "targets": [
+        "esp32:esp32:Pcbcupid_GLYPH_C6"
       ]
     },
     "pinRoles": {
@@ -73334,6 +74490,9 @@
       "boardNames": [
         "Pcbcupid GLYPH H2",
         "Pcbcupid_GLYPH_H2"
+      ],
+      "targets": [
+        "esp32:esp32:Pcbcupid_GLYPH_H2"
       ]
     },
     "pinRoles": {
@@ -73771,6 +74930,9 @@
       "boardNames": [
         "S.ODI Ultra v1",
         "S_ODI_Ultra"
+      ],
+      "targets": [
+        "esp32:esp32:S_ODI_Ultra"
       ]
     },
     "pinRoles": {
@@ -74207,6 +75369,9 @@
       "core": "esp32",
       "boardNames": [
         "VALTRACK_V4_MFW_ESP32_C3"
+      ],
+      "targets": [
+        "esp32:esp32:VALTRACK_V4_MFW_ESP32_C3"
       ]
     },
     "pinRoles": {
@@ -74547,6 +75712,9 @@
       "core": "esp32",
       "boardNames": [
         "VALTRACK_V4_VTS_ESP32_C3"
+      ],
+      "targets": [
+        "esp32:esp32:VALTRACK_V4_VTS_ESP32_C3"
       ]
     },
     "pinRoles": {
@@ -74837,6 +76005,9 @@
       "boardNames": [
         "ViraLink Gate32-0.1",
         "viralink32g01"
+      ],
+      "targets": [
+        "esp32:esp32:viralink32g01"
       ]
     },
     "pinRoles": {
@@ -75006,6 +76177,9 @@
       "boardNames": [
         "ViraLink Gate32-1.1",
         "viralink32g11"
+      ],
+      "targets": [
+        "esp32:esp32:viralink32g11"
       ]
     },
     "pinRoles": {
@@ -75208,6 +76382,9 @@
       "boardNames": [
         "Adafruit pyCamera S3",
         "adafruit_camera_esp32s3"
+      ],
+      "targets": [
+        "esp32:esp32:adafruit_camera_esp32s3"
       ]
     },
     "pinRoles": {
@@ -75596,6 +76773,9 @@
       "boardNames": [
         "Adafruit Feather ESP32-S3 No PSRAM",
         "adafruit_feather_esp32s3_nopsram"
+      ],
+      "targets": [
+        "esp32:esp32:adafruit_feather_esp32s3_nopsram"
       ]
     },
     "pinRoles": {
@@ -76011,6 +77191,9 @@
       "boardNames": [
         "Adafruit FunHouse",
         "adafruit_funhouse_esp32s2"
+      ],
+      "targets": [
+        "esp32:esp32:adafruit_funhouse_esp32s2"
       ]
     },
     "pinRoles": {
@@ -76379,6 +77562,9 @@
       "boardNames": [
         "Adafruit ItsyBitsy ESP32",
         "adafruit_itsybitsy_esp32"
+      ],
+      "targets": [
+        "esp32:esp32:adafruit_itsybitsy_esp32"
       ]
     },
     "pinRoles": {
@@ -76808,6 +77994,9 @@
       "boardNames": [
         "Adafruit MagTag 2.9\"",
         "adafruit_magtag29_esp32s2"
+      ],
+      "targets": [
+        "esp32:esp32:adafruit_magtag29_esp32s2"
       ]
     },
     "pinRoles": {
@@ -77271,6 +78460,9 @@
       "boardNames": [
         "Adafruit MatrixPortal ESP32-S3",
         "adafruit_matrixportal_esp32s3"
+      ],
+      "targets": [
+        "esp32:esp32:adafruit_matrixportal_esp32s3"
       ]
     },
     "pinRoles": {
@@ -77622,6 +78814,9 @@
       "boardNames": [
         "Adafruit Metro ESP32-P4",
         "adafruit_metro_esp32p4"
+      ],
+      "targets": [
+        "esp32:esp32:adafruit_metro_esp32p4"
       ]
     },
     "pinRoles": {
@@ -78079,6 +79274,9 @@
       "boardNames": [
         "Adafruit Metro ESP32-S2",
         "adafruit_metro_esp32s2"
+      ],
+      "targets": [
+        "esp32:esp32:adafruit_metro_esp32s2"
       ]
     },
     "pinRoles": {
@@ -78613,6 +79811,9 @@
       "boardNames": [
         "Adafruit Metro ESP32-S3",
         "adafruit_metro_esp32s3"
+      ],
+      "targets": [
+        "esp32:esp32:adafruit_metro_esp32s3"
       ]
     },
     "pinRoles": {
@@ -79081,6 +80282,9 @@
       "boardNames": [
         "Adafruit QT Py ESP32-S3 No PSRAM",
         "adafruit_qtpy_esp32s3_nopsram"
+      ],
+      "targets": [
+        "esp32:esp32:adafruit_qtpy_esp32s3_nopsram"
       ]
     },
     "pinRoles": {
@@ -79430,6 +80634,9 @@
       "boardNames": [
         "Adafruit Qualia ESP32-S3 RGB666",
         "adafruit_qualia_s3_rgb666"
+      ],
+      "targets": [
+        "esp32:esp32:adafruit_qualia_s3_rgb666"
       ]
     },
     "pinRoles": {
@@ -79737,6 +80944,9 @@
       "boardNames": [
         "Adafruit Sparkle Motion (ESP32)",
         "sparklemotion"
+      ],
+      "targets": [
+        "esp32:esp32:sparklemotion"
       ]
     },
     "pinRoles": {
@@ -80020,6 +81230,9 @@
       "boardNames": [
         "Adafruit Sparkle Motion Mini (ESP32)",
         "sparklemotionmini"
+      ],
+      "targets": [
+        "esp32:esp32:sparklemotionmini"
       ]
     },
     "pinRoles": {
@@ -80328,6 +81541,9 @@
       "boardNames": [
         "Adafruit Sparkle Motion Stick (ESP32)",
         "sparklemotionstick"
+      ],
+      "targets": [
+        "esp32:esp32:sparklemotionstick"
       ]
     },
     "pinRoles": {
@@ -80590,6 +81806,9 @@
       "boardNames": [
         "Alfredo NoU3",
         "alfredo-nou3"
+      ],
+      "targets": [
+        "esp32:esp32:alfredo-nou3"
       ]
     },
     "pinRoles": {
@@ -80808,6 +82027,9 @@
       "boardNames": [
         "ALKS ESP32",
         "alksesp32"
+      ],
+      "targets": [
+        "esp32:esp32:alksesp32"
       ]
     },
     "pinRoles": {
@@ -81200,6 +82422,9 @@
       "boardNames": [
         "AMYboard",
         "amyboard"
+      ],
+      "targets": [
+        "esp32:esp32:amyboard"
       ]
     },
     "pinRoles": {
@@ -81475,6 +82700,9 @@
       "boardNames": [
         "Arduino Nesso N1",
         "arduino_nesso_n1"
+      ],
+      "targets": [
+        "esp32:esp32:arduino_nesso_n1"
       ]
     },
     "pinRoles": {
@@ -81832,6 +83060,9 @@
       "boardNames": [
         "AutosportLabs ESP-CAN-X2",
         "aslcanx2"
+      ],
+      "targets": [
+        "esp32:esp32:aslcanx2"
       ]
     },
     "pinRoles": {
@@ -82309,6 +83540,9 @@
       "boardNames": [
         "ATD1.47-S3",
         "atd147_s3"
+      ],
+      "targets": [
+        "esp32:esp32:atd147_s3"
       ]
     },
     "pinRoles": {
@@ -82802,6 +84036,9 @@
       "boardNames": [
         "ATD3.5-S3",
         "atd35s3"
+      ],
+      "targets": [
+        "esp32:esp32:atd35s3"
       ]
     },
     "pinRoles": {
@@ -83244,6 +84481,9 @@
       "boardNames": [
         "ATMegaZero ESP32-S2",
         "atmegazero_esp32s2"
+      ],
+      "targets": [
+        "esp32:esp32:atmegazero_esp32s2"
       ]
     },
     "pinRoles": {
@@ -83658,6 +84898,9 @@
       "boardNames": [
         "Axiometa Genesis Mini",
         "axiometa_genesis_mini"
+      ],
+      "targets": [
+        "esp32:esp32:axiometa_genesis_mini"
       ]
     },
     "pinRoles": {
@@ -84106,6 +85349,9 @@
       "boardNames": [
         "Axiometa Genesis One",
         "axiometa_genesis_one"
+      ],
+      "targets": [
+        "esp32:esp32:axiometa_genesis_one"
       ]
     },
     "pinRoles": {
@@ -84613,6 +85859,9 @@
       "boardNames": [
         "Axiometa PIXIE M1",
         "axiometa_pixie_m1"
+      ],
+      "targets": [
+        "esp32:esp32:axiometa_pixie_m1"
       ]
     },
     "pinRoles": {
@@ -85024,6 +86273,9 @@
       "boardNames": [
         "BPI-BIT",
         "bpi-bit"
+      ],
+      "targets": [
+        "esp32:esp32:bpi-bit"
       ]
     },
     "pinRoles": {
@@ -85369,6 +86621,9 @@
       "boardNames": [
         "BPI-Leaf-S3",
         "bpi_leaf_s3"
+      ],
+      "targets": [
+        "esp32:esp32:bpi_leaf_s3"
       ]
     },
     "pinRoles": {
@@ -85789,6 +87044,9 @@
       "boardNames": [
         "CANipulator V1 (ESP32-C6)",
         "canipulator_v1"
+      ],
+      "targets": [
+        "esp32:esp32:canipulator_v1"
       ]
     },
     "pinRoles": {
@@ -86080,6 +87338,9 @@
       "boardNames": [
         "CANipulator V2 (ESP32-C5)",
         "canipulator_v2"
+      ],
+      "targets": [
+        "esp32:esp32:canipulator_v2"
       ]
     },
     "pinRoles": {
@@ -86425,6 +87686,9 @@
       "boardNames": [
         "cezerio dev ESP32C6",
         "cezerio_dev_esp32c6"
+      ],
+      "targets": [
+        "esp32:esp32:cezerio_dev_esp32c6"
       ]
     },
     "pinRoles": {
@@ -86786,6 +88050,9 @@
       "boardNames": [
         "cezerio mini dev ESP32C6",
         "cezerio_mini_dev_esp32c6"
+      ],
+      "targets": [
+        "esp32:esp32:cezerio_mini_dev_esp32c6"
       ]
     },
     "pinRoles": {
@@ -87209,6 +88476,9 @@
       "boardNames": [
         "Denky",
         "ch_denky"
+      ],
+      "targets": [
+        "esp32:esp32:ch_denky"
       ]
     },
     "pinRoles": {
@@ -87751,6 +89021,9 @@
       "boardNames": [
         "CircuitART Zero S3",
         "circuitart_zero_s3"
+      ],
+      "targets": [
+        "esp32:esp32:circuitart_zero_s3"
       ]
     },
     "pinRoles": {
@@ -88321,6 +89594,9 @@
       "boardNames": [
         "CNRS AW2ETH",
         "aw2eth"
+      ],
+      "targets": [
+        "esp32:esp32:aw2eth"
       ]
     },
     "pinRoles": {
@@ -88741,6 +90017,9 @@
       "boardNames": [
         "CodeCell C3",
         "codecell"
+      ],
+      "targets": [
+        "esp32:esp32:codecell"
       ]
     },
     "pinRoles": {
@@ -89098,6 +90377,9 @@
       "boardNames": [
         "Connaxio's Espoir",
         "connaxio_espoir"
+      ],
+      "targets": [
+        "esp32:esp32:connaxio_espoir"
       ]
     },
     "pinRoles": {
@@ -89449,6 +90731,9 @@
       "boardNames": [
         "Crabik Slot ESP32-S3",
         "crabik_slot_esp32_s3"
+      ],
+      "targets": [
+        "esp32:esp32:crabik_slot_esp32_s3"
       ]
     },
     "pinRoles": {
@@ -89720,6 +91005,9 @@
       "boardNames": [
         "CYOBOT V2 ESP32S3",
         "cyobot_v2_esp32s3"
+      ],
+      "targets": [
+        "esp32:esp32:cyobot_v2_esp32s3"
       ]
     },
     "pinRoles": {
@@ -90057,6 +91345,9 @@
       "boardNames": [
         "Cytron Maker ESP32",
         "cytron_maker_esp32"
+      ],
+      "targets": [
+        "esp32:esp32:cytron_maker_esp32"
       ]
     },
     "pinRoles": {
@@ -90516,6 +91807,9 @@
       "boardNames": [
         "Cytron Maker Feather AIoT S3",
         "cytron_maker_feather_aiot_s3"
+      ],
+      "targets": [
+        "esp32:esp32:cytron_maker_feather_aiot_s3"
       ]
     },
     "pinRoles": {
@@ -90923,6 +92217,9 @@
       "boardNames": [
         "D-duino-32",
         "d-duino-32"
+      ],
+      "targets": [
+        "esp32:esp32:d-duino-32"
       ]
     },
     "pinRoles": {
@@ -91366,6 +92663,9 @@
       "boardNames": [
         "WEMOS D1 MINI ESP32",
         "d1_mini32"
+      ],
+      "targets": [
+        "esp32:esp32:d1_mini32"
       ]
     },
     "pinRoles": {
@@ -91867,6 +93167,9 @@
       "boardNames": [
         "WEMOS D1 R32",
         "d1_uno32"
+      ],
+      "targets": [
+        "esp32:esp32:d1_uno32"
       ]
     },
     "pinRoles": {
@@ -92337,6 +93640,9 @@
       "boardNames": [
         "LOLIN D32",
         "d32"
+      ],
+      "targets": [
+        "esp32:esp32:d32"
       ]
     },
     "pinRoles": {
@@ -92822,6 +94128,9 @@
       "boardNames": [
         "LOLIN D32 PRO",
         "d32_pro"
+      ],
+      "targets": [
+        "esp32:esp32:d32_pro"
       ]
     },
     "pinRoles": {
@@ -93285,6 +94594,9 @@
       "boardNames": [
         "Deneyap Kart",
         "deneyapkart"
+      ],
+      "targets": [
+        "esp32:esp32:deneyapkart"
       ]
     },
     "pinRoles": {
@@ -93756,6 +95068,9 @@
       "boardNames": [
         "Deneyap Kart 1A",
         "deneyapkart1A"
+      ],
+      "targets": [
+        "esp32:esp32:deneyapkart1A"
       ]
     },
     "pinRoles": {
@@ -94256,6 +95571,9 @@
       "boardNames": [
         "Deneyap Kart 1A v2",
         "deneyapkart1Av2"
+      ],
+      "targets": [
+        "esp32:esp32:deneyapkart1Av2"
       ]
     },
     "pinRoles": {
@@ -94752,6 +96070,9 @@
       "boardNames": [
         "Deneyap Kart G",
         "deneyapkartg"
+      ],
+      "targets": [
+        "esp32:esp32:deneyapkartg"
       ]
     },
     "pinRoles": {
@@ -95212,6 +96533,9 @@
       "boardNames": [
         "Deneyap Kart v2",
         "deneyapkartv2"
+      ],
+      "targets": [
+        "esp32:esp32:deneyapkartv2"
       ]
     },
     "pinRoles": {
@@ -95788,6 +97112,9 @@
       "boardNames": [
         "Deneyap Mini",
         "deneyapmini"
+      ],
+      "targets": [
+        "esp32:esp32:deneyapmini"
       ]
     },
     "pinRoles": {
@@ -96309,6 +97636,9 @@
       "boardNames": [
         "Deneyap Mini v2",
         "deneyapminiv2"
+      ],
+      "targets": [
+        "esp32:esp32:deneyapminiv2"
       ]
     },
     "pinRoles": {
@@ -96779,6 +98109,9 @@
       "boardNames": [
         "Department of Alchemy MiniMain ESP32-S2",
         "department_of_alchemy_minimain_esp32s2"
+      ],
+      "targets": [
+        "esp32:esp32:department_of_alchemy_minimain_esp32s2"
       ]
     },
     "pinRoles": {
@@ -97146,6 +98479,9 @@
       "boardNames": [
         "DFRobot Beetle ESP32-C3",
         "dfrobot_beetle_esp32c3"
+      ],
+      "targets": [
+        "esp32:esp32:dfrobot_beetle_esp32c3"
       ]
     },
     "pinRoles": {
@@ -97469,6 +98805,9 @@
       "boardNames": [
         "DFRobot Beetle ESP32-C6",
         "dfrobot_beetle_esp32c6"
+      ],
+      "targets": [
+        "esp32:esp32:dfrobot_beetle_esp32c6"
       ]
     },
     "pinRoles": {
@@ -97733,6 +99072,9 @@
       "boardNames": [
         "DFRobot Edge101 IOT Controller",
         "dfrobot_edge101"
+      ],
+      "targets": [
+        "esp32:esp32:dfrobot_edge101"
       ]
     },
     "pinRoles": {
@@ -98058,6 +99400,9 @@
       "boardNames": [
         "DFRobot Firebeetle 2 ESP32-C5",
         "dfrobot_firebeetle2_esp32c5"
+      ],
+      "targets": [
+        "esp32:esp32:dfrobot_firebeetle2_esp32c5"
       ]
     },
     "pinRoles": {
@@ -98466,6 +99811,9 @@
       "boardNames": [
         "DFRobot FireBeetle 2 ESP32-C6",
         "dfrobot_firebeetle2_esp32c6"
+      ],
+      "targets": [
+        "esp32:esp32:dfrobot_firebeetle2_esp32c6"
       ]
     },
     "pinRoles": {
@@ -98925,6 +100273,9 @@
       "boardNames": [
         "FireBeetle 2 ESP32-E",
         "dfrobot_firebeetle2_esp32e"
+      ],
+      "targets": [
+        "esp32:esp32:dfrobot_firebeetle2_esp32e"
       ]
     },
     "pinRoles": {
@@ -99388,6 +100739,9 @@
       "boardNames": [
         "DFRobot FireBeetle 2 ESP32-P4",
         "dfrobot_firebeetle2_esp32p4"
+      ],
+      "targets": [
+        "esp32:esp32:dfrobot_firebeetle2_esp32p4"
       ]
     },
     "pinRoles": {
@@ -99840,6 +101194,9 @@
       "boardNames": [
         "DFRobot Firebeetle 2 ESP32-S3",
         "dfrobot_firebeetle2_esp32s3"
+      ],
+      "targets": [
+        "esp32:esp32:dfrobot_firebeetle2_esp32s3"
       ]
     },
     "pinRoles": {
@@ -100255,6 +101612,9 @@
       "boardNames": [
         "DFRobot LoRaWAN ESP32-S3",
         "dfrobot_lorawan_esp32s3"
+      ],
+      "targets": [
+        "esp32:esp32:dfrobot_lorawan_esp32s3"
       ]
     },
     "pinRoles": {
@@ -100534,6 +101894,9 @@
       "boardNames": [
         "DFRobot Romeo ESP32-S3",
         "dfrobot_romeo_esp32s3"
+      ],
+      "targets": [
+        "esp32:esp32:dfrobot_romeo_esp32s3"
       ]
     },
     "pinRoles": {
@@ -100875,6 +102238,9 @@
       "boardNames": [
         "DOIT ESPduino32",
         "esp32doit-espduino"
+      ],
+      "targets": [
+        "esp32:esp32:esp32doit-espduino"
       ]
     },
     "pinRoles": {
@@ -101330,6 +102696,9 @@
       "boardNames": [
         "DPU ESP32",
         "dpu_esp32"
+      ],
+      "targets": [
+        "esp32:esp32:dpu_esp32"
       ]
     },
     "pinRoles": {
@@ -101739,6 +103108,9 @@
       "boardNames": [
         "Edge Dalton (ESP32C3)",
         "edge_dalton"
+      ],
+      "targets": [
+        "esp32:esp32:edge_dalton"
       ]
     },
     "pinRoles": {
@@ -102059,6 +103431,9 @@
       "boardNames": [
         "Elecrow CrowPanel 7.0P",
         "elecrow_crowpanel_7"
+      ],
+      "targets": [
+        "esp32:esp32:elecrow_crowpanel_7"
       ]
     },
     "pinRoles": {
@@ -102363,6 +103738,9 @@
       "boardNames": [
         "ELEGOO-ESP32-C6",
         "elegoo_esp32c6"
+      ],
+      "targets": [
+        "esp32:esp32:elegoo_esp32c6"
       ]
     },
     "pinRoles": {
@@ -102694,6 +104072,9 @@
       "boardNames": [
         "ES Developer ES32Lab",
         "es32lab"
+      ],
+      "targets": [
+        "esp32:esp32:es32lab"
       ]
     },
     "pinRoles": {
@@ -103046,6 +104427,9 @@
       "boardNames": [
         "OLIMEX ESP32-DevKit-LiPo",
         "esp32-devkitlipo"
+      ],
+      "targets": [
+        "esp32:esp32:esp32-devkitlipo"
       ]
     },
     "pinRoles": {
@@ -103453,6 +104837,9 @@
       "boardNames": [
         "OLIMEX ESP32-EVB",
         "esp32-evb"
+      ],
+      "targets": [
+        "esp32:esp32:esp32-evb"
       ]
     },
     "pinRoles": {
@@ -103746,6 +105133,9 @@
       "boardNames": [
         "OLIMEX ESP32-GATEWAY",
         "esp32-gateway"
+      ],
+      "targets": [
+        "esp32:esp32:esp32-gateway"
       ]
     },
     "pinRoles": {
@@ -104076,6 +105466,9 @@
       "boardNames": [
         "OLIMEX ESP32-POE",
         "esp32-poe"
+      ],
+      "targets": [
+        "esp32:esp32:esp32-poe"
       ]
     },
     "pinRoles": {
@@ -104313,6 +105706,9 @@
       "boardNames": [
         "OLIMEX ESP32-POE-ISO",
         "esp32-poe-iso"
+      ],
+      "targets": [
+        "esp32:esp32:esp32-poe-iso"
       ]
     },
     "pinRoles": {
@@ -104639,6 +106035,9 @@
       "boardNames": [
         "OLIMEX ESP32-SBC-FABGL",
         "esp32-sbc-fabgl"
+      ],
+      "targets": [
+        "esp32:esp32:esp32-sbc-fabgl"
       ]
     },
     "pinRoles": {
@@ -105075,6 +106474,9 @@
       "boardNames": [
         "Trueverit ESP32 Universal IoT Driver",
         "esp32-trueverit-iot-driver"
+      ],
+      "targets": [
+        "esp32:esp32:esp32-trueverit-iot-driver"
       ]
     },
     "pinRoles": {
@@ -105424,6 +106826,9 @@
       "boardNames": [
         "Trueverit ESP32 Universal IoT Driver MK II",
         "esp32-trueverit-iot-driver-mkii"
+      ],
+      "targets": [
+        "esp32:esp32:esp32-trueverit-iot-driver-mkii"
       ]
     },
     "pinRoles": {
@@ -105744,6 +107149,9 @@
       "boardNames": [
         "Electronic SweetPeas - ESP320",
         "esp320"
+      ],
+      "targets": [
+        "esp32:esp32:esp320"
       ]
     },
     "pinRoles": {
@@ -105999,6 +107407,9 @@
       "boardNames": [
         "4D Systems gen4-ESP32 Modules (ESP32-S3)",
         "gen4-ESP32-S3R8n16"
+      ],
+      "targets": [
+        "esp32:esp32:gen4-ESP32-S3R8n16"
       ]
     },
     "pinRoles": {
@@ -106261,6 +107672,9 @@
       "boardNames": [
         "OLIMEX ESP32-C6-EVB",
         "esp32c6-evb"
+      ],
+      "targets": [
+        "esp32:esp32:esp32c6-evb"
       ]
     },
     "pinRoles": {
@@ -106679,6 +108093,9 @@
       "boardNames": [
         "ESP32-WROOM-DA Module",
         "esp32da"
+      ],
+      "targets": [
+        "esp32:esp32:esp32da"
       ]
     },
     "pinRoles": {
@@ -107109,6 +108526,9 @@
       "boardNames": [
         "SparkFun ESP32 MicroMod",
         "esp32micromod"
+      ],
+      "targets": [
+        "esp32:esp32:esp32micromod"
       ]
     },
     "pinRoles": {
@@ -107490,6 +108910,9 @@
       "boardNames": [
         "4D Systems ESP32-P4 MIPI Displays",
         "esp32p4_4ds_mipi"
+      ],
+      "targets": [
+        "esp32:esp32:esp32p4_4ds_mipi"
       ]
     },
     "pinRoles": {
@@ -107921,6 +109344,9 @@
       "boardNames": [
         "4D Systems ESP32-P4 Round MIPI Displays",
         "esp32p4_4ds_mipi_round"
+      ],
+      "targets": [
+        "esp32:esp32:esp32p4_4ds_mipi_round"
       ]
     },
     "pinRoles": {
@@ -108375,6 +109801,9 @@
       "boardNames": [
         "ESP32P4 Core Board",
         "esp32p4_core_board"
+      ],
+      "targets": [
+        "esp32:esp32:esp32p4_core_board"
       ]
     },
     "pinRoles": {
@@ -108896,6 +110325,9 @@
       "boardNames": [
         "OLIMEX ESP32-S2-DevKit-Lipo",
         "esp32s2-devkitlipo"
+      ],
+      "targets": [
+        "esp32:esp32:esp32s2-devkitlipo"
       ]
     },
     "pinRoles": {
@@ -109429,6 +110861,9 @@
       "boardNames": [
         "OLIMEX ESP32-S2-DevKit-Lipo-USB",
         "esp32s2-devkitlipo-usb"
+      ],
+      "targets": [
+        "esp32:esp32:esp32s2-devkitlipo-usb"
       ]
     },
     "pinRoles": {
@@ -109948,6 +111383,9 @@
       "boardNames": [
         "SparkFun ESP32-S2 Thing Plus",
         "sparkfun_esp32s2_thing_plus"
+      ],
+      "targets": [
+        "esp32:esp32:sparkfun_esp32s2_thing_plus"
       ]
     },
     "pinRoles": {
@@ -110484,6 +111922,9 @@
       "boardNames": [
         "ESP32S2 Native USB",
         "esp32s2usb"
+      ],
+      "targets": [
+        "esp32:esp32:esp32s2usb"
       ]
     },
     "pinRoles": {
@@ -110985,6 +112426,9 @@
       "boardNames": [
         "ESP32-S3 PowerFeather",
         "esp32s3_powerfeather"
+      ],
+      "targets": [
+        "esp32:esp32:esp32s3_powerfeather"
       ]
     },
     "pinRoles": {
@@ -111413,6 +112857,9 @@
       "boardNames": [
         "ESP32-S3-Box",
         "esp32s3box"
+      ],
+      "targets": [
+        "esp32:esp32:esp32s3box"
       ]
     },
     "pinRoles": {
@@ -111739,6 +113186,9 @@
       "boardNames": [
         "ESP32S3 CAM LCD",
         "esp32s3camlcd"
+      ],
+      "targets": [
+        "esp32:esp32:esp32s3camlcd"
       ]
     },
     "pinRoles": {
@@ -112023,6 +113473,9 @@
       "boardNames": [
         "ESP32-S3-USB-OTG",
         "esp32s3usbotg"
+      ],
+      "targets": [
+        "esp32:esp32:esp32s3usbotg"
       ]
     },
     "pinRoles": {
@@ -112412,6 +113865,9 @@
       "boardNames": [
         "SparkFun ESP32 Thing",
         "esp32thing"
+      ],
+      "targets": [
+        "esp32:esp32:esp32thing"
       ]
     },
     "pinRoles": {
@@ -112884,6 +114340,9 @@
       "boardNames": [
         "SparkFun ESP32 Thing Plus",
         "esp32thing_plus"
+      ],
+      "targets": [
+        "esp32:esp32:esp32thing_plus"
       ]
     },
     "pinRoles": {
@@ -113327,6 +114786,9 @@
       "boardNames": [
         "SparkFun ESP32 Thing Plus C",
         "esp32thing_plus_c"
+      ],
+      "targets": [
+        "esp32:esp32:esp32thing_plus_c"
       ]
     },
     "pinRoles": {
@@ -113801,6 +115263,9 @@
       "boardNames": [
         "ESP32vn IoT Uno",
         "esp32vn-iot-uno"
+      ],
+      "targets": [
+        "esp32:esp32:esp32vn-iot-uno"
       ]
     },
     "pinRoles": {
@@ -114218,6 +115683,9 @@
       "boardNames": [
         "ESP-C3-M1-I-Kit",
         "esp32c3m1IKit"
+      ],
+      "targets": [
+        "esp32:esp32:esp32c3m1IKit"
       ]
     },
     "pinRoles": {
@@ -114562,6 +116030,9 @@
       "boardNames": [
         "Espressif ESP-Mosaico V1.2",
         "esp_mosaico"
+      ],
+      "targets": [
+        "esp32:esp32:esp_mosaico"
       ]
     },
     "pinRoles": {
@@ -114971,6 +116442,9 @@
       "boardNames": [
         "ESPea32",
         "espea32"
+      ],
+      "targets": [
+        "esp32:esp32:espea32"
       ]
     },
     "pinRoles": {
@@ -115461,6 +116935,9 @@
       "boardNames": [
         "ESPectro32",
         "espectro32"
+      ],
+      "targets": [
+        "esp32:esp32:espectro32"
       ]
     },
     "pinRoles": {
@@ -115954,6 +117431,9 @@
       "boardNames": [
         "ThaiEasyElec's ESPino32",
         "espino32"
+      ],
+      "targets": [
+        "esp32:esp32:espino32"
       ]
     },
     "pinRoles": {
@@ -116409,6 +117889,9 @@
       "boardNames": [
         "FED4",
         "fed4"
+      ],
+      "targets": [
+        "esp32:esp32:fed4"
       ]
     },
     "pinRoles": {
@@ -116834,6 +118317,9 @@
       "boardNames": [
         "FireBeetle-ESP32",
         "firebeetle32"
+      ],
+      "targets": [
+        "esp32:esp32:firebeetle32"
       ]
     },
     "pinRoles": {
@@ -117281,6 +118767,9 @@
       "boardNames": [
         "ESP32 FM DevKit",
         "fm-devkit"
+      ],
+      "targets": [
+        "esp32:esp32:fm-devkit"
       ]
     },
     "pinRoles": {
@@ -117684,6 +119173,9 @@
       "boardNames": [
         "FoBE Quill ESP32S3 Mesh",
         "fobe_quill_esp32s3_mesh"
+      ],
+      "targets": [
+        "esp32:esp32:fobe_quill_esp32s3_mesh"
       ]
     },
     "pinRoles": {
@@ -118204,6 +119696,9 @@
       "boardNames": [
         "Franzininho WiFi",
         "franzininho_wifi_esp32s2"
+      ],
+      "targets": [
+        "esp32:esp32:franzininho_wifi_esp32s2"
       ]
     },
     "pinRoles": {
@@ -118737,6 +120232,9 @@
       "boardNames": [
         "Franzininho WiFi MSC",
         "franzininho_wifi_msc_esp32s2"
+      ],
+      "targets": [
+        "esp32:esp32:franzininho_wifi_msc_esp32s2"
       ]
     },
     "pinRoles": {
@@ -119261,6 +120759,9 @@
       "boardNames": [
         "Fri3d Badge 2024 (ESP32-S3-WROOM-1)",
         "fri3d_2024_esp32s3"
+      ],
+      "targets": [
+        "esp32:esp32:fri3d_2024_esp32s3"
       ]
     },
     "pinRoles": {
@@ -119761,6 +121262,9 @@
       "boardNames": [
         "Frog Board ESP32",
         "frogboard"
+      ],
+      "targets": [
+        "esp32:esp32:frogboard"
       ]
     },
     "pinRoles": {
@@ -120198,6 +121702,9 @@
       "core": "esp32",
       "boardNames": [
         "ftSwarmControlUSBC"
+      ],
+      "targets": [
+        "esp32:esp32:ftSwarmControlUSBC"
       ]
     },
     "pinRoles": {
@@ -120545,6 +122052,9 @@
       "core": "esp32",
       "boardNames": [
         "ftSwarmControlUSBMicro"
+      ],
+      "targets": [
+        "esp32:esp32:ftSwarmControlUSBMicro"
       ]
     },
     "pinRoles": {
@@ -120854,6 +122364,9 @@
       "core": "esp32",
       "boardNames": [
         "ftSwarmDuino"
+      ],
+      "targets": [
+        "esp32:esp32:ftSwarmDuino"
       ]
     },
     "pinRoles": {
@@ -121077,6 +122590,9 @@
       "core": "esp32",
       "boardNames": [
         "ftSwarmJST"
+      ],
+      "targets": [
+        "esp32:esp32:ftSwarmJST"
       ]
     },
     "pinRoles": {
@@ -121386,6 +122902,9 @@
       "core": "esp32",
       "boardNames": [
         "ftSwarmPwrDrive"
+      ],
+      "targets": [
+        "esp32:esp32:ftSwarmPwrDrive"
       ]
     },
     "pinRoles": {
@@ -121608,6 +123127,9 @@
       "core": "esp32",
       "boardNames": [
         "ftSwarmRC"
+      ],
+      "targets": [
+        "esp32:esp32:ftSwarmRC"
       ]
     },
     "pinRoles": {
@@ -121958,6 +123480,9 @@
       "core": "esp32",
       "boardNames": [
         "ftSwarmRS"
+      ],
+      "targets": [
+        "esp32:esp32:ftSwarmRS"
       ]
     },
     "pinRoles": {
@@ -122335,6 +123860,9 @@
       "core": "esp32",
       "boardNames": [
         "ftSwarmXL"
+      ],
+      "targets": [
+        "esp32:esp32:ftSwarmXL"
       ]
     },
     "pinRoles": {
@@ -122714,6 +124242,9 @@
       "boardNames": [
         "Pycom GPy",
         "gpy"
+      ],
+      "targets": [
+        "esp32:esp32:gpy"
       ]
     },
     "pinRoles": {
@@ -123204,6 +124735,9 @@
       "boardNames": [
         "ProtoCentral HealthyPi 4",
         "healthypi4"
+      ],
+      "targets": [
+        "esp32:esp32:healthypi4"
       ]
     },
     "pinRoles": {
@@ -123699,6 +125233,9 @@
       "boardNames": [
         "Heltec Capsule Sensor (V3)",
         "heltec_capsule_sensor_V3"
+      ],
+      "targets": [
+        "esp32:esp32:heltec_capsule_sensor_V3"
       ]
     },
     "pinRoles": {
@@ -124208,6 +125745,9 @@
       "boardNames": [
         "Heltec E-Ink Driver",
         "heltec_ht_de01"
+      ],
+      "targets": [
+        "esp32:esp32:heltec_ht_de01"
       ]
     },
     "pinRoles": {
@@ -124702,6 +126242,9 @@
       "boardNames": [
         "Heltec Vision Master E290",
         "heltec_vision_master_e290"
+      ],
+      "targets": [
+        "esp32:esp32:heltec_vision_master_e290"
       ]
     },
     "pinRoles": {
@@ -125215,6 +126758,9 @@
       "boardNames": [
         "Heltec Vision Master E213",
         "heltec_vision_master_e_213"
+      ],
+      "targets": [
+        "esp32:esp32:heltec_vision_master_e_213"
       ]
     },
     "pinRoles": {
@@ -125722,6 +127268,9 @@
       "boardNames": [
         "Heltec Vision Master T190",
         "heltec_vision_master_t190"
+      ],
+      "targets": [
+        "esp32:esp32:heltec_vision_master_t190"
       ]
     },
     "pinRoles": {
@@ -126224,6 +127773,9 @@
       "boardNames": [
         "Heltec WiFi Kit 32",
         "heltec_wifi_kit_32"
+      ],
+      "targets": [
+        "esp32:esp32:heltec_wifi_kit_32"
       ]
     },
     "pinRoles": {
@@ -126742,6 +128294,9 @@
       "boardNames": [
         "Heltec WiFi Kit 32(V3)",
         "heltec_wifi_kit_32_V3"
+      ],
+      "targets": [
+        "esp32:esp32:heltec_wifi_kit_32_V3"
       ]
     },
     "pinRoles": {
@@ -127253,6 +128808,9 @@
       "boardNames": [
         "Heltec WiFi LoRa 32",
         "heltec_wifi_lora_32"
+      ],
+      "targets": [
+        "esp32:esp32:heltec_wifi_lora_32"
       ]
     },
     "pinRoles": {
@@ -127733,6 +129291,9 @@
       "boardNames": [
         "Heltec WiFi LoRa 32(V2)",
         "heltec_wifi_lora_32_V2"
+      ],
+      "targets": [
+        "esp32:esp32:heltec_wifi_lora_32_V2"
       ]
     },
     "pinRoles": {
@@ -128226,6 +129787,9 @@
       "boardNames": [
         "Heltec WiFi LoRa 32(V3)",
         "heltec_wifi_lora_32_V3"
+      ],
+      "targets": [
+        "esp32:esp32:heltec_wifi_lora_32_V3"
       ]
     },
     "pinRoles": {
@@ -128744,6 +130308,9 @@
       "boardNames": [
         "Heltec WiFi LoRa 32(V4)",
         "heltec_wifi_lora_32_V4"
+      ],
+      "targets": [
+        "esp32:esp32:heltec_wifi_lora_32_V4"
       ]
     },
     "pinRoles": {
@@ -129157,6 +130724,9 @@
       "boardNames": [
         "Heltec Wireless Bridge",
         "heltec_wireless_bridge"
+      ],
+      "targets": [
+        "esp32:esp32:heltec_wireless_bridge"
       ]
     },
     "pinRoles": {
@@ -129436,6 +131006,9 @@
       "boardNames": [
         "Heltec Wireless Mini Shell",
         "heltec_wireless_mini_shell"
+      ],
+      "targets": [
+        "esp32:esp32:heltec_wireless_mini_shell"
       ]
     },
     "pinRoles": {
@@ -129833,6 +131406,9 @@
       "boardNames": [
         "Heltec Wireless Paper",
         "heltec_wireless_paper"
+      ],
+      "targets": [
+        "esp32:esp32:heltec_wireless_paper"
       ]
     },
     "pinRoles": {
@@ -130324,6 +131900,9 @@
       "boardNames": [
         "Heltec Wireless Shell (V3)",
         "heltec_wireless_shell_V3"
+      ],
+      "targets": [
+        "esp32:esp32:heltec_wireless_shell_V3"
       ]
     },
     "pinRoles": {
@@ -130821,6 +132400,9 @@
       "boardNames": [
         "Heltec Wireless Stick",
         "heltec_wireless_stick"
+      ],
+      "targets": [
+        "esp32:esp32:heltec_wireless_stick"
       ]
     },
     "pinRoles": {
@@ -131301,6 +132883,9 @@
       "boardNames": [
         "Heltec Wireless Stick Lite / Wireless Shell",
         "heltec_wireless_stick_lite"
+      ],
+      "targets": [
+        "esp32:esp32:heltec_wireless_stick_lite"
       ]
     },
     "pinRoles": {
@@ -131772,6 +133357,9 @@
       "boardNames": [
         "Heltec Wireless Stick Lite(V3)",
         "heltec_wireless_stick_lite_V3"
+      ],
+      "targets": [
+        "esp32:esp32:heltec_wireless_stick_lite_V3"
       ]
     },
     "pinRoles": {
@@ -132255,6 +133843,9 @@
       "boardNames": [
         "Heltec Wireless Stick(V3)",
         "heltec_wireless_stick_V3"
+      ],
+      "targets": [
+        "esp32:esp32:heltec_wireless_stick_V3"
       ]
     },
     "pinRoles": {
@@ -132768,6 +134359,9 @@
       "boardNames": [
         "Heltec Wireless Tracker",
         "heltec_wireless_tracker"
+      ],
+      "targets": [
+        "esp32:esp32:heltec_wireless_tracker"
       ]
     },
     "pinRoles": {
@@ -133275,6 +134869,9 @@
       "boardNames": [
         "Heltec Wireless Tracker(V2)",
         "heltec_wireless_tracker_v2"
+      ],
+      "targets": [
+        "esp32:esp32:heltec_wireless_tracker_v2"
       ]
     },
     "pinRoles": {
@@ -133767,6 +135364,9 @@
       "boardNames": [
         "HONEYLemon",
         "honeylemon"
+      ],
+      "targets": [
+        "esp32:esp32:honeylemon"
       ]
     },
     "pinRoles": {
@@ -134257,6 +135857,9 @@
       "boardNames": [
         "Hornbill ESP32 Dev",
         "hornbill32dev"
+      ],
+      "targets": [
+        "esp32:esp32:hornbill32dev"
       ]
     },
     "pinRoles": {
@@ -134699,6 +136302,9 @@
       "boardNames": [
         "Hornbill ESP32 Minima",
         "hornbill32minima"
+      ],
+      "targets": [
+        "esp32:esp32:hornbill32minima"
       ]
     },
     "pinRoles": {
@@ -135026,6 +136632,9 @@
       "boardNames": [
         "Huidu HD-WF2",
         "huidu_hd_wf2"
+      ],
+      "targets": [
+        "esp32:esp32:huidu_hd_wf2"
       ]
     },
     "pinRoles": {
@@ -135309,6 +136918,9 @@
       "boardNames": [
         "Huidu HD-WF4",
         "huidu_hd_wf4"
+      ],
+      "targets": [
+        "esp32:esp32:huidu_hd_wf4"
       ]
     },
     "pinRoles": {
@@ -135621,6 +137233,9 @@
       "boardNames": [
         "IMBRIOS LOGSENS_V1P1",
         "imbrios-logsens-v1p1"
+      ],
+      "targets": [
+        "esp32:esp32:imbrios-logsens-v1p1"
       ]
     },
     "pinRoles": {
@@ -136031,6 +137646,9 @@
       "boardNames": [
         "IntoRobot Fig",
         "intorobot-fig"
+      ],
+      "targets": [
+        "esp32:esp32:intorobot-fig"
       ]
     },
     "pinRoles": {
@@ -136492,6 +138110,10 @@
         "ioxesp32",
         "ioxesp32ps",
         "IOXESP32PS"
+      ],
+      "targets": [
+        "esp32:esp32:ioxesp32",
+        "esp32:esp32:ioxesp32ps"
       ]
     },
     "pinRoles": {
@@ -136936,6 +138558,9 @@
       "boardNames": [
         "IOXESP32-C6",
         "ioxesp32c6"
+      ],
+      "targets": [
+        "esp32:esp32:ioxesp32c6"
       ]
     },
     "pinRoles": {
@@ -137281,6 +138906,9 @@
       "boardNames": [
         "ESP32-2432S028R CYD",
         "jczn_2432s028r"
+      ],
+      "targets": [
+        "esp32:esp32:jczn_2432s028r"
       ]
     },
     "pinRoles": {
@@ -137632,6 +139260,9 @@
       "boardNames": [
         "Kode Dot",
         "kodedot"
+      ],
+      "targets": [
+        "esp32:esp32:kodedot"
       ]
     },
     "pinRoles": {
@@ -137961,6 +139592,9 @@
       "boardNames": [
         "LilyGO T3-S3 LR1121",
         "lilygo_t3s3"
+      ],
+      "targets": [
+        "esp32:esp32:lilygo_t3s3:Revision=Radio_LR1121"
       ]
     },
     "pinRoles": {
@@ -138243,6 +139877,9 @@
       "boardNames": [
         "LilyGO T3-S3 SX1262",
         "lilygo_t3s3"
+      ],
+      "targets": [
+        "esp32:esp32:lilygo_t3s3:Revision=Radio_SX1262"
       ]
     },
     "pinRoles": {
@@ -138526,6 +140163,10 @@
         "LilyGO T3-S3 SX1276/78",
         "lilygo_t3s3",
         "LilyGO T3-S3 SX1278"
+      ],
+      "targets": [
+        "esp32:esp32:lilygo_t3s3:Revision=Radio_SX1276",
+        "esp32:esp32:lilygo_t3s3:Revision=Radio_SX1278"
       ]
     },
     "pinRoles": {
@@ -138808,6 +140449,9 @@
       "boardNames": [
         "LilyGO T3-S3 SX1280",
         "lilygo_t3s3"
+      ],
+      "targets": [
+        "esp32:esp32:lilygo_t3s3:Revision=Radio_SX1280"
       ]
     },
     "pinRoles": {
@@ -139090,6 +140734,9 @@
       "boardNames": [
         "LilyGO T3-S3 SX1280PA",
         "lilygo_t3s3"
+      ],
+      "targets": [
+        "esp32:esp32:lilygo_t3s3:Revision=Radio_SX1280PA"
       ]
     },
     "pinRoles": {
@@ -139451,6 +141098,9 @@
       "boardNames": [
         "LilyGo T-Display",
         "lilygo_t_display"
+      ],
+      "targets": [
+        "esp32:esp32:lilygo_t_display"
       ]
     },
     "pinRoles": {
@@ -139891,6 +141541,9 @@
       "boardNames": [
         "LilyGo T-Display-S3",
         "lilygo_t_display_s3"
+      ],
+      "targets": [
+        "esp32:esp32:lilygo_t_display_s3"
       ]
     },
     "pinRoles": {
@@ -140258,6 +141911,9 @@
       "boardNames": [
         "LilyGo T-ETH-Lite",
         "lilygo_t_eth_lite"
+      ],
+      "targets": [
+        "esp32:esp32:lilygo_t_eth_lite"
       ]
     },
     "pinRoles": {
@@ -140556,6 +142212,9 @@
       "boardNames": [
         "LilyGo T-Deck",
         "lilygo_tdeck"
+      ],
+      "targets": [
+        "esp32:esp32:lilygo_tdeck"
       ]
     },
     "pinRoles": {
@@ -140827,6 +142486,9 @@
       "boardNames": [
         "LilyGo-T-LoRa-Pager",
         "tlora_pager"
+      ],
+      "targets": [
+        "esp32:esp32:tlora_pager"
       ]
     },
     "pinRoles": {
@@ -141098,6 +142760,9 @@
       "boardNames": [
         "LilyGo T-Watch-S3",
         "twatchs3"
+      ],
+      "targets": [
+        "esp32:esp32:twatchs3"
       ]
     },
     "pinRoles": {
@@ -141345,6 +143010,9 @@
       "boardNames": [
         "LilyGo T-Watch-Ultra",
         "twatch_ultra"
+      ],
+      "targets": [
+        "esp32:esp32:twatch_ultra"
       ]
     },
     "pinRoles": {
@@ -141662,6 +143330,9 @@
       "boardNames": [
         "Lion:Bit Dev Board",
         "lionbit"
+      ],
+      "targets": [
+        "esp32:esp32:lionbit"
       ]
     },
     "pinRoles": {
@@ -142123,6 +143794,9 @@
       "boardNames": [
         "Lion:Bit S3 STEM Dev Board",
         "lionbits3"
+      ],
+      "targets": [
+        "esp32:esp32:lionbits3"
       ]
     },
     "pinRoles": {
@@ -142648,6 +144322,9 @@
       "boardNames": [
         "LoPy",
         "lopy"
+      ],
+      "targets": [
+        "esp32:esp32:lopy"
       ]
     },
     "pinRoles": {
@@ -143139,6 +144816,9 @@
       "boardNames": [
         "LoPy4",
         "lopy4"
+      ],
+      "targets": [
+        "esp32:esp32:lopy4"
       ]
     },
     "pinRoles": {
@@ -143550,6 +145230,9 @@
       "boardNames": [
         "M5Atom",
         "m5stack_atom"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_atom"
       ]
     },
     "pinRoles": {
@@ -143813,6 +145496,9 @@
       "boardNames": [
         "M5AtomS3",
         "m5stack_atoms3"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_atoms3"
       ]
     },
     "pinRoles": {
@@ -144060,6 +145746,9 @@
       "boardNames": [
         "M5Capsule",
         "m5stack_capsule"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_capsule"
       ]
     },
     "pinRoles": {
@@ -144331,6 +146020,9 @@
       "boardNames": [
         "M5Cardputer",
         "m5stack_cardputer"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_cardputer"
       ]
     },
     "pinRoles": {
@@ -144602,6 +146294,9 @@
       "boardNames": [
         "M5Core",
         "m5stack_core"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_core"
       ]
     },
     "pinRoles": {
@@ -144865,6 +146560,9 @@
       "boardNames": [
         "M5Core2",
         "m5stack_core2"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_core2"
       ]
     },
     "pinRoles": {
@@ -145137,6 +146835,9 @@
       "boardNames": [
         "M5CoreInk",
         "m5stack_coreink"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_coreink"
       ]
     },
     "pinRoles": {
@@ -145408,6 +147109,9 @@
       "boardNames": [
         "M5CoreS3",
         "m5stack_cores3"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_cores3"
       ]
     },
     "pinRoles": {
@@ -145679,6 +147383,9 @@
       "boardNames": [
         "M5Dial",
         "m5stack_dial"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_dial"
       ]
     },
     "pinRoles": {
@@ -145950,6 +147657,9 @@
       "boardNames": [
         "M5DinMeter",
         "m5stack_dinmeter"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_dinmeter"
       ]
     },
     "pinRoles": {
@@ -146221,6 +147931,9 @@
       "boardNames": [
         "M5Fire",
         "m5stack_fire"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_fire"
       ]
     },
     "pinRoles": {
@@ -146486,6 +148199,9 @@
       "boardNames": [
         "M5NanoC6",
         "m5stack_nanoc6"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_nanoc6"
       ]
     },
     "pinRoles": {
@@ -146792,6 +148508,9 @@
       "boardNames": [
         "M5Paper",
         "m5stack_paper"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_paper"
       ]
     },
     "pinRoles": {
@@ -147046,6 +148765,9 @@
       "boardNames": [
         "M5PoECAM",
         "m5stack_poe_cam"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_poe_cam"
       ]
     },
     "pinRoles": {
@@ -147297,6 +149019,9 @@
       "boardNames": [
         "M5StampC3",
         "m5stack_stamp_c3"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_stamp_c3"
       ]
     },
     "pinRoles": {
@@ -147610,6 +149335,9 @@
       "boardNames": [
         "M5StampPico",
         "m5stack_stamp_pico"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_stamp_pico"
       ]
     },
     "pinRoles": {
@@ -147855,6 +149583,9 @@
       "boardNames": [
         "M5StampS3",
         "m5stack_stamp_s3"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_stamp_s3"
       ]
     },
     "pinRoles": {
@@ -148073,6 +149804,9 @@
       "boardNames": [
         "M5Station",
         "m5stack_station"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_station"
       ]
     },
     "pinRoles": {
@@ -148321,6 +150055,9 @@
       "boardNames": [
         "M5StickC",
         "m5stack_stickc"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_stickc"
       ]
     },
     "pinRoles": {
@@ -148593,6 +150330,9 @@
       "boardNames": [
         "M5StickCPlus",
         "m5stack_stickc_plus"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_stickc_plus"
       ]
     },
     "pinRoles": {
@@ -148865,6 +150605,9 @@
       "boardNames": [
         "M5StickCPlus2",
         "m5stack_stickc_plus2"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_stickc_plus2"
       ]
     },
     "pinRoles": {
@@ -149201,6 +150944,9 @@
       "boardNames": [
         "M5Tab5",
         "m5stack_tab5"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_tab5"
       ]
     },
     "pinRoles": {
@@ -149616,6 +151362,9 @@
       "boardNames": [
         "M5TimerCAM",
         "m5stack_timer_cam"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_timer_cam"
       ]
     },
     "pinRoles": {
@@ -149872,6 +151621,9 @@
       "boardNames": [
         "M5Tough",
         "m5stack_tough"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_tough"
       ]
     },
     "pinRoles": {
@@ -150146,6 +151898,9 @@
       "boardNames": [
         "M5UnitCAM",
         "m5stack_unit_cam"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_unit_cam"
       ]
     },
     "pinRoles": {
@@ -150384,6 +152139,9 @@
       "boardNames": [
         "M5UnitCAMS3",
         "m5stack_unit_cams3"
+      ],
+      "targets": [
+        "esp32:esp32:m5stack_unit_cams3"
       ]
     },
     "pinRoles": {
@@ -150695,6 +152453,9 @@
       "boardNames": [
         "MagicBit",
         "magicbit"
+      ],
+      "targets": [
+        "esp32:esp32:magicbit"
       ]
     },
     "pinRoles": {
@@ -151135,6 +152896,9 @@
       "boardNames": [
         "MakerGO ESP32 C3 SuperMini",
         "makergo_c3_supermini"
+      ],
+      "targets": [
+        "esp32:esp32:makergo_c3_supermini"
       ]
     },
     "pinRoles": {
@@ -151527,6 +153291,9 @@
       "boardNames": [
         "MakerGO ESP32 C6 SuperMini",
         "makergo_c6_supermini"
+      ],
+      "targets": [
+        "esp32:esp32:makergo_c6_supermini"
       ]
     },
     "pinRoles": {
@@ -152017,6 +153784,9 @@
       "boardNames": [
         "mannaNAUTA",
         "mannanauta"
+      ],
+      "targets": [
+        "esp32:esp32:mannanauta"
       ]
     },
     "pinRoles": {
@@ -152459,6 +154229,9 @@
       "boardNames": [
         "Silicognition ManT1S",
         "mant1s"
+      ],
+      "targets": [
+        "esp32:esp32:mant1s"
       ]
     },
     "pinRoles": {
@@ -152808,6 +154581,9 @@
       "boardNames": [
         "Metro ESP-32",
         "metro_esp-32"
+      ],
+      "targets": [
+        "esp32:esp32:metro_esp-32"
       ]
     },
     "pinRoles": {
@@ -153144,6 +154920,9 @@
       "boardNames": [
         "MGBOT IOTIK 32A",
         "mgbot-iotik32a"
+      ],
+      "targets": [
+        "esp32:esp32:mgbot-iotik32a"
       ]
     },
     "pinRoles": {
@@ -153634,6 +155413,9 @@
       "boardNames": [
         "MGBOT IOTIK 32B",
         "mgbot-iotik32b"
+      ],
+      "targets": [
+        "esp32:esp32:mgbot-iotik32b"
       ]
     },
     "pinRoles": {
@@ -154124,6 +155906,9 @@
       "boardNames": [
         "MH ET LIVE ESP32DevKIT",
         "mhetesp32devkit"
+      ],
+      "targets": [
+        "esp32:esp32:mhetesp32devkit"
       ]
     },
     "pinRoles": {
@@ -154614,6 +156399,9 @@
       "boardNames": [
         "MH ET LIVE ESP32MiniKit",
         "mhetesp32minikit"
+      ],
+      "targets": [
+        "esp32:esp32:mhetesp32minikit"
       ]
     },
     "pinRoles": {
@@ -155120,6 +156908,9 @@
       "boardNames": [
         "microS2",
         "micros2"
+      ],
+      "targets": [
+        "esp32:esp32:micros2"
       ]
     },
     "pinRoles": {
@@ -155645,6 +157436,9 @@
       "boardNames": [
         "Labplus mPython",
         "mPython"
+      ],
+      "targets": [
+        "esp32:esp32:mPython"
       ]
     },
     "pinRoles": {
@@ -156113,6 +157907,9 @@
       "boardNames": [
         "Namino Arancio",
         "namino_arancio"
+      ],
+      "targets": [
+        "esp32:esp32:namino_arancio"
       ]
     },
     "pinRoles": {
@@ -156532,6 +158329,9 @@
       "boardNames": [
         "Namino Bianco",
         "namino_bianco"
+      ],
+      "targets": [
+        "esp32:esp32:namino_bianco"
       ]
     },
     "pinRoles": {
@@ -156939,6 +158739,9 @@
       "boardNames": [
         "Namino Rosso",
         "namino_rosso"
+      ],
+      "targets": [
+        "esp32:esp32:namino_rosso"
       ]
     },
     "pinRoles": {
@@ -157398,6 +159201,9 @@
       "boardNames": [
         "Nano32",
         "nano32"
+      ],
+      "targets": [
+        "esp32:esp32:nano32"
       ]
     },
     "pinRoles": {
@@ -157917,6 +159723,9 @@
       "boardNames": [
         "u-blox NINA-W10 series (ESP32)",
         "nina_w10"
+      ],
+      "targets": [
+        "esp32:esp32:nina_w10"
       ]
     },
     "pinRoles": {
@@ -158437,6 +160246,9 @@
       "boardNames": [
         "Node32s",
         "node32s"
+      ],
+      "targets": [
+        "esp32:esp32:node32s"
       ]
     },
     "pinRoles": {
@@ -158927,6 +160739,9 @@
       "boardNames": [
         "NodeMCU-32S",
         "nodemcu-32s"
+      ],
+      "targets": [
+        "esp32:esp32:nodemcu-32s"
       ]
     },
     "pinRoles": {
@@ -159360,6 +161175,9 @@
       "boardNames": [
         "Nologo ESP32C3 Super Mini",
         "nologo_esp32c3_super_mini"
+      ],
+      "targets": [
+        "esp32:esp32:nologo_esp32c3_super_mini"
       ]
     },
     "pinRoles": {
@@ -159692,6 +161510,9 @@
       "boardNames": [
         "Nologo ESP32S3 Pico",
         "nologo_esp32s3_pico"
+      ],
+      "targets": [
+        "esp32:esp32:nologo_esp32s3_pico"
       ]
     },
     "pinRoles": {
@@ -160064,6 +161885,9 @@
       "boardNames": [
         "u-blox NORA-W10 series (ESP32-S3)",
         "nora_w10"
+      ],
+      "targets": [
+        "esp32:esp32:nora_w10"
       ]
     },
     "pinRoles": {
@@ -160519,6 +162343,9 @@
       "boardNames": [
         "ODROID ESP32",
         "odroid_esp32"
+      ],
+      "targets": [
+        "esp32:esp32:odroid_esp32"
       ]
     },
     "pinRoles": {
@@ -160861,6 +162688,9 @@
       "boardNames": [
         "Onehorse ESP32 Dev Module",
         "onehorse32dev"
+      ],
+      "targets": [
+        "esp32:esp32:onehorse32dev"
       ]
     },
     "pinRoles": {
@@ -161354,6 +163184,9 @@
       "boardNames": [
         "INEX OpenKB",
         "OpenKB"
+      ],
+      "targets": [
+        "esp32:esp32:OpenKB"
       ]
     },
     "pinRoles": {
@@ -161806,6 +163639,9 @@
       "boardNames": [
         "OROCA EduBot",
         "oroca_edubot"
+      ],
+      "targets": [
+        "esp32:esp32:oroca_edubot"
       ]
     },
     "pinRoles": {
@@ -162258,6 +164094,9 @@
       "boardNames": [
         "Ozobot DRVKit",
         "ozobot_drvkit"
+      ],
+      "targets": [
+        "esp32:esp32:ozobot_drvkit"
       ]
     },
     "pinRoles": {
@@ -162838,6 +164677,9 @@
       "boardNames": [
         "PandaByte x32 - ESP32",
         "pandabyte_x32"
+      ],
+      "targets": [
+        "esp32:esp32:pandabyte_x32"
       ]
     },
     "pinRoles": {
@@ -163291,6 +165133,9 @@
       "boardNames": [
         "Pandabyte xC3m - ESP32C3",
         "pandabyte_xc3m"
+      ],
+      "targets": [
+        "esp32:esp32:pandabyte_xc3m"
       ]
     },
     "pinRoles": {
@@ -163664,6 +165509,9 @@
       "boardNames": [
         "Pandabyte xC5 - ESP32C5",
         "pandabyte_xc5"
+      ],
+      "targets": [
+        "esp32:esp32:pandabyte_xc5"
       ]
     },
     "pinRoles": {
@@ -164020,6 +165868,9 @@
       "boardNames": [
         "PandaByte xC6 - ESP32C6",
         "pandabyte_xc6"
+      ],
+      "targets": [
+        "esp32:esp32:pandabyte_xc6"
       ]
     },
     "pinRoles": {
@@ -164435,6 +166286,9 @@
       "boardNames": [
         "PandaByte xS3 - ESP32S3",
         "pandabyte_xs3"
+      ],
+      "targets": [
+        "esp32:esp32:pandabyte_xs3"
       ]
     },
     "pinRoles": {
@@ -164854,6 +166708,9 @@
       "boardNames": [
         "Pcbcupid Cypher",
         "pcbcupid_cypher"
+      ],
+      "targets": [
+        "esp32:esp32:pcbcupid_cypher"
       ]
     },
     "pinRoles": {
@@ -165184,6 +167041,9 @@
       "boardNames": [
         "Pcbcupid GLYPH C5",
         "pcbcupid_glyph_c5"
+      ],
+      "targets": [
+        "esp32:esp32:pcbcupid_glyph_c5"
       ]
     },
     "pinRoles": {
@@ -165632,6 +167492,9 @@
       "boardNames": [
         "Pcbcupid GLYPH S3",
         "Pcbcupid_GLYPH_S3"
+      ],
+      "targets": [
+        "esp32:esp32:Pcbcupid_GLYPH_S3"
       ]
     },
     "pinRoles": {
@@ -166104,6 +167967,9 @@
       "boardNames": [
         "Pcbcupid GLYPH S3 PSRAM",
         "Pcbcupid_GLYPH_S3_PSRAM"
+      ],
+      "targets": [
+        "esp32:esp32:Pcbcupid_GLYPH_S3_PSRAM"
       ]
     },
     "pinRoles": {
@@ -166576,6 +168442,9 @@
       "boardNames": [
         "Pcbcupid GLYPH S3 Lucid",
         "pcbcupid_s3_lucid"
+      ],
+      "targets": [
+        "esp32:esp32:pcbcupid_s3_lucid"
       ]
     },
     "pinRoles": {
@@ -167013,6 +168882,9 @@
       "boardNames": [
         "Piranha ESP-32",
         "piranha_esp-32"
+      ],
+      "targets": [
+        "esp32:esp32:piranha_esp-32"
       ]
     },
     "pinRoles": {
@@ -167462,6 +169334,10 @@
         "pocket_32",
         "WeMosBat",
         "WeMos WiFi&Bluetooth Battery"
+      ],
+      "targets": [
+        "esp32:esp32:pocket_32",
+        "esp32:esp32:WeMosBat"
       ]
     },
     "pinRoles": {
@@ -167959,6 +169835,9 @@
       "boardNames": [
         "Noduino Quantum",
         "quantum"
+      ],
+      "targets": [
+        "esp32:esp32:quantum"
       ]
     },
     "pinRoles": {
@@ -168422,6 +170301,9 @@
       "boardNames": [
         "Raiden S0-1",
         "raiden_s01"
+      ],
+      "targets": [
+        "esp32:esp32:raiden_s01"
       ]
     },
     "pinRoles": {
@@ -168790,6 +170672,9 @@
       "boardNames": [
         "RAKwireless RAK3112",
         "rakwireless_rak3112"
+      ],
+      "targets": [
+        "esp32:esp32:rakwireless_rak3112"
       ]
     },
     "pinRoles": {
@@ -169151,6 +171036,9 @@
       "boardNames": [
         "RedPill(+) ESP32-S3",
         "redpill_esp32s3"
+      ],
+      "targets": [
+        "esp32:esp32:redpill_esp32s3"
       ]
     },
     "pinRoles": {
@@ -169636,6 +171524,9 @@
       "boardNames": [
         "RoboHeart Hercules",
         "roboheart_hercules"
+      ],
+      "targets": [
+        "esp32:esp32:roboheart_hercules"
       ]
     },
     "pinRoles": {
@@ -170037,6 +171928,9 @@
       "boardNames": [
         "senseBox MCU Eye",
         "sensebox_eye"
+      ],
+      "targets": [
+        "esp32:esp32:sensebox_eye"
       ]
     },
     "pinRoles": {
@@ -170386,6 +172280,9 @@
       "boardNames": [
         "senseBox MCU-S2 ESP32-S2",
         "sensebox_mcu_esp32s2"
+      ],
+      "targets": [
+        "esp32:esp32:sensebox_mcu_esp32s2"
       ]
     },
     "pinRoles": {
@@ -170766,6 +172663,9 @@
       "boardNames": [
         "Soldered NULA CAN ESP32S3",
         "soldered_nula_can_esp32s3"
+      ],
+      "targets": [
+        "esp32:esp32:soldered_nula_can_esp32s3"
       ]
     },
     "pinRoles": {
@@ -171165,6 +173065,9 @@
       "boardNames": [
         "Soldered NULA DeepSleep ESP32S3",
         "soldered_nula_deepsleep_esp32s3"
+      ],
+      "targets": [
+        "esp32:esp32:soldered_nula_deepsleep_esp32s3"
       ]
     },
     "pinRoles": {
@@ -171584,6 +173487,9 @@
       "boardNames": [
         "Soldered NULA Dual ESP32C5",
         "soldered_nula_dual_esp32c5"
+      ],
+      "targets": [
+        "esp32:esp32:soldered_nula_dual_esp32c5"
       ]
     },
     "pinRoles": {
@@ -171991,6 +173897,9 @@
       "boardNames": [
         "Soldered NULA Mini ESP32C6",
         "soldered_nula_mini_esp32c6"
+      ],
+      "targets": [
+        "esp32:esp32:soldered_nula_mini_esp32c6"
       ]
     },
     "pinRoles": {
@@ -172381,6 +174290,9 @@
       "boardNames": [
         "SparkFun ESP32 IoT RedBoard",
         "sparkfun_esp32_iot_redboard"
+      ],
+      "targets": [
+        "esp32:esp32:sparkfun_esp32_iot_redboard"
       ]
     },
     "pinRoles": {
@@ -172820,6 +174732,9 @@
       "boardNames": [
         "SparkFun ESP32-C5 Thing Plus",
         "sparkfun_esp32c5_thing_plus"
+      ],
+      "targets": [
+        "esp32:esp32:sparkfun_esp32c5_thing_plus"
       ]
     },
     "pinRoles": {
@@ -173170,6 +175085,9 @@
       "boardNames": [
         "SparkFun ESP32-C6 Qwiic Pocket",
         "sparkfun_esp32c6_qwiic_pocket"
+      ],
+      "targets": [
+        "esp32:esp32:sparkfun_esp32c6_qwiic_pocket"
       ]
     },
     "pinRoles": {
@@ -173508,6 +175426,9 @@
       "boardNames": [
         "SparkFun ESP32-C6 Thing Plus",
         "sparkfun_esp32c6_thing_plus"
+      ],
+      "targets": [
+        "esp32:esp32:sparkfun_esp32c6_thing_plus"
       ]
     },
     "pinRoles": {
@@ -173898,6 +175819,9 @@
       "boardNames": [
         "SparkFun IoT RedBoard - ESP32-P4 (PoE)",
         "sparkfun_esp32p4_iot_redboard_poe"
+      ],
+      "targets": [
+        "esp32:esp32:sparkfun_esp32p4_iot_redboard_poe"
       ]
     },
     "pinRoles": {
@@ -174363,6 +176287,9 @@
       "boardNames": [
         "SparkFun IoT RedBoard - ESP32-P4 (WiFi/BLE)",
         "sparkfun_esp32p4_iot_redboard_wifi"
+      ],
+      "targets": [
+        "esp32:esp32:sparkfun_esp32p4_iot_redboard_wifi"
       ]
     },
     "pinRoles": {
@@ -174791,6 +176718,9 @@
       "boardNames": [
         "SparkFun ESP32-S3 Thing Plus",
         "sparkfun_esp32s3_thing_plus"
+      ],
+      "targets": [
+        "esp32:esp32:sparkfun_esp32s3_thing_plus"
       ]
     },
     "pinRoles": {
@@ -175221,6 +177151,9 @@
       "boardNames": [
         "SparkFun LoRa Gateway 1-Channel",
         "sparkfun_lora_gateway_1-channel"
+      ],
+      "targets": [
+        "esp32:esp32:sparkfun_lora_gateway_1-channel"
       ]
     },
     "pinRoles": {
@@ -175657,6 +177590,9 @@
       "boardNames": [
         "SparkFun Pro Micro - ESP32C3",
         "sparkfun_pro_micro_esp32c3"
+      ],
+      "targets": [
+        "esp32:esp32:sparkfun_pro_micro_esp32c3"
       ]
     },
     "pinRoles": {
@@ -176069,6 +178005,9 @@
       "boardNames": [
         "TAMC Termod S3",
         "tamc_termod_s3"
+      ],
+      "targets": [
+        "esp32:esp32:tamc_termod_s3"
       ]
     },
     "pinRoles": {
@@ -176541,6 +178480,9 @@
       "boardNames": [
         "T-Beam",
         "t-beam"
+      ],
+      "targets": [
+        "esp32:esp32:t-beam"
       ]
     },
     "pinRoles": {
@@ -176969,6 +178911,9 @@
       "boardNames": [
         "ThingPulse ePulse Feather",
         "epulse_feather"
+      ],
+      "targets": [
+        "esp32:esp32:epulse_feather"
       ]
     },
     "pinRoles": {
@@ -177359,6 +179304,9 @@
       "boardNames": [
         "ThingPulse ePulse Feather C6",
         "epulse_feather_c6"
+      ],
+      "targets": [
+        "esp32:esp32:epulse_feather_c6"
       ]
     },
     "pinRoles": {
@@ -177779,6 +179727,9 @@
       "boardNames": [
         "TTGO LoRa32 V1",
         "ttgo-lora32"
+      ],
+      "targets": [
+        "esp32:esp32:ttgo-lora32:Revision=TTGO_LoRa32_V1"
       ]
     },
     "pinRoles": {
@@ -178287,6 +180238,9 @@
       "boardNames": [
         "TTGO LoRa32 V2",
         "ttgo-lora32"
+      ],
+      "targets": [
+        "esp32:esp32:ttgo-lora32:Revision=TTGO_LoRa32_V2"
       ]
     },
     "pinRoles": {
@@ -178795,6 +180749,9 @@
       "boardNames": [
         "TTGO LoRa32 v21new",
         "ttgo-lora32"
+      ],
+      "targets": [
+        "esp32:esp32:ttgo-lora32:Revision=TTGO_LoRa32_v21new"
       ]
     },
     "pinRoles": {
@@ -179227,6 +181184,9 @@
       "boardNames": [
         "TTGO T-OI PLUS RISC-V ESP32-C3",
         "ttgo-t-oi-plus"
+      ],
+      "targets": [
+        "esp32:esp32:ttgo-t-oi-plus"
       ]
     },
     "pinRoles": {
@@ -179593,6 +181553,9 @@
       "boardNames": [
         "TTGO T1",
         "ttgo-t1"
+      ],
+      "targets": [
+        "esp32:esp32:ttgo-t1"
       ]
     },
     "pinRoles": {
@@ -180072,6 +182035,9 @@
       "boardNames": [
         "TTGO T7 V1.3 Mini32",
         "ttgo-t7-v13-mini32"
+      ],
+      "targets": [
+        "esp32:esp32:ttgo-t7-v13-mini32"
       ]
     },
     "pinRoles": {
@@ -180562,6 +182528,9 @@
       "boardNames": [
         "TTGO T7 V1.4 Mini32",
         "ttgo-t7-v14-mini32"
+      ],
+      "targets": [
+        "esp32:esp32:ttgo-t7-v14-mini32"
       ]
     },
     "pinRoles": {
@@ -180970,6 +182939,9 @@
       "boardNames": [
         "TTGO T-Watch",
         "twatch"
+      ],
+      "targets": [
+        "esp32:esp32:twatch"
       ]
     },
     "pinRoles": {
@@ -181229,6 +183201,9 @@
       "boardNames": [
         "Twin AIoT Module",
         "twinaiot"
+      ],
+      "targets": [
+        "esp32:esp32:twinaiot"
       ]
     },
     "pinRoles": {
@@ -181548,6 +183523,9 @@
       "boardNames": [
         "uPesy EDU ESP32",
         "uPesy_edu_esp32"
+      ],
+      "targets": [
+        "esp32:esp32:uPesy_edu_esp32"
       ]
     },
     "pinRoles": {
@@ -182053,6 +184031,9 @@
       "boardNames": [
         "uPesy ESP32 Wroom DevKit",
         "uPesy_wroom"
+      ],
+      "targets": [
+        "esp32:esp32:uPesy_wroom"
       ]
     },
     "pinRoles": {
@@ -182543,6 +184524,9 @@
       "boardNames": [
         "uPesy ESP32 Wrover DevKit",
         "uPesy_wrover"
+      ],
+      "targets": [
+        "esp32:esp32:uPesy_wrover"
       ]
     },
     "pinRoles": {
@@ -182973,6 +184957,9 @@
       "boardNames": [
         "uPesy ESP32C3 Basic",
         "upesy_esp32c3_basic"
+      ],
+      "targets": [
+        "esp32:esp32:upesy_esp32c3_basic"
       ]
     },
     "pinRoles": {
@@ -183295,6 +185282,9 @@
       "boardNames": [
         "uPesy ESP32C3 Mini",
         "upesy_esp32c3_mini"
+      ],
+      "targets": [
+        "esp32:esp32:upesy_esp32c3_mini"
       ]
     },
     "pinRoles": {
@@ -183674,6 +185664,9 @@
       "boardNames": [
         "uPesy ESP32S3 Basic",
         "upesy_esp32s3_basic"
+      ],
+      "targets": [
+        "esp32:esp32:upesy_esp32s3_basic"
       ]
     },
     "pinRoles": {
@@ -184125,6 +186118,9 @@
       "boardNames": [
         "UM BLING",
         "um_bling"
+      ],
+      "targets": [
+        "esp32:esp32:um_bling"
       ]
     },
     "pinRoles": {
@@ -184504,6 +186500,9 @@
       "boardNames": [
         "UM EdgeS3[D]",
         "um_edges3_d"
+      ],
+      "targets": [
+        "esp32:esp32:um_edges3_d"
       ]
     },
     "pinRoles": {
@@ -184871,6 +186870,9 @@
       "boardNames": [
         "UM OMGS3",
         "um_omgs3"
+      ],
+      "targets": [
+        "esp32:esp32:um_omgs3"
       ]
     },
     "pinRoles": {
@@ -185247,6 +187249,9 @@
       "boardNames": [
         "UM PROS3",
         "um_pros3"
+      ],
+      "targets": [
+        "esp32:esp32:um_pros3"
       ]
     },
     "pinRoles": {
@@ -185619,6 +187624,9 @@
       "boardNames": [
         "UM SQUIXL",
         "um_squixl"
+      ],
+      "targets": [
+        "esp32:esp32:um_squixl"
       ]
     },
     "pinRoles": {
@@ -185897,6 +187905,9 @@
       "boardNames": [
         "UM TinyC6",
         "um_tinyc6"
+      ],
+      "targets": [
+        "esp32:esp32:um_tinyc6"
       ]
     },
     "pinRoles": {
@@ -186318,6 +188329,9 @@
       "boardNames": [
         "UM TinyPICO",
         "um_tinypico"
+      ],
+      "targets": [
+        "esp32:esp32:um_tinypico"
       ]
     },
     "pinRoles": {
@@ -186817,6 +188831,9 @@
       "boardNames": [
         "UM TinyS2",
         "um_tinys2"
+      ],
+      "targets": [
+        "esp32:esp32:um_tinys2"
       ]
     },
     "pinRoles": {
@@ -187288,6 +189305,9 @@
       "boardNames": [
         "UM TinyS3",
         "um_tinys3"
+      ],
+      "targets": [
+        "esp32:esp32:um_tinys3"
       ]
     },
     "pinRoles": {
@@ -187714,6 +189734,9 @@
       "boardNames": [
         "unPhone 8",
         "unphone8"
+      ],
+      "targets": [
+        "esp32:esp32:unphone8"
       ]
     },
     "pinRoles": {
@@ -188266,6 +190289,9 @@
       "boardNames": [
         "unPhone 9",
         "unphone9"
+      ],
+      "targets": [
+        "esp32:esp32:unphone9"
       ]
     },
     "pinRoles": {
@@ -188793,6 +190819,9 @@
       "boardNames": [
         "VintLabs ESP32 Devkit",
         "vintlabs-devkit-v1"
+      ],
+      "targets": [
+        "esp32:esp32:vintlabs-devkit-v1"
       ]
     },
     "pinRoles": {
@@ -189279,6 +191308,9 @@
       "boardNames": [
         "DPTechnics Walter",
         "walter"
+      ],
+      "targets": [
+        "esp32:esp32:walter"
       ]
     },
     "pinRoles": {
@@ -189680,6 +191712,9 @@
       "boardNames": [
         "Watchy",
         "watchy"
+      ],
+      "targets": [
+        "esp32:esp32:watchy"
       ]
     },
     "pinRoles": {
@@ -189983,6 +192018,9 @@
       "boardNames": [
         "Waveshare ESP32-C3-Zero",
         "waveshare_esp32_c3_zero"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_c3_zero"
       ]
     },
     "pinRoles": {
@@ -190305,6 +192343,9 @@
       "boardNames": [
         "Waveshare ESP32-C5-LCD-1.47",
         "waveshare_esp32_c5_lcd_1_47"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_c5_lcd_1_47"
       ]
     },
     "pinRoles": {
@@ -190543,6 +192584,9 @@
       "boardNames": [
         "Waveshare ESP32-C5-Zero",
         "waveshare_esp32_c5_zero"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_c5_zero"
       ]
     },
     "pinRoles": {
@@ -190934,6 +192978,9 @@
       "boardNames": [
         "Waveshare ESP32-C6-Zero",
         "waveshare_esp32_c6_zero"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_c6_zero"
       ]
     },
     "pinRoles": {
@@ -191435,6 +193482,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-LCD-1.46",
         "waveshare_esp32_s3_lcd_146"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_lcd_146"
       ]
     },
     "pinRoles": {
@@ -191956,6 +194006,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-LCD-1.47",
         "waveshare_esp32_s3_lcd_147"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_lcd_147"
       ]
     },
     "pinRoles": {
@@ -192431,6 +194484,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-LCD-1.69",
         "waveshare_esp32_s3_lcd_169"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_lcd_169"
       ]
     },
     "pinRoles": {
@@ -192906,6 +194962,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-LCD-1.85",
         "waveshare_esp32_s3_lcd_185"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_lcd_185"
       ]
     },
     "pinRoles": {
@@ -193427,6 +195486,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-Relay-6CH",
         "waveshare_esp32_s3_relay_6ch"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_relay_6ch"
       ]
     },
     "pinRoles": {
@@ -193812,6 +195874,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-RGB-Matrix",
         "waveshare_esp32_s3_rgb_matrix"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_rgb_matrix"
       ]
     },
     "pinRoles": {
@@ -194022,6 +196087,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-Touch-AMOLED-1.43",
         "waveshare_esp32_s3_touch_amoled_143"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_touch_amoled_143"
       ]
     },
     "pinRoles": {
@@ -194293,6 +196361,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-Touch-AMOLED-1.64",
         "waveshare_esp32_s3_touch_amoled_164"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_touch_amoled_164"
       ]
     },
     "pinRoles": {
@@ -194629,6 +196700,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-Touch-AMOLED-1.8",
         "waveshare_esp32_s3_touch_amoled_18"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_touch_amoled_18"
       ]
     },
     "pinRoles": {
@@ -195009,6 +197083,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-Touch-AMOLED-1.91",
         "waveshare_esp32_s3_touch_amoled_191"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_touch_amoled_191"
       ]
     },
     "pinRoles": {
@@ -195280,6 +197357,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-Touch-AMOLED-2.06",
         "waveshare_esp32_s3_touch_amoled_206"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_touch_amoled_206"
       ]
     },
     "pinRoles": {
@@ -195551,6 +197631,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-Touch-AMOLED-2.41",
         "waveshare_esp32_s3_touch_amoled_241"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_touch_amoled_241"
       ]
     },
     "pinRoles": {
@@ -195917,6 +198000,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-Touch-LCD-1.46",
         "waveshare_esp32_s3_touch_lcd_146"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_touch_lcd_146"
       ]
     },
     "pinRoles": {
@@ -196420,6 +198506,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-Touch-LCD-1.69",
         "waveshare_esp32_s3_touch_lcd_169"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_touch_lcd_169"
       ]
     },
     "pinRoles": {
@@ -196895,6 +198984,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-Touch-LCD-1.85",
         "waveshare_esp32_s3_touch_lcd_185"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_touch_lcd_185"
       ]
     },
     "pinRoles": {
@@ -197428,6 +199520,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-Touch-LCD-1.85-BOX",
         "waveshare_esp32_s3_touch_lcd_185_box"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_touch_lcd_185_box"
       ]
     },
     "pinRoles": {
@@ -197961,6 +200056,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-Touch-LCD-2.1",
         "waveshare_esp32_s3_touch_lcd_21"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_touch_lcd_21"
       ]
     },
     "pinRoles": {
@@ -198494,6 +200592,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-Touch-LCD-2.8",
         "waveshare_esp32_s3_touch_lcd_28"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_touch_lcd_28"
       ]
     },
     "pinRoles": {
@@ -198987,6 +201088,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-Touch-LCD-4",
         "waveshare_esp32_s3_touch_lcd_4"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_touch_lcd_4"
       ]
     },
     "pinRoles": {
@@ -199398,6 +201502,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-Touch-LCD-4.3",
         "waveshare_esp32_s3_touch_lcd_43"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_touch_lcd_43"
       ]
     },
     "pinRoles": {
@@ -199843,6 +201950,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-Touch-LCD-4.3B",
         "waveshare_esp32_s3_touch_lcd_43B"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_touch_lcd_43B"
       ]
     },
     "pinRoles": {
@@ -200198,6 +202308,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-Touch-LCD-4.3C",
         "waveshare_esp32_s3_touch_lcd_43C"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_touch_lcd_43C"
       ]
     },
     "pinRoles": {
@@ -200473,6 +202586,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-Touch-LCD-5",
         "waveshare_esp32_s3_touch_lcd_5"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_touch_lcd_5"
       ]
     },
     "pinRoles": {
@@ -200918,6 +203034,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-Touch-LCD-5B",
         "waveshare_esp32_s3_touch_lcd_5B"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_touch_lcd_5B"
       ]
     },
     "pinRoles": {
@@ -201363,6 +203482,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-Touch-LCD-7",
         "waveshare_esp32_s3_touch_lcd_7"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_touch_lcd_7"
       ]
     },
     "pinRoles": {
@@ -201735,6 +203857,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-Touch-LCD-7C-BOX",
         "waveshare_esp32_s3_touch_lcd_7c"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_touch_lcd_7c"
       ]
     },
     "pinRoles": {
@@ -202037,6 +204162,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-Zero",
         "waveshare_esp32_s3_zero"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32_s3_zero"
       ]
     },
     "pinRoles": {
@@ -202389,6 +204517,9 @@
       "boardNames": [
         "Waveshare ESP32S3 Touch LCD 128",
         "waveshare_esp32s3_touch_lcd_128"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_esp32s3_touch_lcd_128"
       ]
     },
     "pinRoles": {
@@ -202744,6 +204875,9 @@
       "boardNames": [
         "Waveshare ESP32-P4-POE-ETH",
         "waveshare_p4_poe_eth"
+      ],
+      "targets": [
+        "esp32:esp32:waveshare_p4_poe_eth"
       ]
     },
     "pinRoles": {
@@ -203150,6 +205284,9 @@
       "boardNames": [
         "WeAct Studio ESP32C3",
         "weact_studio_esp32c3"
+      ],
+      "targets": [
+        "esp32:esp32:weact_studio_esp32c3"
       ]
     },
     "pinRoles": {
@@ -203492,6 +205629,9 @@
       "boardNames": [
         "Silicognition wESP32",
         "wesp32"
+      ],
+      "targets": [
+        "esp32:esp32:wesp32"
       ]
     },
     "pinRoles": {
@@ -203873,6 +206013,9 @@
       "boardNames": [
         "Widora AIR",
         "widora-air"
+      ],
+      "targets": [
+        "esp32:esp32:widora-air"
       ]
     },
     "pinRoles": {
@@ -204320,6 +206463,9 @@
       "boardNames": [
         "WiFiduino32",
         "wifiduino32"
+      ],
+      "targets": [
+        "esp32:esp32:wifiduino32"
       ]
     },
     "pinRoles": {
@@ -204793,6 +206939,9 @@
       "boardNames": [
         "WiFiduino32S3",
         "wifiduino32s3"
+      ],
+      "targets": [
+        "esp32:esp32:wifiduino32s3"
       ]
     },
     "pinRoles": {
@@ -205260,6 +207409,9 @@
       "boardNames": [
         "WiFiduinoV2",
         "wifiduino32c3"
+      ],
+      "targets": [
+        "esp32:esp32:wifiduino32c3"
       ]
     },
     "pinRoles": {
@@ -205706,6 +207858,9 @@
       "boardNames": [
         "WiPy 3.0",
         "wipy3"
+      ],
+      "targets": [
+        "esp32:esp32:wipy3"
       ]
     },
     "pinRoles": {
@@ -206175,6 +208330,9 @@
       "boardNames": [
         "Waveshare ESP32-S3-Matrix",
         "ws_esp32_s3_matrix"
+      ],
+      "targets": [
+        "esp32:esp32:ws_esp32_s3_matrix"
       ]
     },
     "pinRoles": {
@@ -206547,6 +208705,9 @@
       "boardNames": [
         "WT32-ETH01 Ethernet Module",
         "wt32-eth01"
+      ],
+      "targets": [
+        "esp32:esp32:wt32-eth01"
       ]
     },
     "pinRoles": {
@@ -206794,6 +208955,9 @@
       "boardNames": [
         "WT32-SC01 PLUS",
         "wt32-sc01-plus"
+      ],
+      "targets": [
+        "esp32:esp32:wt32-sc01-plus"
       ]
     },
     "pinRoles": {
@@ -207084,6 +209248,9 @@
       "boardNames": [
         "Wireless-Tag WT9932C3-TINY",
         "wt9932c3_tiny"
+      ],
+      "targets": [
+        "esp32:esp32:wt9932c3_tiny"
       ]
     },
     "pinRoles": {
@@ -207410,6 +209577,9 @@
       "boardNames": [
         "Wireless-Tag WT9932C5-TINY",
         "wt9932c5_tiny"
+      ],
+      "targets": [
+        "esp32:esp32:wt9932c5_tiny"
       ]
     },
     "pinRoles": {
@@ -207760,6 +209930,9 @@
       "boardNames": [
         "Wireless-Tag WT9932P4-TINY",
         "wt9932p4_tiny"
+      ],
+      "targets": [
+        "esp32:esp32:wt9932p4_tiny"
       ]
     },
     "pinRoles": {
@@ -208145,6 +210318,9 @@
       "boardNames": [
         "Wireless-Tag WT9932P4C61-TINY",
         "wt9932p4c61_tiny"
+      ],
+      "targets": [
+        "esp32:esp32:wt9932p4c61_tiny"
       ]
     },
     "pinRoles": {
@@ -208530,6 +210706,9 @@
       "boardNames": [
         "Wireless-Tag WT9932P4X-TINY",
         "wt9932p4x_tiny"
+      ],
+      "targets": [
+        "esp32:esp32:wt9932p4x_tiny"
       ]
     },
     "pinRoles": {
@@ -208915,6 +211094,9 @@
       "boardNames": [
         "Wireless-Tag WT9932S31-TINY",
         "wt9932s31_tiny"
+      ],
+      "targets": [
+        "esp32:esp32:wt9932s31_tiny"
       ]
     },
     "pinRoles": {
@@ -209272,6 +211454,9 @@
       "boardNames": [
         "XinaBox CW02",
         "cw02"
+      ],
+      "targets": [
+        "esp32:esp32:cw02"
       ]
     },
     "pinRoles": {
@@ -209544,6 +211729,9 @@
       "boardNames": [
         "Xteink X4 eReader",
         "xteink_x4"
+      ],
+      "targets": [
+        "esp32:esp32:xteink_x4"
       ]
     },
     "pinRoles": {
@@ -209884,6 +212072,9 @@
       "boardNames": [
         "YelloByte YB-ESP32-S3-AMP",
         "yb_esp32s3_amp"
+      ],
+      "targets": [
+        "esp32:esp32:yb_esp32s3_amp"
       ]
     },
     "pinRoles": {
@@ -210311,6 +212502,9 @@
       "boardNames": [
         "YelloByte YB-ESP32-S3-AMP (Rev.2)",
         "yb_esp32s3_amp_v2"
+      ],
+      "targets": [
+        "esp32:esp32:yb_esp32s3_amp_v2"
       ]
     },
     "pinRoles": {
@@ -210738,6 +212932,9 @@
       "boardNames": [
         "YelloByte YB-ESP32-S3-AMP (Rev.3)",
         "yb_esp32s3_amp_v3"
+      ],
+      "targets": [
+        "esp32:esp32:yb_esp32s3_amp_v3"
       ]
     },
     "pinRoles": {
@@ -211165,6 +213362,9 @@
       "boardNames": [
         "YelloByte YB-ESP32-S3-DAC",
         "yb_esp32s3_dac"
+      ],
+      "targets": [
+        "esp32:esp32:yb_esp32s3_dac"
       ]
     },
     "pinRoles": {
@@ -211593,6 +213793,9 @@
       "boardNames": [
         "YelloByte YB-ESP32-S3-DRV",
         "yb_esp32s3_drv"
+      ],
+      "targets": [
+        "esp32:esp32:yb_esp32s3_drv"
       ]
     },
     "pinRoles": {
@@ -212061,6 +214264,9 @@
       "boardNames": [
         "YelloByte YB-ESP32-S3-ETH",
         "yb_esp32s3_eth"
+      ],
+      "targets": [
+        "esp32:esp32:yb_esp32s3_eth"
       ]
     },
     "pinRoles": {
@@ -212527,6 +214733,9 @@
       "boardNames": [
         "YelloByte YB-ESP32-S3-RS485",
         "yb_esp32s3_rs485"
+      ],
+      "targets": [
+        "esp32:esp32:yb_esp32s3_rs485"
       ]
     },
     "pinRoles": {
@@ -219563,7 +221772,16 @@
       ],
       "limits": {},
       "signal": "sda",
-      "clock": "scl"
+      "clock": "scl",
+      "imu": {
+        "family": "mpu",
+        "identity": 104,
+        "wide": false,
+        "idReg": 117,
+        "accelReg": 59,
+        "gyroReg": 67,
+        "bigEndian": true
+      }
     },
     "experiment": "i2c",
     "width": 106,
@@ -219648,7 +221866,16 @@
       ],
       "limits": {},
       "signal": "sda",
-      "clock": "scl"
+      "clock": "scl",
+      "imu": {
+        "family": "mpu",
+        "identity": 113,
+        "wide": false,
+        "idReg": 117,
+        "accelReg": 59,
+        "gyroReg": 67,
+        "bigEndian": true
+      }
     },
     "experiment": "i2c",
     "width": 106,
@@ -219740,7 +221967,16 @@
       ],
       "limits": {},
       "signal": "sda",
-      "clock": "scl"
+      "clock": "scl",
+      "imu": {
+        "family": "st",
+        "identity": 105,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
     },
     "experiment": "i2c",
     "width": 106,
@@ -221567,7 +223803,16 @@
       ],
       "limits": {},
       "signal": "sda",
-      "clock": "scl"
+      "clock": "scl",
+      "imu": {
+        "family": "st",
+        "identity": 105,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
     },
     "experiment": "i2c",
     "width": 106,
@@ -221644,7 +223889,16 @@
       ],
       "limits": {},
       "signal": "sda",
-      "clock": "scl"
+      "clock": "scl",
+      "imu": {
+        "family": "st",
+        "identity": 108,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
     },
     "experiment": "i2c",
     "width": 106,
@@ -221721,7 +223975,16 @@
       ],
       "limits": {},
       "signal": "sda",
-      "clock": "scl"
+      "clock": "scl",
+      "imu": {
+        "family": "icm",
+        "identity": 225,
+        "wide": true,
+        "idReg": 0,
+        "accelReg": 45,
+        "gyroReg": 51,
+        "bigEndian": true
+      }
     },
     "experiment": "i2c",
     "width": 106,
@@ -223321,6 +225584,3996 @@
       "pressure": [
         300,
         1100
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "mpu6000": {
+    "sensor": {
+      "name": "MPU-6000",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "mpu",
+        "identity": 104,
+        "wide": false,
+        "idReg": 117,
+        "accelReg": 59,
+        "gyroReg": 67,
+        "bigEndian": true
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 104
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "mpu6500": {
+    "sensor": {
+      "name": "MPU-6500",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "mpu",
+        "identity": 112,
+        "wide": false,
+        "idReg": 117,
+        "accelReg": 59,
+        "gyroReg": 67,
+        "bigEndian": true
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 104
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "mpu6515": {
+    "sensor": {
+      "name": "MPU-6515",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "mpu",
+        "identity": 116,
+        "wide": false,
+        "idReg": 117,
+        "accelReg": 59,
+        "gyroReg": 67,
+        "bigEndian": true
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 104
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "mpu6880": {
+    "sensor": {
+      "name": "MPU-6880",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "mpu",
+        "identity": 120,
+        "wide": false,
+        "idReg": 117,
+        "accelReg": 59,
+        "gyroReg": 67,
+        "bigEndian": true
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 104
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "mpu6886": {
+    "sensor": {
+      "name": "MPU-6886",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "mpu",
+        "identity": 25,
+        "wide": false,
+        "idReg": 117,
+        "accelReg": 59,
+        "gyroReg": 67,
+        "bigEndian": true
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 104
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "mpu9150": {
+    "sensor": {
+      "name": "MPU-9150",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz",
+        "mx",
+        "my",
+        "mz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "mpu",
+        "identity": 104,
+        "wide": false,
+        "idReg": 117,
+        "accelReg": 59,
+        "gyroReg": 67,
+        "bigEndian": true
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "mx": 30,
+      "my": 0,
+      "mz": 0,
+      "address": 104
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "mx": [
+        -800,
+        800
+      ],
+      "my": [
+        -800,
+        800
+      ],
+      "mz": [
+        -800,
+        800
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "mpu9255": {
+    "sensor": {
+      "name": "MPU-9255",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz",
+        "mx",
+        "my",
+        "mz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "mpu",
+        "identity": 115,
+        "wide": false,
+        "idReg": 117,
+        "accelReg": 59,
+        "gyroReg": 67,
+        "bigEndian": true
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "mx": 30,
+      "my": 0,
+      "mz": 0,
+      "address": 104
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "mx": [
+        -800,
+        800
+      ],
+      "my": [
+        -800,
+        800
+      ],
+      "mz": [
+        -800,
+        800
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "icm20600": {
+    "sensor": {
+      "name": "ICM-20600",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "mpu",
+        "identity": 17,
+        "wide": false,
+        "idReg": 117,
+        "accelReg": 59,
+        "gyroReg": 67,
+        "bigEndian": true
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 104
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "icm20602": {
+    "sensor": {
+      "name": "ICM-20602",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "mpu",
+        "identity": 18,
+        "wide": false,
+        "idReg": 117,
+        "accelReg": 59,
+        "gyroReg": 67,
+        "bigEndian": true
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 104
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "icm20608": {
+    "sensor": {
+      "name": "ICM-20608",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "mpu",
+        "identity": 175,
+        "wide": false,
+        "idReg": 117,
+        "accelReg": 59,
+        "gyroReg": 67,
+        "bigEndian": true
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 104
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "icm20608d": {
+    "sensor": {
+      "name": "ICM-20608D",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "mpu",
+        "identity": 174,
+        "wide": false,
+        "idReg": 117,
+        "accelReg": 59,
+        "gyroReg": 67,
+        "bigEndian": true
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 104
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "icm20609": {
+    "sensor": {
+      "name": "ICM-20609",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "mpu",
+        "identity": 166,
+        "wide": false,
+        "idReg": 117,
+        "accelReg": 59,
+        "gyroReg": 67,
+        "bigEndian": true
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 104
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "icm20689": {
+    "sensor": {
+      "name": "ICM-20689",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "mpu",
+        "identity": 152,
+        "wide": false,
+        "idReg": 117,
+        "accelReg": 59,
+        "gyroReg": 67,
+        "bigEndian": true
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 104
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "icm20690": {
+    "sensor": {
+      "name": "ICM-20690",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "mpu",
+        "identity": 32,
+        "wide": false,
+        "idReg": 117,
+        "accelReg": 59,
+        "gyroReg": 67,
+        "bigEndian": true
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 104
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "iam20680": {
+    "sensor": {
+      "name": "IAM-20680",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "mpu",
+        "identity": 169,
+        "wide": false,
+        "idReg": 117,
+        "accelReg": 59,
+        "gyroReg": 67,
+        "bigEndian": true
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 104
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "iam20680hp": {
+    "sensor": {
+      "name": "IAM-20680HP",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "mpu",
+        "identity": 248,
+        "wide": false,
+        "idReg": 117,
+        "accelReg": 59,
+        "gyroReg": 67,
+        "bigEndian": true
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 104
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "iam20680ht": {
+    "sensor": {
+      "name": "IAM-20680HT",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "mpu",
+        "identity": 250,
+        "wide": false,
+        "idReg": 117,
+        "accelReg": 59,
+        "gyroReg": 67,
+        "bigEndian": true
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 104
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "icm20948": {
+    "sensor": {
+      "name": "ICM-20948",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz",
+        "mx",
+        "my",
+        "mz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "icm",
+        "identity": 234,
+        "wide": false,
+        "idReg": 0,
+        "accelReg": 45,
+        "gyroReg": 51,
+        "bigEndian": true
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "mx": 30,
+      "my": 0,
+      "mz": 0,
+      "address": 105
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "mx": [
+        -800,
+        800
+      ],
+      "my": [
+        -800,
+        800
+      ],
+      "mz": [
+        -800,
+        800
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "lsm6ds3trc": {
+    "sensor": {
+      "name": "LSM6DS3TR-C",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "st",
+        "identity": 106,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "lsm6dsl": {
+    "sensor": {
+      "name": "LSM6DSL",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "st",
+        "identity": 106,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "lsm6dsm": {
+    "sensor": {
+      "name": "LSM6DSM",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "st",
+        "identity": 106,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "ism330dlc": {
+    "sensor": {
+      "name": "ISM330DLC",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "st",
+        "identity": 106,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "lsm6dsr": {
+    "sensor": {
+      "name": "LSM6DSR",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "st",
+        "identity": 107,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "ism330dhcx": {
+    "sensor": {
+      "name": "ISM330DHCX",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "st",
+        "identity": 107,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "lsm6dsrx": {
+    "sensor": {
+      "name": "LSM6DSRX",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "st",
+        "identity": 107,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "lsm6dso": {
+    "sensor": {
+      "name": "LSM6DSO",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "st",
+        "identity": 108,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "lsm6dst": {
+    "sensor": {
+      "name": "LSM6DST",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "st",
+        "identity": 109,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "asm330lhhx": {
+    "sensor": {
+      "name": "ASM330LHHX",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "st",
+        "identity": 107,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "asm330lhhxg1": {
+    "sensor": {
+      "name": "ASM330LHHXG1",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "st",
+        "identity": 107,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "lsm6dstx": {
+    "sensor": {
+      "name": "LSM6DSTX",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "st",
+        "identity": 109,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "asm330lhh": {
+    "sensor": {
+      "name": "ASM330LHH",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "st",
+        "identity": 107,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "lsm6dsop": {
+    "sensor": {
+      "name": "LSM6DSOP",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "st",
+        "identity": 108,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "asm330lhb": {
+    "sensor": {
+      "name": "ASM330LHB",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "st",
+        "identity": 107,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "lsm6dso32": {
+    "sensor": {
+      "name": "LSM6DSO32",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {
+        "ax": [
+          -32,
+          32,
+          0.1
+        ],
+        "ay": [
+          -32,
+          32,
+          0.1
+        ],
+        "az": [
+          -32,
+          32,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "st",
+        "identity": 108,
+        "wide": true,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -32,
+        32
+      ],
+      "ay": [
+        -32,
+        32
+      ],
+      "az": [
+        -32,
+        32
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "lsm6dso32x": {
+    "sensor": {
+      "name": "LSM6DSO32X",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {
+        "ax": [
+          -32,
+          32,
+          0.1
+        ],
+        "ay": [
+          -32,
+          32,
+          0.1
+        ],
+        "az": [
+          -32,
+          32,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "st",
+        "identity": 108,
+        "wide": true,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -32,
+        32
+      ],
+      "ay": [
+        -32,
+        32
+      ],
+      "az": [
+        -32,
+        32
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "lsm6dsv": {
+    "sensor": {
+      "name": "LSM6DSV",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "stv",
+        "identity": 112,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "lsm6dsv16x": {
+    "sensor": {
+      "name": "LSM6DSV16X",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "stv",
+        "identity": 112,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "lsm6dsv16bx": {
+    "sensor": {
+      "name": "LSM6DSV16BX",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "stv",
+        "identity": 113,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 44,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "lsm6dsv32x": {
+    "sensor": {
+      "name": "LSM6DSV32X",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {
+        "ax": [
+          -32,
+          32,
+          0.1
+        ],
+        "ay": [
+          -32,
+          32,
+          0.1
+        ],
+        "az": [
+          -32,
+          32,
+          0.1
+        ]
+      },
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "stv",
+        "identity": 112,
+        "wide": true,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -32,
+        32
+      ],
+      "ay": [
+        -32,
+        32
+      ],
+      "az": [
+        -32,
+        32
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "lsm6dso16is": {
+    "sensor": {
+      "name": "LSM6DSO16IS",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "ispu",
+        "identity": 34,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "ism330is": {
+    "sensor": {
+      "name": "ISM330IS",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "ispu",
+        "identity": 34,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 34,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "lsm6ds0": {
+    "sensor": {
+      "name": "LSM6DS0",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "legacy",
+        "identity": 104,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 24,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "lsm9ds1": {
+    "sensor": {
+      "name": "LSM9DS1",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz",
+        "mx",
+        "my",
+        "mz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "legacy",
+        "identity": 104,
+        "wide": false,
+        "idReg": 15,
+        "accelReg": 40,
+        "gyroReg": 24,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "mx": 30,
+      "my": 0,
+      "mz": 0,
+      "address": 106
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "mx": [
+        -800,
+        800
+      ],
+      "my": [
+        -800,
+        800
+      ],
+      "mz": [
+        -800,
+        800
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "bmi160": {
+    "sensor": {
+      "name": "BMI160",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "bmi",
+        "identity": 209,
+        "wide": false,
+        "idReg": 0,
+        "accelReg": 18,
+        "gyroReg": 12,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 104
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
+      ],
+      "address": [
+        8,
+        119
+      ]
+    }
+  },
+  "bmi270": {
+    "sensor": {
+      "name": "BMI270",
+      "kind": "i2c",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ],
+      "limits": {},
+      "signal": "sda",
+      "clock": "scl",
+      "imu": {
+        "family": "bmi",
+        "identity": 36,
+        "wide": false,
+        "idReg": 0,
+        "accelReg": 12,
+        "gyroReg": 18,
+        "bigEndian": false
+      }
+    },
+    "experiment": "i2c",
+    "width": 106,
+    "height": 106,
+    "pins": {
+      "vcc": [
+        21.5,
+        102
+      ],
+      "gnd": [
+        42.5,
+        102
+      ],
+      "sda": [
+        63.5,
+        102
+      ],
+      "scl": [
+        84.5,
+        102
+      ]
+    },
+    "defaults": {
+      "ax": 0,
+      "ay": 0,
+      "az": 1,
+      "gx": 0,
+      "gy": 0,
+      "gz": 0,
+      "address": 104
+    },
+    "ranges": {
+      "ax": [
+        -16,
+        16
+      ],
+      "ay": [
+        -16,
+        16
+      ],
+      "az": [
+        -16,
+        16
+      ],
+      "gx": [
+        -2000,
+        2000
+      ],
+      "gy": [
+        -2000,
+        2000
+      ],
+      "gz": [
+        -2000,
+        2000
       ],
       "address": [
         8,

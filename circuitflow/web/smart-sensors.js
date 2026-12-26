@@ -259,6 +259,112 @@
   add('dps310', 'DPS310', 'celsius pressure');
   add('ms5607', 'MS5607', 'celsius pressure');
   add('ms5611', 'MS5611', 'celsius pressure');
+  // The virtual IMUs stream immediately. Register reads use the same channels
+  // as sensorRead. Wire does not synthesize magnetometer sub-bus traffic.
+  const inertialGroups = [
+    [
+      'mpu',
+      0x68,
+      {
+        mpu6000: 0x68,
+        mpu6050: 0x68,
+        mpu6500: 0x70,
+        mpu6515: 0x74,
+        mpu6880: 0x78,
+        mpu6886: 0x19,
+        mpu9150: 0x68,
+        mpu9250: 0x71,
+        mpu9255: 0x73,
+        icm20600: 0x11,
+        icm20602: 0x12,
+        icm20608: 0xaf,
+        icm20608d: 0xae,
+        icm20609: 0xa6,
+        icm20689: 0x98,
+        icm20690: 0x20,
+        iam20680: 0xa9,
+        iam20680hp: 0xf8,
+        iam20680ht: 0xfa,
+      },
+    ],
+    ['icm', 0x69, { icm20948: 0xea, icm_20649: 0xe1 }],
+    [
+      'st',
+      0x6a,
+      {
+        lsm6ds3: 0x69,
+        lsm6ds33: 0x69,
+        lsm6ds3trc: 0x6a,
+        lsm6dsl: 0x6a,
+        lsm6dsm: 0x6a,
+        ism330dlc: 0x6a,
+        lsm6dsr: 0x6b,
+        ism330dhcx: 0x6b,
+        lsm6dsrx: 0x6b,
+        lsm6dso: 0x6c,
+        lsm6dsox: 0x6c,
+        lsm6dst: 0x6d,
+        asm330lhhx: 0x6b,
+        asm330lhhxg1: 0x6b,
+        lsm6dstx: 0x6d,
+        asm330lhh: 0x6b,
+        lsm6dsop: 0x6c,
+        asm330lhb: 0x6b,
+        lsm6dso32: 0x6c,
+        lsm6dso32x: 0x6c,
+      },
+    ],
+    ['stv', 0x6a, { lsm6dsv: 0x70, lsm6dsv16x: 0x70, lsm6dsv16bx: 0x71, lsm6dsv32x: 0x70 }],
+    ['ispu', 0x6a, { lsm6dso16is: 0x22, ism330is: 0x22 }],
+    ['legacy', 0x6a, { lsm6ds0: 0x68, lsm9ds1: 0x68 }],
+    ['bmi', 0x68, { bmi160: 0xd1, bmi270: 0x24 }],
+  ];
+  for (const [family, address, identities] of inertialGroups) {
+    for (const [type, identity] of Object.entries(identities)) {
+      const wide = /32x?$/.test(type) || type === 'icm_20649';
+      const nine = ['mpu9150', 'mpu9250', 'mpu9255', 'icm20948', 'lsm9ds1'].includes(type);
+      if (!specs[type]) {
+        CFBus.addresses[type] = address;
+        const name =
+          type === 'lsm6ds3trc' ? 'LSM6DS3TR-C' : type.toUpperCase().replace(/^(ICM|IAM|MPU)/, '$1-');
+        const limits = wide ? Object.fromEntries(['ax', 'ay', 'az'].map((k) => [k, [-32, 32, 0.1]])) : {};
+        add(type, name, axes + ' ' + gyro + (nine ? ' ' + mag : ''), 'i2c', limits);
+      }
+      const bosch = family === 'bmi',
+        first = type === 'bmi160';
+      specs[type].imu = {
+        family,
+        identity,
+        wide,
+        idReg: family === 'mpu' ? 0x75 : bosch || family === 'icm' ? 0 : 15,
+        accelReg:
+          family === 'mpu'
+            ? 0x3b
+            : family === 'icm'
+              ? 0x2d
+              : bosch
+                ? first
+                  ? 18
+                  : 12
+                : type === 'lsm6dsv16bx'
+                  ? 0x2c
+                  : 0x28,
+        gyroReg:
+          family === 'mpu'
+            ? 0x43
+            : family === 'icm'
+              ? 0x33
+              : bosch
+                ? first
+                  ? 12
+                  : 18
+                : family === 'legacy'
+                  ? 0x18
+                  : 0x22,
+        bigEndian: family === 'mpu' || family === 'icm',
+      };
+    }
+  }
   // Logical breakouts. Sensor outputs come from the circuit, never from editable channel values.
   function instrument(type, meter, inputs, channels, settings) {
     const w = Math.max(158, (4 + inputs.length) * 22 + 12);
@@ -469,6 +575,12 @@
             (x - 5) +
             '" cy="28" r="6" fill="#54627f"/>';
       }
+    } else if (specs[q.type].imu) {
+      const { ax, ay, az } = q.props,
+        length = Math.hypot(ax, ay, az) || 1;
+      const x = 53 + (19 * ax) / length,
+        y = 30 - (19 * ay) / length;
+      body += `<path d="M24 30H82M53 5V55" stroke="#77b5ec"/><circle cx="53" cy="30" r="22" fill="#152747" stroke="#91c3ff" stroke-width="2"/><path d="M31 30H75M53 8V52" stroke="#485f84"/><circle cx="53" cy="30" r="10" fill="none" stroke="#829ac0" stroke-dasharray="2 2"/><circle cx="${x}" cy="${y}" r="4.7" fill="${az < 0 ? '#ffbc73' : '#59efc4'}" stroke="#fff"/><text x="82" y="34" fill="white" font-size="10">X</text>`;
     } else if (specs[q.type].encoder) {
       const angle = state.channels?.[0] ?? q.props.shaftDeg;
       body +=

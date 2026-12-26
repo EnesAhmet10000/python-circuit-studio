@@ -7,6 +7,8 @@ import sys
 
 # Order follows the exact revision of each core shown in docs/board-index.md.
 MODELS = {
+    "sam": "due due",
+    "arc32": "arduino101",
     "avr": "yun uno uno_mini diecimila nano mega mega_adk leonardo leonardo_eth micro esplora mini_05 ethernet fio arduino_bt lilypad_usb lilypad_main pro_5v ng robot_control robot_motor gemma circuitplay32u4 yun_mini industrial_101 linino_one uno_wifi",
     "mbed": "edge_control portenta_h7 portenta_h7 portenta_x8 nano_33_ble nano_rp2040 pico nicla_sense_me nicla_voice nicla_vision opta giga_r1 stella",
     "megaavr": "uno_wifi_rev2 nano_every",
@@ -15,6 +17,8 @@ MODELS = {
     "zephyr": "giga_r1 nano_33_ble - - portenta_h7 nicla_vision - nicla_sense_me portenta_c33 opta nano_matter uno_q nano_rp2040 ventuno_q - - - nano_xl_link"
 }
 SOURCES = {
+    "sam": ["790ff2c852bf159787a9966bddee4d9f55352d15", "b2b05ad11c58064383d1b80ffda5a1e6d5c611d666004922b43cdb0756bcfddf"],
+    "arc32": ["9f2e5e1404649026c057a4128308cb20c413b021", "2627c4df003251bc7456a41e494dc50f925a357b35d70d3bf63249deddd33cd1"],
     "avr": [
         "11b9130371e8447920edb65a75706a6c951e51fc",
         "e49283dc7a276291e24e91d04b883ea4e884ea2375ed80ede0d69cbf25d40a5d"
@@ -46,7 +50,7 @@ SOURCE = Path("circuitflow/web/controllers.js")
 def generate(folder):
     output = ['# Arduino board identifiers', '',
               'The editor accepts these identifiers in board search. Each row points to an independent logical model or to the shared model for that hardware. Bootloader, CPU and debug selections do not create more virtual boards. See [board limitations](boards.md).', '',
-              'The Zephyr list includes Arduino-branded hardware. Third-party evaluation boards and the native host simulator are outside this table. The other five tables include all board IDs in the listed revisions.', '']
+              'The Zephyr list includes Arduino-branded hardware. Third-party evaluation boards and the native host simulator are outside this table. The other seven tables include all board IDs in the listed revisions.', '']
     records = []
     for key, models in MODELS.items():
         revision, digest = SOURCES[key]

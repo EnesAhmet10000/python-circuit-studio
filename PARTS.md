@@ -1,4 +1,4 @@
-# Python Circuit 0.18.0 · Python pin reference
+# Python Circuit 0.19.0 · Python pin reference
 
 Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=30)`. All parts also accept x, y and rotation. Pin names are case sensitive. Default coordinates and parameter ranges are available through `Circuit.catalog()`.
 
@@ -146,6 +146,8 @@ Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=3
 | `c.esp8266_wifinfo()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
 | `c.esp8266_wiolink()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
 | `c.esp8266_xinabox()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_arduino_spi()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
+| `c.esp8266_arduino_uart()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, A0, 3V3, GND, GND2, RESET |  |
 | `c.xiao_esp32c3()` | GPIO2, GPIO3, GPIO4, GPIO5, GPIO6, GPIO7, GPIO8, GPIO9, GPIO10, GPIO20, GPIO21, 3V3, GND, GND2, RESET |  |
 | `c.xiao_esp32c5()` | GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO7, GPIO8, GPIO9, GPIO10, GPIO11, GPIO12, GPIO23, GPIO24, GPIO25, GPIO27, 3V3, GND, GND2, RESET |  |
 | `c.xiao_esp32c6()` | GPIO0, GPIO1, GPIO2, GPIO15, GPIO16, GPIO17, GPIO18, GPIO19, GPIO20, GPIO21, GPIO22, GPIO23, 3V3, GND, GND2, RESET |  |
@@ -688,6 +690,51 @@ Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=3
 | `c.dps310()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=119 |
 | `c.ms5607()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=119 |
 | `c.ms5611()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=119 |
+| `c.mpu6000()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=104 |
+| `c.mpu6500()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=104 |
+| `c.mpu6515()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=104 |
+| `c.mpu6880()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=104 |
+| `c.mpu6886()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=104 |
+| `c.mpu9150()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, mx=30, my=0, mz=0, address=104 |
+| `c.mpu9255()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, mx=30, my=0, mz=0, address=104 |
+| `c.icm20600()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=104 |
+| `c.icm20602()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=104 |
+| `c.icm20608()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=104 |
+| `c.icm20608d()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=104 |
+| `c.icm20609()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=104 |
+| `c.icm20689()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=104 |
+| `c.icm20690()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=104 |
+| `c.iam20680()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=104 |
+| `c.iam20680hp()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=104 |
+| `c.iam20680ht()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=104 |
+| `c.icm20948()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, mx=30, my=0, mz=0, address=105 |
+| `c.lsm6ds3trc()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.lsm6dsl()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.lsm6dsm()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.ism330dlc()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.lsm6dsr()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.ism330dhcx()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.lsm6dsrx()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.lsm6dso()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.lsm6dst()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.asm330lhhx()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.asm330lhhxg1()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.lsm6dstx()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.asm330lhh()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.lsm6dsop()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.asm330lhb()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.lsm6dso32()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.lsm6dso32x()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.lsm6dsv()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.lsm6dsv16x()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.lsm6dsv16bx()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.lsm6dsv32x()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.lsm6dso16is()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.ism330is()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.lsm6ds0()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=106 |
+| `c.lsm9ds1()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, mx=30, my=0, mz=0, address=106 |
+| `c.bmi160()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=104 |
+| `c.bmi270()` | vcc, gnd, sda, scl | ax=0, ay=0, az=1, gx=0, gy=0, gz=0, address=104 |
 | `c.ina219()` | vcc, gnd, sda, scl, p1, n1 | zeroMa=0, address=64 |
 | `c.ina226()` | vcc, gnd, sda, scl, p1, n1 | zeroMa=0, address=64 |
 | `c.ina260()` | vcc, gnd, sda, scl, p1, n1 | zeroMa=0, address=64 |

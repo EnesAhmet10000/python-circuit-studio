@@ -245,6 +245,10 @@ const dict = {
   climateLCD: 'مقياس الحرارة والرطوبة|DHT22 climate monitor|DHT22 iklim ekranı',
   megaLCD: 'عداد وقت التشغيل|Mega uptime counter|Mega çalışma süresi',
   progressOLED: 'شريط تقدّم OLED|OLED progress bar|OLED ilerleme çubuğu',
+  imuLevel: 'ميزان ميل رقمي|Digital spirit level|Dijital su terazisi',
+  tiltGuard: 'تنبيه الميل|Tilt warning|Eğim uyarısı',
+  imuCompass: 'بوصلة مغناطيسية|Magnetic compass|Manyetik pusula',
+  balanceArm: 'ذراع تستجيب للميل|Tilt-controlled servo|Eğimle servo kontrolü',
   servoBank: 'سيرفوان متعاكسان|Mirrored servos|Zıt yönlü servolar',
   shaftFollow: 'قياس زاوية السيرفو|Servo angle feedback|Servo açısı ölçümü',
   pwmFader: 'تدرّج إضاءة LED|LED fade with Wire|Wire ile LED parlaklığı',
@@ -552,7 +556,7 @@ const sensorGroups = {
 };
 const queryDemo = new URLSearchParams(location.search).get('demo');
 const demo = queryDemo === 'soft-led' ? 'softLed' : demos.includes(queryDemo) ? queryDemo : null;
-const requestedBoard = new URLSearchParams(location.search).get('board');
+const requestedBoard = CFControllers.resolveBoard(new URLSearchParams(location.search).get('board'));
 const demoBoard = CFSensorLab.supports(demo, requestedBoard) ? requestedBoard : undefined;
 const saveKey =
   demo === 'softLed'
@@ -755,6 +759,95 @@ function zoneStyle(mm) {
     '%);color:' +
     (mm < 1000 ? '#2c1a08' : 'white')
   );
+}
+function poseFromFields({ ax, ay, az, mx, my }) {
+  const deg = 180 / Math.PI;
+  const roll = Math.round(deg * Math.atan2(ay, az));
+  const pitch = Math.round(deg * Math.atan2(-ax, Math.hypot(ay, az)));
+  const heading = (Math.round(deg * Math.atan2(my, mx)) + 360) % 360;
+  return { roll, pitch, heading };
+}
+function motionPanel(q) {
+  const angles = poseFromFields(q.props);
+  const controls = [
+    ['roll', local('الميل الجانبي|Roll|Yatış'), -180, 180],
+    ['pitch', local('الميل الطولي|Pitch|Yunuslama'), -90, 90],
+  ];
+  if (q.props.mx !== undefined) controls.push(['heading', local('الاتجاه|Heading|Yön'), 0, 359]);
+  return `<div id="imuPose">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <defs><clipPath id="poseLimit"><circle cx="50" cy="50" r="40"/></clipPath></defs>
+      <circle cx="50" cy="50" r="48" fill="#142440" stroke="#3a5273" stroke-width="2"/>
+      <g clip-path="url(#poseLimit)">
+        <g id="poseHorizon">
+          <path d="M-30 -30H130V50H-30Z" fill="#2382c4"/>
+          <path d="M-30 50H130V130H-30Z" fill="#986039"/>
+          <path d="M-30 50H130M38 40H62M44 30H56M38 60H62M44 70H56" fill="none" stroke="white" stroke-width="1.6"/>
+        </g>
+      </g>
+      <path d="M50 8l-4 7h8z" fill="#ffe08b"/>
+      <path d="M17 50H34L38 55M83 50H66L62 55" fill="none" stroke="#172c43" stroke-width="6"/>
+      <path d="M17 50H34L38 55M83 50H66L62 55" fill="none" stroke="#ffce60" stroke-width="3"/>
+      <circle cx="50" cy="50" r="3.5" fill="#ffcf61" stroke="#1c2d45" stroke-width="1.5"/>
+    </svg>
+    <div>${controls.map(([key, label, min, max]) => `<label><span>${label}</span><output dir="ltr" id="imu-${key}">${angles[key]}°</output><input dir="ltr" type="range" aria-label="${label}" min="${min}" max="${max}" value="${angles[key]}" data-angle="${key}"></label>`).join('')}</div>
+    <div class="orientations">${[
+      ['left', local('يسار|Left|Sol')],
+      ['flat', local('مستوٍ|Level|Düz')],
+      ['right', local('يمين|Right|Sağ')],
+      ['flip', local('مقلوب|Flip|Ters')],
+    ]
+      .map(([key, text]) => `<button type="button" data-pose="${key}">${text}</button>`)
+      .join('')}</div>
+  </div>`;
+}
+function refreshPose(props) {
+  const horizon = $('poseHorizon');
+  if (!horizon) return;
+  const values = poseFromFields(props);
+  horizon.setAttribute(
+    'transform',
+    'rotate(' + -values.roll + ' 50 50) translate(0 ' + values.pitch * 0.36 + ')',
+  );
+  for (const node of $('imuPose').querySelectorAll('input')) {
+    const key = node.dataset.angle;
+    node.value = values[key];
+    $('imu-' + key).textContent = (
+      key === 'heading' ? Math.hypot(props.mx, props.my) : Math.hypot(props.ax, props.ay, props.az)
+    )
+      ? values[key] + '°'
+      : '—';
+  }
+}
+function poseEdit(q, key, angle) {
+  const props = q.props,
+    values = poseFromFields(props),
+    unit = Math.PI / 180;
+  const trim = (n) => Number(n.toFixed(6));
+  if (key === 'heading') {
+    const mag = Math.min(800, Math.hypot(props.mx, props.my) || 30);
+    props.mx = trim(mag * Math.cos(angle * unit));
+    props.my = trim(mag * Math.sin(angle * unit));
+  } else {
+    if (key === 'roll' || key === 'pitch') values[key] = angle;
+    else {
+      values.roll = { left: -30, flat: 0, right: 30, flip: 180 }[key];
+      values.pitch = 0;
+    }
+    const p = values.pitch * unit,
+      r = values.roll * unit;
+    props.ax = trim(-Math.sin(p));
+    props.ay = trim(Math.sin(r) * Math.cos(p));
+    props.az = trim(Math.cos(r) * Math.cos(p));
+  }
+  for (const k of ['ax', 'ay', 'az', 'mx', 'my']) {
+    if (props[k] === undefined) continue;
+    const field = $('inspector').querySelector('[data-field="' + k + '"] input');
+    if (field) field.value = props[k];
+    const control = $('inspector').querySelector('[data-prop="' + k + '"]');
+    if (control) control.value = props[k];
+  }
+  refreshPose(props);
 }
 function zonePanel(q, spec) {
   const near = local('أقل من متر|Under 1 m|1 m altı');
@@ -1025,6 +1118,13 @@ const boardKeywords = (k) => {
   return b ? [b.type, b.name, b.variant, b.chip, ...(b.boardNames ?? [])].filter(Boolean).join(' ') : '';
 };
 const boardMatch = (k, query) => {
+  if (query.includes(':')) {
+    const target = CFControllers.resolveBoard(query);
+    if (target) return k === target;
+    return !!CFControllers.profiles[k]?.targets?.some((id) =>
+      id.toLowerCase().startsWith(query.trim().toLowerCase()),
+    );
+  }
   const terms = normalizeSearch(boardKeywords(k)).replace(/[^a-z0-9]/g, '');
   const compact = normalizeSearch(query).replace(/[^a-z0-9]/g, '');
   return !!terms && !!compact && terms.includes(compact);
@@ -1065,7 +1165,7 @@ function shelf() {
         (k) =>
           (category === 'all' || C.groups[category]?.includes(k)) &&
           (normalizeSearch(k + ' ' + dict[k].replaceAll('₂', '2') + ' ' + dict[k]).includes(query) ||
-            boardMatch(k, query)),
+            boardMatch(k, $('search').value.trim())),
       )
       .map((k, i) => {
         const [w, h, , props] = M[k],
@@ -2028,6 +2128,15 @@ function inspect() {
         (b.adc.length ? b.bits + '-bit ADC · ' : '') +
         Object.keys(b.pins).length +
         ' I/O</div>';
+      if (b.targets?.length)
+        html +=
+          '<details class="pinNames"><summary>' +
+          local('معرّفات اللوحة|Board identifiers|Kart kimlikleri') +
+          '</summary><div dir="ltr">' +
+          b.targets
+            .map((id) => '<span style="overflow-wrap:anywhere;white-space:normal">' + esc(id) + '</span>')
+            .join('') +
+          '</div></details>';
       const spi = CFPorts.defaults(b);
       if (b.i2c)
         html += '<div class="sensor-read" dir="ltr">SDA → ' + b.i2c[0] + ' · SCL → ' + b.i2c[1] + '</div>';
@@ -2065,6 +2174,7 @@ function inspect() {
         '</div><div class="sub" dir="ltr" id="pwmStatus"></div>';
     }
     if (smart?.encoder) html += '<div class="sub" dir="ltr" id="shaftCount"></div>';
+    if (smart?.imu) html += motionPanel(q);
     if (smart?.grid) html += zonePanel(q, smart);
     if (smart && sim && !smart.grid) html += tracePanel(q, smart);
     if (smart?.meter) {
@@ -2259,6 +2369,20 @@ function inspect() {
         '</div><div class="port-values" id="pinlist" dir="ltr"></div>';
   }
   e.innerHTML = html;
+  if ($('imuPose')) {
+    refreshPose(q.props);
+    $('imuPose').onclick = (ev) => {
+      const key = ev.target.closest('[data-pose]')?.dataset.pose;
+      if (!key) return;
+      const prior = snapshot();
+      poseEdit(q, key, 0);
+      update(prior);
+      if (sim) step();
+      $('imuPose')
+        .querySelector('[data-pose="' + key + '"]')
+        .focus({ preventScroll: true });
+    };
+  }
   if ($('pinExplorer')) bindPinGuide();
   if ($('depthGrid'))
     $('depthGrid').onclick = (ev) => {
@@ -2269,6 +2393,14 @@ function inspect() {
   readout();
   let original = null;
   e.oninput = (ev) => {
+    if (ev.target.dataset.angle) {
+      original ??= snapshot();
+      poseEdit(q, ev.target.dataset.angle, ev.target.valueAsNumber);
+      version++;
+      paint();
+      if (sim) step();
+      return;
+    }
     if (ev.target.dataset.drive) {
       const input = project.parts.find((p) => p.id === ev.target.dataset.drive);
       if (!input) return;
@@ -2287,6 +2419,7 @@ function inspect() {
       k === 'lux'
         ? sliderToLux(ev.target.valueAsNumber, Number(ev.target.dataset.ceiling))
         : ev.target.valueAsNumber;
+    if (CFSmart.specs[q.type]?.imu) refreshPose(q.props);
     if (k === 'lux') ev.target.setAttribute('aria-valuetext', q.props[k] + ' lx');
     if (CFSmart.specs[q.type]?.grid && k === sensorControl(q).key) {
       const cell = $('depthGrid').querySelector('[aria-pressed=true]');
@@ -2306,6 +2439,16 @@ function inspect() {
     if (sim) step();
   };
   e.onchange = (ev) => {
+    if (ev.target.dataset.angle) {
+      const key = ev.target.dataset.angle;
+      if (original && original !== snapshot()) {
+        update(original);
+        $('imuPose')
+          .querySelector('[data-angle="' + key + '"]')
+          .focus({ preventScroll: true });
+      }
+      return;
+    }
     if (ev.target.id === 'traceSelect') {
       if (CFSmart.specs[q.type]?.grid) return selectZone(q, Number(ev.target.value));
       sim.traceChoices.set(q.id, Number(ev.target.value));
@@ -3051,7 +3194,7 @@ function instructions() {
       );
     })
     .join('\n');
-  return `I use Python Circuit 0.18.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Adafruit_NeoPixel (RGB, GRB, begin, show, clear, fill, Color, setPixelColor, getPixelColor, numPixels, setBrightness, getBrightness), Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
+  return `I use Python Circuit 0.19.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Adafruit_NeoPixel (RGB, GRB, begin, show, clear, fill, Color, setPixelColor, getPixelColor, numPixels, setBrightness, getBrightness), Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
 Start with:
 from python_circuit import Circuit
 c = Circuit()
@@ -3246,7 +3389,8 @@ function showLibrary(prompts = false) {
         .filter(
           (c) =>
             (useTarget || $('labGroup').value === 'all' || $('labGroup').value === c.group) &&
-            (c.terms.includes(filter) || (c.group === 'boards' && boardMatch(c.key.slice(6), filter))),
+            (c.terms.includes(filter) ||
+              (c.group === 'boards' && boardMatch(c.key.slice(6), search.value.trim()))),
         )
         .map(
           ({ key, hint, visual, sketch }) =>
@@ -3327,6 +3471,10 @@ function showLibrary(prompts = false) {
           'megaLCD',
           'progressOLED',
           'scanI2C',
+          'imuLevel',
+          'tiltGuard',
+          'imuCompass',
+          'balanceArm',
           'servoBank',
           'shaftFollow',
           'pwmFader',

@@ -62,6 +62,12 @@ def facts(path):
                 assert not re.search('[<>|]', title)
                 models.append([variant, option, title, ids, [names[k] for k in ids],
                                bus, pins.get('LED_BUILTIN'), aliases])
+        overrides = re.findall(r'^arduino-esp8266\.menu\.BoardModel\.(\w+)\.build\.variant=(\w+)$', index, re.M)
+        for variant, title in [('arduino_spi','Arduino Primo · ESP8266'), ('arduino_uart','Arduino Star OTTO / Uno WiFi · ESP8266')]:
+            source = read('variants/' + variant + '/pins_arduino.h')
+            options = [name for name, target in overrides if target == variant]
+            assert options and '../generic/common.h' in source
+            models.append([variant, '', title, ['arduino-esp8266'], options, None, constants(source)['LED_BUILTIN'], {}])
     return models
 
 

@@ -517,7 +517,58 @@
     DHT: [2],
     Servo: [0],
   };
+  // Return signed 16-bit sample bytes. Ranges affect raw data only. The
+  // editor and sensorRead always use physical units (g and degrees/second).
+  function imuBytes(device, imu, config) {
+    const { family, identity, idReg, gyroReg, accelReg, bigEndian, wide } = imu;
+    const r = { ...config, [idReg]: identity };
+    const [x, y, z, gx, gy, gz, t] = device.channels;
+    let a = wide ? 8192 : 16384,
+      g = wide ? 65.5 : 131;
+    const sample = (p, v) => {
+      const n = Math.max(-32768, Math.min(32767, Math.round(v)));
+      r[p] = bigEndian ? (n >> 8) & 255 : n & 255;
+      r[p + 1] = bigEndian ? n & 255 : (n >> 8) & 255;
+    };
+    switch (family) {
+      case 'mpu':
+        a = [16384, 8192, 4096, 2048][(r[28] >> 3) & 3];
+        g = [131, 65.5, 32.8, 16.4][(r[27] >> 3) & 3];
+        // Only MPU6050 exposes temperature in this channel layout.
+        sample(65, device.type === 'mpu6050' ? (t - 36.53) * 340 : 0);
+        break;
+      case 'bmi': {
+        const index = device.type === 'bmi160' ? ({ 3: 0, 5: 1, 8: 2, 12: 3 }[r[65]] ?? 0) : r[65] & 3;
+        a /= 2 ** index;
+        g = [16.4, 32.8, 65.6, 131.2, 262.4][r[67] & 7] ?? 16.4;
+        break;
+      }
+      case 'icm':
+        break;
+      default: {
+        const scale = family === 'st' ? (r[16] >> 2) & 3 : 0;
+        a = 1000 / ((wide ? 2 : 1) * [0.061, 0.488, 0.122, 0.244][scale]);
+        g = 1000 / (family === 'st' ? (r[17] & 2 ? 4.375 : [8.75, 17.5, 35, 70][(r[17] >> 2) & 3]) : 8.75);
+      }
+    }
+    for (let i = 0; i < 3; i++) {
+      sample(accelReg + 2 * i, [x, y, z][i] * a);
+      sample(gyroReg + 2 * i, [gx, gy, gz][i] * g);
+    }
+    return r;
+  }
+  function imuDefaults({ family }, type) {
+    if (family === 'mpu') return { 25: 0, 26: 0, 27: 0, 28: 0, 107: 0 };
+    if (family === 'st') return { 16: 0, 17: 0, 18: 4 };
+    if (family === 'bmi') return { 65: type === 'bmi160' ? 3 : 0, 67: 0 };
+    return {};
+  }
   function runtime(board, fail) {
+    const configs = new Map();
+    function imuConfig(device, imu) {
+      if (!configs.has(device.id)) configs.set(device.id, imuDefaults(imu, device.type));
+      return configs.get(device.id);
+    }
     const objects = new Map([['Wire', { kind: 'Wire' }]]);
     const drivers = Object.create(null);
     const registersFor = (id) => (drivers[id] ??= resetPwm());
@@ -657,7 +708,22 @@
             tx = null;
             const device = find(address, true);
             const spec = switches[device?.type];
-            if (device?.type === 'pca9685' && bytes.length) {
+            const imu = device && rootSmart(device.type)?.imu;
+            if (imu && bytes.length) {
+              let p = bytes[0];
+              const cfg = imuConfig(device, imu);
+              for (const byte of bytes.slice(1)) {
+                if (!Object.hasOwn(cfg, p)) {
+                  if (a === undefined || a) stopCondition();
+                  return 3;
+                }
+                if ((p === 107 && byte & 128) || (imu.family === 'st' && p === 18 && byte & 1))
+                  Object.assign(cfg, imuDefaults(imu, device.type));
+                else cfg[p] = byte;
+                p = (p + 1) & 255;
+              }
+              pointers.set(device.id, p);
+            } else if (device?.type === 'pca9685' && bytes.length) {
               const r = registersFor(device.id);
               let p = bytes[0];
               for (const byte of bytes.slice(1)) {
@@ -670,7 +736,7 @@
               pending.set(device.id, spec.enable ? value & (2 * spec.enable - 1) : selectedMask(spec, value));
             } else if (device && bytes.length === 1) pointers.set(device.id, bytes[0]);
             if (a === undefined || a) stopCondition();
-            return !device ? 2 : !spec && device.type !== 'pca9685' && bytes.length > 1 ? 3 : 0;
+            return !device ? 2 : !spec && !imu && device.type !== 'pca9685' && bytes.length > 1 ? 3 : 0;
           }
           case 'requestFrom': {
             rx = [];
@@ -680,6 +746,18 @@
             if (spec && count) rx = Array(count).fill(controls[device.id] ?? spec.reset);
             if (c === undefined || c) stopCondition();
             if (!device || spec) return rx.length;
+            const imu = rootSmart(device.type)?.imu;
+            if (imu) {
+              let p = pointers.get(device.id) ?? 0;
+              const cfg = imuConfig(device, imu),
+                bytes = imuBytes(device, imu, cfg);
+              while (rx.length < count && Object.hasOwn(bytes, p)) {
+                rx.push(bytes[p]);
+                if (imu.family !== 'st' || cfg[18] & 4) p = (p + 1) & 255;
+              }
+              pointers.set(device.id, p);
+              return rx.length;
+            }
             const encoder = rootSmart(device.type)?.encoder;
             if (encoder || device.type === 'pca9685') {
               let p = pointers.get(device.id) ?? 0;
@@ -697,11 +775,8 @@
               bme280: [0xd0, 0x60],
               bmp280: [0xd0, 0x58],
               bmp180: [0xd0, 0x55],
-              mpu6050: [0x75, 0x68],
-              mpu9250: [0x75, 0x71],
               adxl345: [0, 0xe5],
               lis3dh: [0x0f, 0x33],
-              lsm6ds3: [0x0f, 0x69],
             };
             const r = registers[device.type];
             if (count && r && pointers.get(device.id) === r[0]) {
@@ -869,6 +944,7 @@
     function resetSwitch(id) {
       delete controls[id];
       delete drivers[id];
+      configs.delete(id);
       pointers.delete(id);
       pending.delete(id);
     }

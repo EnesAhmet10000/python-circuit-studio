@@ -1217,6 +1217,20 @@
       min: 2,
       max: 2,
       abs: 1,
+      sqrt: 1,
+      sq: 1,
+      atan2: 2,
+      atan: 1,
+      asin: 1,
+      acos: 1,
+      sin: 1,
+      cos: 1,
+      tan: 1,
+      degrees: 1,
+      radians: 1,
+      round: 1,
+      int16_t: 1,
+      uint16_t: 1,
       int: 1,
       float: 1,
       delay: 1,
@@ -1236,6 +1250,7 @@
     'char',
     'short',
     'uint8_t',
+    'int16_t',
     'uint16_t',
     'uint32_t',
     'String',
@@ -1243,6 +1258,11 @@
   const boardConstants = (board) =>
     new Map(
       Object.entries({
+        PI: Math.PI,
+        TWO_PI: 2 * Math.PI,
+        HALF_PI: Math.PI / 2,
+        DEG_TO_RAD: Math.PI / 180,
+        RAD_TO_DEG: 180 / Math.PI,
         HIGH: 1,
         LOW: 0,
         true: 1,
@@ -1593,6 +1613,8 @@
       if (!Number.isFinite(v)) fail('Expected a finite number.');
       if (type === 'bool' || type === 'boolean') return +!!v;
       if (type === 'float' || type === 'double') return v;
+      if (type === 'int16_t') return (v << 16) >> 16;
+      if (type === 'uint16_t') return v & 65535;
       if (type === 'byte' || type === 'uint8_t') return v & 255;
       return Math.trunc(v);
     }
@@ -1937,6 +1959,29 @@
           return Math.min(a, b);
         case 'max':
           return Math.max(a, b);
+        case 'int16_t':
+        case 'uint16_t':
+          return valueOfType(name, a);
+        case 'sqrt':
+        case 'atan':
+        case 'asin':
+        case 'acos':
+        case 'sin':
+        case 'cos':
+        case 'tan':
+        case 'atan2': {
+          const v = name === 'atan2' ? Math.atan2(a, b) : Math[name](a);
+          if (!Number.isFinite(v)) fail('Invalid input for ' + name + '.');
+          return v;
+        }
+        case 'round':
+          return Math.sign(a) * Math.round(Math.abs(a));
+        case 'degrees':
+          return (a * 180) / Math.PI;
+        case 'radians':
+          return (a * Math.PI) / 180;
+        case 'sq':
+          return a * a;
         case 'abs':
           return Math.abs(a);
         case 'constrain':
@@ -2289,7 +2334,10 @@
       return ultrasonic.some((q) => q.id === echo.id && wired(q, echo.triggerPin, pin));
     };
     const hubs = net.parts.filter((q) => root.CFBus.switches[q.type]);
-    const devices = [...hubs, ...net.parts.filter((q) => q.type === 'pca9685')];
+    const devices = [
+      ...hubs,
+      ...net.parts.filter((q) => q.type === 'pca9685' || root.CFSmart.specs[q.type]?.imu),
+    ];
     const linked = net.parts.some((q) => q.props?.shaftId);
     if (devices.length)
       read.checkSwitchPower = (outputs, pullups, reset) => {

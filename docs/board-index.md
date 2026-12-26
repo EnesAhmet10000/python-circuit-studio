@@ -2,7 +2,20 @@
 
 The editor accepts these identifiers in board search. Each row points to an independent logical model or to the shared model for that hardware. Bootloader, CPU and debug selections do not create more virtual boards. See [board limitations](boards.md).
 
-The Zephyr list includes Arduino-branded hardware. Third-party evaluation boards and the native host simulator are outside this table. The other five tables include all board IDs in the listed revisions.
+The Zephyr list includes Arduino-branded hardware. Third-party evaluation boards and the native host simulator are outside this table. The other seven tables include all board IDs in the listed revisions.
+
+## [ArduinoCore-sam](https://github.com/arduino/ArduinoCore-sam/blob/790ff2c852bf159787a9966bddee4d9f55352d15/boards.txt)
+
+| ID | Board | Python model |
+|---|---|---|
+| `arduino_due_x_dbg` | Arduino Due (Programming Port) | `due` |
+| `arduino_due_x` | Arduino Due (Native USB Port) | `due` |
+
+## [ArduinoCore-arc32](https://github.com/arduino/ArduinoCore-arc32/blob/9f2e5e1404649026c057a4128308cb20c413b021/boards.txt)
+
+| ID | Board | Python model |
+|---|---|---|
+| `arduino_101` | Arduino/Genuino 101 | `arduino101` |
 
 ## [ArduinoCore-avr](https://github.com/arduino/ArduinoCore-avr/blob/11b9130371e8447920edb65a75706a6c951e51fc/boards.txt)
 

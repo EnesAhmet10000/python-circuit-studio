@@ -41,10 +41,10 @@ class ControllerTests(unittest.TestCase):
     def test_pin_guide(self):
         catalog = Circuit.catalog()
         boards = {k: v["controller"] for k,v in catalog.items() if "controller" in v}
-        self.assertEqual(sum(len(b.get("arduinoIds", [])) for b in boards.values()), 79)
+        self.assertEqual(sum(len(b.get("arduinoIds", [])) for b in boards.values()), 82)
         esp = [b for b in boards.values() if b.get("core") == "esp8266" and "variant" in b]
-        self.assertEqual(len(esp), 30)
-        self.assertEqual(len({b["variant"] for b in esp}), 27)
+        self.assertEqual(len(esp), 32)
+        self.assertEqual(len({b["variant"] for b in esp}), 29)
         self.assertEqual(boards["xinabox"]["core"], "esp32")
         self.assertEqual(boards["esp8266_xinabox"]["core"], "esp8266")
         for key, pair in [("nano_xl_link", ["D26", "D27"]), ("ventuno_q", ["D20", "D21"]),
@@ -102,9 +102,9 @@ class ControllerTests(unittest.TestCase):
     def test_catalog(self):
         self.assertIs(Legacy, Circuit)
         catalog = Circuit.catalog()
-        self.assertEqual(len([m for m in catalog.values() if "controller" in m]), 534)
-        self.assertEqual(len([m for m in catalog.values() if "sensor" in m]), 125)
-        self.assertEqual(len(Circuit.examples()), 766)
+        self.assertEqual(len([m for m in catalog.values() if "controller" in m]), 536)
+        self.assertEqual(len([m for m in catalog.values() if "sensor" in m]), 170)
+        self.assertEqual(len(Circuit.examples()), 817)
         c = Circuit()
         c.esp32("U")
         with self.assertRaises(ValueError):

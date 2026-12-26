@@ -3,6 +3,9 @@ from circuitflow import Circuit as Legacy
 from python_circuit import Circuit
 
 assert Legacy is Circuit
+assert Circuit.example("imuLevel").run_sketch([0])[0]["serial"]==["Roll = 30 / Pitch = 0"]
+assert Circuit.example("imuCompass").run_sketch([0])[0]["serial"]==["45"]
+assert Circuit.example("read_bmi270",board="uno").run_sketch([0])[0]["serial"][2]=="az = 1"
 pair = Circuit.example("servoBank").run_sketch([0])[0]["states"]
 assert (pair["M1"]["value"],pair["M2"]["value"]) == (45,135)
 assert Circuit.example("shaftFollow").run_sketch([0, 50])[1]["serial"] == ["AS5600 deg = 45"]
@@ -16,8 +19,8 @@ assert Circuit.example("pixelChain").run_sketch([1200])[0]["states"]["P2"]["valu
 assert Circuit.example("read_mq2",board="xiao_esp32c6").run_sketch([0])[0]["serial"][-1] == "DO = 1"
 assert Circuit.example("read_bme280",board="xiao_esp32c6").run_sketch([0])[0]["serial"][0] == "celsius = 24"
 assert Circuit.example("stepperDrive").run_sketch([550])[0]["states"]["M1"]["angle"] == 90
-assert len(Circuit.catalog()) == 863
-assert len(Circuit.examples()) == 766
+assert len(Circuit.catalog()) == 910
+assert len(Circuit.examples()) == 817
 assert Circuit.example("read_dht22").run_sketch([0])[0]["serial"] == ["celsius = 24","humidity = 50"]
 assert Circuit.example("scanI2C").run_sketch([0])[0]["serial"] == ["0x23", "0x76"]
 assert Circuit.example("parkingGate").run_sketch([0, 50])[1]["serial"] == ["45 cm / 0"]

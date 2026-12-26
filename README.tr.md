@@ -2,7 +2,15 @@
 
 İlk açılışta arayüz İngilizcedir. Üst çubuktaki **EN** düğmesine basıp Türkçe seçin. Dil tercihi bu tarayıcıda saklanır.
 
-Kütüphanede 863 bileşen, 534 kart profili ve 766 düzenlenebilir örnek var. **OLED hava istasyonu** örneğinde BME280 sıcaklığını değiştirin. OLED ekranı yarım saniyede bir güncellenir. **I²C cihaz tarayıcı** örneğinde bağlı cihazların adreslerini seri monitörde görebilirsiniz.
+Kütüphanede 910 bileşen, 536 kart profili ve 817 düzenlenebilir örnek var. **OLED hava istasyonu** örneğinde BME280 sıcaklığını değiştirin. OLED ekranı yarım saniyede bir güncellenir. **I²C cihaz tarayıcı** örneğinde bağlı cihazların adreslerini seri monitörde görebilirsiniz.
+
+### Dijital su terazisini deneyin
+
+Devre kütüphanesinden **Dijital su terazisi** örneğini açın. Simülasyonu başlatıp sensör denetimlerini seçin. Yatış açısı başlangıçta 30° olur. **Sol** ile eğimi tersine çevirin. **Düz** seçeneğine basıp yunuslama açısını değiştirin. OLED ekranındaki ufuk çizgisini göstergedeki çizgiyle karşılaştırın.
+
+**Eğim uyarısı** örneğinde 25° aşıldığında LED yanar. **Eğimle servo kontrolü** örneğinde kolun konumu değişir. **Manyetik pusula** örneğinde yönü ayarlayarak LCD ekrandaki değeri kontrol edin.
+
+Kart arama alanına `arduino:sam:arduino_due_x`, `esp32:esp32:m5stack_core2` veya `esp8266:esp8266:nodemcuv2` gibi bir kimlik yapıştırın. Python örneklerindeki `board` parametresi de aynı kimlikleri kabul eder.
 
 ### Tek kartla iki servoyu kontrol edin
 
@@ -40,7 +48,7 @@ Dokuz örnek basitleştirilmiş bir eğitim modeli kullanır. Gerçek veri hatt�
 
 Devre kütüphanesinden **AO + DO modülleri** ve **XIAO ESP32-C6** kartını seçin. MQ-2 örneğini açın ve simülasyonu başlatın. Sensör yanıtını %85, eşiği %55 yapın. AO yaklaşık 2,8 V olur ve DO, LOW durumuna geçer. Eşiği %90 yapınca DO tekrar HIGH olur. Bu yüzdelik değer yalnızca simülasyon içindir ve gaz yoğunluğu ölçmez.
 
-181 sensör örneği için toplam 90.906 kart ve sensör birleşimi desteklenir. Aşağıdaki örneği Python sekmesine yapıştırıp uygulayabilirsiniz.
+226 sensör örneği için toplam 114.315 kart ve sensör birleşimi desteklenir. Aşağıdaki örneği Python sekmesine yapıştırıp uygulayabilirsiniz.
 
 ```python
 from python_circuit import Circuit
@@ -52,7 +60,7 @@ c.show()
 
 Devre kütüphanesinde **I²C sensörleri** seçeneğini açın. Kartı seçip BME280 arayın. XIAO ESP32-C6 ve Arduino Uno R3 arasında geçiş yaptığınızda SDA ve SCL uçları, bağlantılar, kod ve kopyalanan istek değişir. Bağlantı uçlarını ve tanımlı pin adlarını görmek için devredeki karta tıklayın.
 
-534 kart modelinden 517'si bu listede 109 sensörle kullanılabilir. Her sensör örneği yalnızca bir kez sayılır.
+536 kart modelinden 517'si bu listede 154 sensörle kullanılabilir. Her sensör örneği yalnızca bir kez sayılır.
 
 ### Adım motorunu deneyin
 
@@ -82,6 +90,6 @@ Altı UART ve iki SPI sensör modeli eklendi. MH-Z19B örneğinde CO₂ seviyesi
 
 Python bağlantı kodunu Kod → Python sekmesine yapıştırıp devreyi oluşturun. Arduino kodunu ayrı Arduino C++ sekmesine yapıştırın. Çalışmanızı JSON olarak indirin.
 
-Bu sürüm eğitim amaçlıdır. Kartların mantıksal bağlantıları ve belirli Arduino komutları desteklenir. 117 sensör örneğindeki sensorRead simülatöre özeldir. Gerçek kartta ilgili donanım kütüphaneleri gerekir.
+Bu sürüm eğitim amaçlıdır. Kartların mantıksal bağlantıları ve belirli Arduino komutları desteklenir. 162 sensör örneğindeki sensorRead simülatöre özeldir. Gerçek kartta ilgili donanım kütüphaneleri gerekir.
 
 [Python API](PYTHON.md) · [Bileşenler](PARTS.md) · [Model sınırları](docs/boards.md)

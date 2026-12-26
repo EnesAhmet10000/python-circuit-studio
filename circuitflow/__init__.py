@@ -14,6 +14,10 @@ _PARTS = tuple(_CATALOG)
 _CONTROLLERS = frozenset(k for k, spec in _CATALOG.items() if 'controller' in spec)
 
 
+_TARGETS = {target.lower(): key for key in _CONTROLLERS
+            for target in _CATALOG[key]['controller'].get('targets', [])}
+
+
 @lru_cache(maxsize=1)
 def _examples():
     return json.loads((Path(__file__).with_name("web") / "examples.json").read_text(encoding="utf-8"))
@@ -48,9 +52,20 @@ class Circuit:
         return deepcopy(_CATALOG)
 
     @staticmethod
+    def resolve_board(board: str) -> str:
+        """Resolve a catalog key or exact indexed board target to a logical profile."""
+        if isinstance(board, str):
+            if board in _CONTROLLERS:
+                return board
+            key = _TARGETS.get(board.strip().lower())
+            if key:
+                return key
+        raise ValueError("Choose a compatible board or a complete board identifier from Circuit.catalog().")
+
+    @staticmethod
     def board_pins(board: str, signal: str = "") -> dict:
         """Return pin functions, optionally filtered by a role or a board alias."""
-        meta = _CATALOG.get(board) if isinstance(board, str) else None
+        meta = _CATALOG[Circuit.resolve_board(board)]
         if not meta or "controller" not in meta:
             raise ValueError("Choose a board from Circuit.catalog().")
         if not isinstance(signal, str):
@@ -309,7 +324,8 @@ class Circuit:
         doc = deepcopy(examples[name])
         if board is not None:
             kind = _CATALOG.get(name[5:], {}).get("experiment")
-            model = _CATALOG.get(board, {})
+            board = cls.resolve_board(board)
+            model = _CATALOG[board]
             plan = model.get("routes", {}).get(kind)
             if not name.startswith("read_") or not plan:
                 raise ValueError("Choose a sensor and a board with compatible pins.")

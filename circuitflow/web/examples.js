@@ -90,8 +90,9 @@
   const targets = Object.fromEntries(
     Object.entries(CFControllers.profiles).map(([type, b]) => [type, routes(b)]),
   );
-  const supports = (key, board) => !!targets[board]?.[kindFor(key)];
+  const supports = (key, board) => !!targets[CFControllers.resolveBoard(board)]?.[kindFor(key)];
   function assign(doc, key, board) {
+    board = CFControllers.resolveBoard(board);
     if (!supports(key, board)) throw Error('Choose a sensor and a board with compatible pins.');
     const plan = targets[board][kindFor(key)];
     const width = (type) => CFControllers.models[type]?.[0] ?? 356;
@@ -465,6 +466,166 @@ void loop() {
   Serial.print("Low us = ");
   Serial.println(lowTime);
   delay(500);
+}`,
+      }[name];
+    } else if (['imuLevel', 'tiltGuard', 'imuCompass', 'balanceArm'].includes(name)) {
+      const level = name === 'imuLevel',
+        guard = name === 'tiltGuard',
+        compass = name === 'imuCompass';
+      const board = guard ? 'nano_33_ble_sense_rev2' : level || compass ? 'esp32' : 'uno';
+      add(board, 'U1', 0, 130);
+      const [sda, scl] = CFControllers.profiles[board].i2c;
+      function device(type, id, x, y, props = {}) {
+        add(type, id, x, y, props);
+        link('U1.3V3', id + '.vcc', red);
+        link('U1.GND', id + '.gnd', black);
+        link('U1.' + sda, id + '.sda', green);
+        link('U1.' + scl, id + '.scl', blue);
+      }
+      device(
+        level ? 'mpu6886' : guard ? 'lsm6dso' : compass ? 'icm20948' : 'bmi160',
+        'S1',
+        480,
+        16,
+        level ? { ay: 0.5, az: 0.866025 } : compass ? { mx: 30, my: 30 } : {},
+      );
+      if (level) device('ssd1306', 'M1', 434, 243);
+      else if (compass) device('lcd1602', 'M1', 423, 251);
+      else if (guard) {
+        add('resistor', 'R1', 455, 291, { ohms: 330 });
+        add('led', 'L1', 632, 239, { color: 'red' });
+        link('U1.D6', 'R1.a', yellow);
+        link('R1.b', 'L1.a', red);
+        link('L1.k', 'U1.GND', black);
+      } else {
+        add('sg90', 'M1', -236, 0);
+        add('supply', 'V1', -248, 231, { volts: 5 });
+        link('V1.pos', 'M1.vcc', red);
+        link('V1.neg', 'M1.gnd', black);
+        link('V1.neg', 'U1.GND2', black);
+        link('U1.D9', 'M1.sig', yellow);
+      }
+      for (const w of wires) w.auto = true;
+      const burst =
+        `  Wire.beginTransmission(${guard ? '0x6A' : '0x68'});
+  Wire.write(${level ? '0x3B' : guard ? '0x28' : '0x12'});
+  Wire.endTransmission(false);
+  if (Wire.requestFrom(${guard ? '0x6A' : '0x68'},6) != 6) {
+    Serial.println("No sample");
+    delay(150);
+    return;
+  }
+` +
+        ['x', 'y', 'z']
+          .map(
+            (k) => `  int16_t ${k} = Wire.read();
+  ${k} = ${level ? '(' + k + ' << 8) | Wire.read()' : k + ' | (Wire.read() << 8)'};
+`,
+          )
+          .join('');
+      sketch = {
+        imuLevel: `#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+Adafruit_SSD1306 display(128,64,&Wire,-1);
+void setup(){
+  Serial.begin(115200);
+  Wire.begin(21,22);
+  Wire.beginTransmission(0x68);
+  Wire.write(0x6B);
+  Wire.write(0);
+  Wire.endTransmission();
+  display.begin(SSD1306_SWITCHCAPVCC,0x3C);
+  display.setTextColor(SSD1306_WHITE);
+}
+void loop(){
+${burst}  float roll = atan2(y,z);
+  float pitch = atan2(-float(x),sqrt(sq(float(y))+sq(float(z))));
+  int dx = round(25*cos(roll));
+  int dy = round(25*sin(roll));
+  int h = 31+round(12*sin(pitch));
+  display.clearDisplay();
+  display.drawRect(0,0,64,64,WHITE);
+  display.drawLine(3,31,10,31,WHITE);
+  display.drawLine(53,31,60,31,WHITE);
+  display.drawLine(31-dx,h+dy,31+dx,h-dy,WHITE);
+  display.fillRect(29,29,5,5,WHITE);
+  display.setCursor(70,4);
+  display.print("Roll deg");
+  display.setCursor(70,17);
+  display.print(round(degrees(roll)));
+  display.setCursor(70,35);
+  display.print("Pitch deg");
+  display.setCursor(70,48);
+  display.print(round(degrees(pitch)));
+  display.display();
+  Serial.print("Roll = ");
+  Serial.print(round(degrees(roll)));
+  Serial.print(" / Pitch = ");
+  Serial.println(round(degrees(pitch)));
+  delay(150);
+}`,
+        tiltGuard: `#include <Wire.h>
+void setup(){
+  Serial.begin(9600);
+  Wire.begin();
+  Wire.beginTransmission(0x6A);
+  Wire.write(0x10);
+  Wire.write(0x40);
+  Wire.endTransmission();
+  pinMode(6,OUTPUT);
+}
+void loop(){
+${burst}  float tilt=degrees(atan2(sqrt(sq(float(x))+sq(float(y))),z));
+  digitalWrite(6,tilt>25);
+  Serial.print("Tilt = ");
+  Serial.println(round(tilt));
+  delay(150);
+}`,
+        imuCompass: `#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+// sensorRead supplies decoded magnetic field components in microteslas.
+// Keep the board flat. This heading uses the horizontal field only.
+LiquidCrystal_I2C lcd(0x27,16,2);
+void setup(){
+  Serial.begin(9600);
+  Wire.begin(21,22);
+  lcd.init();
+  lcd.backlight();
+}
+void loop(){
+  float mx=sensorRead(21,6,22,0x69);
+  float my=sensorRead(21,7,22,0x69);
+  lcd.clear();
+  lcd.setCursor(0,0);
+  lcd.print("Heading");
+  lcd.setCursor(0,1);
+  if(mx==0 && my==0){
+    lcd.print("No field");
+    Serial.println("No field");
+  }else{
+    int angle=(round(degrees(atan2(my,mx)))+360)%360;
+    lcd.print(angle);
+    lcd.print(" deg");
+    Serial.println(angle);
+  }
+  delay(200);
+}`,
+        balanceArm: `#include <Wire.h>
+#include <Servo.h>
+Servo arm;
+void setup(){
+  Serial.begin(9600);
+  Wire.begin();
+  arm.attach(9);
+}
+void loop(){
+${burst}  float pitch=degrees(atan2(-float(x),sqrt(sq(float(y))+sq(float(z)))));
+  int target=constrain(90+round(pitch),0,180);
+  arm.write(target);
+  Serial.print("Arm = ");
+  Serial.println(target);
+  delay(150);
 }`,
       }[name];
     } else if (['servoBank', 'shaftFollow', 'pwmFader'].includes(name)) {

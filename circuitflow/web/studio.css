@@ -1903,3 +1903,60 @@ pre {
   text-align: center;
   color: #08746d;
 }
+
+#imuPose {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  align-items: center;
+  gap: 7px;
+  background: #edf3fa;
+  padding: 8px;
+  border: 1px solid #d9e3f2;
+  border-radius: 12px;
+  margin: 6px 0;
+}
+#imuPose svg {
+  width: 84px;
+  height: 84px;
+}
+#inspector #imuPose label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 4px;
+  margin: 0;
+  line-height: 1.3;
+  font-size: 12px;
+}
+#imuPose output {
+  font: 600 12px monospace;
+  color: #2052a0;
+}
+#inspector #imuPose input {
+  grid-column: 1/-1;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  min-height: 22px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: #2168a9;
+}
+#imuPose .orientations {
+  display: flex;
+  gap: 3px;
+  grid-column: 1/-1;
+}
+#imuPose button {
+  background: white;
+  border: 1px solid #cedaea;
+  flex: 1;
+  padding: 4px 1px;
+  font-size: 12px;
+  min-height: 30px;
+  color: #1b426a;
+}
+#imuPose button:hover,
+#imuPose button:focus-visible {
+  background: #1d558d;
+  color: white;
+}

@@ -206,7 +206,7 @@ test('every selectable I2C board runs every sensor template on the correct pin p
       type,
     );
   }
-  assert.equal(pairs, 56353);
+  assert.equal(pairs, 79618);
   assert.throws(() => CFExample('read_max31855', { board: 'gemma' }), /compatible/);
   assert.throws(() => CFExample('read_bme280', { board: '__proto__' }), /compatible/);
 });
@@ -289,9 +289,9 @@ test('all selectable non-I2C sensor templates run against the target board pins'
       groups[kind] = (groups[kind] || 0) + 1;
     }
   }
-  assert.equal(pairs, 34553);
-  assert.equal(groups.uart, 3198);
-  assert.equal(groups.spi, 962);
+  assert.equal(pairs, 34697);
+  assert.equal(groups.uart, 3210);
+  assert.equal(groups.spi, 966);
 });
 test('changing the trip point leaves AO unchanged and cutting power releases both outputs', () => {
   const net = CFGeometry.expanded(CFGeometry.normal(CFExample('read_mq2')));
@@ -320,4 +320,24 @@ test('instrumentation amplifier respects gain, polarity and the supply limit', (
   assert.ok(reading() <= 5 && reading() > 4.9);
   sensor.celsius = -10;
   assert.ok(Math.abs(reading()) < 0.001);
+});
+
+test('pasted board targets resolve to the same logical pins, examples and sketch', () => {
+  let total = 0;
+  for (const [type, profile] of Object.entries(CFControllers.profiles)) {
+    for (const id of profile.targets ?? []) {
+      assert.equal(CFControllers.resolveBoard(id), type);
+      const sample = CFExample('read_dht22', { board: id });
+      assert.deepEqual(sample, CFExample('read_dht22', { board: type }));
+      total++;
+    }
+  }
+  assert.equal(total, 585);
+  assert.equal(CFControllers.resolveBoard('esp32:esp32:lilygo_t3s3'), undefined);
+  assert.equal(CFControllers.resolveBoard('esp8266:esp8266:sonoff'), undefined);
+  assert.equal(CFControllers.resolveBoard('arduino:avr:uno'), 'uno');
+  assert.equal(
+    CFControllers.resolveBoard('esp8266:esp8266:arduino-esp8266:BoardModel=starottodeved'),
+    'esp8266_arduino_uart',
+  );
 });

@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class CatalogTests(unittest.TestCase):
     def test_every_model_with_defaults_and_pins(self):
         catalog = Circuit.catalog()
-        self.assertEqual(len(catalog), 863)
+        self.assertEqual(len(catalog), 910)
         embedded = runpy.run_path(str(ROOT / "circuitflow/web/api.py"))["Circuit"]
         self.assertEqual(catalog, embedded.catalog())
         for name, meta in catalog.items():
@@ -51,9 +51,24 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(other.parts[0]["type"], "uno")
         self.assertEqual(other.parts[1]["props"]["responsePct"], 30)
         self.assertEqual(len(other.wires), 4)
-        self.assertEqual(len(Circuit.compatible_boards("read_mq2")), 450)
-        self.assertEqual(len(Circuit.compatible_boards("read_max31855")), 481)
+        self.assertEqual(len(Circuit.compatible_boards("read_mq2")), 452)
+        self.assertEqual(len(Circuit.compatible_boards("read_max31855")), 483)
         self.assertEqual(Circuit.compatible_boards("soundDemo"), [])
+
+    def test_board_identifiers(self):
+        boards = {k:v["controller"] for k,v in Circuit.catalog().items() if "controller" in v}
+        targets = [(target,key) for key,b in boards.items() for target in b.get("targets",[])]
+        self.assertEqual(len(targets),585)
+        for target,key in targets:
+            self.assertEqual(Circuit.resolve_board(target), key)
+            self.assertEqual(Circuit.board_pins(target), Circuit.board_pins(key))
+            self.assertEqual(Circuit.example("read_dht22",board=target).to_dict(),Circuit.example("read_dht22",board=key).to_dict())
+        for invalid in ("esp32:esp32:lilygo_t3s3","esp8266:esp8266:sonoff","arduino:avr:missing",[],3):
+            with self.assertRaises(ValueError):
+                Circuit.resolve_board(invalid)
+        for target,key in [("arduino:sam:arduino_due_x_dbg","due"), ("Intel:arc32:arduino_101","arduino101"),
+                           ("arduino:renesas_uno:unor4wifi","uno_r4_wifi"),("esp8266:esp8266:arduino-esp8266:BoardModel=primo","esp8266_arduino_spi")]:
+            self.assertEqual(Circuit.resolve_board(target),key)
 
     def test_shaft_settings(self):
         for invalid in (1, None, [], "M1<>", "a"*65):

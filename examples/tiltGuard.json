@@ -1,0 +1,101 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "nano_33_ble_sense_rev2",
+      "x": 0,
+      "y": 130,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "lsm6dso",
+      "x": 480,
+      "y": 16,
+      "props": {
+        "ax": 0,
+        "ay": 0,
+        "az": 1,
+        "gx": 0,
+        "gy": 0,
+        "gz": 0,
+        "address": 106,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "x": 455,
+      "y": 291,
+      "props": {
+        "ohms": 330,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "L1",
+      "type": "led",
+      "x": 632,
+      "y": 239,
+      "props": {
+        "color": "red",
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.3V3",
+      "to": "S1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.A4",
+      "to": "S1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.A5",
+      "to": "S1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.D6",
+      "to": "R1.a",
+      "color": "#f1ac16",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "R1.b",
+      "to": "L1.a",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "L1.k",
+      "to": "U1.GND",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "#include <Wire.h>\nvoid setup(){\n  Serial.begin(9600);\n  Wire.begin();\n  Wire.beginTransmission(0x6A);\n  Wire.write(0x10);\n  Wire.write(0x40);\n  Wire.endTransmission();\n  pinMode(6,OUTPUT);\n}\nvoid loop(){\n  Wire.beginTransmission(0x6A);\n  Wire.write(0x28);\n  Wire.endTransmission(false);\n  if (Wire.requestFrom(0x6A,6) != 6) {\n    Serial.println(\"No sample\");\n    delay(150);\n    return;\n  }\n  int16_t x = Wire.read();\n  x = x | (Wire.read() << 8);\n  int16_t y = Wire.read();\n  y = y | (Wire.read() << 8);\n  int16_t z = Wire.read();\n  z = z | (Wire.read() << 8);\n  float tilt=degrees(atan2(sqrt(sq(float(x))+sq(float(y))),z));\n  digitalWrite(6,tilt>25);\n  Serial.print(\"Tilt = \");\n  Serial.println(round(tilt));\n  delay(150);\n}"
+}

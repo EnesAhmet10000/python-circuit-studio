@@ -12,7 +12,7 @@ try {
   await page.goto(url + '?demo=read_bme280');
   assert.equal(await page.title(), 'Python Circuit');
   await page.click('#cat-boards');
-  assert.equal(await page.locator('#catalog .card').count(), 534);
+  assert.equal(await page.locator('#catalog .card').count(), 536);
   await page.click('#run');
   await page.click('#monitor');
   await page.waitForFunction(() =>
@@ -43,9 +43,9 @@ try {
   assert.match(await page.locator('#editor').innerText(), /sensorRead/);
   await page.click('#library');
   await page.selectOption('#labGroup', 'boards');
-  assert.equal(await page.locator('#labGrid article').count(), 534);
+  assert.equal(await page.locator('#labGrid article').count(), 536);
   await page.selectOption('#labGroup', 'sensors');
-  assert.equal(await page.locator('#labGrid article').count(), 181);
+  assert.equal(await page.locator('#labGrid article').count(), 226);
   await page.click('#open-read_dht22');
   await page.click('#run');
   await page.waitForSelector('#run.stop');

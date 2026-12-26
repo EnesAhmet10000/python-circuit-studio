@@ -4,6 +4,24 @@ Use Python 3.10 or later. The installed package includes the browser editor and
 uses the Python standard library. The optional headless solver also needs Node.js
 on your PATH. No account, API token or cloud runtime is required.
 
+## Board identifiers and motion
+
+```python
+from python_circuit import Circuit
+
+target = "esp32:esp32:m5stack_core2"
+assert Circuit.resolve_board(target) == "m5stack_core2"
+assert set(Circuit.board_pins(target, "I2C")) == {"GPIO32", "GPIO33"}
+c = Circuit.example("read_bmi270", board=target)
+print(c.run_sketch([0])[0]["serial"])
+level = Circuit.example("imuLevel")
+assert level.run_sketch([0])[0]["serial"] == ["Roll = 30 / Pitch = 0"]
+```
+
+`Circuit.resolve_board` accepts a model key or a case-insensitive indexed identifier. Browse the aliases in `Circuit.catalog()[key]["controller"].get("targets", [])`. Include the revision for boards with different pin layouts, for example `esp32:esp32:lilygo_t3s3:Revision=Radio_SX1262`. Arbitrary build flags are outside the lookup. The editor stores the resolved model key.
+
+For a stationary accelerometer at 30° roll, use `c.mpu6886("IMU", ax=0, ay=0.5, az=0.866025)`. The pose controls edit the same acceleration channels. A static tilt leaves the angular velocity channels unchanged. Set `gx`, `gy` and `gz` separately in degrees per second. See [the motion register table](docs/boards.md#motion-and-orientation).
+
 ## Servo and shaft readings
 
 ```python
@@ -34,7 +52,7 @@ Dragging a segment now moves both bends at right angles. Editing a route by hand
 Install the local wheel from the project folder:
 
 ```sh
-python -m pip install --no-index dist/python_circuit_studio-0.18.0-py3-none-any.whl
+python -m pip install --no-index dist/python_circuit_studio-0.19.0-py3-none-any.whl
 python -m python_circuit
 ```
 
@@ -150,7 +168,7 @@ print(Circuit.board_pins("esp8266_thing", "SDA"))
 
 Omit the signal to see all contacts. The filter accepts an exact pin name, alias or role and ignores case. An unavailable function returns an empty dictionary. See the [board reference](docs/boards.md) for profile limits.
 
-## Explore all 863 components
+## Explore all 910 components
 
 `Circuit.catalog()` returns a copy of the model definitions. Each entry includes
 dimensions, a mapping of pin names to local coordinates, default properties and
@@ -352,7 +370,7 @@ c = Circuit.example("read_mq2", board="xiao_esp32c6")
 c.show()
 ```
 
-The editor accepts one `Circuit.example(name, board=...)` or `Circuit()` per project. The name is a bundled example ID. You can append components, connect pins, or assign a new sketch. Omit the optional board to use the original template. Selecting a board is supported for all 181 sensor templates. Unsupported selections raise `ValueError`. Use `/?demo=read_mq2&board=xiao_esp32c6` to share a local editor link with its own saved state.
+The editor accepts one `Circuit.example(name, board=...)` or `Circuit()` per project. The name is a bundled example ID. You can append components, connect pins, or assign a new sketch. Omit the optional board to use the original template. Selecting a board is supported for all 226 sensor templates. Unsupported selections raise `ValueError`. Use `/?demo=read_mq2&board=xiao_esp32c6` to share a local editor link with its own saved state.
 
 ### Explore boards in installed Python
 

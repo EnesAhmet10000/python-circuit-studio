@@ -97,32 +97,54 @@ try {
     'reed',
     'limit',
   ]);
-  const parts = types.map((type, i) => ({ id: 'S' + i, type, x: 130 * (i % 6), y: 140 * Math.floor(i / 6) }));
-  await p.locator('#importer').setInputFiles({
-    name: 'sensors.json',
-    mimeType: 'application/json',
-    buffer: Buffer.from(JSON.stringify({ parts, wires: [] })),
-  });
-  await p.waitForSelector('[data-id=S0]');
-  await click('sensors');
-  await click('run');
-  await click('sensors');
-  for (let i = 0; i < types.length; i++) {
-    await p.selectOption('#sensorPick', 'S' + i);
-    const k = await p.locator('[data-field]').first().getAttribute('data-field');
-    const values = await p.locator('[data-preset]').count();
-    assert.ok(values >= 2, types[i]);
-    for (const idx of [values - 1, 0]) {
-      const state = await p.evaluate((idx) => {
-        const b = document.querySelectorAll('[data-preset]')[idx];
-        b.click();
-        return [
-          document.querySelectorAll('[data-preset]')[idx]?.getAttribute('aria-pressed'),
-          !!document.getElementById('run')?.classList.contains('stop'),
-        ];
-      }, idx);
-      assert.deepEqual(state, ['true', true], types[i] + '.' + k);
+  // Exercise every sensor without exceeding the 200-part project limit.
+  // Put all light inputs in the last project so day/night tests span the whole group.
+  const lights = await p.evaluate((types) => types.filter((t) => 'lux' in CFGeometry.models[t][3]), types);
+  const regular = types.filter((t) => !lights.includes(t));
+  const batches = [];
+  for (let start = 0; start < regular.length; start += 70) batches.push(regular.slice(start, start + 70));
+  batches.push(lights);
+  assert.deepEqual(batches.flat().sort(), [...types].sort());
+  for (const [batchIndex, batch] of batches.entries()) {
+    const parts = batch.map((type, i) => ({
+      id: 'S' + i,
+      type,
+      x: 130 * (i % 6),
+      y: 140 * Math.floor(i / 6),
+    }));
+    await p.locator('#importer').setInputFiles({
+      name: 'sensors.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify({ parts, wires: [] })),
+    });
+    await p.waitForSelector('[data-id=S0]');
+    await p.waitForFunction(
+      (type) =>
+        document.querySelector('[data-id=S0]') &&
+        JSON.parse(localStorage.cfDemo_nightDemo).project.parts[0].type === type,
+      batch[0],
+    );
+    await click('sensors');
+    await click('run');
+    await click('sensors');
+    for (let i = 0; i < batch.length; i++) {
+      await p.selectOption('#sensorPick', 'S' + i);
+      const k = await p.locator('[data-field]').first().getAttribute('data-field');
+      const values = await p.locator('[data-preset]').count();
+      assert.ok(values >= 2, batch[i]);
+      for (const idx of [values - 1, 0]) {
+        const state = await p.evaluate((idx) => {
+          const b = document.querySelectorAll('[data-preset]')[idx];
+          b.click();
+          return [
+            document.querySelectorAll('[data-preset]')[idx]?.getAttribute('aria-pressed'),
+            !!document.getElementById('run')?.classList.contains('stop'),
+          ];
+        }, idx);
+        assert.deepEqual(state, ['true', true], batch[i] + '.' + k);
+      }
     }
+    if (batchIndex < batches.length - 1) await click('run');
   }
   const proximity = (await saved()).parts
     .filter((q) => q.props.lux !== undefined && q.props.proxValue !== undefined)
