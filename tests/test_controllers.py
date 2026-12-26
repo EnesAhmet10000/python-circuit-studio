@@ -21,6 +21,23 @@ class ControllerTests(unittest.TestCase):
         self.assertIn("GPIO38", boards["m5stack_core2"]["readonly"])
         self.assertEqual(boards["ozobot_drvkit"]["numbers"]["D0"], 35)
 
+    def test_distance_zones_and_switches(self):
+        catalog = Circuit.catalog()
+        self.assertEqual(sum("i2cSwitch" in v for v in catalog.values()), 12)
+        for key in ("vl53l5cx","vl53l7cx","vl53l8cx","vl53l8ch"):
+            self.assertEqual(catalog[key]["sensor"]["channels"], [f"zone{i}Mm" for i in range(64)])
+            with self.assertRaises(ValueError):
+                getattr(Circuit(),key)("S", zone62Mm=4100)
+            with self.assertRaises(ValueError):
+                getattr(Circuit(),key)("S", zone64Mm=120)
+        with self.assertRaises(ValueError):
+            Circuit().vl53l7cx("S", zone1Mm=3501)
+        if shutil.which("node"):
+            c = Circuit.example("depthOLED")
+            c.parts[1]["props"]["zone63Mm"]=70
+            self.assertEqual(c.run_sketch([0])[0]["serial"], ["Nearest mm = 70"])
+            self.assertEqual(Circuit.example("rangeMux").run_sketch([0])[0]["serial"][-1], "Nearest mm = 250")
+
     def test_pin_guide(self):
         catalog = Circuit.catalog()
         boards = {k: v["controller"] for k,v in catalog.items() if "controller" in v}
@@ -86,8 +103,8 @@ class ControllerTests(unittest.TestCase):
         self.assertIs(Legacy, Circuit)
         catalog = Circuit.catalog()
         self.assertEqual(len([m for m in catalog.values() if "controller" in m]), 534)
-        self.assertEqual(len([m for m in catalog.values() if "sensor" in m]), 113)
-        self.assertEqual(len(Circuit.examples()), 747)
+        self.assertEqual(len([m for m in catalog.values() if "sensor" in m]), 121)
+        self.assertEqual(len(Circuit.examples()), 759)
         c = Circuit()
         c.esp32("U")
         with self.assertRaises(ValueError):

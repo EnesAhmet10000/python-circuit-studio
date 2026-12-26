@@ -1,0 +1,118 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "esp32",
+      "x": 0,
+      "y": 60,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "vl53l8cx",
+      "x": 410,
+      "y": 20,
+      "props": {
+        "zone0Mm": 1800,
+        "zone1Mm": 1800,
+        "zone2Mm": 1800,
+        "zone3Mm": 1800,
+        "zone4Mm": 1800,
+        "zone5Mm": 1800,
+        "zone6Mm": 1800,
+        "zone7Mm": 1800,
+        "zone8Mm": 1800,
+        "zone9Mm": 1800,
+        "zone10Mm": 1800,
+        "zone11Mm": 1800,
+        "zone12Mm": 1800,
+        "zone13Mm": 1800,
+        "zone14Mm": 1800,
+        "zone15Mm": 1800,
+        "zone16Mm": 1800,
+        "zone17Mm": 1800,
+        "zone18Mm": 450,
+        "zone19Mm": 450,
+        "zone20Mm": 450,
+        "zone21Mm": 450,
+        "zone22Mm": 1800,
+        "zone23Mm": 1800,
+        "zone24Mm": 1800,
+        "zone25Mm": 1800,
+        "zone26Mm": 450,
+        "zone27Mm": 450,
+        "zone28Mm": 450,
+        "zone29Mm": 450,
+        "zone30Mm": 1800,
+        "zone31Mm": 1800,
+        "zone32Mm": 1800,
+        "zone33Mm": 1800,
+        "zone34Mm": 450,
+        "zone35Mm": 450,
+        "zone36Mm": 450,
+        "zone37Mm": 450,
+        "zone38Mm": 1800,
+        "zone39Mm": 1800,
+        "zone40Mm": 1800,
+        "zone41Mm": 1800,
+        "zone42Mm": 450,
+        "zone43Mm": 450,
+        "zone44Mm": 450,
+        "zone45Mm": 450,
+        "zone46Mm": 1800,
+        "zone47Mm": 1800,
+        "zone48Mm": 1800,
+        "zone49Mm": 1800,
+        "zone50Mm": 1800,
+        "zone51Mm": 1800,
+        "zone52Mm": 1800,
+        "zone53Mm": 1800,
+        "zone54Mm": 1800,
+        "zone55Mm": 1800,
+        "zone56Mm": 1800,
+        "zone57Mm": 1800,
+        "zone58Mm": 1800,
+        "zone59Mm": 1800,
+        "zone60Mm": 1800,
+        "zone61Mm": 1800,
+        "zone62Mm": 1800,
+        "zone63Mm": 1800,
+        "address": 41,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.3V3",
+      "to": "S1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO21",
+      "to": "S1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO22",
+      "to": "S1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "// sensorRead is a simulator extension for decoded readings.\nvoid setup() { Serial.begin(9600); }\nvoid loop() {\n  Serial.print(\"zone0Mm = \");\n  Serial.println(sensorRead(21, 0, 22));\n  Serial.print(\"zone1Mm = \");\n  Serial.println(sensorRead(21, 1, 22));\n  Serial.print(\"zone2Mm = \");\n  Serial.println(sensorRead(21, 2, 22));\n  Serial.print(\"zone3Mm = \");\n  Serial.println(sensorRead(21, 3, 22));\n  Serial.print(\"zone4Mm = \");\n  Serial.println(sensorRead(21, 4, 22));\n  Serial.print(\"zone5Mm = \");\n  Serial.println(sensorRead(21, 5, 22));\n  Serial.print(\"zone6Mm = \");\n  Serial.println(sensorRead(21, 6, 22));\n  Serial.print(\"zone7Mm = \");\n  Serial.println(sensorRead(21, 7, 22));\n  Serial.print(\"zone8Mm = \");\n  Serial.println(sensorRead(21, 8, 22));\n  Serial.print(\"zone9Mm = \");\n  Serial.println(sensorRead(21, 9, 22));\n  Serial.print(\"zone10Mm = \");\n  Serial.println(sensorRead(21, 10, 22));\n  Serial.print(\"zone11Mm = \");\n  Serial.println(sensorRead(21, 11, 22));\n  Serial.print(\"zone12Mm = \");\n  Serial.println(sensorRead(21, 12, 22));\n  Serial.print(\"zone13Mm = \");\n  Serial.println(sensorRead(21, 13, 22));\n  Serial.print(\"zone14Mm = \");\n  Serial.println(sensorRead(21, 14, 22));\n  Serial.print(\"zone15Mm = \");\n  Serial.println(sensorRead(21, 15, 22));\n  Serial.print(\"zone16Mm = \");\n  Serial.println(sensorRead(21, 16, 22));\n  Serial.print(\"zone17Mm = \");\n  Serial.println(sensorRead(21, 17, 22));\n  Serial.print(\"zone18Mm = \");\n  Serial.println(sensorRead(21, 18, 22));\n  Serial.print(\"zone19Mm = \");\n  Serial.println(sensorRead(21, 19, 22));\n  Serial.print(\"zone20Mm = \");\n  Serial.println(sensorRead(21, 20, 22));\n  Serial.print(\"zone21Mm = \");\n  Serial.println(sensorRead(21, 21, 22));\n  Serial.print(\"zone22Mm = \");\n  Serial.println(sensorRead(21, 22, 22));\n  Serial.print(\"zone23Mm = \");\n  Serial.println(sensorRead(21, 23, 22));\n  Serial.print(\"zone24Mm = \");\n  Serial.println(sensorRead(21, 24, 22));\n  Serial.print(\"zone25Mm = \");\n  Serial.println(sensorRead(21, 25, 22));\n  Serial.print(\"zone26Mm = \");\n  Serial.println(sensorRead(21, 26, 22));\n  Serial.print(\"zone27Mm = \");\n  Serial.println(sensorRead(21, 27, 22));\n  Serial.print(\"zone28Mm = \");\n  Serial.println(sensorRead(21, 28, 22));\n  Serial.print(\"zone29Mm = \");\n  Serial.println(sensorRead(21, 29, 22));\n  Serial.print(\"zone30Mm = \");\n  Serial.println(sensorRead(21, 30, 22));\n  Serial.print(\"zone31Mm = \");\n  Serial.println(sensorRead(21, 31, 22));\n  Serial.print(\"zone32Mm = \");\n  Serial.println(sensorRead(21, 32, 22));\n  Serial.print(\"zone33Mm = \");\n  Serial.println(sensorRead(21, 33, 22));\n  Serial.print(\"zone34Mm = \");\n  Serial.println(sensorRead(21, 34, 22));\n  Serial.print(\"zone35Mm = \");\n  Serial.println(sensorRead(21, 35, 22));\n  Serial.print(\"zone36Mm = \");\n  Serial.println(sensorRead(21, 36, 22));\n  Serial.print(\"zone37Mm = \");\n  Serial.println(sensorRead(21, 37, 22));\n  Serial.print(\"zone38Mm = \");\n  Serial.println(sensorRead(21, 38, 22));\n  Serial.print(\"zone39Mm = \");\n  Serial.println(sensorRead(21, 39, 22));\n  Serial.print(\"zone40Mm = \");\n  Serial.println(sensorRead(21, 40, 22));\n  Serial.print(\"zone41Mm = \");\n  Serial.println(sensorRead(21, 41, 22));\n  Serial.print(\"zone42Mm = \");\n  Serial.println(sensorRead(21, 42, 22));\n  Serial.print(\"zone43Mm = \");\n  Serial.println(sensorRead(21, 43, 22));\n  Serial.print(\"zone44Mm = \");\n  Serial.println(sensorRead(21, 44, 22));\n  Serial.print(\"zone45Mm = \");\n  Serial.println(sensorRead(21, 45, 22));\n  Serial.print(\"zone46Mm = \");\n  Serial.println(sensorRead(21, 46, 22));\n  Serial.print(\"zone47Mm = \");\n  Serial.println(sensorRead(21, 47, 22));\n  Serial.print(\"zone48Mm = \");\n  Serial.println(sensorRead(21, 48, 22));\n  Serial.print(\"zone49Mm = \");\n  Serial.println(sensorRead(21, 49, 22));\n  Serial.print(\"zone50Mm = \");\n  Serial.println(sensorRead(21, 50, 22));\n  Serial.print(\"zone51Mm = \");\n  Serial.println(sensorRead(21, 51, 22));\n  Serial.print(\"zone52Mm = \");\n  Serial.println(sensorRead(21, 52, 22));\n  Serial.print(\"zone53Mm = \");\n  Serial.println(sensorRead(21, 53, 22));\n  Serial.print(\"zone54Mm = \");\n  Serial.println(sensorRead(21, 54, 22));\n  Serial.print(\"zone55Mm = \");\n  Serial.println(sensorRead(21, 55, 22));\n  Serial.print(\"zone56Mm = \");\n  Serial.println(sensorRead(21, 56, 22));\n  Serial.print(\"zone57Mm = \");\n  Serial.println(sensorRead(21, 57, 22));\n  Serial.print(\"zone58Mm = \");\n  Serial.println(sensorRead(21, 58, 22));\n  Serial.print(\"zone59Mm = \");\n  Serial.println(sensorRead(21, 59, 22));\n  Serial.print(\"zone60Mm = \");\n  Serial.println(sensorRead(21, 60, 22));\n  Serial.print(\"zone61Mm = \");\n  Serial.println(sensorRead(21, 61, 22));\n  Serial.print(\"zone62Mm = \");\n  Serial.println(sensorRead(21, 62, 22));\n  Serial.print(\"zone63Mm = \");\n  Serial.println(sensorRead(21, 63, 22));\n  delay(500);\n}"
+}

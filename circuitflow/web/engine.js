@@ -753,6 +753,34 @@
         return;
       }
       // Powered breakout with decoded channels, no bit-level bus timing.
+      const hub = root.CFBus.switches[type];
+      if (hub) {
+        const supply = branch('vcc', 'gnd', 10000);
+        for (const k of ['sda', 'scl']) branch(k, 'vcc', 10000);
+        const control = outputs.__switches?.[id] ?? hub.reset;
+        const mask = root.CFBus.selectedMask(hub, control);
+        const edges = [];
+        for (let i = 0; i < hub.count; i++) {
+          edges.push([branch('sda', 'sd' + i, open), branch('scl', 'sc' + i, open)]);
+        }
+        controls.push(() => {
+          const powered = drop(supply) >= 2;
+          let changed = false;
+          edges.forEach((pair, i) => {
+            for (const edge of pair) changed = drive(edge, powered && mask & (1 << i) ? 4 : open) || changed;
+          });
+          return changed;
+        });
+        measurements.push(() => {
+          const powered = drop(supply) >= 2;
+          write(powered ? mask : 0, powered, amps(supply), +powered, {
+            powered,
+            mask: powered ? mask : 0,
+            control: powered ? control : hub.reset,
+          });
+        });
+        return;
+      }
       if (Object.hasOwn(root.CFBus.screens, type)) {
         const power = branch('vcc', 'gnd', type.startsWith('lcd') ? 220 : 470);
         branch('sda', 'vcc', 10000);
@@ -1445,6 +1473,7 @@
       pullups = new Set(),
       pwm = new Map(),
       outputs = {};
+    Object.defineProperty(outputs, '__switches', { value: bus.controls });
     let tone = null,
       observed = 0;
     function expire(at) {
@@ -2011,6 +2040,8 @@
     }
     function result() {
       expire(observed);
+      if (typeof inputs.checkSwitchPower === 'function')
+        inputs.checkSwitchPower(outputs, pullups, bus.resetSwitch);
       const snapshot = { ...outputs };
       for (const echo of echoes.values())
         if (observed * 1000 >= echo.start + echo.width) recent.set(echo.id, echo);
@@ -2027,6 +2058,9 @@
       Object.defineProperty(snapshot, '__steps', { value: history });
       Object.defineProperty(snapshot, '__packets', { value: ports.snapshot() });
       Object.defineProperty(snapshot, '__pixels', { value: pixels.snapshot() });
+      Object.defineProperty(snapshot, '__switches', {
+        value: Object.assign(Object.create(null), bus.controls),
+      });
       Object.defineProperty(snapshot, '__screens', { value: bus.snapshot() });
       Object.defineProperty(snapshot, '__pullups', { value: new Set(pullups) });
       return { outputs: snapshot, serial, partial, signals: [...pwm.values(), ...(tone ? [tone] : [])] };
@@ -2059,11 +2093,15 @@
       frame,
       count = 0;
     const read = (pin, outputs, pullups) => {
-      const key = JSON.stringify([outputs, [...pullups]]);
+      const key = JSON.stringify([outputs, [...pullups], hubs.length ? outputs.__switches : null]);
       if (key !== previous) {
         if (++count > 64) throw Error('Too many pin changes in one step. Add delay().');
         previous = key;
-        frame = solve(net, { ...outputs, __pullups: pullups }, { timeMs, memory: { ...memory } });
+        frame = solve(
+          net,
+          { ...outputs, __pullups: pullups, __switches: outputs.__switches },
+          { timeMs, memory: { ...memory } },
+        );
       }
       return frame.volts[uno + '.' + pin];
     };
@@ -2147,10 +2185,34 @@
       read(pin, outputs, pullups);
       return ultrasonic.some((q) => q.id === echo.id && wired(q, echo.triggerPin, pin));
     };
+    const hubs = net.parts.filter((q) => root.CFBus.switches[q.type]);
+    if (hubs.length)
+      read.checkSwitchPower = (outputs, pullups, reset) => {
+        read('GND', outputs, pullups);
+        for (const hub of hubs) if (!frame.states[hub.id]?.powered) reset(hub.id);
+      };
+    // Build a separate logical bus for this transaction. Never merge the physical wiring permanently.
+    function liveBus(outputs) {
+      connections ??= connectivity(net).net;
+      if (!hubs.length) return connections;
+      const active = network();
+      for (const q of hubs) {
+        const spec = root.CFBus.switches[q.type];
+        const pin = (k) => connections.find(q.id + '.' + k);
+        if (!frame.states[q.id]?.powered || pin('gnd') !== connections.find(uno + '.GND')) continue;
+        const mask = root.CFBus.selectedMask(spec, outputs.__switches?.[q.id]);
+        for (let i = 0; i < spec.count; i++)
+          if (mask & (1 << i)) {
+            active.join(pin('sda'), pin('sd' + i));
+            active.join(pin('scl'), pin('sc' + i));
+          }
+      }
+      return { find: (key) => active.find(connections.find(key)) };
+    }
     read.device = ([data, clk], address, outputs, pullups, scan = false) => {
       read(data, outputs, pullups);
-      connections ??= connectivity(net).net;
-      const pin = (k) => connections.find(uno + '.' + k);
+      const busNet = liveBus(outputs);
+      const pin = (k) => busNet.find(uno + '.' + k);
       const sda = pin(data),
         scl = pin(clk),
         ground = pin('GND');
@@ -2163,7 +2225,7 @@
         throw Error('I2C bus is shorted or held low. Check SDA and SCL.');
       const devices = net.parts.filter((q) => {
         if (!Object.hasOwn(root.CFBus.addresses, q.type) || !frame.states[q.id]?.powered) return false;
-        const wire = (k) => connections.find(q.id + '.' + k);
+        const wire = (k) => busNet.find(q.id + '.' + k);
         return (
           wire('sda') === sda &&
           wire('scl') === scl &&
@@ -2189,8 +2251,8 @@
         return device.channels[channel];
       }
       read(pin, outputs, pullups);
-      connections ??= connectivity(net).net;
-      const rootPin = (key) => connections.find(uno + '.' + key);
+      const busNet = liveBus(outputs);
+      const rootPin = (key) => busNet.find(uno + '.' + key);
       const signal = rootPin(pin),
         ground = rootPin('GND');
       if (signal === ground || (clock && [signal, ground].includes(rootPin(clock))))
@@ -2198,7 +2260,7 @@
       const candidates = net.parts.filter((q) => {
         const spec = root.CFSmart.specs[q.type];
         if (!spec || ['uart', 'spi'].includes(spec.kind) || (expected && q.type !== expected)) return false;
-        const wire = (key) => connections.find(q.id + '.' + key);
+        const wire = (key) => busNet.find(q.id + '.' + key);
         return (
           wire(spec.signal) === signal &&
           wire('gnd') === ground &&

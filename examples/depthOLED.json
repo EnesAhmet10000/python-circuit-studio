@@ -1,0 +1,156 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "esp32",
+      "x": 0,
+      "y": 112,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "vl53l5cx",
+      "x": 446,
+      "y": 10,
+      "props": {
+        "zone0Mm": 1800,
+        "zone1Mm": 1800,
+        "zone2Mm": 1800,
+        "zone3Mm": 1800,
+        "zone4Mm": 1800,
+        "zone5Mm": 1800,
+        "zone6Mm": 1800,
+        "zone7Mm": 1800,
+        "zone8Mm": 1800,
+        "zone9Mm": 1800,
+        "zone10Mm": 1800,
+        "zone11Mm": 1800,
+        "zone12Mm": 1800,
+        "zone13Mm": 1800,
+        "zone14Mm": 1800,
+        "zone15Mm": 1800,
+        "zone16Mm": 1800,
+        "zone17Mm": 1800,
+        "zone18Mm": 450,
+        "zone19Mm": 450,
+        "zone20Mm": 450,
+        "zone21Mm": 450,
+        "zone22Mm": 1800,
+        "zone23Mm": 1800,
+        "zone24Mm": 1800,
+        "zone25Mm": 1800,
+        "zone26Mm": 450,
+        "zone27Mm": 450,
+        "zone28Mm": 450,
+        "zone29Mm": 450,
+        "zone30Mm": 1800,
+        "zone31Mm": 1800,
+        "zone32Mm": 1800,
+        "zone33Mm": 1800,
+        "zone34Mm": 450,
+        "zone35Mm": 450,
+        "zone36Mm": 450,
+        "zone37Mm": 450,
+        "zone38Mm": 1800,
+        "zone39Mm": 1800,
+        "zone40Mm": 1800,
+        "zone41Mm": 1800,
+        "zone42Mm": 450,
+        "zone43Mm": 450,
+        "zone44Mm": 450,
+        "zone45Mm": 450,
+        "zone46Mm": 1800,
+        "zone47Mm": 1800,
+        "zone48Mm": 1800,
+        "zone49Mm": 1800,
+        "zone50Mm": 1800,
+        "zone51Mm": 1800,
+        "zone52Mm": 1800,
+        "zone53Mm": 1800,
+        "zone54Mm": 1800,
+        "zone55Mm": 1800,
+        "zone56Mm": 1800,
+        "zone57Mm": 1800,
+        "zone58Mm": 1800,
+        "zone59Mm": 1800,
+        "zone60Mm": 1800,
+        "zone61Mm": 1800,
+        "zone62Mm": 1800,
+        "zone63Mm": 1800,
+        "address": 41,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "M1",
+      "type": "ssd1306",
+      "x": 416,
+      "y": 238,
+      "props": {
+        "address": 60,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.3V3",
+      "to": "S1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO21",
+      "to": "S1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO22",
+      "to": "S1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.3V3",
+      "to": "M1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "M1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO21",
+      "to": "M1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO22",
+      "to": "M1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\nAdafruit_SSD1306 display(128,64,&Wire,-1);\nvoid setup() {\n  Wire.begin(21,22);\n  Serial.begin(9600);\n  display.begin(SSD1306_SWITCHCAPVCC,0x3C);\n  display.setTextColor(SSD1306_WHITE);\n}\nvoid loop() {\n  display.clearDisplay();\n  int nearest=4001;\n  int count=0;\n  for(int row=0;row<8;row++){\n    for(int col=0;col<8;col++){\n      int mm=sensorRead(21,row*8+col,22,0x29);\n      if(mm < nearest) nearest=mm;\n      if(mm < 1000) {\n        display.fillRect(col*8,row*8,7,7,SSD1306_WHITE);\n        count++;\n      } else display.drawRect(col*8,row*8,7,7,SSD1306_WHITE);\n    }\n  }\n  display.setCursor(69,4);\n  display.print(\"Near (mm)\");\n  display.setCursor(69,17);\n  display.print(nearest);\n  display.setCursor(69,36);\n  display.print(\"Under 1m\");\n  display.setCursor(69,49);\n  display.print(count);\n  display.display();\n  Serial.print(\"Nearest mm = \");\n  Serial.println(nearest);\n  delay(500);\n}"
+}

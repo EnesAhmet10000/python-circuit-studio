@@ -17,7 +17,7 @@ Dragging a segment now moves both bends at right angles. Editing a route by hand
 Install the local wheel from the project folder:
 
 ```sh
-python -m pip install --no-index dist/python_circuit_studio-0.16.0-py3-none-any.whl
+python -m pip install --no-index dist/python_circuit_studio-0.17.0-py3-none-any.whl
 python -m python_circuit
 ```
 
@@ -87,6 +87,25 @@ c.show()
 
 Use `Circuit.example("airDemo").show()` for the CO₂ indicator, `Circuit.example("driveDemo").show()` for the H-bridge or `Circuit.example("wavesDemo").show()` for the oscilloscope. The local API loads the corresponding sketch when present. With Node.js installed, `Circuit.example("wavesDemo").simulate_series([0,125,250,375,500])` exposes both channels in each frame under `frame["states"]["OSC"]["channels"]`.
 
+## Check a grid or a switched bus
+
+Run in installed Python with Node.js available for the sketch interpreter.
+
+```python
+from python_circuit import Circuit
+
+depth = Circuit.example("depthOLED")
+sensor = next(part for part in depth.parts if part["id"] == "S1")
+sensor["props"]["zone63Mm"] = 100
+assert depth.run_sketch([0])[0]["serial"] == ["Nearest mm = 100"]
+
+rooms = Circuit.example("twinWeather")
+frames = rooms.run_sketch([0, 750])
+assert [f["states"]["X1"]["mask"] for f in frames] == [1, 2]
+```
+
+For the editor, enter `c = Circuit.example("depthOLED")` followed by `c.show()`. All four grid models support individual keyword arguments from `zone0Mm` to `zone63Mm`. A reading at row 2 and column 3 uses `zone19Mm` and channel 19. Indexing starts at zero. See the [bus reference](docs/boards.md#channel-selection).
+
 ## Measure a changing load
 
 Run this example with the installed library and Node.js. The web editor can open the same circuit with `c.show()` after the first two lines.
@@ -114,7 +133,7 @@ print(Circuit.board_pins("esp8266_thing", "SDA"))
 
 Omit the signal to see all contacts. The filter accepts an exact pin name, alias or role and ignores case. An unavailable function returns an empty dictionary. See the [board reference](docs/boards.md) for profile limits.
 
-## Explore all 838 components
+## Explore all 858 components
 
 `Circuit.catalog()` returns a copy of the model definitions. Each entry includes
 dimensions, a mapping of pin names to local coordinates, default properties and
@@ -316,7 +335,7 @@ c = Circuit.example("read_mq2", board="xiao_esp32c6")
 c.show()
 ```
 
-The editor accepts one `Circuit.example(name, board=...)` or `Circuit()` per project. The name is a bundled example ID. You can append components, connect pins, or assign a new sketch. Omit the optional board to use the original template. Selecting a board is supported for all 169 sensor templates. Unsupported selections raise `ValueError`. Use `/?demo=read_mq2&board=xiao_esp32c6` to share a local editor link with its own saved state.
+The editor accepts one `Circuit.example(name, board=...)` or `Circuit()` per project. The name is a bundled example ID. You can append components, connect pins, or assign a new sketch. Omit the optional board to use the original template. Selecting a board is supported for all 177 sensor templates. Unsupported selections raise `ValueError`. Use `/?demo=read_mq2&board=xiao_esp32c6` to share a local editor link with its own saved state.
 
 ### Explore boards in installed Python
 

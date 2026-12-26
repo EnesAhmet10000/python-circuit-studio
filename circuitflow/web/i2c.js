@@ -14,6 +14,14 @@
     ads1113: 0x48,
     ads1114: 0x48,
     ads1115: 0x48,
+    vl53l3cx: 0x29,
+    vl53l4cd: 0x29,
+    vl53l4cx: 0x29,
+    vl53l4ed: 0x29,
+    vl53l5cx: 0x29,
+    vl53l7cx: 0x29,
+    vl53l8cx: 0x29,
+    vl53l8ch: 0x29,
     vl53l0x: 0x29,
     vl53l1x: 0x29,
     bmp180: 0x77,
@@ -129,8 +137,119 @@
       { address: addresses[type] },
     ];
   }
+  // A switch accepts a bit mask. A multiplexer selects one port using the enable bit and index.
+  const switches = Object.create(null);
+  for (const [type, count, enable = 0, reset = 0] of [
+    ['tca9548a', 8],
+    ['tca9546a', 4],
+    ['tca9545a', 4],
+    ['tca9543a', 2],
+    ['pca9548a', 8],
+    ['pca9546a', 4],
+    ['pca9545a', 4],
+    ['pca9543a', 2],
+    ['pca9547', 8, 8, 8],
+    ['pca9544a', 4, 4],
+    ['pca9542a', 2, 4],
+    ['pca9540b', 2, 4],
+  ]) {
+    const spec = (switches[type] = { count, enable, reset });
+    addresses[type] = 0x70;
+    const width = 188,
+      height = 48 + count * 35;
+    const pins = { vcc: [4, 28], gnd: [4, 50], sda: [4, 72], scl: [4, 94] };
+    for (let i = 0; i < count; i++) {
+      pins['sd' + i] = [width - 4, 31 + i * 35];
+      pins['sc' + i] = [width - 4, 46 + i * 35];
+    }
+    models[type] = [width, height, pins, { address: 0x70 }];
+    titles[type] = (enable ? 'محدّد قنوات|Multiplexer|Çoklayıcı' : 'مفتاح قنوات|Bus switch|Hat anahtarı')
+      .split('|')
+      .map((s) => type.toUpperCase() + ' · ' + s)
+      .join('|');
+  }
+  function selectedMask(spec, byte = spec.reset) {
+    if (!spec.enable) return byte & ((1 << spec.count) - 1);
+    const index = byte & (spec.enable - 1);
+    return byte & spec.enable && index < spec.count ? 1 << index : 0;
+  }
+  function switchArt(q, state) {
+    const [w, h, pins] = models[q.type],
+      spec = switches[q.type],
+      mid = h / 2;
+    let svg =
+      '<rect x="14" y="1" width="160" height="' +
+      (h - 2) +
+      '" rx="9" fill="#2c3567" stroke="#152147" stroke-width="2"/>';
+    for (const x of [23, 165])
+      for (const y of [10, h - 10])
+        svg +=
+          '<circle cx="' + x + '" cy="' + y + '" r="4.5" stroke="#d4b66b" stroke-width="2" fill="#19223d"/>';
+    for (let i = 0; i < spec.count; i++) {
+      const on = !!(state.mask & (1 << i)),
+        y = 38 + 35 * i;
+      const tone = on ? '#60ffd0' : '#6174a2';
+      svg +=
+        '<path d="M90 ' +
+        mid +
+        'H107V' +
+        y +
+        'H136" fill="none" stroke="' +
+        tone +
+        '" stroke-width="1.7"/><rect x="118" y="' +
+        (y - 10) +
+        '" width="20" height="20" rx="5" fill="' +
+        tone +
+        '"/><text x="128" y="' +
+        (y + 4) +
+        '" text-anchor="middle" font-weight="bold" font-size="11" fill="#16234a">' +
+        i +
+        '</text>';
+    }
+    svg +=
+      '<rect x="55" y="' +
+      (mid - 20) +
+      '" width="39" height="40" rx="3" fill="#131e2f" stroke="#b0bed3" stroke-width="4" stroke-dasharray="3 3"/><circle cx="62" cy="' +
+      (mid - 12) +
+      '" r="2" fill="#ddd"/><text x="74" y="' +
+      (mid + 5) +
+      '" fill="#dae2f9" font-size="10" text-anchor="middle">I²C</text>';
+    svg +=
+      '<text x="79" y="17" font-weight="bold" font-size="12" text-anchor="middle" fill="white">' +
+      q.type.toUpperCase() +
+      '</text><circle cx="52" cy="' +
+      (h - 14) +
+      '" r="3" fill="' +
+      (state.powered ? '#6bf7c6' : '#7891ae') +
+      '"/><text x="78" y="' +
+      (h - 10) +
+      '" font-size="10" fill="#fff" text-anchor="middle">0x' +
+      (q.props?.address ?? addresses[q.type]).toString(16).toUpperCase() +
+      '</text>';
+    for (const [k, [x, y]] of Object.entries(pins)) {
+      const left = x < 20;
+      svg +=
+        '<path d="M' +
+        x +
+        ' ' +
+        y +
+        'h' +
+        (left ? 12 : -12) +
+        '" stroke="#dbb968" stroke-width="4"/><text x="' +
+        (left ? 20 : 168) +
+        '" y="' +
+        (y + 3) +
+        '" text-anchor="' +
+        (left ? 'start' : 'end') +
+        '" fill="white" font-size="9">' +
+        k.toUpperCase() +
+        '</text>';
+    }
+    return svg;
+  }
   const escape = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   function art(q, id, state = {}) {
+    if (switches[q.type]) return switchArt(q, state);
     const [w, h, pins] = models[q.type],
       [cols, rows, oled] = screens[q.type];
     const pane = state.screen;
@@ -316,6 +435,12 @@
   };
   function runtime(board, fail) {
     const objects = new Map([['Wire', { kind: 'Wire' }]]);
+    const controls = Object.create(null),
+      pending = new Map();
+    function stopCondition() {
+      for (const [key, value] of pending) controls[key] = value;
+      pending.clear();
+    }
     const displays = new Map(),
       pointers = new Map();
     let pair = board.i2c,
@@ -355,8 +480,8 @@
       objects.set(name, obj);
     }
     function call(name, args, inputs, outputs, pullups) {
-      const [key, method] = name.split('.'),
-        obj = objects.get(key);
+      const [key, method] = name.split('.');
+      let obj = objects.get(key);
       if (!obj) fail('Initialize ' + key + ' before use.');
       const [a, b, c, d, e] = args;
       const find = (address, scan = false) => {
@@ -395,16 +520,22 @@
             const { address, bytes } = tx;
             tx = null;
             const device = find(address, true);
-            if (!device) return 2;
-            if (bytes.length > 1) return 3;
-            if (bytes.length) pointers.set(device.id, bytes[0]);
-            return 0;
+            const spec = switches[device?.type];
+            if (spec && bytes.length) {
+              const value = bytes.at(-1);
+              pending.set(device.id, spec.enable ? value & (2 * spec.enable - 1) : selectedMask(spec, value));
+            } else if (device && bytes.length === 1) pointers.set(device.id, bytes[0]);
+            if (a === undefined || a) stopCondition();
+            return !device ? 2 : !spec && bytes.length > 1 ? 3 : 0;
           }
           case 'requestFrom': {
             rx = [];
             const device = find(a, true),
               count = num(b, 0, 32);
-            if (!device) return 0;
+            const spec = switches[device?.type];
+            if (spec && count) rx = Array(count).fill(controls[device.id] ?? spec.reset);
+            if (c === undefined || c) stopCondition();
+            if (!device || spec) return rx.length;
             const registers = {
               bme280: [0xd0, 0x60],
               bmp280: [0xd0, 0x58],
@@ -455,12 +586,16 @@
           if (lcd) fail('LCD did not respond. Check address, size, power, SDA and SCL.');
           return 0;
         }
-        if (lcd) displays.set(target.id, obj);
+        if (lcd) displays.set(target.id, { ...obj, lines: obj.lines.slice() });
         return 1;
       }
       if (!obj.ready) fail(key + ' is not ready. Check begin(), power, address and wiring.');
       const target = find(obj.address);
       if (!target || target.type !== obj.type) fail('I2C device disconnected or incorrect model.');
+      if (lcd) {
+        if (!displays.has(target.id)) displays.set(target.id, { ...obj, lines: obj.lines.slice() });
+        obj = displays.get(target.id);
+      }
       if (!lcd && !oled) {
         const channel = { readTemperature: 'celsius', readHumidity: 'humidity', readPressure: 'pressure' }[
           method
@@ -574,8 +709,23 @@
           : { on: obj.on, ops: obj.ops.slice() };
       return out;
     }
-    return { create, call, snapshot };
+    function resetSwitch(id) {
+      delete controls[id];
+      pending.delete(id);
+    }
+    return { create, call, snapshot, controls, resetSwitch };
   }
   const rootSmart = (type) => window.CFSmart.specs[type];
-  window.CFBus = { models, titles, art, addresses, screens, constructors, methods, runtime };
+  window.CFBus = {
+    switches,
+    selectedMask,
+    models,
+    titles,
+    art,
+    addresses,
+    screens,
+    constructors,
+    methods,
+    runtime,
+  };
 })();

@@ -1,4 +1,4 @@
-# Python Circuit 0.16.0 · Python pin reference
+# Python Circuit 0.17.0 · Python pin reference
 
 Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=30)`. All parts also accept x, y and rotation. Pin names are case sensitive. Default coordinates and parameter ranges are available through `Circuit.catalog()`.
 
@@ -554,6 +554,18 @@ Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=3
 | `c.lcd2004()` | vcc, gnd, sda, scl | address=39 |
 | `c.ssd1306()` | vcc, gnd, sda, scl | address=60 |
 | `c.ssd1306_32()` | vcc, gnd, sda, scl | address=60 |
+| `c.tca9548a()` | vcc, gnd, sda, scl, sd0, sc0, sd1, sc1, sd2, sc2, sd3, sc3, sd4, sc4, sd5, sc5, sd6, sc6, sd7, sc7 | address=112 |
+| `c.tca9546a()` | vcc, gnd, sda, scl, sd0, sc0, sd1, sc1, sd2, sc2, sd3, sc3 | address=112 |
+| `c.tca9545a()` | vcc, gnd, sda, scl, sd0, sc0, sd1, sc1, sd2, sc2, sd3, sc3 | address=112 |
+| `c.tca9543a()` | vcc, gnd, sda, scl, sd0, sc0, sd1, sc1 | address=112 |
+| `c.pca9548a()` | vcc, gnd, sda, scl, sd0, sc0, sd1, sc1, sd2, sc2, sd3, sc3, sd4, sc4, sd5, sc5, sd6, sc6, sd7, sc7 | address=112 |
+| `c.pca9546a()` | vcc, gnd, sda, scl, sd0, sc0, sd1, sc1, sd2, sc2, sd3, sc3 | address=112 |
+| `c.pca9545a()` | vcc, gnd, sda, scl, sd0, sc0, sd1, sc1, sd2, sc2, sd3, sc3 | address=112 |
+| `c.pca9543a()` | vcc, gnd, sda, scl, sd0, sc0, sd1, sc1 | address=112 |
+| `c.pca9547()` | vcc, gnd, sda, scl, sd0, sc0, sd1, sc1, sd2, sc2, sd3, sc3, sd4, sc4, sd5, sc5, sd6, sc6, sd7, sc7 | address=112 |
+| `c.pca9544a()` | vcc, gnd, sda, scl, sd0, sc0, sd1, sc1, sd2, sc2, sd3, sc3 | address=112 |
+| `c.pca9542a()` | vcc, gnd, sda, scl, sd0, sc0, sd1, sc1 | address=112 |
+| `c.pca9540b()` | vcc, gnd, sda, scl, sd0, sc0, sd1, sc1 | address=112 |
 | `c.nema14()` | a1, a2, b1, b2 |  |
 | `c.nema17()` | a1, a2, b1, b2 |  |
 | `c.nema17_09()` | a1, a2, b1, b2 |  |
@@ -581,6 +593,14 @@ Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=3
 | `c.urm09()` | vcc, data, gnd | rangeMm=450 |
 | `c.vl53l0x()` | vcc, gnd, sda, scl | rangeMm=450, address=41 |
 | `c.vl53l1x()` | vcc, gnd, sda, scl | rangeMm=450, address=41 |
+| `c.vl53l3cx()` | vcc, gnd, sda, scl | rangeMm=450, address=41 |
+| `c.vl53l4cd()` | vcc, gnd, sda, scl | rangeMm=450, address=41 |
+| `c.vl53l4cx()` | vcc, gnd, sda, scl | rangeMm=450, address=41 |
+| `c.vl53l4ed()` | vcc, gnd, sda, scl | rangeMm=450, address=41 |
+| `c.vl53l5cx()` | vcc, gnd, sda, scl | zone0Mm=1800, zone1Mm=1800, zone2Mm=1800, zone3Mm=1800, zone4Mm=1800, zone5Mm=1800, zone6Mm=1800, zone7Mm=1800, zone8Mm=1800, zone9Mm=1800, zone10Mm=1800, zone11Mm=1800, zone12Mm=1800, zone13Mm=1800, zone14Mm=1800, zone15Mm=1800, zone16Mm=1800, zone17Mm=1800, zone18Mm=450, zone19Mm=450, zone20Mm=450, zone21Mm=450, zone22Mm=1800, zone23Mm=1800, zone24Mm=1800, zone25Mm=1800, zone26Mm=450, zone27Mm=450, zone28Mm=450, zone29Mm=450, zone30Mm=1800, zone31Mm=1800, zone32Mm=1800, zone33Mm=1800, zone34Mm=450, zone35Mm=450, zone36Mm=450, zone37Mm=450, zone38Mm=1800, zone39Mm=1800, zone40Mm=1800, zone41Mm=1800, zone42Mm=450, zone43Mm=450, zone44Mm=450, zone45Mm=450, zone46Mm=1800, zone47Mm=1800, zone48Mm=1800, zone49Mm=1800, zone50Mm=1800, zone51Mm=1800, zone52Mm=1800, zone53Mm=1800, zone54Mm=1800, zone55Mm=1800, zone56Mm=1800, zone57Mm=1800, zone58Mm=1800, zone59Mm=1800, zone60Mm=1800, zone61Mm=1800, zone62Mm=1800, zone63Mm=1800, address=41 |
+| `c.vl53l7cx()` | vcc, gnd, sda, scl | zone0Mm=1800, zone1Mm=1800, zone2Mm=1800, zone3Mm=1800, zone4Mm=1800, zone5Mm=1800, zone6Mm=1800, zone7Mm=1800, zone8Mm=1800, zone9Mm=1800, zone10Mm=1800, zone11Mm=1800, zone12Mm=1800, zone13Mm=1800, zone14Mm=1800, zone15Mm=1800, zone16Mm=1800, zone17Mm=1800, zone18Mm=450, zone19Mm=450, zone20Mm=450, zone21Mm=450, zone22Mm=1800, zone23Mm=1800, zone24Mm=1800, zone25Mm=1800, zone26Mm=450, zone27Mm=450, zone28Mm=450, zone29Mm=450, zone30Mm=1800, zone31Mm=1800, zone32Mm=1800, zone33Mm=1800, zone34Mm=450, zone35Mm=450, zone36Mm=450, zone37Mm=450, zone38Mm=1800, zone39Mm=1800, zone40Mm=1800, zone41Mm=1800, zone42Mm=450, zone43Mm=450, zone44Mm=450, zone45Mm=450, zone46Mm=1800, zone47Mm=1800, zone48Mm=1800, zone49Mm=1800, zone50Mm=1800, zone51Mm=1800, zone52Mm=1800, zone53Mm=1800, zone54Mm=1800, zone55Mm=1800, zone56Mm=1800, zone57Mm=1800, zone58Mm=1800, zone59Mm=1800, zone60Mm=1800, zone61Mm=1800, zone62Mm=1800, zone63Mm=1800, address=41 |
+| `c.vl53l8cx()` | vcc, gnd, sda, scl | zone0Mm=1800, zone1Mm=1800, zone2Mm=1800, zone3Mm=1800, zone4Mm=1800, zone5Mm=1800, zone6Mm=1800, zone7Mm=1800, zone8Mm=1800, zone9Mm=1800, zone10Mm=1800, zone11Mm=1800, zone12Mm=1800, zone13Mm=1800, zone14Mm=1800, zone15Mm=1800, zone16Mm=1800, zone17Mm=1800, zone18Mm=450, zone19Mm=450, zone20Mm=450, zone21Mm=450, zone22Mm=1800, zone23Mm=1800, zone24Mm=1800, zone25Mm=1800, zone26Mm=450, zone27Mm=450, zone28Mm=450, zone29Mm=450, zone30Mm=1800, zone31Mm=1800, zone32Mm=1800, zone33Mm=1800, zone34Mm=450, zone35Mm=450, zone36Mm=450, zone37Mm=450, zone38Mm=1800, zone39Mm=1800, zone40Mm=1800, zone41Mm=1800, zone42Mm=450, zone43Mm=450, zone44Mm=450, zone45Mm=450, zone46Mm=1800, zone47Mm=1800, zone48Mm=1800, zone49Mm=1800, zone50Mm=1800, zone51Mm=1800, zone52Mm=1800, zone53Mm=1800, zone54Mm=1800, zone55Mm=1800, zone56Mm=1800, zone57Mm=1800, zone58Mm=1800, zone59Mm=1800, zone60Mm=1800, zone61Mm=1800, zone62Mm=1800, zone63Mm=1800, address=41 |
+| `c.vl53l8ch()` | vcc, gnd, sda, scl | zone0Mm=1800, zone1Mm=1800, zone2Mm=1800, zone3Mm=1800, zone4Mm=1800, zone5Mm=1800, zone6Mm=1800, zone7Mm=1800, zone8Mm=1800, zone9Mm=1800, zone10Mm=1800, zone11Mm=1800, zone12Mm=1800, zone13Mm=1800, zone14Mm=1800, zone15Mm=1800, zone16Mm=1800, zone17Mm=1800, zone18Mm=450, zone19Mm=450, zone20Mm=450, zone21Mm=450, zone22Mm=1800, zone23Mm=1800, zone24Mm=1800, zone25Mm=1800, zone26Mm=450, zone27Mm=450, zone28Mm=450, zone29Mm=450, zone30Mm=1800, zone31Mm=1800, zone32Mm=1800, zone33Mm=1800, zone34Mm=450, zone35Mm=450, zone36Mm=450, zone37Mm=450, zone38Mm=1800, zone39Mm=1800, zone40Mm=1800, zone41Mm=1800, zone42Mm=450, zone43Mm=450, zone44Mm=450, zone45Mm=450, zone46Mm=1800, zone47Mm=1800, zone48Mm=1800, zone49Mm=1800, zone50Mm=1800, zone51Mm=1800, zone52Mm=1800, zone53Mm=1800, zone54Mm=1800, zone55Mm=1800, zone56Mm=1800, zone57Mm=1800, zone58Mm=1800, zone59Mm=1800, zone60Mm=1800, zone61Mm=1800, zone62Mm=1800, zone63Mm=1800, address=41 |
 | `c.bmp180()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=119 |
 | `c.bmp280()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=118 |
 | `c.bmp388()` | vcc, gnd, sda, scl | celsius=24, pressure=1013, address=119 |

@@ -245,6 +245,10 @@ const dict = {
   climateLCD: 'مقياس الحرارة والرطوبة|DHT22 climate monitor|DHT22 iklim ekranı',
   megaLCD: 'عداد وقت التشغيل|Mega uptime counter|Mega çalışma süresi',
   progressOLED: 'شريط تقدّم OLED|OLED progress bar|OLED ilerleme çubuğu',
+  twinWeather: 'غرفتان بعنوان واحد|Two rooms, one address|İki oda, tek adres',
+  rangeMux: 'أقرب جسم بأربعة حساسات|Four-way range finder|Dört yönlü mesafe',
+  dualLCD: 'شاشتا محطة القطار|Two platform displays|İki peron ekranı',
+  depthOLED: 'خريطة مسافة 8×8|8×8 depth map|8×8 derinlik haritası',
   scanI2C: 'استكشاف عناوين I²C|I²C device scanner|I²C cihaz tarayıcı',
   parkingGate: 'بوابة بحساس مسافة|Ultrasonic parking gate|Ultrasonik otopark kapısı',
   knobServo: 'تحريك السيرفو بمقاومة متغيرة|Servo position knob|Potansiyometre ile servo',
@@ -480,6 +484,22 @@ for (const key of sensorDemos) {
     continue;
   }
   dict[key] = board + ' · ' + sensor.name;
+  if (sensor.grid) {
+    tasks[key] =
+      sensor.name +
+      ' · ' +
+      board +
+      ' اعرض المسافة في كل منطقة من الشبكة 8×8 بالملّيمتر.|Read all 64 distance zones of ' +
+      sensor.name +
+      ' on ' +
+      board +
+      ' in millimetres, row by row.|' +
+      board +
+      ' ve ' +
+      sensor.name +
+      ' ile 64 bölgenin mesafesini satır satır milimetre olarak oku.';
+    continue;
+  }
   if (sensor.meter) {
     const pair = board + ' · ' + sensor.name;
     tasks[key] = sensor.meter.bits
@@ -712,8 +732,94 @@ function syncLight() {
   ])
     $(key)?.setAttribute('aria-pressed', String(state));
 }
+// One zone is editable at a time. The other 63 values stay in the part and in exported projects.
+const zoneChoices = new Map();
+function zoneOf(q) {
+  return zoneChoices.get(q.id) ?? 0;
+}
+function sensorControl(q) {
+  const spec = CFSmart.specs[q.type];
+  return spec?.grid ? { ...sensors[q.type], key: spec.channels[zoneOf(q)] } : sensors[q.type];
+}
+function zoneStyle(mm) {
+  const d = Math.min(1, mm / 4000);
+  return (
+    'background:hsl(' +
+    (mm < 1000 ? 32 : 215) +
+    ' 80% ' +
+    (mm < 1000 ? 70 - mm / 60 : 52 - d * 26) +
+    '%);color:' +
+    (mm < 1000 ? '#2c1a08' : 'white')
+  );
+}
+function zonePanel(q, spec) {
+  const near = local('أقل من متر|Under 1 m|1 m altı');
+  const far = local('متر فأكثر|1 m or more|1 m ve üstü');
+  let result =
+    '<div class="depthKey"><span>' +
+    near +
+    '</span><span>' +
+    far +
+    '</span></div><div id="depthGrid" dir="ltr">';
+  for (const [i, k] of spec.channels.entries()) {
+    const label = local(CFSmart.fields[k][0]) + ' · ' + q.props[k];
+    result +=
+      '<button type="button" data-zone="' +
+      i +
+      '" aria-label="' +
+      esc(label) +
+      '" title="' +
+      esc(label) +
+      '" aria-pressed="' +
+      (i === zoneOf(q)) +
+      '" style="' +
+      zoneStyle(q.props[k]) +
+      '">' +
+      i +
+      '</button>';
+  }
+  return result + '</div>';
+}
+function selectZone(q, index) {
+  zoneChoices.set(q.id, index);
+  sim?.traceChoices.set(q.id, index);
+  const scrolled = $('inspector').scrollTop;
+  inspect();
+  $('inspector').scrollTop = scrolled;
+  $('depthGrid')?.querySelector('[aria-pressed=true]')?.focus({ preventScroll: true });
+}
+function hubControls(q, hub) {
+  const intro = hub.enable
+    ? local('اختر قناة واحدة|Select one channel|Bir kanal seçin')
+    : local('قناع القنوات|Channel mask|Kanal maskesi');
+  const code = hub.enable ? hub.enable + ' + n' : '1 << n';
+  let rows = '';
+  for (let i = 0; i < hub.count; i++) {
+    rows +=
+      '<div data-lane="' +
+      i +
+      '"><strong>' +
+      i +
+      '</strong> SD' +
+      i +
+      ' · SC' +
+      i +
+      ' <code>0x' +
+      (hub.enable ? hub.enable + i : 1 << i).toString(16).toUpperCase().padStart(2, '0') +
+      '</code></div>';
+  }
+  return (
+    '<div class="port-title">' +
+    intro +
+    '</div><div class="sensor-read" dir="ltr">Wire.write(' +
+    esc(code) +
+    ')</div><div id="muxLanes" dir="ltr">' +
+    rows +
+    '</div>'
+  );
+}
 function presetButtons(q) {
-  const { key, values, labels } = sensors[q.type];
+  const { key, values, labels } = sensorControl(q);
   const options = values.map((v, i) => {
     const symbol = key === 'lux' ? icon(['Moon', 'Sunset', 'Sun'][i]) : '';
     return (
@@ -1733,7 +1839,7 @@ function traceTitle(k) {
     : k.replace('Mv', ' mV').toUpperCase().replace(' MV', ' mV');
 }
 function tracePanel(q, spec) {
-  const selected = sim.traceChoices.get(q.id) ?? (spec.meter?.lanes ? 1 : 0);
+  const selected = spec.grid ? zoneOf(q) : (sim.traceChoices.get(q.id) ?? (spec.meter?.lanes ? 1 : 0));
   const inputs = spec.meter
     ? project.parts.filter((p) => ['pot', 'rheostat', 'slider'].includes(p.type))
     : [];
@@ -1872,10 +1978,11 @@ function inspect() {
   e.hidden = !q;
   if (e.hidden) return;
   const cx = ox + z * (q.x + M[q.type][0] / 2);
-  e.classList.toggle('sensor-mode', isSensor(q));
+  e.classList.toggle('sensor-mode', isSensor(q) || !!CFBus.switches[q.type]);
+  e.classList.toggle('grid-mode', !!CFSmart.specs[q.type]?.grid);
   e.classList.toggle('pin-mode', isBoard(q));
   e.classList.toggle('opposite', cx < 265 && cx < $('work').clientWidth / 2);
-  e.classList.toggle('compact', !!board && !isSensor(q) && innerWidth <= 740);
+  e.classList.toggle('compact', !!board && !isSensor(q) && !CFBus.switches[q.type] && innerWidth <= 740);
   let html =
     '<div class="row"><b dir="ltr">' +
     (q ? esc(q.id) : t('wire')) +
@@ -1940,7 +2047,10 @@ function inspect() {
     if (q.props.address !== undefined)
       html += '<div class="sub" dir="ltr">I²C · 0x' + q.props.address.toString(16).toUpperCase() + '</div>';
     const smart = CFSmart.specs[q.type];
-    if (smart && sim) html += tracePanel(q, smart);
+    const hub = CFBus.switches[q.type];
+    if (hub) html += hubControls(q, hub);
+    if (smart?.grid) html += zonePanel(q, smart);
+    if (smart && sim && !smart.grid) html += tracePanel(q, smart);
     if (smart?.meter) {
       const m = smart.meter;
       html +=
@@ -1995,7 +2105,7 @@ function inspect() {
         '<div id="echoMeter" hidden><div>' +
         t('echoWidth') +
         ' <b dir="ltr"></b></div><svg viewBox="0 0 200 32" aria-hidden="true"><path stroke="#c5c8e1" stroke-dasharray="2 4" d="M0 26H200M0 5H200"/><path class="echoWave" fill="none" stroke="#5745d5" stroke-linejoin="round" stroke-width="2.3"/></svg></div>';
-    } else if (smart)
+    } else if (smart && !smart.grid)
       html +=
         '<div class="sub">' +
         t('virtualRead') +
@@ -2026,6 +2136,7 @@ function inspect() {
     if (CFAudio.isLoad(q)) html += '<div class="sub">' + t(q.type + 'Hint') + '</div>';
     for (const [k, v] of Object.entries(q.props)) {
       if (k === 'rotation') continue;
+      if (smart?.grid && k !== 'address' && k !== smart.channels[zoneOf(q)]) continue;
       const field =
         k === 'color'
           ? '<select>' +
@@ -2075,6 +2186,15 @@ function inspect() {
           '">';
       }
     }
+    if (smart?.grid) {
+      if (sim) html += tracePanel(q, smart);
+      html +=
+        '<div class="sensor-read" dir="ltr">sensorRead(sda, ' +
+        zoneOf(q) +
+        ', scl, 0x' +
+        q.props.address.toString(16).toUpperCase() +
+        ')</div>';
+    }
     if (q.type === 'led') {
       html +=
         '<div class="led-colors">' +
@@ -2098,6 +2218,11 @@ function inspect() {
   }
   e.innerHTML = html;
   if ($('pinExplorer')) bindPinGuide();
+  if ($('depthGrid'))
+    $('depthGrid').onclick = (ev) => {
+      const button = ev.target.closest('[data-zone]');
+      if (button) selectZone(q, Number(button.dataset.zone));
+    };
   if ($('traceSelect')) drawSensorTrace(q);
   readout();
   let original = null;
@@ -2121,7 +2246,13 @@ function inspect() {
         ? sliderToLux(ev.target.valueAsNumber, Number(ev.target.dataset.ceiling))
         : ev.target.valueAsNumber;
     if (k === 'lux') ev.target.setAttribute('aria-valuetext', q.props[k] + ' lx');
-    if (sensors[q.type]?.key === k)
+    if (CFSmart.specs[q.type]?.grid && k === sensorControl(q).key) {
+      const cell = $('depthGrid').querySelector('[aria-pressed=true]');
+      cell.style.cssText = zoneStyle(q.props[k]);
+      cell.title = local(CFSmart.fields[k][0]) + ' · ' + q.props[k];
+      cell.setAttribute('aria-label', cell.title);
+    }
+    if (sensorControl(q)?.key === k)
       for (const b of e.querySelectorAll('[data-preset]'))
         b.setAttribute(
           'aria-pressed',
@@ -2134,6 +2265,7 @@ function inspect() {
   };
   e.onchange = (ev) => {
     if (ev.target.id === 'traceSelect') {
+      if (CFSmart.specs[q.type]?.grid) return selectZone(q, Number(ev.target.value));
       sim.traceChoices.set(q.id, Number(ev.target.value));
       return drawSensorTrace(q);
     }
@@ -2172,6 +2304,10 @@ function readout() {
     ps = Object.keys(M[q.type][2]);
   r.textContent = amps == null ? '' : (amps * 1000).toFixed(2) + ' mA';
   const state = frame?.states?.[q.id];
+  if ($('muxLanes'))
+    for (const lane of $('muxLanes').children) {
+      lane.classList.toggle('laneActive', !!(state?.mask & (1 << Number(lane.dataset.lane))));
+    }
   if (CFSmart.specs[q.type]?.meter && amps != null) {
     r.textContent = local('تيار تغذية الحساس|Sensor supply|Sensör beslemesi') + ' · ' + r.textContent;
   }
@@ -2621,6 +2757,7 @@ function step() {
       outputs,
       outputs.__pixels,
       outputs.__screens,
+      outputs.__switches,
       outputs.__packets,
       outputs.__servos,
       outputs.__echoes,
@@ -2852,7 +2989,7 @@ function instructions() {
       );
     })
     .join('\n');
-  return `I use Python Circuit 0.16.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Adafruit_NeoPixel (RGB, GRB, begin, show, clear, fill, Color, setPixelColor, getPixelColor, numPixels, setBrightness, getBrightness), Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
+  return `I use Python Circuit 0.17.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Adafruit_NeoPixel (RGB, GRB, begin, show, clear, fill, Color, setPixelColor, getPixelColor, numPixels, setBrightness, getBrightness), Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
 Start with:
 from python_circuit import Circuit
 c = Circuit()
@@ -3128,6 +3265,10 @@ function showLibrary(prompts = false) {
           'megaLCD',
           'progressOLED',
           'scanI2C',
+          'twinWeather',
+          'rangeMux',
+          'dualLCD',
+          'depthOLED',
         ].includes(key)
           ? '\n\nSupported sketch syntax for this example\n' + currentExample(key).sketch
           : '';
@@ -3372,7 +3513,7 @@ document.addEventListener('click', (e) => {
   if (button.dataset.preset !== undefined) {
     const q = active();
     if (!q || !isSensor(q)) return;
-    const spec = sensors[q.type],
+    const spec = sensorControl(q),
       val = spec.values[Number(button.dataset.preset)];
     if (val === undefined || q.props[spec.key] === val) return;
     const before = snapshot();

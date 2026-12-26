@@ -1,0 +1,210 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "esp32",
+      "x": 0,
+      "y": 112,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "X1",
+      "type": "pca9546a",
+      "x": 408,
+      "y": 212,
+      "props": {
+        "address": 112,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "vl53l4cx",
+      "x": 760,
+      "y": 0,
+      "props": {
+        "rangeMm": 1200,
+        "address": 41,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S2",
+      "type": "vl53l4cx",
+      "x": 760,
+      "y": 172,
+      "props": {
+        "rangeMm": 800,
+        "address": 41,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S3",
+      "type": "vl53l4cx",
+      "x": 760,
+      "y": 344,
+      "props": {
+        "rangeMm": 250,
+        "address": 41,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S4",
+      "type": "vl53l4cx",
+      "x": 760,
+      "y": 516,
+      "props": {
+        "rangeMm": 1600,
+        "address": 41,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.3V3",
+      "to": "X1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "X1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO21",
+      "to": "X1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO22",
+      "to": "X1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.3V3",
+      "to": "S1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "X1.sd0",
+      "to": "S1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "X1.sc0",
+      "to": "S1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.3V3",
+      "to": "S2.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S2.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "X1.sd1",
+      "to": "S2.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "X1.sc1",
+      "to": "S2.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.3V3",
+      "to": "S3.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S3.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "X1.sd2",
+      "to": "S3.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "X1.sc2",
+      "to": "S3.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.3V3",
+      "to": "S4.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S4.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "X1.sd3",
+      "to": "S4.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "X1.sc3",
+      "to": "S4.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "#include <Wire.h>\n// sensorRead is a simulator extension. Each branch uses address 0x29.\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin(21,22);\n}\nvoid loop() {\n  int nearest=6001;\n  for(int ch=0;ch<4;ch++){\n    Wire.beginTransmission(0x70);\n    Wire.write(1 << ch);\n    Wire.endTransmission();\n    int mm=sensorRead(21,0,22,0x29);\n    if(mm < nearest) nearest=mm;\n    Serial.print(ch);\n    Serial.print(\" = \");\n    Serial.println(mm);\n  }\n  Serial.print(\"Nearest mm = \");\n  Serial.println(nearest);\n  delay(500);\n}"
+}

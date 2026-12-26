@@ -28,6 +28,14 @@ export const tasks = {
     'اعرض عدد الثواني منذ تشغيل Mega على شاشة 20×4 موصولة بالمنفذين 20 و21.|Connect a 20×4 LCD to Mega pins 20 and 21. Show elapsed seconds since startup.|20×4 LCD ekranı Mega kartının 20 ve 21 numaralı pinlerine bağla. Geçen saniyeleri göster.',
   progressOLED:
     'ارسم شريط تقدّم متحركًا على شاشة 128×32 باستخدام Nano.|Animate a progress bar on a 128×32 OLED with a Nano.|Nano ile 128×32 OLED üzerinde hareketli bir ilerleme çubuğu çiz.',
+  twinWeather:
+    'بدّل بين حسّاسي BME280 لهما العنوان نفسه باستخدام TCA9548A على ESP32 واعرض حرارة ورطوبة كل غرفة.|Alternate two BME280 sensors at 0x76 through a TCA9548A on ESP32. Print each room’s temperature and humidity.|ESP32 ve TCA9548A ile 0x76 adresli iki BME280 arasında geçiş yap. Odaların sıcaklık ve nemini yazdır.',
+  rangeMux:
+    'اقرأ أربعة حساسات VL53L4CX عبر PCA9546A واعرض أقرب مسافة.|Read four VL53L4CX sensors through a PCA9546A and print the nearest distance.|PCA9546A üzerinden dört VL53L4CX sensörünü oku ve en yakın mesafeyi yazdır.',
+  dualLCD:
+    'شغّل شاشتين بعنوان 0x27 عبر PCA9542A واعرض رقم القطار والوقت لكل رصيف.|Use a PCA9542A to drive two LCDs at 0x27. Show a train number and timer per platform.|PCA9542A ile 0x27 adresli iki LCD ekranda peron, tren ve süreyi göster.',
+  depthOLED:
+    'اعرض على OLED شبكة VL53L5CX. لوّن المناطق الأقرب من متر واعرض أقصر مسافة.|Map the VL53L5CX grid on an OLED. Fill cells closer than one metre and display the shortest distance.|VL53L5CX ızgarasını OLED ekranda göster. Bir metreden yakın hücreleri doldur ve en kısa mesafeyi yaz.',
   scanI2C:
     'افحص عناوين حساسَي BH1750 وBME280 على خط واحد واطبعها بالنظام الست عشري.|Scan one ESP32 bus for a BH1750 and a BME280. Print detected addresses in hexadecimal.|Aynı ESP32 hattında BH1750 ve BME280 adreslerini tara ve onaltılık biçimde yazdır.',
   parkingGate:

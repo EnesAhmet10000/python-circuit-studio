@@ -1,0 +1,130 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "esp32",
+      "x": 0,
+      "y": 112,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "X1",
+      "type": "pca9542a",
+      "x": 408,
+      "y": 138,
+      "props": {
+        "address": 112,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "M1",
+      "type": "lcd1602",
+      "x": 720,
+      "y": 0,
+      "props": {
+        "address": 39,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "M2",
+      "type": "lcd1602",
+      "x": 720,
+      "y": 252,
+      "props": {
+        "address": 39,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.3V3",
+      "to": "X1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "X1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO21",
+      "to": "X1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO22",
+      "to": "X1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.3V3",
+      "to": "M1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "M1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "X1.sd0",
+      "to": "M1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "X1.sc0",
+      "to": "M1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.3V3",
+      "to": "M2.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "M2.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "X1.sd1",
+      "to": "M2.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "X1.sc1",
+      "to": "M2.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\nLiquidCrystal_I2C lcd(0x27,16,2);\nvoid choose(int ch) {\n  Wire.beginTransmission(0x70);\n  Wire.write(4+ch);\n  Wire.endTransmission();\n}\nvoid setup() {\n  Wire.begin(21,22);\n  for(int i=0;i<2;i++){\n    choose(i);\n    lcd.init();\n    lcd.backlight();\n    lcd.print(\"Platform \");\n    lcd.print(i+1);\n  }\n}\nvoid loop() {\n  for(int i=0;i<2;i++){\n    choose(i);\n    lcd.setCursor(0,1);\n    lcd.print(\"Train \");\n    lcd.print(10+i);\n    lcd.print(\"  \");\n    lcd.print(millis()/1000,0);\n    lcd.print(\" s\");\n    delay(500);\n  }\n}"
+}

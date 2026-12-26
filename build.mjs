@@ -53,6 +53,10 @@ const demos = [
   'megaLCD',
   'progressOLED',
   'scanI2C',
+  'twinWeather',
+  'rangeMux',
+  'dualLCD',
+  'depthOLED',
   'parkingGate',
   'knobServo',
   'sonarLCD',
@@ -80,6 +84,7 @@ for (const [type, [width, height, pins, defaults]] of Object.entries(CFGeometry.
   if (!Object.values(CFCatalog.groups).some((group) => group.includes(type)))
     throw Error('Uncategorized ' + type);
   catalog[type] = {
+    ...(CFBus.switches[type] ? { i2cSwitch: CFBus.switches[type] } : {}),
     ...(CFSmart.specs[type] ? { sensor: CFSmart.specs[type] } : {}),
     ...(CFControllers.has(type)
       ? {

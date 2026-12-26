@@ -151,3 +151,136 @@ test('display text is escaped and changes stay buffered until display()', () => 
   assert.match(svg, /&lt;svg&gt;&amp;/);
   assert.doesNotMatch(svg, /later/);
 });
+
+function muxRun(doc, source) {
+  const net = CFGeometry.expanded(CFGeometry.normal(doc));
+  const chip = compile('void setup(){Wire.begin(21,22);' + source + '}', 'esp32');
+  return chip.step(0, inputReader(net, 'U1', 0, {}));
+}
+const choose = (n, addr = 112, end = true) =>
+  'Wire.beginTransmission(' +
+  addr +
+  ');Wire.write(' +
+  n +
+  ');Wire.endTransmission(' +
+  (end ? 'true' : 'false') +
+  ');';
+const probe = 'Wire.beginTransmission(0x76);Serial.println(Wire.endTransmission());';
+const fetchControl = 'Wire.requestFrom(0x70,1); Serial.println(Wire.read());';
+const readAir = 'Serial.println(sensorRead(21,0,22,0x76));';
+for (const [type, hub] of Object.entries(CFBus.switches)) {
+  test(type + ' selects each physical pair and reports its control byte', () => {
+    for (let i = 0; i < hub.count; i++) {
+      const doc = CFExample('twinWeather');
+      doc.parts[1].type = type;
+      doc.parts.pop();
+      doc.wires = doc.wires.filter((w) => !w.to.startsWith('S2.'));
+      for (const w of doc.wires) if (w.from.startsWith('X1.s')) w.from = w.from.slice(0, -1) + i;
+      const command = hub.enable ? hub.enable + i : 1 << i;
+      const result = muxRun(doc, probe + choose(command) + fetchControl + readAir + choose(0) + probe);
+      assert.deepEqual(result.serial, [
+        type === 'pca9547' && i === 0 ? '0' : '2',
+        String(command),
+        '21',
+        '2',
+      ]);
+      assert.equal(result.outputs.__switches.X1, 0);
+    }
+  });
+}
+test('simultaneous selection, address collisions, isolation, held-low lines and STOP', () => {
+  const doc = CFExample('twinWeather');
+  assert.throws(() => muxRun(doc, choose(3) + probe), /conflict/);
+  assert.throws(() => muxRun(doc, choose(0) + readAir), /missing/);
+  assert.deepEqual(muxRun(doc, choose(1, 112, false) + probe + probe + choose(2) + readAir).serial, [
+    '2',
+    '0',
+    '32',
+  ]);
+  assert.deepEqual(muxRun(doc, choose(2) + 'Serial.println(sensorRead(21,0,22));').serial, ['32']);
+  doc.parts[3].props.address = 0x77;
+  assert.deepEqual(muxRun(doc, choose(3) + readAir + readAir.replace('0x76', '0x77')).serial, ['21', '32']);
+  doc.wires.push({ from: 'U1.GND', to: 'X1.sd1', color: '#000000', points: [] });
+  assert.deepEqual(muxRun(doc, choose(1) + readAir).serial, ['21']);
+  assert.throws(() => muxRun(doc, choose(2) + probe), /shorted/);
+});
+test('nested channel masks and control state survive across steps without mutating past snapshots', () => {
+  const doc = CFExample('twinWeather');
+  doc.parts.push({ type: 'tca9543a', id: 'X2', x: 1000, y: 100, props: { address: 0x71 } });
+  for (const w of doc.wires) if (w.from.startsWith('X1.s')) w.from = w.from.replace('X1.', 'X2.');
+  for (const [from, to] of [
+    ['X1.sd2', 'sda'],
+    ['X1.sc2', 'scl'],
+    ['U1.3V3', 'vcc'],
+    ['U1.GND', 'gnd'],
+  ]) {
+    doc.wires.push({ from, to: 'X2.' + to, color: '#123abc', points: [] });
+  }
+  assert.deepEqual(
+    muxRun(doc, choose(4) + choose(2, 113) + readAir + choose(0) + probe + choose(4) + readAir).serial,
+    ['32', '2', '32'],
+  );
+  const d = demo('twinWeather');
+  const first = d.step(0);
+  assert.equal(d.step(750).states.X1.mask, 2);
+  assert.equal(first.outputs.__switches.X1, 1);
+  assert.equal(first.states.X1.mask, 1);
+  assert.deepEqual(first.serial, ['Room 1 = 21 C / 45 %']);
+  for (const pin of ['gnd', 'vcc', 'scl', 'sda']) {
+    const d = CFExample('twinWeather');
+    d.wires = d.wires.filter((w) => w.to !== 'X1.' + pin);
+    assert.deepEqual(muxRun(d, choose(1) + probe).serial, ['2']);
+  }
+});
+test('two identical LCD addresses have independent backing stores', () => {
+  const d = demo('dualLCD');
+  const first = d.step(0).states;
+  const last = d.step(1500).states;
+  assert.equal(last.M1.screen.lines[0].trim(), 'Platform 1');
+  assert.equal(last.M2.screen.lines[0].trim(), 'Platform 2');
+  assert.match(last.M1.screen.lines[1], /Train 10/);
+  assert.match(last.M2.screen.lines[1], /Train 11/);
+  assert.equal(first.M2.screen.lines[1].trim(), '');
+});
+test('each ToF zone maps to one OLED cell and updates the count, range and serial output', () => {
+  const d = demo('depthOLED');
+  for (let i = 0; i < 64; i++) {
+    const props = d.net.parts[1].props;
+    for (let j = 0; j < 64; j++) props['zone' + j + 'Mm'] = i === j ? 100 + i : 1000;
+    const frame = d.step(500 * i);
+    const ops = frame.states.M1.screen.ops;
+    const cells = ops.filter((op) => op.kind === 'fill');
+    assert.equal(cells.length, 1);
+    assert.equal(cells[0].x, (i % 8) * 8);
+    assert.equal(cells[0].y, Math.floor(i / 8) * 8);
+    assert.deepEqual(frame.serial, ['Nearest mm = ' + (100 + i)]);
+    assert.equal(ops.at(-1).text, '1');
+  }
+  const range = demo('rangeMux');
+  assert.equal(range.step(0).serial.at(-1), 'Nearest mm = 250');
+  range.net.parts.at(-1).props.rangeMm = 123;
+  assert.equal(range.step(500).serial.at(-1), 'Nearest mm = 123');
+});
+
+test('switch defaults are restored when the module loses power during a delay', () => {
+  for (const type of ['tca9548a', 'pca9547']) {
+    const doc = CFExample('twinWeather');
+    doc.parts[1].type = type;
+    const chip = compile(
+      'void setup(){Wire.begin(21,22);' +
+        choose(type === 'pca9547' ? 9 : 2) +
+        readAir +
+        'delay(600);' +
+        probe +
+        '}',
+      'esp32',
+    );
+    const sample = (t) => chip.step(t, inputReader(CFGeometry.expanded(CFGeometry.normal(doc)), 'U1', t, {}));
+    const wires = doc.wires;
+    assert.deepEqual(sample(0).serial, ['32']);
+    doc.wires = wires.filter((w) => w.to !== 'X1.vcc');
+    assert.equal(sample(300).outputs.__switches.X1, undefined);
+    doc.wires = wires;
+    assert.deepEqual(sample(600).serial, [type === 'pca9547' ? '0' : '2']);
+  }
+});

@@ -34,6 +34,10 @@ Open a demo by name with `Circuit.example(name)` or append `?demo=weatherOLED` t
 
 | Demo | Wiring | What to try |
 |---|---|---|
+| `depthOLED` | ESP32, VL53L5CX at 0x29 and SSD1306 at 0x3C | Change a zone. Filled cells indicate readings below 1000 mm. |
+| `twinWeather` | ESP32, TCA9548A and two BME280 modules at 0x76 | Select X1 to see ports 0 and 1 alternate. |
+| `rangeMux` | ESP32, PCA9546A and four VL53L4CX modules at 0x29 | Compare the four inputs and the nearest distance. |
+| `dualLCD` | ESP32, PCA9542A and two 16×2 displays at 0x27 | Check each platform number and timer. |
 | `weatherOLED` | ESP32 GPIO21/22, BME280 at 0x76, SSD1306 128×64 at 0x3C | Change pressure. The Adafruit method returns Pa, the screen shows hPa. |
 | `climateLCD` | Uno D4 for DHT22, A4/A5 for LCD 16×2 at 0x27 | Try a negative temperature and wait two seconds. |
 | `megaLCD` | Mega D20/D21, LCD 20×4 at 0x27 | Edit the counter interval. |
@@ -42,8 +46,8 @@ Open a demo by name with `Circuit.example(name)` or append `?demo=weatherOLED` t
 
 The interpreter recognizes a fixed set of library calls. Header names act as syntax markers. No third-party drivers are loaded. Consult the sketches for constructor syntax and the method tables in [i2c.js](../circuitflow/web/i2c.js) for supported argument counts.
 
-- `Wire.begin()` uses the default pair below. Use `Wire.begin(dataPin, clockPin)` to choose two writable pins. A matching device needs power, common ground, both lines and a unique address. A scan returns 0 for an acknowledgement or 2 for a missing device. Duplicate addresses raise an error.
-- `beginTransmission`, `write` and `endTransmission` can select one register. Multiple bytes return 3. `requestFrom`, `available` and `read` expose a single identity byte on BME280, BMP280, BMP180, MPU6050, MPU9250, ADXL345, LIS3DH or LSM6DS3. Other registers return no bytes.
+- `Wire.begin()` uses the default pair below. Use `Wire.begin(dataPin, clockPin)` to choose two writable pins. A matching device needs power, common ground, both lines and a unique address. A scan returns 0 for an acknowledgement or 2 for a missing device. Duplicate addresses visible on the same active bus raise an error.
+- `beginTransmission`, `write` and `endTransmission` can select one register. Multiple bytes return 3 for ordinary devices. The switches below retain the last control byte. `requestFrom`, `available` and `read` expose a single identity byte on BME280, BMP280, BMP180, MPU6050, MPU9250, ADXL345, LIS3DH or LSM6DS3. Other registers return no bytes.
 - `LiquidCrystal_I2C` supports initialization, backlight, visibility, clear, home, cursor and text. `Adafruit_SSD1306` buffers up to 256 operations between clears. Use `display()` to commit text, lines, pixels and rectangles. Font rendering and clipping are approximate.
 - DHT11 and DHT22 use `DHT`. BME280 and BMP280 use their Adafruit-style classes. Temperature defaults to Celsius and humidity is a percentage. Measurement inputs are editable.
 - The simulator models high-level transactions. Bus timing, arbitration, radio stacks, camera data, onboard Linux, calibration, physical packaging and manufacturer firmware are outside its scope. All headers are teaching subsets. Verify physical pinouts independently.
@@ -687,7 +691,7 @@ In the library, select the signal category to see its board selector. **Sensors*
 
 | Category | Templates | Available boards | Combinations |
 | --- | ---: | ---: | ---: |
-| I²C | 97 | 517 | 50,149 |
+| I²C | 105 | 517 | 54,285 |
 | Analog | 27 | 450 | 12,150 |
 | AO + DO | 18 | 450 | 8,100 |
 | Digital inputs | 11 | 534 | 5,874 |
@@ -696,7 +700,7 @@ In the library, select the signal category to see its board selector. **Sensors*
 | One-pin sonar | 2 | 534 | 1,068 |
 | UART | 6 | 533 | 3,198 |
 | SPI | 2 | 481 | 962 |
-| Total | 169 | | 84,702 |
+| Total | 177 | | 88,838 |
 
 ESP-01 has no ADC in this profile. SPI targets require a complete set of four distinct default pins. Read-only probes leave MOSI unconnected. UART experiments use Serial1 on supported hardware profiles, explicitly assigned ESP UART pins, or the simulated SoftwareSerial interface. RX on the board connects to TX on the module. Streaming sensors may leave board TX unused.
 
@@ -809,6 +813,44 @@ ESP-01 has no ADC in this profile. SPI targets require a complete set of four di
 | `c.ads1113()` | ADS1113 | diffMv, code | 0x48 |
 | `c.ads1114()` | ADS1114 | diffMv, code | 0x48 |
 | `c.ads1115()` | ADS1115 | a0Mv, a1Mv, a2Mv, a3Mv, diff01Mv, diff23Mv, code01, code23 | 0x48 |
+
+## Channel selection
+
+Connect the upstream pair to `sda` and `scl`. Connect each downstream device to the matching `sdN` and `scN` pair and share the board ground. Switches use a virtual 7-bit address of 0x70 by default. Every module must have power. Selection changes take effect at STOP. The selected path links data and clock separately. Read the control byte using `Wire.requestFrom` and `Wire.read`. The editor highlights all active ports. In the Python result, `control` holds the register and `mask` is the set of active channel bits.
+
+| Mode | Models | Channel command | Start |
+|---|---|---|---|
+| Two independent channels | TCA9543A, PCA9543A | 1 or 2 or 3 | Off |
+| Four independent channels | TCA9545A, PCA9545A, TCA9546A, PCA9546A | 1 left-shifted by channel, combine with bitwise OR | Off |
+| Eight independent channels | TCA9548A, PCA9548A | 1 left-shifted by channel, combine with bitwise OR | Off |
+| One of two | PCA9540B, PCA9542A | 4 + channel | Off |
+| One of four | PCA9544A | 4 + channel | Off |
+| One of eight | PCA9547 | 8 + channel | Channel 0 |
+
+```cpp
+Wire.beginTransmission(0x70);
+Wire.write(1 << 1);
+Wire.endTransmission();
+```
+
+This example enables channel 1 on a TCA9548A. Sending zero disables all its channels. If two devices share an address, enable one branch at a time. A second switch can sit on a selected branch. Power loss sampled by the simulator clears the selected control to its start state. The simplified models omit external reset and interrupt pins, address straps, precise electrical limits and bus timing. Their address fields accept virtual addresses independent of physical address options.
+
+See [TI TCA9548A](https://www.ti.com/lit/ds/symlink/tca9548a.pdf), [TCA9546A](https://www.ti.com/lit/ds/symlink/tca9546a.pdf), [TCA9545A](https://www.ti.com/lit/ds/symlink/tca9545a.pdf), [TCA9543A](https://www.ti.com/lit/ds/symlink/tca9543a.pdf), [NXP switch families](https://www.nxp.com/docs/en/fact-sheet/PCA9xx-FactSheet.pdf), [PCA9540B](https://www.nxp.com/docs/en/data-sheet/PCA9540B.pdf), [PCA9542A](https://www.nxp.com/docs/en/data-sheet/PCA9542A.pdf), [PCA9544A](https://www.nxp.com/docs/en/data-sheet/PCA9544A.pdf) and [PCA9547](https://www.nxp.com/docs/en/data-sheet/PCA9547.pdf).
+
+### Depth channels
+
+The simulator supplies one editable distance per region, in millimetres. For the four 8×8 models, index 0 is at the top left and 63 at the bottom right. Use `sensorRead(sda, row*8+column, scl, 0x29)` for a shared bus. The selector and OLED use the same row ordering. The adjustable ranges are teaching limits. Noise, multiple returns, optical orientation, sensor firmware and histogram processing are omitted.
+
+| Helper | Channels | Editable mm | Reference |
+|---|---|---:|---|
+| `c.vl53l3cx()` | rangeMm | 1–3000 | [VL53L3CX](https://www.st.com/resource/en/datasheet/vl53l3cx.pdf) |
+| `c.vl53l4cd()` | rangeMm | 1–1200 | [VL53L4CD](https://www.st.com/resource/en/datasheet/vl53l4cd.pdf) |
+| `c.vl53l4cx()` | rangeMm | 1–6000 | [VL53L4CX](https://www.st.com/resource/en/datasheet/vl53l4cx.pdf) |
+| `c.vl53l4ed()` | rangeMm | 1–1300 | [VL53L4ED](https://www.st.com/resource/en/datasheet/vl53l4ed.pdf) |
+| `c.vl53l5cx()` | zone0Mm … zone63Mm | 20–4000 | [VL53L5CX](https://www.st.com/resource/en/datasheet/vl53l5cx.pdf) |
+| `c.vl53l7cx()` | zone0Mm … zone63Mm | 20–3500 | [VL53L7CX](https://www.st.com/resource/en/datasheet/vl53l7cx.pdf) |
+| `c.vl53l8cx()` | zone0Mm … zone63Mm | 20–4000 | [VL53L8CX](https://www.st.com/resource/en/datasheet/vl53l8cx.pdf) |
+| `c.vl53l8ch()` | zone0Mm … zone63Mm | 20–4000 | [VL53L8CH](https://www.st.com/resource/en/datasheet/vl53l8ch.pdf) |
 
 ## Electrical measurements
 

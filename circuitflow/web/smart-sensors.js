@@ -130,6 +130,38 @@
   add('urm09', 'URM09 Trig', 'rangeMm', 'ping', { rangeMm: [20, 5000, 1] });
   add('vl53l0x', 'VL53L0X', 'rangeMm', 'i2c', { rangeMm: [0, 2000, 1] });
   add('vl53l1x', 'VL53L1X', 'rangeMm');
+  for (const [type, max] of Object.entries({
+    vl53l3cx: 3000,
+    vl53l4cd: 1200,
+    vl53l4cx: 6000,
+    vl53l4ed: 1300,
+  })) {
+    add(type, type.toUpperCase(), 'rangeMm', 'i2c', { rangeMm: [1, max, 1] });
+  }
+  const zones = Array.from({ length: 64 }, (_, i) => 'zone' + i + 'Mm');
+  zones.forEach((key, i) => {
+    const r = Math.floor(i / 8),
+      c = i % 8;
+    fields[key] = [
+      'منطقة ' + i + ' مم|Zone ' + i + ' mm|Bölge ' + i + ' mm',
+      20,
+      4000,
+      1,
+      r >= 2 && r <= 5 && c >= 2 && c <= 5 ? 450 : 1800,
+      [100, 900, 2500],
+    ];
+  });
+  for (const type of ['vl53l5cx', 'vl53l7cx', 'vl53l8cx', 'vl53l8ch']) {
+    const max = type === 'vl53l7cx' ? 3500 : 4000;
+    add(
+      type,
+      type.toUpperCase(),
+      zones.join(' '),
+      'i2c',
+      Object.fromEntries(zones.map((k) => [k, [20, max, 1]])),
+    );
+    specs[type].grid = 8;
+  }
   add('bmp180', 'BMP180', baro);
   add('bmp280', 'BMP280', baro);
   add('bmp388', 'BMP388', baro);
@@ -426,6 +458,22 @@
             (x - 5) +
             '" cy="28" r="6" fill="#54627f"/>';
       }
+    } else if (q.type.startsWith('vl53')) {
+      body +=
+        '<path d="M12 24H30V42H18V58H88V44H72V20H94" stroke="#739bcc" stroke-width="2" fill="none"/><rect x="22" y="14" width="62" height="34" rx="5" fill="#101725" stroke="#adc5db" stroke-width="2"/><circle cx="38" cy="31" r="10" fill="#2c3f60" stroke="#777eac"/><circle cx="35" cy="28" r="3" fill="#9ed6fd"/>';
+      if (specs[q.type].grid) {
+        for (let i = 0; i < 64; i++)
+          body +=
+            '<rect x="' +
+            (56 + (i % 8) * 2.8) +
+            '" y="' +
+            (20 + Math.floor(i / 8) * 2.8) +
+            '" width="2.2" height="2.2" fill="' +
+            ((state.channels?.[i] ?? q.props?.[zones[i]] ?? 2000) < 1000 ? '#ffb554' : '#4774b3') +
+            '"/>';
+      } else
+        body +=
+          '<circle cx="67" cy="31" r="8" fill="#412652" stroke="#8267a3"/><circle cx="67" cy="31" r="3" fill="#ed9cff"/>';
     } else if (q.type === 'jsn_sr04t') {
       body +=
         '<rect x="15" y="17" width="39" height="32" rx="3" fill="#1e283e" stroke="#a2aec4" stroke-dasharray="3 2" stroke-width="4"/><path d="M49 34H82" stroke="#131928" stroke-width="5"/><circle cx="108" cy="35" r="28" fill="#687487" stroke="#c6ced8" stroke-width="2"/><circle cx="108" cy="35" r="23" fill="#222e40" stroke="#aebed4"/><circle cx="108" cy="35" r="20" fill="#344057" stroke="#465772"/>';

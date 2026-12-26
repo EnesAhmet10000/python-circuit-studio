@@ -1,0 +1,136 @@
+{
+  "parts": [
+    {
+      "id": "U1",
+      "type": "esp32",
+      "x": 0,
+      "y": 112,
+      "props": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "X1",
+      "type": "tca9548a",
+      "x": 408,
+      "y": 46,
+      "props": {
+        "address": 112,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S1",
+      "type": "bme280",
+      "x": 742,
+      "y": 12,
+      "props": {
+        "celsius": 21,
+        "humidity": 45,
+        "pressure": 1013,
+        "address": 118,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "S2",
+      "type": "bme280",
+      "x": 742,
+      "y": 242,
+      "props": {
+        "celsius": 32,
+        "humidity": 76,
+        "pressure": 1013,
+        "address": 118,
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "U1.3V3",
+      "to": "X1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "X1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO21",
+      "to": "X1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GPIO22",
+      "to": "X1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.3V3",
+      "to": "S1.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S1.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "X1.sd0",
+      "to": "S1.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "X1.sc0",
+      "to": "S1.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.3V3",
+      "to": "S2.vcc",
+      "color": "#ed384d",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "U1.GND",
+      "to": "S2.gnd",
+      "color": "#333c4e",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "X1.sd1",
+      "to": "S2.sda",
+      "color": "#0aa978",
+      "points": [],
+      "auto": true
+    },
+    {
+      "from": "X1.sc1",
+      "to": "S2.scl",
+      "color": "#2977eb",
+      "points": [],
+      "auto": true
+    }
+  ],
+  "sketch": "#include <Wire.h>\n#include <Adafruit_BME280.h>\nAdafruit_BME280 air;\nvoid selectPort(int ch) {\n  Wire.beginTransmission(0x70);\n  Wire.write(1 << ch);\n  Wire.endTransmission();\n}\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin(21,22);\n}\nvoid loop() {\n  for (int ch=0; ch<2; ch++) {\n    selectPort(ch);\n    if (air.begin(0x76)) {\n      Serial.print(\"Room \");\n      Serial.print(ch+1);\n      Serial.print(\" = \");\n      Serial.print(air.readTemperature(),1);\n      Serial.print(\" C / \");\n      Serial.print(air.readHumidity(),0);\n      Serial.println(\" %\");\n    }\n    delay(750);\n  }\n}"
+}

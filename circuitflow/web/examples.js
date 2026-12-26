@@ -467,6 +467,154 @@ void loop() {
   delay(500);
 }`,
       }[name];
+    } else if (['twinWeather', 'rangeMux', 'dualLCD', 'depthOLED'].includes(name)) {
+      const depth = name === 'depthOLED',
+        lcd = name === 'dualLCD',
+        range = name === 'rangeMux';
+      add('esp32', 'U1', 0, 112);
+      function module(type, id, x, y, channel = null, props = {}) {
+        add(type, id, x, y, props);
+        link('U1.3V3', id + '.vcc', red);
+        link('U1.GND', id + '.gnd', black);
+        link(channel === null ? 'U1.GPIO21' : 'X1.sd' + channel, id + '.sda', green);
+        link(channel === null ? 'U1.GPIO22' : 'X1.sc' + channel, id + '.scl', blue);
+      }
+      if (depth) {
+        module('vl53l5cx', 'S1', 446, 10);
+        module('ssd1306', 'M1', 416, 238);
+      } else {
+        module(lcd ? 'pca9542a' : range ? 'pca9546a' : 'tca9548a', 'X1', 408, range ? 212 : lcd ? 138 : 46);
+        if (lcd) {
+          module('lcd1602', 'M1', 720, 0, 0);
+          module('lcd1602', 'M2', 720, 252, 1);
+        } else if (range) {
+          [1200, 800, 250, 1600].forEach((rangeMm, i) =>
+            module('vl53l4cx', 'S' + (i + 1), 760, 172 * i, i, { rangeMm }),
+          );
+        } else {
+          module('bme280', 'S1', 742, 12, 0, { celsius: 21, humidity: 45 });
+          module('bme280', 'S2', 742, 242, 1, { celsius: 32, humidity: 76 });
+        }
+      }
+      for (const w of wires) w.auto = true;
+      sketch = {
+        twinWeather: `#include <Wire.h>
+#include <Adafruit_BME280.h>
+Adafruit_BME280 air;
+void selectPort(int ch) {
+  Wire.beginTransmission(0x70);
+  Wire.write(1 << ch);
+  Wire.endTransmission();
+}
+void setup() {
+  Serial.begin(9600);
+  Wire.begin(21,22);
+}
+void loop() {
+  for (int ch=0; ch<2; ch++) {
+    selectPort(ch);
+    if (air.begin(0x76)) {
+      Serial.print("Room ");
+      Serial.print(ch+1);
+      Serial.print(" = ");
+      Serial.print(air.readTemperature(),1);
+      Serial.print(" C / ");
+      Serial.print(air.readHumidity(),0);
+      Serial.println(" %");
+    }
+    delay(750);
+  }
+}`,
+        rangeMux: `#include <Wire.h>
+// sensorRead is a simulator extension. Each branch uses address 0x29.
+void setup() {
+  Serial.begin(9600);
+  Wire.begin(21,22);
+}
+void loop() {
+  int nearest=6001;
+  for(int ch=0;ch<4;ch++){
+    Wire.beginTransmission(0x70);
+    Wire.write(1 << ch);
+    Wire.endTransmission();
+    int mm=sensorRead(21,0,22,0x29);
+    if(mm < nearest) nearest=mm;
+    Serial.print(ch);
+    Serial.print(" = ");
+    Serial.println(mm);
+  }
+  Serial.print("Nearest mm = ");
+  Serial.println(nearest);
+  delay(500);
+}`,
+        dualLCD: `#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+LiquidCrystal_I2C lcd(0x27,16,2);
+void choose(int ch) {
+  Wire.beginTransmission(0x70);
+  Wire.write(4+ch);
+  Wire.endTransmission();
+}
+void setup() {
+  Wire.begin(21,22);
+  for(int i=0;i<2;i++){
+    choose(i);
+    lcd.init();
+    lcd.backlight();
+    lcd.print("Platform ");
+    lcd.print(i+1);
+  }
+}
+void loop() {
+  for(int i=0;i<2;i++){
+    choose(i);
+    lcd.setCursor(0,1);
+    lcd.print("Train ");
+    lcd.print(10+i);
+    lcd.print("  ");
+    lcd.print(millis()/1000,0);
+    lcd.print(" s");
+    delay(500);
+  }
+}`,
+        depthOLED: `#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+Adafruit_SSD1306 display(128,64,&Wire,-1);
+void setup() {
+  Wire.begin(21,22);
+  Serial.begin(9600);
+  display.begin(SSD1306_SWITCHCAPVCC,0x3C);
+  display.setTextColor(SSD1306_WHITE);
+}
+void loop() {
+  display.clearDisplay();
+  int nearest=4001;
+  int count=0;
+  for(int row=0;row<8;row++){
+    for(int col=0;col<8;col++){
+      int mm=sensorRead(21,row*8+col,22,0x29);
+      if(mm < nearest) nearest=mm;
+      if(mm < 1000) {
+        display.fillRect(col*8,row*8,7,7,SSD1306_WHITE);
+        count++;
+      } else display.drawRect(col*8,row*8,7,7,SSD1306_WHITE);
+    }
+  }
+  display.setCursor(69,4);
+  display.print("Near (mm)");
+  display.setCursor(69,17);
+  display.print(nearest);
+  display.setCursor(69,36);
+  display.print("Under 1m");
+  display.setCursor(69,49);
+  display.print(count);
+  display.display();
+  Serial.print("Nearest mm = ");
+  Serial.println(nearest);
+  delay(500);
+}`,
+      }[name];
     } else if (Object.hasOwn(buses, name)) {
       const [type, device, sensor] = buses[name],
         board = CFControllers.profiles[type];
