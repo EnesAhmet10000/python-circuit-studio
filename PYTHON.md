@@ -52,7 +52,7 @@ Dragging a segment now moves both bends at right angles. Editing a route by hand
 Install the local wheel from the project folder:
 
 ```sh
-python -m pip install --no-index dist/python_circuit_studio-0.21.0-py3-none-any.whl
+python -m pip install --no-index dist/python_circuit_studio-0.21.1-py3-none-any.whl
 python -m python_circuit
 ```
 

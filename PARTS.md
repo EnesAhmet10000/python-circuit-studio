@@ -1,4 +1,4 @@
-# Python Circuit 0.21.0 · Python pin reference
+# Python Circuit 0.21.1 · Python pin reference
 
 Use the exact names shown with a unique ID, for example `c.tmp36("T1", celsius=30)`. All parts also accept x, y and rotation. Pin names are case sensitive. Default coordinates and parameter ranges are available through `Circuit.catalog()`.
 

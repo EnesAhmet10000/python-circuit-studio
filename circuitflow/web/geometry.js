@@ -143,7 +143,7 @@
       }
     if (holes.size)
       for (const q of parts)
-        if (mountable(q) && q !== skip) {
+        if (mountable(q) && !(skip instanceof Set ? skip.has(q) : q === skip)) {
           for (const [pin, pt] of pins(q)) {
             const contact = holes.get(locationKey(...pt));
             if (contact) {

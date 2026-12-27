@@ -2042,3 +2042,216 @@ pre {
 #airPacket span {
   white-space: nowrap;
 }
+
+/* Selection and the in-editor guide */
+#work.selecting #inspector,
+#work.placing #hintText,
+#work.selecting #hintText {
+  visibility: hidden;
+}
+#sheet.multi,
+#sheet.multi *,
+#work.selecting #sheet * {
+  cursor: crosshair;
+}
+#inspector [data-group] {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+#inspector [data-group] b {
+  color: #5636be;
+}
+#tools #multi,
+#zoom #guide {
+  width: auto;
+  padding: 0 9px;
+  gap: 6px;
+  font-size: 12px;
+}
+#zoom #guide {
+  color: #5836c5;
+}
+#hintText {
+  position: absolute;
+  left: 50%;
+  bottom: 31px;
+  transform: translateX(-50%);
+  max-width: calc(100% - 470px);
+  width: max-content;
+  pointer-events: none;
+  text-align: center;
+  color: #535d75;
+  background: #f5f6f8ed;
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 550;
+}
+#work.at-night #hintText {
+  background: #d9e2f6ed;
+}
+#quickGuide {
+  color: var(--ink);
+  width: min(480px, calc(100vw - 28px));
+  max-height: 88dvh;
+  padding: 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 16px 64px #20224130;
+}
+#quickGuide::backdrop {
+  background: #16193255;
+}
+#quickGuide .row {
+  position: sticky;
+  top: 0;
+  background: white;
+  padding: 15px 0 9px;
+  justify-content: space-between;
+}
+#quickGuide h2 {
+  font-size: 19px;
+  margin: 0;
+}
+#quickGuide section {
+  display: flex;
+  gap: 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+#quickGuide section svg {
+  color: var(--accent);
+  margin-top: 2px;
+}
+#quickGuide p {
+  color: #535d75;
+  font-size: 13px;
+  margin: 3px 0 0;
+}
+#quickGuide footer {
+  text-align: center;
+  padding: 12px 0 18px;
+  color: #535d75;
+  font-size: 12px;
+}
+#quickGuide kbd,
+#hintText kbd {
+  display: inline-block;
+  direction: ltr;
+  padding: 0 5px;
+  border-radius: 5px;
+  border: 1px solid #d8d9e5;
+  border-bottom-width: 2px;
+  background: white;
+  font:
+    600 11px/1.6 Inter,
+    sans-serif;
+}
+@container (max-width: 960px) {
+  #zoom #guide span {
+    display: none;
+  }
+  #zoom #guide {
+    padding: 0 6px;
+  }
+}
+@container (max-width: 800px) {
+  #hintText,
+  #tools #multi span {
+    display: none;
+  }
+  #tools #multi {
+    width: 35px;
+    padding: 0;
+  }
+  #tools .sky span {
+    display: none;
+  }
+}
+@container (max-width: 560px) {
+  #tools .sep {
+    display: none;
+  }
+  #tools {
+    gap: 1px;
+  }
+  #tools.bar button,
+  #tools #multi {
+    width: min(7.5cqw, 32px);
+    padding: 0;
+  }
+}
+@container (max-width: 395px) {
+  #zoom #scale {
+    min-width: 34px;
+    font-size: 11px;
+  }
+  #zoom .sep {
+    display: none;
+  }
+  #zoom #guide {
+    padding: 0 4px;
+  }
+}
+
+#tools .toolLabel {
+  font-size: 12px;
+}
+#tools :is(#select, #hand, #wire) {
+  width: auto;
+  gap: 5px;
+  padding-inline: 9px;
+}
+#tools:lang(ar) .toolLabel,
+#tools:lang(ar) #multi,
+#zoom:lang(ar) #guide,
+#hintText:lang(ar),
+#inspector:lang(ar) [data-group],
+#inspector:lang(ar) [data-group] label,
+#inspector:lang(ar) .groupInfo,
+#quickGuide:lang(ar) p {
+  font-size: 15px;
+}
+#quickGuide:lang(ar) b,
+#inspector:lang(ar) strong {
+  font-size: 17px;
+}
+#groupMove {
+  width: 100%;
+  margin: 6px 0;
+  padding: 6px;
+  font-size: 13px;
+}
+#inspector.compact #groupMove {
+  margin: 0;
+}
+#inspector.compact .groupInfo {
+  display: none;
+}
+#inspector [data-group] label {
+  margin-bottom: 0;
+}
+@container (max-width: 940px) {
+  #tools .toolLabel {
+    display: none;
+  }
+  #tools :is(#select, #hand, #wire) {
+    width: 35px;
+    padding: 0;
+  }
+}
+@container (max-width: 560px) {
+  #tools :is(#select, #hand, #wire) {
+    width: min(7.5cqw, 32px);
+  }
+}
+@container (max-width: 345px) {
+  #consoleBtn button {
+    gap: 4px;
+  }
+  #consoleBtn svg:last-child {
+    display: none;
+  }
+}

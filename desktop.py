@@ -27,7 +27,7 @@ def verify(server):
     assert "tone(" in Circuit.example().sketch
     assert Circuit.example("driveDemo").parts[1]["type"] == "h_bridge"
     assert tk.Tcl().eval("info patchlevel")
-    for asset, marker in [("/", b"Python Circuit"), ("/studio.js", b"sensorRead"),
+    for asset, marker in [("/", b"Python Circuit"), ("/studio.js", b"sensorRead"), ("/studio.js", b"selectionBox"),
                           ("/studio.css", b"font-face"), ("/api.py", b"buzzer"),
                           ("/worker.js", b"loadPyodide"), ("/pyodide.asm.wasm", b"\x00asm"),
                           ("/python_stdlib.zip", b"PK"), ("/examples.json", b"noTone")]:
@@ -62,7 +62,7 @@ def run():
         window.option_add("*Font", "{Segoe UI} 10")
         tk.Label(window, text="Python Circuit", font=("Segoe UI", 17, "bold"),
                  bg="#f6f7fc", fg="#31043f").pack(padx=48, pady=(22, 4))
-        tk.Label(window, text="●  Local   ·   v0.21.0", fg="#008367", bg="#f6f7fc").pack()
+        tk.Label(window, text="●  Local   ·   v0.21.1", fg="#008367", bg="#f6f7fc").pack()
         tk.Label(window, text="Keep this window open while using the editor.",
                  bg="#f6f7fc", fg="#505478").pack(padx=28, pady=(14, 10))
         for label, route, primary in [("Open editor", "", True),

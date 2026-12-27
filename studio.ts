@@ -26,6 +26,7 @@ import { EditorView } from '@codemirror/view';
 import { python } from '@codemirror/lang-python';
 import { cpp } from '@codemirror/lang-cpp';
 import {
+  SquareDashedMousePointer,
   Route,
   Sun,
   Moon,
@@ -76,6 +77,7 @@ import {
   VolumeX,
 } from 'lucide';
 const icons = {
+  SquareDashedMousePointer,
   Route,
   Sun,
   Moon,
@@ -320,6 +322,9 @@ const dict = {
   trim: 'مقاومة ضبط|Trimmer|Trimpot',
   fuse: 'فيوز|Fuse|Sigorta',
   select: 'تحديد وتحريك|Select and move|Seç ve taşı',
+  multi: 'تحديد متعدد|Multi-select|Çoklu seçim',
+  guide: 'دليل سريع|Quick guide|Hızlı rehber',
+  groupMove: 'تحريك المجموعة|Move group|Grubu taşı',
   hand: 'تحريك اللوحة|Pan|Kaydır',
   positivePin: 'موجب (+)|Positive (+)|Pozitif (+)',
   negativePin: 'سالب (−)|Negative (−)|Negatif (−)',
@@ -575,7 +580,6 @@ let project,
   custom = '',
   side = innerWidth > 740 ? 'parts' : '',
   tab = 'python',
-  selected = '',
   wireIdx = -1,
   tool = 'select',
   color = colors[2],
@@ -600,7 +604,9 @@ let editor = null,
   history = [],
   future = [],
   external = false;
-const active = () => project.parts.find((q) => q.id === selected);
+const selected = new Set<string>();
+const selectedParts = () => project.parts.filter((p) => selected.has(p.id));
+const active = () => (selected.size === 1 ? project.parts.find((p) => selected.has(p.id)) : null);
 const snapshot = () => JSON.stringify({ project, name, custom, draft, prior, dirty });
 function save() {
   try {
@@ -628,7 +634,8 @@ function clear() {
   $('ports').style.display = '';
   $('boardPorts').style.display = '';
   $('work').classList.remove('placing');
-  selected = '';
+  selected.clear();
+  $('work').classList.remove('selecting');
   wireIdx = -1;
   drawing = null;
   mode = null;
@@ -977,7 +984,7 @@ function sensorHeader(q) {
 function chooseSensor(q) {
   if (!q) return;
   clear();
-  selected = q.id;
+  selected.add(q.id);
   if (innerWidth <= 740 && side) {
     side = '';
     header();
@@ -1044,13 +1051,118 @@ function wireActions() {
     (w.auto ? btn('fixWire', '', 'fixWire', t('fixWire')) : '') +
     btn('routeOne', 'Route', 'routeOne', t('routeOne'), 'lav');
 }
-$('tools').insertAdjacentHTML('afterend', '<div id="wireActions" class="float" hidden></div>');
+$('tools').insertAdjacentHTML(
+  'afterend',
+  '<div id="wireActions" class="float" hidden></div><div id="hintText" role="status"></div>',
+);
+function hintText() {
+  if (drawing)
+    return local(
+      'اختر الطرف الثاني أو اضغط Esc للإلغاء|Pick another pin or press Esc to cancel|Diğer pini seçin veya Esc ile iptal edin',
+    );
+  if (tool === 'hand')
+    return local('اسحب لتحريك مساحة العمل|Drag to pan the workspace|Çalışma alanını sürükleyin');
+  if (sim)
+    return local(
+      'أوقف المحاكاة لتعديل الدائرة|Stop the simulation to edit|Düzenlemek için simülasyonu durdurun',
+    );
+  if (tool === 'multi')
+    return local(
+      'حدّد القطع، ثم اختر السهم لتحريكها|Pick parts, then use the arrow to move them|Parçaları seçin, sonra okla taşıyın',
+    );
+  if (tool === 'wire')
+    return local('انقر طرفًا لبدء السلك|Click a pin to start a wire|Kablo için bir pine tıklayın');
+  if (selected.size > 1)
+    return local(
+      'اسحب قطعة لتحريك المجموعة|Drag a part to move the group|Grubu taşımak için bir parçayı sürükleyin',
+    );
+  if (!project.parts.length)
+    return local('اسحب قطعة من قائمة القطع|Drag a part from the parts list|Listeden bir parça sürükleyin');
+  return local(
+    'للتحديد المتعدد، اضغط <kbd>Shift</kbd> وانقر أو اسحب|<kbd>Shift</kbd> Click or drag to select multiple parts|Çoklu seçim için <kbd>Shift</kbd> ile tıklayın veya sürükleyin',
+  );
+}
+function showGuide() {
+  const box = document.createElement('dialog');
+  box.id = 'quickGuide';
+  box.dir = dir();
+  box.setAttribute('aria-labelledby', 'guideTitle');
+  const rows = [
+    [
+      'BookOpen',
+      'library',
+      'افتح مثالًا جاهزًا أو اسحب قطعة من قائمة القطع إلى اللوحة.|Open an example or drag a part from the parts list onto the canvas.|Bir örnek açın veya listeden çalışma alanına bir parça sürükleyin.',
+    ],
+    [
+      'MousePointer2',
+      'select',
+      'انقر قطعة لتغيير خصائصها، واسحبها لتحريكها. اسحب مساحة فارغة لتحريك اللوحة.|Click a part to edit its properties. Drag it to move it, or drag empty space to pan.|Özellikleri düzenlemek için parçaya tıklayın. Parçayı ya da boş alanı sürükleyerek taşıyın.',
+    ],
+    [
+      'SquareDashedMousePointer',
+      'multi',
+      'اضغط <kbd>Shift</kbd> وانقر لإضافة قطعة أو إزالتها، أو اسحب مستطيلًا حول عدة قطع. باللمس، اختر زر التحديد المتعدد ثم ارجع للسهم للتحريك. غيّر القيمة مرة واحدة لكل نوع.|Hold <kbd>Shift</kbd> and click to add or remove a part, or drag a box around several. On touch, use multi-select, then the arrow to move. Edit one value per type.|<kbd>Shift</kbd> ile tıklayarak seçime ekleyin veya seçimden çıkarın. Birden çok parça için kutu çizin. Dokunmatik ekranda çoklu seçimi, taşımak için oku kullanın. Aynı türü birlikte düzenleyin.',
+    ],
+    [
+      'Cable',
+      'wire',
+      'انقر الطرف الأول ثم الثاني. انقر بينهما لإضافة زاوية. اضغط <kbd>Esc</kbd> للإلغاء.|Click the first pin, then the second. Click between them to add a bend. Press <kbd>Esc</kbd> to cancel.|İki pine sırayla tıklayın. Köşe eklemek için araya tıklayın. <kbd>Esc</kbd> ile iptal edin.',
+    ],
+    [
+      'Code2',
+      'code',
+      'ابنِ الدائرة في تبويب Python واكتب برنامج اللوحة في تبويب Arduino.|Build your circuit in the Python tab and write the sketch in the Arduino tab.|Devreyi Python sekmesinde kurun. Kart programını Arduino sekmesinde yazın.',
+    ],
+    [
+      'Play',
+      'play',
+      'شغّل المحاكاة وجرّب الأزرار والحساسات. أوقفها لتعديل التوصيلات.|Run the simulation and try the buttons and sensors. Stop it to edit wiring.|Simülasyonu başlatın, düğmeleri ve sensörleri deneyin. Kabloları değiştirmek için durdurun.',
+    ],
+  ];
+  box.innerHTML =
+    '<div class="row"><h2 id="guideTitle">' +
+    t('guide') +
+    '</h2>' +
+    btn('guideClose', 'X', 'close', '', 'square') +
+    '</div>' +
+    rows
+      .map(
+        ([symbol, label, detail]) =>
+          '<section>' +
+          icon(symbol) +
+          '<div><b>' +
+          t(label) +
+          '</b><p>' +
+          local(detail) +
+          '</p></div></section>',
+      )
+      .join('') +
+    '<footer><kbd>R</kbd> ' +
+    t('rotate') +
+    ' · <kbd>Del</kbd> ' +
+    t('del') +
+    ' · <kbd>Ctrl + Z</kbd> ' +
+    t('undo') +
+    '</footer>';
+  box.addEventListener('close', () => box.remove(), { once: true });
+  box.onclick = (ev) => {
+    if (ev.target === box || ev.target.closest('#guideClose')) box.close();
+  };
+  document.body.append(box);
+  box.showModal();
+}
 function tools() {
   wireActions();
   $('tools').innerHTML =
-    btn('select', 'MousePointer2', 'select') +
-    btn('hand', 'Hand', 'hand') +
-    btn('wire', 'Cable', 'wire') +
+    btn(
+      'select',
+      'MousePointer2',
+      'select',
+      '<span class="toolLabel">' + local('تحديد|Select|Seç') + '</span>',
+    ) +
+    btn('multi', 'SquareDashedMousePointer', 'multi', '<span>' + t('multi') + '</span>') +
+    btn('hand', 'Hand', 'hand', '<span class="toolLabel">' + t('hand') + '</span>') +
+    btn('wire', 'Cable', 'wire', '<span class="toolLabel">' + t('wire') + '</span>') +
     btn('arrange', 'Route', 'arrange') +
     btn(
       'palette',
@@ -1078,10 +1190,13 @@ function tools() {
   $('arrange').disabled = !!sim || !!drawing || !project.wires.length;
   syncLight();
   $(tool).classList.add('on');
+  $('multi').disabled = !!sim || !!drawing;
+  $('multi').setAttribute('aria-pressed', String(tool === 'multi'));
+  $('sheet').classList.toggle('multi', tool === 'multi');
   $('undo').disabled = !history.length;
   $('redo').disabled = !future.length;
-  $('rotate').disabled = !active() || !!sim;
-  $('del').disabled = (!active() && wireIdx < 0) || !!sim;
+  $('rotate').disabled = !selected.size || !!sim;
+  $('del').disabled = (!selected.size && wireIdx < 0) || !!sim;
   $('sheet').style.cursor = tool === 'hand' ? 'grab' : drawing || tool === 'wire' ? 'crosshair' : 'default';
   $('sheet').classList.toggle('wiring', !!drawing);
   $('zoom').innerHTML =
@@ -1091,7 +1206,12 @@ function tools() {
     '%</span>' +
     btn('in', 'Plus', 'in') +
     sep +
-    btn('fit', 'Maximize', 'fit');
+    btn('fit', 'Maximize', 'fit') +
+    sep +
+    btn('guide', 'CircleHelp', 'guide', '<span>' + t('guide') + '</span>');
+  $('hintText').dir = dir();
+  $('hintText').innerHTML = hintText();
+  $('hintText').hidden = wireIdx >= 0 || !$('console').hidden;
   $('consoleBtn').innerHTML = btn(
     'monitor',
     'Terminal',
@@ -1290,21 +1410,23 @@ function makeEditor() {
 }
 
 // Scene graph. Electrical contacts live in the same local coordinates as the artwork.
+function partTransform(q) {
+  const [w, h] = M[q.type];
+  return `translate(${q.x} ${q.y}) rotate(${q.props.rotation || 0} ${w / 2} ${h / 2})`;
+}
+function partOutline(q) {
+  const [w, h] = M[q.type];
+  const box =
+    q.type === 'led'
+      ? 'x="7" y="25" width="34" height="47"'
+      : `x="-5" y="-5" width="${w + 10}" height="${h + 10}"`;
+  return `<rect ${box} rx="7" stroke="#7954ed" stroke-width="1.7" fill="#7755ff0e" stroke-dasharray="5 3" vector-effect="non-scaling-stroke"/>`;
+}
 function shape(q) {
-  const [w, h] = M[q.type],
-    R = q.props.rotation || 0;
-  const led = q.type === 'led';
-  const outline =
-    q.id === selected
-      ? led
-        ? '<rect x="7" y="25" width="34" height="47" rx="7" stroke="#8260f6" stroke-width="1.5" fill="#7755ff09" stroke-dasharray="4 3"/>'
-        : '<rect x="-5" y="-5" width="' +
-          (w + 10) +
-          '" height="' +
-          (h + 10) +
-          '" rx="8" stroke="#8260f6" stroke-width="2" fill="#7755ff09" stroke-dasharray="5 3"/>'
-      : '';
-  return `<g data-id="${q.id}" transform="translate(${q.x} ${q.y}) rotate(${R} ${w / 2} ${h / 2})">${outline}<g class="physical" style="filter:${led ? 'none' : `drop-shadow(0px ${w > 220 ? 5 : 2}px ${w > 220 ? 5 : 1.5}px #19234538)`}">${art(q, 'pt_' + q.id + '_')}</g></g>`;
+  const [w] = M[q.type],
+    led = q.type === 'led';
+  const outline = selected.has(q.id) ? partOutline(q) : '';
+  return `<g data-id="${q.id}" transform="${partTransform(q)}">${outline}<g class="physical" style="filter:${led ? 'none' : `drop-shadow(0px ${w > 220 ? 5 : 2}px ${w > 220 ? 5 : 1.5}px #19234538)`}">${art(q, 'pt_' + q.id + '_')}</g></g>`;
 }
 function path(pts) {
   let d = 'M' + pts[0];
@@ -1472,7 +1594,7 @@ function gripMarkup([a, b], held = false) {
 function hoverRun(e, x, y) {
   const line = e.target.closest?.('[data-wire]');
   const overlay = $('draft');
-  if (!line || sim || tool === 'hand' || e.altKey || e.shiftKey) {
+  if (!line || sim || tool === 'hand' || tool === 'multi' || e.altKey || e.shiftKey) {
     if (overlay.querySelector('.segment-grip')) overlay.replaceChildren();
     if (line) line.style.cursor = '';
     return;
@@ -1623,19 +1745,19 @@ function adjust() {
   $('grid').setAttribute('patternTransform', `translate(${ox} ${oy}) scale(${step / 21})`);
   if ($('scale')) $('scale').textContent = Math.round(z * 100) + '%';
 }
-function bounds() {
+function bounds(parts = null) {
   const xs = [],
     ys = [];
   const point = ([x, y]) => {
     xs.push(x);
     ys.push(y);
   };
-  for (const q of project.parts) {
+  for (const q of parts ?? project.parts) {
     const [w, h] = M[q.type];
     point(G.world(q, [0, 0]));
     point(G.world(q, [w, h]));
   }
-  for (const w of project.wires) w.points.forEach(point);
+  if (!parts) for (const w of project.wires) w.points.forEach(point);
   return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
 }
 function sensorInset() {
@@ -1847,35 +1969,64 @@ function moveGroup(q, group, dx, dy) {
     for (const [k, v] of G.pins(part)) endpoints.set(k, v);
   }
 }
-function rotatePart(q) {
-  const before = snapshot(),
-    group = q.type === 'breadboard' ? mounted(q) : [];
-  const following = manualConnections([q, ...group]);
-  const [w, h] = M[q.type],
-    cx = q.x + w / 2,
-    cy = q.y + h / 2;
+function movement(q) {
+  // Include mounted parts just once, even when both they and their board were selected.
+  const moving = new Set(selectedParts());
+  for (const p of moving) if (p.type === 'breadboard') for (const child of mounted(p)) moving.add(child);
+  const ids = new Set([...moving].map((p) => p.id));
+  const internal = project.wires.filter((w) => [w.from, w.to].every((k) => ids.has(k.split('.')[0])));
+  return {
+    group: [...moving].filter((p) => p !== q),
+    internal,
+    following: manualConnections([...moving]),
+    layout:
+      board && ![...moving].some((p) => p.type === 'breadboard') ? G.boardLayout(project, moving) : null,
+  };
+}
+function groupBlocked(moving, layout) {
+  if (!layout) return false;
+  const occupied = new Set(layout.occupied);
+  for (const p of moving) {
+    if (!G.mountable(p)) continue;
+    for (const { hole } of layout.contactsAt(p)) {
+      if (!hole) continue;
+      if (occupied.has(hole)) return true;
+      occupied.add(hole);
+    }
+  }
+  return false;
+}
+function rotateSelection() {
+  const before = snapshot();
+  const parts = selectedParts();
+  const q = parts[0];
+  const { group, internal, following, layout } = movement(q);
+  const [x0, y0, x1, y1] = bounds(parts);
+  const cx = (x0 + x1) / 2,
+    cy = (y0 + y1) / 2;
   const turn = ([x, y]) => [cx - (y - cy), cy + (x - cx)];
-  for (const part of group) {
+  for (const part of [q, ...group]) {
     const [pw, ph] = M[part.type];
     const [x, y] = turn([part.x + pw / 2, part.y + ph / 2]);
     part.x = x - pw / 2;
     part.y = y - ph / 2;
     part.props.rotation = (part.props.rotation + 90) % 360;
   }
-  if (q.type === 'breadboard') {
-    const moving = new Set([q, ...group].map((p) => p.id));
-    for (const wire of project.wires)
-      if ([wire.from, wire.to].every((pin) => moving.has(pin.split('.')[0])))
-        wire.points = wire.points.map(turn);
+  const offset = [q.x, q.y];
+  const fit = placement(q, layout);
+  const dx = q.x - offset[0],
+    dy = q.y - offset[1];
+  for (const p of group) {
+    p.x += dx;
+    p.y += dy;
   }
-  q.props.rotation = (q.props.rotation + 90) % 360;
-  const fit = placement(q, G.boardLayout(project, q));
-  if (fit?.blocked) {
+  if (fit?.blocked || (group.length && groupBlocked([q, ...group], layout))) {
     hydrate(before);
     refresh();
     toast(t('occupiedHole'));
     return;
   }
+  for (const wire of internal) wire.points = wire.points.map(turn).map(([x, y]) => [x + dx, y + dy]);
   followParts(following, new Map(project.parts.flatMap(G.pins)));
   update(before, true, true);
 }
@@ -1901,7 +2052,7 @@ function add(k, at) {
   clear();
   remember();
   project.parts.push(q);
-  selected = q.id;
+  selected.add(q.id);
   if (innerWidth <= 740) {
     side = '';
     panel();
@@ -1911,12 +2062,12 @@ function add(k, at) {
 }
 function del() {
   if (sim) return toast(t('busy'));
-  if (!selected && wireIdx < 0) return;
+  if (!selected.size && wireIdx < 0) return;
   remember();
   if (wireIdx >= 0) project.wires.splice(wireIdx, 1);
   else {
-    project.parts = project.parts.filter((q) => q.id !== selected);
-    project.wires = project.wires.filter((w) => ![w.from, w.to].some((k) => k.split('.')[0] === selected));
+    project.parts = project.parts.filter((q) => !selected.has(q.id));
+    project.wires = project.wires.filter((w) => ![w.from, w.to].some((k) => selected.has(k.split('.')[0])));
   }
   clear();
   update(null, true, true);
@@ -2176,11 +2327,98 @@ function bindPinGuide() {
     } else select(row.getAttribute('aria-pressed') === 'true' ? null : row);
   };
 }
+function propField(q, k, v, mixed = false) {
+  const different = local('قيم مختلفة|Mixed|Farklı');
+  const label = t(['pressure', 'humidity'].includes(k) ? k + 'Label' : q.type === 'ncbutton' ? 'pressed' : k);
+  const field =
+    k === 'color'
+      ? '<select>' +
+        (mixed ? '<option disabled selected value="">' + different + '</option>' : '') +
+        Object.keys(CFParts.hues)
+          .map((key) => `<option ${!mixed && key === v ? 'selected' : ''} value="${key}">${t(key)}</option>`)
+          .join('') +
+        '</select>'
+      : typeof v === 'boolean'
+        ? `<input type="checkbox" ${mixed ? 'data-mixed' : v ? 'checked' : ''}>`
+        : `<input type="number" step="${q.type === 'mt6701' && k === 'address' ? 64 : 'any'}" min="${C.range(q.type, k)?.[0] ?? 0}" max="${C.range(q.type, k)?.[1] ?? ''}" value="${mixed ? '' : v}" placeholder="${mixed ? different : ''}">`;
+  return { label, html: `<label data-field="${k}">${label}${field}</label>` };
+}
+function commitProperty(ev, type) {
+  const input = ev.target;
+  const k = input.parentElement.dataset.field;
+  if (!k) return;
+  const value =
+    input.type === 'checkbox'
+      ? input.checked
+      : input.tagName === 'SELECT'
+        ? input.value
+        : input.valueAsNumber;
+  const before = snapshot();
+  const trial = structuredClone(project);
+  for (const p of trial.parts) if (selected.has(p.id) && p.type === type) p.props[k] = value;
+  try {
+    project = G.normal(trial);
+    update(before);
+    if (sim) step();
+  } catch (err) {
+    toast(err.message);
+    inspect();
+  }
+}
+function inspectGroup(e) {
+  const parts = selectedParts();
+  const groups = new Map();
+  for (const p of parts) {
+    if (!groups.has(p.type)) groups.set(p.type, []);
+    groups.get(p.type).push(p);
+  }
+  const [left, , right] = bounds(parts);
+  e.hidden = false;
+  e.classList.remove('sensor-mode', 'grid-mode', 'pin-mode');
+  e.classList.toggle('opposite', ox + (z * (left + right)) / 2 < $('work').clientWidth / 2);
+  e.classList.toggle('compact', innerWidth <= 740);
+  let html =
+    '<div class="row"><strong>' +
+    local('القطع المحددة|Selected parts|Seçili parçalar') +
+    ' · ' +
+    parts.length +
+    '</strong>' +
+    btn('deselect', 'X', 'close', '', 'square') +
+    '</div>';
+  if (tool === 'multi') html += btn('groupMove', 'MousePointer2', 'groupMove', t('groupMove'), 'lav');
+  html +=
+    '<div class="sub groupInfo">' +
+    local(
+      'عدّل قيمة واحدة لكل نوع من القطع المحددة.|Changes apply to selected parts of the same type.|Değişiklikler aynı türdeki seçili parçalara uygulanır.',
+    ) +
+    '</div>';
+  for (const [type, list] of groups) {
+    const first = list[0];
+    html += `<section data-group="${type}"><b>${t(type)} × ${list.length}</b>`;
+    for (const [k, v] of Object.entries(first.props)) {
+      if (k === 'rotation' || k === 'shaftId' || (k === 'shaftDeg' && list.some((p) => p.props.shaftId)))
+        continue;
+      if (CFSmart.specs[type]?.grid && k !== 'address') continue;
+      html += propField(
+        first,
+        k,
+        v,
+        list.some((p) => p.props[k] !== v),
+      ).html;
+    }
+    html += '</section>';
+  }
+  e.innerHTML = html;
+  for (const field of e.querySelectorAll('[data-mixed]')) field.indeterminate = true;
+  e.oninput = null;
+  e.onchange = (ev) => commitProperty(ev, ev.target.closest('[data-group]').dataset.group);
+}
 function inspect() {
   $('pinFocus').replaceChildren();
   let q = active(),
     e = $('inspector');
   e.dir = dir();
+  if (selected.size > 1) return inspectGroup(e);
   e.hidden = !q;
   if (e.hidden) return;
   const cx = ox + z * (q.x + M[q.type][0] / 2);
@@ -2421,22 +2659,8 @@ function inspect() {
         continue;
       }
       if (smart?.grid && k !== 'address' && k !== smart.channels[zoneOf(q)]) continue;
-      const field =
-        k === 'color'
-          ? '<select>' +
-            Object.keys(CFParts.hues)
-              .map(
-                (a) => '<option ' + (v === a ? 'selected' : '') + ' value="' + a + '">' + t(a) + '</option>',
-              )
-              .join('') +
-            '</select>'
-          : typeof v === 'boolean'
-            ? '<input type="checkbox" ' + (v ? 'checked' : '') + '>'
-            : `<input type="number" step="${q.type === 'mt6701' && k === 'address' ? 64 : 'any'}" min="${C.range(q.type, k)?.[0] ?? 0}" max="${C.range(q.type, k)?.[1] ?? ''}" value="${v}">`;
-      const label = t(
-        ['pressure', 'humidity'].includes(k) ? k + 'Label' : q.type === 'ncbutton' ? 'pressed' : k,
-      );
-      html += '<label data-field="' + k + '">' + label + field + '</label>';
+      const { label, html: field } = propField(q, k, v);
+      html += field;
       const range = C.range(q.type, k);
       if (range?.[2]) {
         const [min, max, step] = range;
@@ -2609,26 +2833,7 @@ function inspect() {
       if (original && original !== snapshot()) update(original);
       return;
     }
-    const k = ev.target.parentElement.dataset.field;
-    if (!q || !k) return;
-    const prior = snapshot(),
-      value = ev.target;
-    const val =
-      value.type === 'checkbox'
-        ? value.checked
-        : ['color', 'shaftId'].includes(k)
-          ? value.value
-          : value.valueAsNumber;
-    const trial = structuredClone(project);
-    trial.parts.find((p) => p.id === q.id).props[k] = val;
-    try {
-      project = G.normal(trial);
-      update(prior);
-      if (sim) step();
-    } catch (err) {
-      toast(err.message);
-      inspect();
-    }
+    commitProperty(ev, q.type);
   };
 }
 function readout() {
@@ -2774,14 +2979,63 @@ function readout() {
       ((frame.volts[q.id + '.' + ps[0]] || 0) - (frame.volts[q.id + '.' + ps[1]] || 0)).toFixed(2) +
       ' V';
 }
+// The preview lives in world coordinates. Do not mutate the selection until release.
+function boxHits(x, y) {
+  const {
+    start: [sx, sy],
+  } = mode;
+  const left = Math.min(sx, x),
+    top = Math.min(sy, y);
+  const right = Math.max(sx, x),
+    bottom = Math.max(sy, y);
+  const inside = ([px, py]) => px >= left && px <= right && py >= top && py <= bottom;
+  const hits = project.parts.filter((p) => {
+    const [w, h] = M[p.type];
+    // A selection of mounted parts must not pick up the underlying board.
+    if (p.type === 'breadboard' || isBoard(p))
+      return inside(G.world(p, [0, 0])) && inside(G.world(p, [w, h]));
+    return inside(G.world(p, [w / 2, p.type === 'led' ? 46 : h / 2]));
+  });
+  $('draft').innerHTML =
+    `<rect id="selectionBox" x="${left}" y="${top}" width="${right - left}" height="${bottom - top}" fill="#7354eb" fill-opacity=".09" stroke="#7152e2" stroke-width="${1.4 / z}" rx="${3 / z}"/>` +
+    hits
+      .filter((p) => !selected.has(p.id))
+      .map((p) => `<g transform="${partTransform(p)}">${partOutline(p)}</g>`)
+      .join('');
+  return hits;
+}
+function previewSelection(e, x, y) {
+  if (Math.hypot(e.clientX - mode.screenX, e.clientY - mode.screenY) < 4 && !mode.box) return;
+  mode.box = boxHits(x, y);
+}
+function finishSelection(e) {
+  const { pointerId, id } = mode;
+  if (e?.type === 'pointerup') {
+    previewSelection(e, ...pos(e));
+    if (mode.box) {
+      for (const part of mode.box) selected.add(part.id);
+    } else if (id) {
+      if (selected.has(id)) selected.delete(id);
+      else selected.add(id);
+    }
+    wireIdx = -1;
+  }
+  mode = null;
+  if ($('sheet').hasPointerCapture(pointerId)) $('sheet').releasePointerCapture(pointerId);
+  $('draft').replaceChildren();
+  $('work').classList.remove('selecting');
+  paint();
+  inspect();
+  tools();
+}
 $('sheet').onwheel = (e) => {
   e.preventDefault();
-  if (mode?.wire) return;
+  if (mode?.wire || mode?.selecting || mode?.q) return;
   const r = $('sheet').getBoundingClientRect();
   zoom(e.deltaY < 0 ? 1.12 : 1 / 1.12, e.clientX - r.x, e.clientY - r.y);
 };
 $('sheet').onpointerdown = (e) => {
-  if (e.button === 2 || mode?.wire || !e.isPrimary || paletteDrag) return;
+  if (e.button === 2 || mode?.wire || mode?.selecting || !e.isPrimary || paletteDrag) return;
   closePop();
   $('sheet').focus();
   $('tip').hidden = true;
@@ -2790,6 +3044,28 @@ $('sheet').onpointerdown = (e) => {
     line = e.target.closest('[data-wire]'),
     [x, y] = pos(e);
   const joint = e.target.closest('[data-joint]');
+  const id = part?.dataset.id || pin?.split('.')[0];
+  if (
+    e.button === 0 &&
+    !sim &&
+    !drawing &&
+    (tool === 'multi' || (tool === 'select' && (e.shiftKey || e.ctrlKey || e.metaKey)))
+  ) {
+    e.preventDefault();
+    $('draft').replaceChildren();
+    resetHighlights();
+    $('work').classList.add('selecting');
+    mode = {
+      selecting: true,
+      id,
+      pointerId: e.pointerId,
+      start: [x, y],
+      screenX: e.clientX,
+      screenY: e.clientY,
+    };
+    $('sheet').setPointerCapture(e.pointerId);
+    return;
+  }
   if (e.button === 1 || (!drawing && (tool === 'hand' || e.shiftKey))) {
     mode = { pan: true, x: e.clientX - ox, y: e.clientY - oy };
     return;
@@ -2842,10 +3118,13 @@ $('sheet').onpointerdown = (e) => {
     startWire(pin);
     return;
   }
-  clear();
-  selected = part?.dataset.id || pin?.split('.')[0] || '';
+  const keepGroup = !sim && selected.size > 1 && selected.has(id);
+  if (!keepGroup) {
+    clear();
+    if (id) selected.add(id);
+  }
   wireIdx = line ? +line.dataset.wire : -1;
-  const q = active();
+  const q = project.parts.find((p) => p.id === id);
   if (q) {
     if (sim && q.type === 'keypad') {
       const hit = e.target.closest('[data-key]');
@@ -2876,14 +3155,8 @@ $('sheet').onpointerdown = (e) => {
         x: x - q.x,
         y: y - q.y,
         start: [x, y],
-        layout: G.mountable(q) ? G.boardLayout(project, q) : null,
-        group: q.type === 'breadboard' ? mounted(q) : [],
+        ...movement(q),
       };
-    if (mode?.q) mode.following = manualConnections([q, ...mode.group]);
-    if (mode?.q?.type === 'breadboard') {
-      const ids = new Set([q, ...mode.group].map((p) => p.id));
-      mode.internal = project.wires.filter((w) => [w.from, w.to].every((k) => ids.has(k.split('.')[0])));
-    }
     if (mode?.q && e.pointerType === 'touch') $('sheet').setPointerCapture(e.pointerId);
   } else if (!line) mode = { pan: true, x: e.clientX - ox, y: e.clientY - oy };
   paint();
@@ -2905,6 +3178,10 @@ $('sheet').addEventListener('pointerleave', () => {
 window.addEventListener('pointermove', (e) => {
   if (!e.isPrimary) return;
   const [x, y] = pos(e);
+  if (mode?.selecting) {
+    if (e.pointerId === mode.pointerId) previewSelection(e, x, y);
+    return;
+  }
   if (!mode && !drawing && !paletteDrag) hoverRun(e, x, y);
   let pin = e.target.dataset?.pin;
   if (!pin && !mode && !drawing && e.target.closest?.('[data-joint]')) {
@@ -2956,12 +3233,13 @@ window.addEventListener('pointermove', (e) => {
   }
 });
 function finishPlacement(cancel) {
-  const { before, fit } = mode;
+  const { before, fit, q, group, layout } = mode;
+  const blocked = fit?.blocked || (group.length && groupBlocked([q, ...group], layout));
   mode = null;
   $('work').classList.remove('placing');
   $('ports').style.display = '';
   $('boardPorts').style.display = '';
-  if (cancel || fit?.blocked) {
+  if (cancel || blocked) {
     hydrate(before);
     paint();
     inspect();
@@ -2972,6 +3250,10 @@ function finishPlacement(cancel) {
 }
 function release(event) {
   if (event.isPrimary === false) return;
+  if (mode?.selecting) {
+    if (event.type === 'blur' || event.pointerId === mode.pointerId) finishSelection(event);
+    return;
+  }
   if (mode?.wire) {
     if (event.type === 'pointerup' && mode.changed) dragWire(event, ...pos(event));
     finishEdit(event.type !== 'pointerup');
@@ -2997,6 +3279,7 @@ $('sheet').addEventListener('dblclick', (e) => {
 });
 $('sheet').oncontextmenu = (e) => {
   e.preventDefault();
+  if (mode?.selecting) return finishSelection(null);
   if (mode?.wire) return finishEdit(true);
   if (mode?.changed && mode.q) {
     finishPlacement(true);
@@ -3219,6 +3502,7 @@ function run() {
   }
   try {
     clear();
+    if (tool === 'multi') tool = 'select';
     const controller = project.parts.find(isBoard),
       uno = controller?.id;
     if (project.sketch.trim() && !uno && tab === 'arduino' && side === 'code') toast(t('noBoard'));
@@ -3385,7 +3669,7 @@ function instructions() {
       );
     })
     .join('\n');
-  return `I use Python Circuit 0.21.0. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Adafruit_NeoPixel (RGB, GRB, begin, show, clear, fill, Color, setPixelColor, getPixelColor, numPixels, setBrightness, getBrightness), Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
+  return `I use Python Circuit 0.21.1. Reply with one copyable Python block creating the requested circuit, no other Python imports or APIs. If I ask for Arduino logic, give a separate Arduino C++ block. Use setup/loop, int, if/else, bounded for loops, pinMode, digitalWrite, analogRead, digitalRead, analogWrite, tone(pin, hz), tone(pin, hz, durationMs), noTone(pin), delay and Serial.println. No external libraries. For decoded sensors use the simulator-only sensorRead(pin,channel) or sensorRead(pin,channel,clockPin) below. On I2C use sensorRead(dataPin,channel,clockPin,address) for shared lines. Set a unique decimal address on each device. The editor also recognizes Adafruit_NeoPixel (RGB, GRB, begin, show, clear, fill, Color, setPixelColor, getPixelColor, numPixels, setBrightness, getBrightness), Wire, LiquidCrystal_I2C, Adafruit_SSD1306, DHT, Adafruit_BME280 and Adafruit_BMP280 via built-in subsets. For Serial input use available, read, peek, parseInt and readStringUntil. For UART use Serial1 on Mega or SoftwareSerial(rx, tx), with begin, read, write, peek and available. Read MAX6675 and MAX31855 with SPI.begin(), an active-low CS and SPI.transfer or SPI.transfer16. Use the examples for exact syntax.
 Start with:
 from python_circuit import Circuit
 c = Circuit()
@@ -3888,6 +4172,7 @@ document.addEventListener('click', (e) => {
     return;
   }
   if (!a) return;
+  if (a === 'guide') return showGuide();
   if (a === 'library') return showLibrary();
   if (a.startsWith('cat-')) {
     category = a.slice(4);
@@ -3905,6 +4190,14 @@ document.addEventListener('click', (e) => {
   if (a.startsWith('ex-')) {
     let title = a.slice(3);
     replace(CFExample(title), title);
+    return;
+  }
+  if (a === 'multi' || a === 'groupMove' || (a === 'select' && tool === 'multi')) {
+    wireIdx = -1;
+    tool = tool === 'multi' ? 'select' : 'multi';
+    paint();
+    inspect();
+    tools();
     return;
   }
   if (['hand', 'wire', 'select', 'deselect'].includes(a)) {
@@ -4049,7 +4342,7 @@ document.addEventListener('click', (e) => {
       del();
       break;
     case 'rotate':
-      if (active() && !sim) rotatePart(active());
+      if (selected.size && !sim) rotateSelection();
       break;
     case 'palette':
       pop(button, swatches());
@@ -4075,6 +4368,10 @@ document.addEventListener('click', (e) => {
 window.addEventListener('keydown', (e) => {
   if (document.querySelector('dialog[open]')) return;
   if (e.target.closest('input,select,.cm-editor') && e.key !== 'Escape') return;
+  if (mode?.selecting) {
+    if (e.key === 'Escape') finishSelection(null);
+    return;
+  }
   if (mode?.q && mode.changed) {
     if (e.key === 'Escape') finishPlacement(true);
     return;

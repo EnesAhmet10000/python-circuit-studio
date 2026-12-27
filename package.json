@@ -1,6 +1,6 @@
 {
   "name": "python-circuit-studio",
-  "version": "0.21.0",
+  "version": "0.21.1",
   "private": true,
   "scripts": {
     "build": "node build.mjs && node export-examples.cjs",

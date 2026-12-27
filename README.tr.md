@@ -4,6 +4,12 @@
 
 Kütüphanede 952 bileşen, 536 kart profili ve 865 düzenlenebilir örnek var. **OLED hava istasyonu** örneğinde BME280 sıcaklığını değiştirin. OLED ekranı yarım saniyede bir güncellenir. **I²C cihaz tarayıcı** örneğinde bağlı cihazların adreslerini seri monitörde görebilirsiniz.
 
+### Birden çok parçayı seçme ve düzenleme
+
+Simülasyonu durdurup ok aracını seçin. **Shift** tuşuna basılı tutarak parçaları tek tek seçin veya seçimden çıkarın. Bir grup seçmek için **Shift** ile sürükleyerek bir kutu çizin. Dokunmatik ekranda **Çoklu seçim** aracına, parçalara ve ardından **Grubu taşı** düğmesine dokunun.
+
+Altı direnci seçip direnç değerini tek seferde değiştirin. Her alan yalnızca aynı türdeki seçili parçaları etkiler. Seçili parçaların birini sürükleyerek grubu taşıyın. Döndürmek için **R**, silmek için **Delete**, işlemi geri almak için **Ctrl + Z** kullanın. Yakınlaştırma düğmelerinin yanındaki **Hızlı rehber** bağlantı ve simülasyon adımlarını gösterir.
+
 ### Hava kalitesi istasyonunu deneyin
 
 Kütüphaneden **Hava kalitesi istasyonu** örneğini açın. Simülasyonu başlatın ve sensör denetimlerindeki grafikten **PM2.5** seçin. **Toz** düğmesine basınca bir sonraki ölçümde ekranda 95 görünür ve kırmızı LED yanar. **Temiz** düğmesine basınca değer 4’e iner. Bu alıştırmadaki 50 eşiği yalnızca koşullu ifadeleri öğretmek için seçilmiştir.

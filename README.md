@@ -4,6 +4,12 @@ Build circuits with Python, edit their wiring visually and run educational Ardui
 
 [العربية](README.ar.md) · [Türkçe](README.tr.md) · [Python API](PYTHON.md) · [Pin reference](PARTS.md) · [Simulation models](MODELS.md)
 
+## Select and edit several parts
+
+Stop the simulation and choose the arrow. Hold **Shift** and click to add or remove individual parts, or hold **Shift** and drag a box around a group. On a touchscreen, choose **Multi-select**, tap the parts, then tap **Move group**.
+
+Try selecting the six resistors and setting their resistance once. Each field affects only selected parts of that type. Drag any selected part to move the group. Press **R** to rotate, **Delete** to remove or **Ctrl + Z** to undo the whole edit. Open **Quick guide** next to the zoom controls for wiring and simulation tips.
+
 ## Try the air quality station
 
 Open **Circuit library → Air quality station**, start the simulation and open **Sensor controls**. Select **PM2.5** in the chart, then press **Dust**. Within the next sample the OLED shows 95 µg/m³, the red LED lights and the graph steps up. Press **Clear** to return to 4 µg/m³. The switch point of 50 is an arbitrary example for learning conditional logic.
@@ -110,7 +116,7 @@ For an I²C experiment, open **AS7262**, change the violet level and watch the s
 
 ## Try it
 
-Download the [private release](https://github.com/EnesAhmet10000/python-circuit-studio/releases). On Windows, open the portable executable and leave its small launcher running. The editor opens on your computer. English is the default. Choose Arabic or Turkish from the language control. Arabic uses bundled Amiri fonts.
+Download the [release](https://github.com/EnesAhmet10000/python-circuit-studio/releases). On Windows, open the portable executable and leave its small launcher running. The editor opens on your computer. English is the default. Choose Arabic or Turkish from the language control. Arabic uses bundled Amiri fonts.
 
 1. Open **Circuit library**. Search for `BME280` and open the ESP32 example.
 2. Select **Start simulation** and **Serial monitor**. Choose **Sensor controls** and change the temperature. The next reading reflects your change.
@@ -139,10 +145,10 @@ The library contains **865 editable examples** with prompts in three languages. 
 
 ## Install the Python library
 
-Download the wheel from the private release. Use Python 3.10 or newer in a clean virtual environment. The packaged editor works offline. Headless solving and sketch sampling also require Node.js on PATH.
+Download the wheel from the release. Use Python 3.10 or newer in a clean virtual environment. The packaged editor works offline. Headless solving and sketch sampling also require Node.js on PATH.
 
 ```sh
-python -m pip install --no-index python_circuit_studio-0.21.0-py3-none-any.whl
+python -m pip install --no-index python_circuit_studio-0.21.1-py3-none-any.whl
 python -m python_circuit
 ```
 
