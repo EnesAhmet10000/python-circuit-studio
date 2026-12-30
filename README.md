@@ -1,8 +1,51 @@
-# Python Circuit
+# Python Circuit Studio
 
 Build circuits with Python, edit their wiring visually and run educational Arduino sketches in the browser.
 
 [العربية](README.ar.md) · [Türkçe](README.tr.md) · [Python API](PYTHON.md) · [Pin reference](PARTS.md) · [Simulation models](MODELS.md)
+
+[![PyPI version](https://img.shields.io/pypi/v/python-circuit-studio.svg)](https://pypi.org/project/python-circuit-studio/)
+
+## Install and run
+
+Requires **Python 3.10 or later**. Install [Python Circuit Studio from PyPI](https://pypi.org/project/python-circuit-studio/):
+
+```sh
+python -m pip install python-circuit-studio
+```
+
+Open the local circuit editor in your browser:
+
+```sh
+python-circuit
+```
+
+You can also start it with `python -m circuitflow`. Press **Ctrl+C** in the terminal to stop the local server.
+
+## Your first circuit
+
+Save this as `divider.py`. It creates a 12 V battery and two resistors connected as a voltage divider, then opens the circuit in the editor:
+
+```python
+from python_circuit import Circuit
+
+circuit = Circuit()
+circuit.battery("V1", volts=12)
+circuit.resistor("R1", ohms=1000)
+circuit.resistor("R2", ohms=2000)
+circuit.connect("V1.pos", "R1.a")
+circuit.connect("R1.b", "R2.a")
+circuit.connect("R2.b", "V1.neg")
+circuit.show()
+```
+
+Run it from the directory where you saved the file:
+
+```sh
+python divider.py
+```
+
+The installed package includes the browser editor. Optional headless simulation methods such as `circuit.simulate()` also require **Node.js on PATH**. See the [Python API guide](PYTHON.md) for more examples and the [simulation models](MODELS.md) for model limits.
 
 ## Select and edit several parts
 
